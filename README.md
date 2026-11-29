@@ -21,7 +21,7 @@ A free, ScreeningMantis-style dashboard for NSE stocks:
 **No broker login, no API key, no password.** Prices come from Upstox's public historical-candle service, which answers without an account. Today's candle is added from NSE's official bhavcopy. Yahoo Finance is wired in as a backup.
 
 ```
-GitHub Actions (6:40 PM IST, Mon–Fri, free)
+GitHub Actions (4:30 PM IST, Mon–Fri, free)
    ├─ update_reference.py   sector + NSE index lists      (niftyindices.com)
    ├─ fetch_prices.py       2 years of daily candles       (Upstox → NSE bhavcopy for today; Yahoo backup)
    ├─ fetch_nse_daily.py    NSE delivery, index P/E-P/B-yield + VIX, corporate actions, holidays, F&O stock list (config/nse/);
@@ -55,7 +55,7 @@ python scripts\fetch_prices.py --limit 20
 3. On the empty repo page click **uploading an existing file** and drag in everything from the folder. Make sure the `.github` folder goes in too (on Windows, turn on "show hidden items" if you can't see it). Commit.
 4. Go to **Actions** → enable workflows if asked → **Daily update** → **Run workflow**. It takes about 10 minutes. A green tick means `docs/data` now holds fresh data.
 
-From now on it runs by itself at 6:40 PM IST every weekday. There are no secrets to add. A private repo gets 2,000 free Action minutes a month; this uses about 250.
+From now on it runs by itself at 4:30 PM IST every weekday (Monday to Friday; never on Saturday or Sunday). It is scheduled for 4:25 PM and its first step waits until exactly 4:30 PM; GitHub sometimes starts scheduled jobs a few minutes late. Manual runs can be started at any time and do not move the daily run. At 4:30 PM today's prices come from Upstox's end-of-day candle (NSE's official bhavcopy and delivery file are usually published later in the evening); the next day's run adds today's NSE delivery and index files and corrects any close that differs from NSE's official close. There are no secrets to add. A private repo gets 2,000 free Action minutes a month; this uses about 250.
 
 ## Step 3 — Host the website (free)
 
