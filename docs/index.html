@@ -5110,7 +5110,7 @@ async function swGo(sym){const m=$("#smodal");if(!m)return;const tok=++SW.tok;SW
   const ws=$("#swstar");if(ws)ws.outerHTML=wlStar(sym).replace('class="wlbtn','id="swstar" class="wlbtn swstar');
   swList();swGrp();swPanel(sym);
   const box=$("#schartbox");if(!SCH&&box)box.insertAdjacentHTML("beforeend",`<div class="swload">Loading ${esc(sym)}…</div>`);
-  try{const [C,F]=await Promise.all([scComLoad(),scFileLoad(sym),lwcLoad(),vpLoad().catch(()=>null)]);const ov=await scOverlays(sym);if(tok!==SW.tok||!swOpen())return;
+  try{const [C,F]=await Promise.all([scComLoad(),scFileLoad(sym),lwcLoad(),viLoad().catch(()=>null)]);const ov=await scOverlays(sym);if(tok!==SW.tok||!swOpen())return;
     SCX={sym,C,F,ov};sRender();box?.querySelector(".swload")?.remove();swPanel(sym,F,C);
     const i=SW.list.indexOf(sym);for(const s of [SW.list[i+1],SW.list[i-1]])if(s)scFileLoad(s).catch(()=>{})}   /* the neighbours load in the background */
   catch(e){if(tok!==SW.tok)return;if(SCH){SCH.ro?.disconnect();SCH.dk?.destroy();SCH.chart.remove();SCH=null}
@@ -5204,20 +5204,20 @@ function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop");if(id){let g="";id
    the latest week) - the site's version of the indicator's date picker. "BUY A" (bigger arrow) = A-grade BUY: weekly ATR <= 6%
    and the week closes in the top 10% of its range (a label for which ideas to study first; it never changes a signal). Engine: vpci31.js, checked trade for trade
    against an independent port of the Pine script. ⚙ in the table holds the indicator's switches. */
-let VP_ENG=null;
-function vpLoad(){if(window.VPCI31)return Promise.resolve(window.VPCI31);
-  return VP_ENG=VP_ENG||new Promise((res,rej)=>{const s=document.createElement("script");s.src=`vpci31.js?v=${gv()}`;s.onload=()=>window.VPCI31?res(window.VPCI31):rej(new Error("VPCI engine did not start"));s.onerror=()=>{VP_ENG=null;rej(new Error("VPCI engine did not load"))};document.head.appendChild(s)})}
-const VP_SW=[["useTrail","Exit: ATR trail (3×ATR)"],["useVpciEx","Exit: VPCI<0 (3 wks)"],["useEmaEx","Exit: Cl<EMA26 (3 wks)"],["useSwEx","Exit: Swing low (8 wks)"],["use40wEx","Exit: Cl<40w SMA"],
+let VI_ENG=null;
+function viLoad(){if(window.VPCI31)return Promise.resolve(window.VPCI31);
+  return VI_ENG=VI_ENG||new Promise((res,rej)=>{const s=document.createElement("script");s.src=`vpci31.js?v=${gv()}`;s.onload=()=>window.VPCI31?res(window.VPCI31):rej(new Error("VPCI engine did not start"));s.onerror=()=>{VI_ENG=null;rej(new Error("VPCI engine did not load"))};document.head.appendChild(s)})}
+const VI_SW=[["useTrail","Exit: ATR trail (3×ATR)"],["useVpciEx","Exit: VPCI<0 (3 wks)"],["useEmaEx","Exit: Cl<EMA26 (3 wks)"],["useSwEx","Exit: Swing low (8 wks)"],["use40wEx","Exit: Cl<40w SMA"],
   ["useQ","Quality filters (ATR% ≤ 8, 52w pos ≥ 90, vol ≤ 5×)"],["useRelax","Allow 6/7 entries"],["confirmOnly","Signals on closed week only"]];
-function vpOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},o={};for(const [k] of VP_SW)o[k]=k in s?!!s[k]:D[k];o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
+function viOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},o={};for(const [k] of VI_SW)o[k]=k in s?!!s[k]:D[k];o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
   return {o,ui:{shade:s.shade??true,trail:s.trail??true,ext:s.ext??true,compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??matchMedia("(max-width:760px)").matches,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
-function vpSave(patch){store.set("vp31",{...store.get("vp31",{}),...patch})}
+function viSave(patch){store.set("vp31",{...store.get("vp31",{}),...patch})}
 /* is the last weekly bar a finished week? (its last session is a Friday, or that week's Friday has passed in India) */
-function vpWeekDone(t){const d=new Date(t+"T00:00:00Z"),dow=d.getUTCDay();if(dow===5||dow===6)return true;
+function viWeekDone(t){const d=new Date(t+"T00:00:00Z"),dow=d.getUTCDay();if(dow===5||dow===6)return true;
   const fri=new Date(d.getTime()+((5-dow+7)%7)*864e5).toISOString().slice(0,10),now=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10);return now>fri}
-function vpRun(){const E=window.VPCI31;if(!E||!SCX)return null;const {o}=vpOpt(),key=JSON.stringify(o);if(SCX.vp&&SCX.vp.key===key)return SCX.vp;
+function viRun(){const E=window.VPCI31;if(!E||!SCX)return null;const {o}=viOpt(),key=JSON.stringify(o);if(SCX.vp&&SCX.vp.key===key)return SCX.vp;
   const W=scRows(SCX.C,SCX.F,"W");if(W.length<60)return SCX.vp={key,none:`Needs about 60 weeks of history (${W.length} so far).`};
-  const done=vpWeekDone(W[W.length-1].t),res=E.run(W,o,done);return SCX.vp={key,W,res,done,st:E.stats(res),idx:Object.fromEntries(W.map((q,i)=>[q.t,i]))}}
+  const done=viWeekDone(W[W.length-1].t),res=E.run(W,o,done);return SCX.vp={key,W,res,done,st:E.stats(res),idx:Object.fromEntries(W.map((q,i)=>[q.t,i]))}}
 /* draws the signals on the chart; returns what the table needs */
 /* VPCI signal marks, drawn on the price pane: ▲ under the BUY week (no text; a small "A" under an A-grade BUY), a
    compact 2-3 line tag above the exit week (▼ EXIT / +12.3% | 18w / VPCI<0, or TRAIL ✓ / −4.1% | 9w), a small diamond
@@ -5247,7 +5247,7 @@ class VpMarks{constructor(items,o){this.it=items;this.o=o;this.ch=null;this.se=n
           c.beginPath();c.moveTo(x-5,tip-5.5);c.lineTo(x+5,tip-5.5);c.lineTo(x,tip);c.closePath();c.fill();
           c.fillStyle="#fff";c.textBaseline="top";L.forEach((s,k)=>{c.font=`${k?600:800} ${fs}px IBM Plex Sans, system-ui, sans-serif`;c.fillText(s,x,by+pad+k*lh)})}}
       c.restore()})}})}]}}
-function vpChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts,vp=vpRun();if(!vp||vp.none)return vp;const {W,res}=vp,B=res.bars,{ui}=vpOpt();
+function viChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts,vp=viRun();if(!vp||vp.none)return vp;const {W,res}=vp,B=res.bars,{ui}=viOpt();
   const ix={};T.forEach((t,i)=>ix[t]=i);const atr=window.VPCI31._.rma(rows.map((q,i)=>i?Math.max(q.h-q.l,Math.abs(q.h-rows[i-1].c),Math.abs(q.l-rows[i-1].c)):q.h-q.l),14);
   const gap=i=>0.6*(isNum(atr[i])?atr[i]:(rows[i].h-rows[i].l)),items=[];
   for(const e of res.events){const i=ix[e.t];if(i==null)continue;const r=rows[i];
@@ -5267,15 +5267,15 @@ function vpChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts
   if(ui.trail){T.forEach((t,i)=>{if(isNum(tr[i])){if(i&&isNum(tr[i-1])&&at[i]!==at[i-1]&&B[at[i]]?.buy)flush();seg.push({time:t,value:tr[i]})}else flush()});flush();
   if(isNum(tr[T.length-1]))axisTag(cs,tr[T.length-1],P.s1,phone?"":"VPCI trail")}
   return vp}
-function vpBox(){let el=$("#vp31");if(el)return el;const box=$("#schartbox");if(!box)return null;box.insertAdjacentHTML("beforeend",`<div class="vp31" id="vp31" hidden></div>`);el=$("#vp31");
-  el.addEventListener("click",e=>{const b=e.target.closest("[data-vpui]");if(!b)return;e.stopPropagation();const k=b.dataset.vpui,{ui}=vpOpt();
-    if(k==="min")vpSave({min:!ui.min});else if(k==="set")vpSave({set:!ui.set});else if(k==="compact")vpSave({compact:!ui.compact});vpPaint(SCH?.lastT)});
-  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo||t.dataset.vpd){vpSave({[t.dataset.vpo||t.dataset.vpd]:t.checked});sRender(true);return}
-    if(t.dataset.vpsel){vpSave({[t.dataset.vpsel]:t.value});vpPaint(SCH?.lastT)}});
+function viBox(){let el=$("#vp31");if(el)return el;const box=$("#schartbox");if(!box)return null;box.insertAdjacentHTML("beforeend",`<div class="vp31" id="vp31" hidden></div>`);el=$("#vp31");
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-vpui]");if(!b)return;e.stopPropagation();const k=b.dataset.vpui,{ui}=viOpt();
+    if(k==="min")viSave({min:!ui.min});else if(k==="set")viSave({set:!ui.set});else if(k==="compact")viSave({compact:!ui.compact});viPaint(SCH?.lastT)});
+  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo||t.dataset.vpd){viSave({[t.dataset.vpo||t.dataset.vpd]:t.checked});sRender(true);return}
+    if(t.dataset.vpsel){viSave({[t.dataset.vpsel]:t.value});viPaint(SCH?.lastT)}});
   el.addEventListener("pointerdown",e=>e.stopPropagation());return el}
 /* the dashboard: same rows, labels and colours as the Pine table (full or compact) */
-function vpPaint(t){const el=vpBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swInd("vpci")||SCH.iv==="M"){el.hidden=true;return}el.hidden=false;
-  const {o,ui}=vpOpt();el.className=`vp31 vp-${ui.pos} vp-${ui.size}${ui.compact?" vp-c":""}`;
+function viPaint(t){const el=viBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swInd("vpci")||SCH.iv==="M"){el.hidden=true;return}el.hidden=false;
+  const {o,ui}=viOpt();el.className=`vp31 vp-${ui.pos} vp-${ui.size}${ui.compact?" vp-c":""}`;
   if(vp.none){el.innerHTML=`<div class="vph"><b>VPCI v3.1 [W]</b></div><p class="vpnote">${esc(vp.none)}</p>`;return}
   const {W,res}=vp,B=res.bars,N=B.length;let j=N-1;
   if(t){if(SCH.iv==="W")j=vp.idx[t]??N-1;else{const k=W.findIndex(q=>q.t>=t);j=k<0?N-1:k}}
@@ -5289,7 +5289,7 @@ function vpPaint(t){const el=vpBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swI
   const gA=`This week A-grade ${b.gA?"✓":"✗"} · ATR ${f(b.atrp)}% ${b.atrp<=o.gradeAtr?"≤":">"} ${o.gradeAtr} · close at ${f(b.cls*100,0)}% of range ${b.cls>=o.gradeCls?"≥":"<"} ${o.gradeCls*100}`;
   const gc=b.gc>=7?"vpu":b.gc>=6?"vpw":b.gc>=5?"vpo":"vpd",pN=100-b.p52,hC=pN>=90?"vpu":pN>=75?"vpw":"vpd",ex="Exit: "+[o.useTrail&&"Trail",o.useVpciEx&&"VPCI",o.useEmaEx&&"EMA",o.useSwEx&&"SwL",o.use40wEx&&"<40w"].filter(Boolean).join(" ");
   const tc={up:"vpu",warn:"vpw",orange:"vpo",down:"vpd"}[vt.k],S=vp.st,SA=E.stats(res,true),stl=(S.n?`This stock, ${W.length} weeks: ${S.n} closed trade${S.n>1?"s":""} · ${f(S.win,0)}% won · avg ${sgn(S.avg,1)}${isFinite(S.pf)?` · PF ${f(S.pf,2)}`:""}${SA.n?` · A-grade: ${SA.n}, ${f(SA.win,0)}% won, avg ${sgn(SA.avg,1)}`:""}`:"No closed trade on this stock in the weeks shipped")+". A-grade = weekly ATR ≤ 6% and the week closes in the top 10% of its range; across NSE in 2024–26, A-grade BUYs won 56% vs 43–44% for the rest.";
-  const sets=ui.set?`<div class="vpset"><p class="vpsh">Signals</p>${VP_SW.map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
+  const sets=ui.set?`<div class="vpset"><p class="vpsh">Signals</p>${VI_SW.map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
     <p class="vpsh">On the chart</p>${[["shade","Shade weeks in a trade"],["trail","Trail stop line"],["ext","7/7 extended marks (◆)"]].map(([k2,lab])=>`<label><input type="checkbox" data-vpd="${k2}"${ui[k2]?" checked":""}> ${lab}</label>`).join("")}
     <p class="vpsh">Table</p><label>Size <select data-vpsel="size">${["S","M","L"].map(s=>`<option${s===ui.size?" selected":""}>${s}</option>`).join("")}</select></label>
     <label>Position <select data-vpsel="pos">${[["TL","Top left"],["TR","Top right"],["BL","Bottom left"],["BR","Bottom right"]].map(([v,n])=>`<option value="${v}"${v===ui.pos?" selected":""}>${n}</option>`).join("")}</select></label></div>`:"";
@@ -5407,7 +5407,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   if(boxes.length){const bx=new VbBoxes(boxes);bx.noLabels=phone;cs.attachPrimitive(bx)}
   if(segs.length||rings.length){const cm=new ChartMarks(segs,rings);cm.bg=P.card;cm.noLabels=phone;cs.attachPrimitive(cm)}
   for(const [p,c,t] of tags)if(isNum(p))axisTag(cs,p,c,phone?"":t);
-  const vp=swInd("vpci")&&iv!=="M"?vpChart(chart,cs,rows,T,iv,P,phone,mk):null;
+  const vp=swInd("vpci")&&iv!=="M"?viChart(chart,cs,rows,T,iv,P,phone,mk):null;
   mk.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);if(mk.length)L.createSeriesMarkers(cs,mk);
   swMenus(ov,lvLab,has,lvCol);
   /* panes below: volume, RS line, RSI, MACD - each optional */
@@ -5447,7 +5447,7 @@ function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.row
     rsi:`<span style="color:${P.s3}">RSI 14 <b class="num">${isNum(SCH.rsi?.[i])?SCH.rsi[i].toFixed(1):"–"}</b></span>`,
     macd:`<span>MACD 12 26 9 <b class="num" style="color:${P.s1}">${isNum(SCH.mc?.m[i])?SCH.mc.m[i].toFixed(2):"–"}</b> <b class="num" style="color:${P.s2}">${isNum(SCH.mc?.sig[i])?SCH.mc.sig[i].toFixed(2):"–"}</b> <b class="num ${cls(SCH.mc?.h[i])}">${isNum(SCH.mc?.h[i])?SCH.mc.h[i].toFixed(2):"–"}</b></span>`};
   let top=0;const ps=SCH.chart.panes();
-  el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}</div>`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");vpPaint(t)}
+  el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}</div>`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");viPaint(t)}
 function swTogState(){const m=$("#smodal");if(!m)return;const hl=m.classList.contains("nolist"),hp=m.classList.contains("nopanel");
   m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('.sw-top [data-swt="list"]').forEach(b=>b.setAttribute("aria-pressed",!hl));
   m.querySelectorAll('[data-swt="full"]').forEach(b=>b.setAttribute("aria-pressed",hl&&hp));const r=$("#swreopen");if(r)r.hidden=!hp}
