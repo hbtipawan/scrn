@@ -1356,6 +1356,23 @@ table.trk tbody tr{cursor:pointer}table.trk tbody tr:hover{background:var(--soft
 .sw-plot .dkclr{min-width:0;width:36px;height:auto;padding:4px 0;font-size:10.5px;line-height:1.1;white-space:normal;text-align:center}.sw-plot .dkhint{display:none}
 .sws.nodraw .dkbar{display:none}
 .swleg{position:absolute;left:10px;top:0;right:80px;z-index:3;pointer-events:none}
+.vp31{position:absolute;z-index:4;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);font-size:15px;line-height:1.3;color:var(--ink);max-width:min(520px,calc(100% - 90px));max-height:calc(100% - 50px);overflow:auto}
+.vp31.vp-S{font-size:13px}.vp31.vp-L{font-size:17px}
+.vp-BR{right:72px;bottom:36px}.vp-BL{left:10px;bottom:36px}.vp-TR{right:72px;top:8px}.vp-TL{left:10px;top:60px}
+.vph{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1A237E;color:#fff;padding:5px 8px;border-radius:7px 7px 0 0}
+.vph b{font-weight:700;font-size:.95em}.vph span{display:flex;gap:4px}.vph button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:5px;min-width:28px;height:26px;font-size:15px;cursor:pointer}
+.vph button[aria-pressed="true"]{background:var(--accent);color:#10233D}
+.vp31 table{border-collapse:collapse;width:100%}.vp31 th{background:#283593;color:#fff;font-weight:600;padding:3px 8px;text-align:center}.vp31 th:first-child{text-align:left}
+.vp31 td{padding:3px 8px;border-top:1px solid var(--line);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.vp31 td:first-child{text-align:left}
+.vp31 td.vpc{text-align:center;font-weight:600}.vp31 .vpgc{font-weight:700}.vp31 tr.vphist td{background:color-mix(in srgb,#4A148C 16%,transparent)}
+.vp31 .vpu{color:var(--up-t)}.vp31 .vpd{color:var(--down-t)}.vp31 .vpw{color:var(--warn)}.vp31 .vpo{color:#E65100}.vp31 .vpb{color:var(--s1)}.vp31 .vpm{color:var(--muted)}.vp31 .vpp{color:#AB47BC}
+.vp31 .vpA{color:#fff;background:var(--up);font-weight:700}.vpAt{display:inline-block;background:var(--up);color:#fff;border-radius:4px;padding:0 6px;font-weight:800}
+.vpst{padding:6px 8px;text-align:center;font-weight:700;color:#fff;background:#555}.vpst.on{background:var(--up)}
+.vpnote{margin:0;padding:4px 8px 6px;color:var(--muted);font-size:.85em;white-space:normal}
+.vpset{display:grid;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.9em}.vpset label{display:flex;gap:6px;align-items:center}.vpset select{font:inherit}
+.vp31 .vpmin{font-size:.9em}
+@media (max-width:760px){.vp31{font-size:13px;max-width:calc(100% - 64px)}.vp-BR,.vp-TR{right:56px}.vp-TL{top:70px}}
+
 .swlp{position:absolute;left:0;right:0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;text-shadow:0 0 3px var(--card),0 0 6px var(--card)}
 .swl0,.swl1,.swlp.sub{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.swlp span{color:var(--muted)}.swlp b{color:var(--ink);font-weight:600}
 .swl0 .swls{font-size:15.5px;font-weight:800;color:var(--ink)}.swlt{color:var(--muted)}.swl0 .num.up,.swl0 .num.down{font-weight:700}
@@ -5003,7 +5020,7 @@ function emaChips(attr){const on=emaOn(),c=emaCol(gpal());
 const SC_ICON=`<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v3M4 13v3M9 4v2M9 14v2M14 3v3M14 11v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.3" y="5" width="3.4" height="8" rx="1" fill="currentColor"/><rect x="7.3" y="6" width="3.4" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12.3" y="6" width="3.4" height="5" rx="1" fill="currentColor"/></svg>`;
 const scBtn=s=>D.meta?.sc?`<button type="button" class="scbtn" data-schart="${esc(s)}" aria-label="Candle chart of ${esc(s)}" title="Candle chart">${SC_ICON}</button>`:"";
 let SCC=null,SCF={},SCH=null,SCH_BACK=false,SCX=null;
-const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false},rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
+const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true},rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
 const scName=s=>s.replace(/[^A-Za-z0-9]/g,ch=>"_"+ch.charCodeAt(0).toString(16).toUpperCase().padStart(2,"0"));
 async function scComLoad(){if(SCC)return SCC;let r=null;try{r=await fetch(`data/sc/_common.json?v=${gv()}`)}catch(e){}
   if(!r||!r.ok)throw new Error("Could not load the chart data. Check the connection and try again.");return SCC=await r.json()}
@@ -5018,7 +5035,7 @@ const SW={list:[],rows:{},src:"",sym:null,tok:0,hist:store.get("swHist",[]),open
 const swOpen=()=>SW.open&&$("#smodal")&&!$("#smodal").hidden;
 const SW_R={D:[["1M",21],["3M",63],["6M",126],["YTD","ytd"],["1Y",252],["2Y",504]],W:[["6M",26],["1Y",52],["2Y",104],["3Y",156],["5Y",260],["All",1e9]],M:[["2Y",24],["5Y",60],["All",1e9]]};
 const SW_IND=[["ema21","EMA 21","Moving averages"],["ema50","EMA 50","Moving averages"],["ema200","EMA 200","Moving averages"],["sma50","SMA 50","Moving averages"],["sma150","SMA 150","Moving averages"],["sma200","SMA 200","Moving averages"],
-  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + 50-bar average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"]];
+  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + 50-bar average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"]];
 function swInd(k){if(k.startsWith("ema"))return emaOn()[+k.slice(3)];if(k==="rs")return SST.rs!=="off";return !!SST.ind[k]}
 function swSetInd(k,v){if(k.startsWith("ema"))emaSet(+k.slice(3),v);else if(k==="rs")SST.rs=v?"on":"off";else SST.ind[k]=v;sSave()}
 /* the list a chart was opened from: the table's rows (and each row's cells, for the data panel), or the cards around it */
@@ -5090,7 +5107,7 @@ async function swGo(sym){const m=$("#smodal");if(!m)return;const tok=++SW.tok;SW
   const ws=$("#swstar");if(ws)ws.outerHTML=wlStar(sym).replace('class="wlbtn','id="swstar" class="wlbtn swstar');
   swList();swGrp();swPanel(sym);
   const box=$("#schartbox");if(!SCH&&box)box.insertAdjacentHTML("beforeend",`<div class="swload">Loading ${esc(sym)}…</div>`);
-  try{const [C,F]=await Promise.all([scComLoad(),scFileLoad(sym),lwcLoad()]);const ov=await scOverlays(sym);if(tok!==SW.tok||!swOpen())return;
+  try{const [C,F]=await Promise.all([scComLoad(),scFileLoad(sym),lwcLoad(),vpLoad().catch(()=>null)]);const ov=await scOverlays(sym);if(tok!==SW.tok||!swOpen())return;
     SCX={sym,C,F,ov};sRender();box?.querySelector(".swload")?.remove();swPanel(sym,F,C);
     const i=SW.list.indexOf(sym);for(const s of [SW.list[i+1],SW.list[i-1]])if(s)scFileLoad(s).catch(()=>{})}   /* the neighbours load in the background */
   catch(e){if(tok!==SW.tok)return;if(SCH){SCH.ro?.disconnect();SCH.dk?.destroy();SCH.chart.remove();SCH=null}
@@ -5176,6 +5193,100 @@ function swRangeBar(){const el=$("#swrng");if(!el)return;const iv=SST.int,k=SST.
 function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop");if(id){let g="";id.innerHTML=SW_IND.map(([k,lab,grp])=>{const h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return h+`<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>`}).join("")}
   const ld=$("#swlvdrop");if(ld){const ks=Object.keys(SC_LV).filter(k=>has[k]);ld.innerHTML=ks.length?`<p class="swdg">The site's levels for this stock</p>`+ks.map(k=>`<label class="swck"><input type="checkbox" data-swlv="${k}"${SST.lv[k]!==false?" checked":""}><i style="--c:${lvCol[k]}"></i><span>${esc(lvLab[k])}</span></label>`).join(""):`<p class="swdg">No levels for this stock</p>`;
     $("#swlv summary span").textContent=`Levels${ks.length?" · "+ks.filter(k=>SST.lv[k]!==false).length:""}`}}
+/* ════════════════════ VPCI v3.1 (port of the TradingView indicator "VPCI Investor v3.1 — Audited") ════════════════════
+   Indicators → "VPCI v3.1". Always worked out on WEEKLY bars (it is a weekly system), shown on the weekly or daily chart:
+   ▲ BUY under the entry week, ▼ exit above the exit week naming the exit that fired (Trail = ATR trail stop, VPCI<0,
+   Cl<EMA26, Cl<40w, Swing low), ◆ "7/7 Ext" when every gate passed but the candle was too long, the ATR trail as a
+   stepped line and the in-trade weeks shaded. The dashboard table follows the crosshair (the week under the cursor, or
+   the latest week) - the site's version of the indicator's date picker. "BUY A" (bigger arrow) = A-grade BUY: weekly ATR <= 6%
+   and the week closes in the top 10% of its range (a label for which ideas to study first; it never changes a signal). Engine: vpci31.js, checked trade for trade
+   against an independent port of the Pine script. ⚙ in the table holds the indicator's switches. */
+let VP_ENG=null;
+function vpLoad(){if(window.VPCI31)return Promise.resolve(window.VPCI31);
+  return VP_ENG=VP_ENG||new Promise((res,rej)=>{const s=document.createElement("script");s.src=`vpci31.js?v=${gv()}`;s.onload=()=>window.VPCI31?res(window.VPCI31):rej(new Error("VPCI engine did not start"));s.onerror=()=>{VP_ENG=null;rej(new Error("VPCI engine did not load"))};document.head.appendChild(s)})}
+const VP_SW=[["useTrail","Exit: ATR trail (3×ATR)"],["useVpciEx","Exit: VPCI<0 (3 wks)"],["useEmaEx","Exit: Cl<EMA26 (3 wks)"],["useSwEx","Exit: Swing low (8 wks)"],["use40wEx","Exit: Cl<40w SMA"],
+  ["useQ","Quality filters (ATR% ≤ 8, 52w pos ≥ 90, vol ≤ 5×)"],["useRelax","Allow 6/7 entries"],["confirmOnly","Signals on closed week only"]];
+function vpOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},o={};for(const [k] of VP_SW)o[k]=k in s?!!s[k]:D[k];o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
+  return {o,ui:{compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??matchMedia("(max-width:760px)").matches,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
+function vpSave(patch){store.set("vp31",{...store.get("vp31",{}),...patch})}
+/* is the last weekly bar a finished week? (its last session is a Friday, or that week's Friday has passed in India) */
+function vpWeekDone(t){const d=new Date(t+"T00:00:00Z"),dow=d.getUTCDay();if(dow===5||dow===6)return true;
+  const fri=new Date(d.getTime()+((5-dow+7)%7)*864e5).toISOString().slice(0,10),now=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10);return now>fri}
+function vpRun(){const E=window.VPCI31;if(!E||!SCX)return null;const {o}=vpOpt(),key=JSON.stringify(o);if(SCX.vp&&SCX.vp.key===key)return SCX.vp;
+  const W=scRows(SCX.C,SCX.F,"W");if(W.length<60)return SCX.vp={key,none:`Needs about 60 weeks of history (${W.length} so far).`};
+  const done=vpWeekDone(W[W.length-1].t),res=E.run(W,o,done);return SCX.vp={key,W,res,done,st:E.stats(res),idx:Object.fromEntries(W.map((q,i)=>[q.t,i]))}}
+/* draws the signals on the chart; returns what the table needs */
+function vpChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts,vp=vpRun();if(!vp||vp.none)return vp;const {W,res}=vp,B=res.bars,inSet=new Set(T),fmt=v=>inr(Math.round(v*100)/100);
+  for(const e of res.events){if(!inSet.has(e.t))continue;
+    if(e.type==="buy")mk.push({time:e.t,position:"belowBar",shape:"arrowUp",color:P.up,size:e.gradeA?2.1:1.6,text:phone?(e.gradeA?"BUY A":"BUY"):`BUY${e.gradeA?" A":""} ₹${fmt(e.price)}${e.relaxed?" (6/7)":""}`});
+    else if(e.type==="exit"){const tag=e.trailExit?"TRAIL":"EXIT";mk.push({time:e.t,position:"aboveBar",shape:"arrowDown",color:e.trailExit?P.s1:P.down,size:1.6,
+      text:phone?`${e.trailExit?tag:e.why[0]} ${sgn(e.pnl,0)}`:`${e.trailExit?tag:tag+" · "+e.why.join(" + ")} · ${sgn(e.pnl,1)} · ${e.held}w`})}
+    else if(e.type==="ext")mk.push({time:e.t,position:"belowBar",shape:"circle",color:P.accent,size:1,text:phone?"7/7 Ext":`7/7 Ext · limit ₹${fmt(e.limit)}`})}
+  /* trail and in-trade shading: weekly = that week's value; daily = the level set at the previous week's close */
+  let wi=0;const at=iv==="W"?T.map(t=>vp.idx[t]):T.map(t=>{while(wi<W.length&&W[wi].t<t)wi++;return wi-1});
+  const tr=at.map(j=>j>=0&&B[j]?.inTradeAfter?B[j].trailAfter:null),inT=at.map(j=>j>=0&&!!B[j]?.inTradeAfter);
+  const bg=chart.addSeries(L.HistogramSeries,{priceScaleId:"vpbg",priceLineVisible:false,lastValueVisible:false,base:0,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},0);
+  chart.priceScale("vpbg",0).applyOptions({scaleMargins:{top:0,bottom:0},visible:false});
+  bg.setData(T.map((t,i)=>inT[i]?{time:t,value:1,color:rgba(P.up,.08)}:{time:t}));try{bg.setSeriesOrder?.(0)}catch(e){}
+  /* one stepped line per trade, so nothing joins one trade's stop to the next */
+  let seg=[];const flush=()=>{if(seg.length){const s2=chart.addSeries(L.LineSeries,{color:P.s1,lineWidth:2,lineType:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},0);s2.setData(seg);seg=[]}};
+  T.forEach((t,i)=>{if(isNum(tr[i])){if(i&&isNum(tr[i-1])&&at[i]!==at[i-1]&&B[at[i]]?.buy)flush();seg.push({time:t,value:tr[i]})}else flush()});flush();
+  if(isNum(tr[T.length-1]))axisTag(cs,tr[T.length-1],P.s1,phone?"":"VPCI trail");
+  return vp}
+function vpBox(){let el=$("#vp31");if(el)return el;const box=$("#schartbox");if(!box)return null;box.insertAdjacentHTML("beforeend",`<div class="vp31" id="vp31" hidden></div>`);el=$("#vp31");
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-vpui]");if(!b)return;e.stopPropagation();const k=b.dataset.vpui,{ui}=vpOpt();
+    if(k==="min")vpSave({min:!ui.min});else if(k==="set")vpSave({set:!ui.set});else if(k==="compact")vpSave({compact:!ui.compact});vpPaint(SCH?.lastT)});
+  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo){vpSave({[t.dataset.vpo]:t.checked});sRender(true);return}
+    if(t.dataset.vpsel){vpSave({[t.dataset.vpsel]:t.value});vpPaint(SCH?.lastT)}});
+  el.addEventListener("pointerdown",e=>e.stopPropagation());return el}
+/* the dashboard: same rows, labels and colours as the Pine table (full or compact) */
+function vpPaint(t){const el=vpBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swInd("vpci")||SCH.iv==="M"){el.hidden=true;return}el.hidden=false;
+  const {o,ui}=vpOpt();el.className=`vp31 vp-${ui.pos} vp-${ui.size}${ui.compact?" vp-c":""}`;
+  if(vp.none){el.innerHTML=`<div class="vph"><b>VPCI v3.1 [W]</b></div><p class="vpnote">${esc(vp.none)}</p>`;return}
+  const {W,res}=vp,B=res.bars,N=B.length;let j=N-1;
+  if(t){if(SCH.iv==="W")j=vp.idx[t]??N-1;else{const k=W.findIndex(q=>q.t>=t);j=k<0?N-1:k}}
+  const b=B[j],run=j===N-1&&!vp.done,E=window.VPCI31,vt=E.vpciTrend(b.vh),f=(v,d=1)=>isNum(v)?v.toFixed(d):"–",ok=x=>x?"✓":"✗",k=x=>x?"vpu":"vpd";
+  const hdr=`<div class="vph"><b>VPCI v3.1 [W] · ${esc(fmtDate(b.t))}${run?" · week running":j<N-1?" · past week":""}</b>
+    <span><button type="button" data-vpui="set" title="Settings" aria-pressed="${ui.set}">⚙</button><button type="button" data-vpui="compact" title="Compact / full table">${ui.compact?"▣":"▤"}</button><button type="button" data-vpui="min" title="${ui.min?"Show the table":"Hide the table"}">${ui.min?"▴":"▾"}</button></span></div>`;
+  const status=b.inT?`▶ LONG (${b.held}w) ${b.rlx?"[6/7]":"[7/7]"}${b.tA?" · A":""} · ${sgn(b.pnl,1)}`:(b.gc===7&&b.ext&&b.q&&run&&o.confirmOnly?"■ WAIT — all gates met, BUY if it holds at the weekly close":"■ WAIT");
+  const stEl=`<div class="vpst ${b.inT?"on":""}">${esc(status)}</div>`;
+  if(ui.min){el.innerHTML=hdr.replace("<b>",`<b class="vpmin">`)+stEl;return}
+  const q=!o.useQ?"":b.q?" | Q✓":" | Q✗"+(b.qA?"":` ATR${f(b.atrp)}%`)+(b.qP?"":` 52wPos${f(b.pos,0)}`)+(b.qV?"":` Vol${f(b.vx)}x`);
+  const gA=`This week A-grade ${b.gA?"✓":"✗"} · ATR ${f(b.atrp)}% ${b.atrp<=o.gradeAtr?"≤":">"} ${o.gradeAtr} · close at ${f(b.cls*100,0)}% of range ${b.cls>=o.gradeCls?"≥":"<"} ${o.gradeCls*100}`;
+  const gc=b.gc>=7?"vpu":b.gc>=6?"vpw":b.gc>=5?"vpo":"vpd",pN=100-b.p52,hC=pN>=90?"vpu":pN>=75?"vpw":"vpd",ex="Exit: "+[o.useTrail&&"Trail",o.useVpciEx&&"VPCI",o.useEmaEx&&"EMA",o.useSwEx&&"SwL",o.use40wEx&&"<40w"].filter(Boolean).join(" ");
+  const tc={up:"vpu",warn:"vpw",orange:"vpo",down:"vpd"}[vt.k],S=vp.st,SA=E.stats(res,true),stl=(S.n?`This stock, ${W.length} weeks: ${S.n} closed trade${S.n>1?"s":""} · ${f(S.win,0)}% won · avg ${sgn(S.avg,1)}${isFinite(S.pf)?` · PF ${f(S.pf,2)}`:""}${SA.n?` · A-grade: ${SA.n}, ${f(SA.win,0)}% won, avg ${sgn(SA.avg,1)}`:""}`:"No closed trade on this stock in the weeks shipped")+". A-grade = weekly ATR ≤ 6% and the week closes in the top 10% of its range; across NSE in 2024–26, A-grade BUYs won 56% vs 43–44% for the rest.";
+  const sets=ui.set?`<div class="vpset">${VP_SW.map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
+    <label>Size <select data-vpsel="size">${["S","M","L"].map(s=>`<option${s===ui.size?" selected":""}>${s}</option>`).join("")}</select></label>
+    <label>Position <select data-vpsel="pos">${[["TL","Top left"],["TR","Top right"],["BL","Bottom left"],["BR","Bottom right"]].map(([v,n])=>`<option value="${v}"${v===ui.pos?" selected":""}>${n}</option>`).join("")}</select></label></div>`:"";
+  let body;
+  if(!ui.compact){const g=b.g,row=(a,v,c,ck,tier,tc2)=>`<tr><td>${a}</td><td class="${c}">${v}</td><td class="${c}">${ck}</td><td class="${tc2}">${tier}</td></tr>`;
+    body=`<table><thead><tr><th>Gate</th><th>Value</th><th>✓/✗</th><th>Tier</th></tr></thead><tbody>
+      ${row(`G1: EMA13>26`,`${f(b.ef)}/${f(b.es)}`,k(g[0]),ok(g[0]),"T2","vpw")}
+      ${row(`G2: Cl>EMA13`,inr(b.cl),k(g[1]),ok(g[1]),"T2","vpw")}
+      ${row(`G3: EMA rise (3w)`,g[2]?"▲":"▼",g[2]?"vpu":"vpw",ok(g[2]),"T3","vpm")}
+      ${row(`G4: 13w breakout`,`Hi: ${f(b.hiN)}`,k(g[3]),ok(g[3]),"T1★","vpo")}
+      ${row(`G5: VPCI`,f(b.vpci,3),k(g[4]),ok(g[4]),"T1★","vpo")}
+      ${row(`G6: Ret (13w)`,f(b.ret*100)+"%",k(g[5]),ok(g[5]),"T3","vpm")}
+      ${row(`G7: >SMA40`,f(b.s40),k(g[6]),ok(g[6]),"T1★","vpo")}
+      <tr class="vphist"><td>VPCI 5w</td><td class="${tc}">${vt.arr}</td><td class="${tc}" colspan="1">${vt.label}${vt.acc?" ⚡":""}</td><td class="vpm">early</td></tr>
+      <tr><td>Extended</td><td class="${b.ext?"vpu":"vpw"}">R:${f(b.cr)} 3xA:${f(b.atr)}</td><td class="${b.ext?"vpu":"vpw"}">${b.ext?"✓":"✗ Lmt:"+f(b.lim)}</td><td class="vpw">${b.isEx&&b.gc===7?"BUY DIP":""}</td></tr>
+      <tr><td>52wH</td><td class="${hC}">${f(b.p52)}% away</td><td class="${hC}">${f(pN)}% of Hi</td><td class="vpm">info</td></tr>
+      <tr><td colspan="4" class="vpc vp${b.scnK==="up"?"u":b.scnK==="warn"?"w":"d"}">${b.scn} | ${b.cLb}</td></tr>
+      <tr><td colspan="4" class="vpc vpgc ${gc}">${b.gc}/7${b.ext?"":" (Ext!)"}${o.useRelax?" [6/7]":""}${q}</td></tr>
+      <tr><td colspan="4" class="vpc ${b.gA?"vpA":"vpm"}">${gA}</td></tr>
+      ${b.inT?`<tr><td class="${b.pnl>0?"vpu":"vpd"}">P&L: ${sgn(b.pnl,1)} (${b.held}w)</td><td class="vpb">Tr: ${f(b.tr)}</td><td class="vpd">Ref: ${f(b.isl)}</td><td class="vpp">Sw: ${f(b.sw)}</td></tr>
+        <tr><td class="vpb">HWM: ${f(b.hwm)}</td><td class="${(b.cl-b.tr)/b.cl*100>5?"vpu":"vpw"}">${f((b.cl-b.tr)/b.cl*100)}% to tr</td><td colspan="2"></td></tr>`:""}
+      <tr><td colspan="4" class="vpc vpm">${ex}</td></tr></tbody></table>`}
+  else{const g=b.g,miss=g.map((x,i)=>x?"":i+1).join("");
+    body=`<table class="vpct"><tbody>
+      <tr><td class="vpgc ${gc}">${b.gc}/7${b.ext?"":" Ext!"}${b.q?"":" Q✗"}${b.gA?' <span class="vpAt">A</span>':""}</td><td>${g.map(ok).join("")}</td></tr>
+      <tr><td class="${k(g[4])}">V: ${f(b.vpci,2)}</td><td class="${k(g[5])}">RS: ${f(b.ret*100)}%</td></tr>
+      <tr class="vphist"><td class="${tc}">${vt.arr}</td><td class="${tc}">${vt.label}${vt.acc?" "+vt.acc:""}</td></tr>
+      <tr><td class="${pN>=90?"vpu":"vpw"}">${f(pN,0)}% of 52H</td><td class="vp${b.scnK==="up"?"u":b.scnK==="warn"?"w":"d"}">${b.scn}</td></tr>
+      <tr><td class="${b.ext?"vpu":"vpw"}">${b.ext?"Ext: ✓":"Lmt: "+f(b.lim,0)}</td><td class="vpw">${b.cLb}</td></tr>
+      ${b.inT?`<tr><td class="${b.pnl>0?"vpu":"vpd"}">${sgn(b.pnl,1)}</td><td class="vpb">${b.held}w Tr: ${f(b.tr,0)}</td></tr>`:""}
+      <tr><td class="${miss?"vpd":"vpu"}">${miss?"Miss: G"+miss:"All pass!"}</td><td>${inr(b.cl)}</td></tr></tbody></table>`}
+  el.innerHTML=hdr+sets+body+stEl+`<p class="vpnote">${esc(stl)}</p>`}
 function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gpal();if(!box||!L||!SCX)return;const {sym,C,F,ov}=SCX,iv=SST.int,W=iv!=="D";
   let lr=null;if(SCH){if(keep)lr=SCH.chart.timeScale().getVisibleLogicalRange();SCH.ro?.disconnect();SCH.dk?.destroy();SCH.chart.remove();SCH=null}
   box.querySelectorAll(".empty").forEach(e=>e.remove());
@@ -5236,6 +5347,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   if(boxes.length){const bx=new VbBoxes(boxes);bx.noLabels=phone;cs.attachPrimitive(bx)}
   if(segs.length||rings.length){const cm=new ChartMarks(segs,rings);cm.bg=P.card;cm.noLabels=phone;cs.attachPrimitive(cm)}
   for(const [p,c,t] of tags)if(isNum(p))axisTag(cs,p,c,phone?"":t);
+  const vp=swInd("vpci")&&iv!=="M"?vpChart(chart,cs,rows,T,iv,P,phone,mk):null;
   mk.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);if(mk.length)L.createSeriesMarkers(cs,mk);
   swMenus(ov,lvLab,has,lvCol);
   /* panes below: volume, RS line, RSI, MACD - each optional */
@@ -5257,7 +5369,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
     for(const [k,c] of [["m",P.s1],["sig",P.s2]]){const s=chart.addSeries(L.LineSeries,line({color:c,lineWidth:1.4}),pi);s.setData(mc[k].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}}
   const sub=pi,panes=chart.panes(),main=phone?(sub?100-sub*14:100):(sub?100-sub*13:100);panes.forEach((p,i)=>p.setStretchFactor(i===0?main:13));
   chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});
-  SCH={chart,rows,cs,es,ev,sv,bb,rsv,rsi,mc,pn,lab,iv};
+  SCH={chart,rows,cs,es,ev,sv,bb,rsv,rsi,mc,pn,lab,iv,vp};
   SCH.dk=drawKit(chart,cs,box,"s:"+sym,rows,{weekly:W});
   chart.timeScale().setVisibleLogicalRange(lr||swRange(N,rows));
   $("#swasof").textContent=`${{D:"Daily",W:"Weekly",M:"Monthly"}[iv]} bars to ${fmtDate(rows[N-1].t)}`;
@@ -5275,7 +5387,7 @@ function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.row
     rsi:`<span style="color:${P.s3}">RSI 14 <b class="num">${isNum(SCH.rsi?.[i])?SCH.rsi[i].toFixed(1):"–"}</b></span>`,
     macd:`<span>MACD 12 26 9 <b class="num" style="color:${P.s1}">${isNum(SCH.mc?.m[i])?SCH.mc.m[i].toFixed(2):"–"}</b> <b class="num" style="color:${P.s2}">${isNum(SCH.mc?.sig[i])?SCH.mc.sig[i].toFixed(2):"–"}</b> <b class="num ${cls(SCH.mc?.h[i])}">${isNum(SCH.mc?.h[i])?SCH.mc.h[i].toFixed(2):"–"}</b></span>`};
   let top=0;const ps=SCH.chart.panes();
-  el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}</div>`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("")}
+  el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}</div>`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");vpPaint(t)}
 function swTogState(){const m=$("#smodal");if(!m)return;const hl=m.classList.contains("nolist"),hp=m.classList.contains("nopanel");
   m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('.sw-top [data-swt="list"]').forEach(b=>b.setAttribute("aria-pressed",!hl));
   m.querySelectorAll('[data-swt="full"]').forEach(b=>b.setAttribute("aria-pressed",hl&&hp));const r=$("#swreopen");if(r)r.hidden=!hp}
