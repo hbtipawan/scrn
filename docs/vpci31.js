@@ -24,6 +24,9 @@
     gradeAtr: 6.0, gradeCls: 0.9
   };
 
+  /* "VPCI Investor v3 — Ultimate" (the version before the audit): no quality filters, signals also on the running week,
+     all five exits on (trail, Cl<EMA26 3 wks, VPCI<0 3 wks, swing low 8 wks, Cl<40w SMA - only the last one can be switched off) */
+  const V3 = { useQ: false, confirmOnly: false, useTrail: true, useVpciEx: true, useEmaEx: true, useSwEx: true, use40wEx: true };
   const fin = Number.isFinite;
   const nz = v => (fin(v) ? v : NaN);
 
@@ -169,7 +172,9 @@
         if (emaEx) why.push("Cl<EMA26");
         if (sma40Ex) why.push("Cl<40w");
         if (swingEx) why.push("Swing low");
-        events.push({ i, t: rows[i].t, type: "exit", price: close, pnl: exitPnl, held: exitHeld, why, trailExit: isTrailExit, entry: exitEP });
+        // v3 (Ultimate) names one cause, in this order
+        const why3 = isTrailExit ? "Trail Stop" : emaEx ? "Cl<EMA26" : vpciEx ? "VPCI<0" : sma40Ex ? "Cl<40wSMA" : swingEx ? "Swing Low" : "Struct";
+        events.push({ i, t: rows[i].t, type: "exit", price: close, pnl: exitPnl, held: exitHeld, why, why3, trailExit: isTrailExit, entry: exitEP });
         if (cur) trades.push(Object.assign(cur, { i1: i, t1: rows[i].t, exit: close, pnl: exitPnl, held: exitHeld, why }));
         cur = null;
         inT = false; held = 0; eP = 0; initSL = 0; trailStop = 0; highWM = 0; isRelaxed = false; tradeA = false;
@@ -213,7 +218,7 @@
     return { n, win: w / n * 100, avg, pf: gl > 0 ? gp / gl : Infinity, held: T.reduce((s, t) => s + t.held, 0) / n };
   }
 
-  const API = { DEF, run, vpciTrend, stats, _: { sma, ema, rma, highest, lowest, vwma } };
+  const API = { DEF, V3, run, vpciTrend, stats, _: { sma, ema, rma, highest, lowest, vwma } };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.VPCI31 = API;
 })(typeof window !== "undefined" ? window : this);
