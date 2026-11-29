@@ -1367,6 +1367,7 @@ table.trk tbody tr{cursor:pointer}table.trk tbody tr:hover{background:var(--soft
 .vp31 td.vpc{text-align:center;font-weight:600}.vp31 .vpgc{font-weight:700}.vp31 tr.vphist td{background:color-mix(in srgb,#4A148C 16%,transparent)}
 .vp31 .vpu{color:var(--up-t)}.vp31 .vpd{color:var(--down-t)}.vp31 .vpw{color:var(--warn)}.vp31 .vpo{color:#E65100}.vp31 .vpb{color:var(--s1)}.vp31 .vpm{color:var(--muted)}.vp31 .vpp{color:#AB47BC}
 .vp31 .vpA{color:#fff;background:var(--up);font-weight:700}.vpAt{display:inline-block;background:var(--up);color:#fff;border-radius:4px;padding:0 6px;font-weight:800}
+.vpsh{margin:4px 0 0;font-weight:700;color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.04em}
 .vpst{padding:6px 8px;text-align:center;font-weight:700;color:#fff;background:#555}.vpst.on{background:var(--up)}
 .vpnote{margin:0;padding:4px 8px 6px;color:var(--muted);font-size:.85em;white-space:normal}
 .vpset{display:grid;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.9em}.vpset label{display:flex;gap:6px;align-items:center}.vpset select{font:inherit}
@@ -5064,6 +5065,7 @@ const SW_ICO={full:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h
   panel:`<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 3.5v13" stroke="currentColor" stroke-width="1.7"/></svg>`,
   draw:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l2.8-.6 8.4-8.4a1.6 1.6 0 0 0-2.2-2.2L4.6 13.2 4 16z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
   ind:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 15c3-6 5-6 7.5-2s4.5 3 7.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  shot:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.4-2h5.2l1.4 2h3v9.5H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`,
   search:`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.5 12.5l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`};
 async function openStockChart(sym,cap){
   const sv=store.get("schart",{});Object.assign(SST,sv,{lv:{...SST.lv,...(sv.lv||{})},ind:{...SST.ind,...(sv.ind||{})},rng:{...SST.rng,...(sv.rng||{})}});
@@ -5086,6 +5088,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches;
     <details class="swmenu" id="swlv"><summary class="swib wide"><span>Levels</span></summary><div class="swdrop" id="swlvdrop"></div></details>
     <button type="button" class="swib wide" data-swt="scale" aria-pressed="${SST.scale==="log"}" title="Logarithmic price scale">Log</button>
     <button type="button" class="swib" data-swt="draw" aria-pressed="${SST.draw!==false}" title="Drawing tools">${SW_ICO.draw}</button>
+    <button type="button" class="swib" data-swt="shot" title="Save a picture of the chart" aria-label="Save a picture of the chart">${SW_ICO.shot}</button>
     <span class="swgap"></span>
     <button type="button" class="swbtn" data-swcard title="Open the stock card">Stock card</button>
     <a class="swbtn" id="swtv" target="_blank" rel="noopener" title="Open on TradingView">TradingView ↗</a>
@@ -5207,7 +5210,7 @@ function vpLoad(){if(window.VPCI31)return Promise.resolve(window.VPCI31);
 const VP_SW=[["useTrail","Exit: ATR trail (3×ATR)"],["useVpciEx","Exit: VPCI<0 (3 wks)"],["useEmaEx","Exit: Cl<EMA26 (3 wks)"],["useSwEx","Exit: Swing low (8 wks)"],["use40wEx","Exit: Cl<40w SMA"],
   ["useQ","Quality filters (ATR% ≤ 8, 52w pos ≥ 90, vol ≤ 5×)"],["useRelax","Allow 6/7 entries"],["confirmOnly","Signals on closed week only"]];
 function vpOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},o={};for(const [k] of VP_SW)o[k]=k in s?!!s[k]:D[k];o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
-  return {o,ui:{compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??matchMedia("(max-width:760px)").matches,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
+  return {o,ui:{shade:s.shade??true,trail:s.trail??true,ext:s.ext??true,compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??matchMedia("(max-width:760px)").matches,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
 function vpSave(patch){store.set("vp31",{...store.get("vp31",{}),...patch})}
 /* is the last weekly bar a finished week? (its last session is a Friday, or that week's Friday has passed in India) */
 function vpWeekDone(t){const d=new Date(t+"T00:00:00Z"),dow=d.getUTCDay();if(dow===5||dow===6)return true;
@@ -5216,27 +5219,58 @@ function vpRun(){const E=window.VPCI31;if(!E||!SCX)return null;const {o}=vpOpt()
   const W=scRows(SCX.C,SCX.F,"W");if(W.length<60)return SCX.vp={key,none:`Needs about 60 weeks of history (${W.length} so far).`};
   const done=vpWeekDone(W[W.length-1].t),res=E.run(W,o,done);return SCX.vp={key,W,res,done,st:E.stats(res),idx:Object.fromEntries(W.map((q,i)=>[q.t,i]))}}
 /* draws the signals on the chart; returns what the table needs */
-function vpChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts,vp=vpRun();if(!vp||vp.none)return vp;const {W,res}=vp,B=res.bars,inSet=new Set(T),fmt=v=>inr(Math.round(v*100)/100);
-  for(const e of res.events){if(!inSet.has(e.t))continue;
-    if(e.type==="buy")mk.push({time:e.t,position:"belowBar",shape:"arrowUp",color:P.up,size:e.gradeA?2.1:1.6,text:phone?(e.gradeA?"BUY A":"BUY"):`BUY${e.gradeA?" A":""} ₹${fmt(e.price)}${e.relaxed?" (6/7)":""}`});
-    else if(e.type==="exit"){const tag=e.trailExit?"TRAIL":"EXIT";mk.push({time:e.t,position:"aboveBar",shape:"arrowDown",color:e.trailExit?P.s1:P.down,size:1.6,
-      text:phone?`${e.trailExit?tag:e.why[0]} ${sgn(e.pnl,0)}`:`${e.trailExit?tag:tag+" · "+e.why.join(" + ")} · ${sgn(e.pnl,1)} · ${e.held}w`})}
-    else if(e.type==="ext")mk.push({time:e.t,position:"belowBar",shape:"circle",color:P.accent,size:1,text:phone?"7/7 Ext":`7/7 Ext · limit ₹${fmt(e.limit)}`})}
+/* VPCI signal marks, drawn on the price pane: ▲ under the BUY week (no text; a small "A" under an A-grade BUY), a
+   compact 2-3 line tag above the exit week (▼ EXIT / +12.3% | 18w / VPCI<0, or TRAIL ✓ / −4.1% | 9w), a small diamond
+   under a "7/7 extended" week. Each sits a fixed gap (0.6 × ATR of the bars shown + a few pixels) away from the candle,
+   and the price scale makes room for them, so they never sit on the candles. */
+class VpMarks{constructor(items,o){this.it=items;this.o=o;this.ch=null;this.se=null}
+  attached(p){this.ch=p.chart;this.se=p.series;this.req=p.requestUpdate}detached(){this.ch=this.se=null}updateAllViews(){}
+  autoscaleInfo(a,b){let lo=Infinity,hi=-Infinity,up=false,dn=false;for(const q of this.it){if(q.i<a||q.i>b)continue;
+      if(q.k==="exit"){hi=Math.max(hi,q.p);up=true}else{lo=Math.min(lo,q.p);dn=true}}
+    if(!up&&!dn)return null;const ph=this.o.phone;
+    return {priceRange:{minValue:dn?lo:hi,maxValue:up?hi:lo},margins:{above:up?(ph?46:58):0,below:dn?(ph?26:30):0}}}
+  paneViews(){const me=this;return [{zOrder:()=>"top",renderer:()=>({draw:tg=>{if(!me.ch||!me.se)return;const ts=me.ch.timeScale(),ph=me.o.phone;
+    tg.useMediaCoordinateSpace(({context:c})=>{c.save();c.textAlign="center";
+      const fs=ph?10.5:12,lh=fs+2,pad=4,placed=[];
+      for(const q of [...me.it].sort((u,v)=>u.i-v.i)){const x=ts.logicalToCoordinate(q.i),y=me.se.priceToCoordinate(q.p);if(x==null||y==null)continue;
+        if(q.k==="buy"){const w=q.a?(ph?13:16):(ph?11:13),h=q.a?(ph?11:14):(ph?9:11),gy=y+4;
+          c.beginPath();c.moveTo(x,gy);c.lineTo(x-w/2,gy+h);c.lineTo(x-w/5,gy+h);c.lineTo(x-w/5,gy+h+5);c.lineTo(x+w/5,gy+h+5);c.lineTo(x+w/5,gy+h);c.lineTo(x+w/2,gy+h);c.closePath();
+          c.fillStyle=q.c;c.fill();
+          if(q.a){c.font=`800 ${ph?10:11}px IBM Plex Sans, system-ui, sans-serif`;c.textBaseline="top";c.fillText("A",x,gy+h+7)}}
+        else if(q.k==="ext"){const r=ph?3.5:4.5,gy=y+4+r;c.beginPath();c.moveTo(x,gy-r);c.lineTo(x+r,gy);c.lineTo(x,gy+r);c.lineTo(x-r,gy);c.closePath();c.fillStyle=q.c;c.fill()}
+        else{c.font=`700 ${fs}px IBM Plex Sans, system-ui, sans-serif`;const L=q.lines,bw=Math.max(...L.map(s=>c.measureText(s).width))+pad*2,bh=L.length*lh+pad*2-2,tip=y-4;let by=tip-5-bh;
+          /* two exits close together: lift the later tag above the earlier one */
+          for(let n=0;n<8&&placed.some(r=>x-bw/2<r.x1+2&&x+bw/2>r.x0-2&&by<r.y1+2&&by+bh>r.y0-2);n++)by=Math.min(...placed.filter(r=>x-bw/2<r.x1+2&&x+bw/2>r.x0-2).map(r=>r.y0))-bh-7;
+          placed.push({x0:x-bw/2,x1:x+bw/2,y0:by,y1:by+bh});
+          c.fillStyle=q.c;c.beginPath();if(c.roundRect)c.roundRect(x-bw/2,by,bw,bh,4);else c.rect(x-bw/2,by,bw,bh);c.fill();
+          if(by+bh<tip-6){c.strokeStyle=q.c;c.lineWidth=1.5;c.beginPath();c.moveTo(x,by+bh);c.lineTo(x,tip-5);c.stroke()}
+          c.beginPath();c.moveTo(x-5,tip-5.5);c.lineTo(x+5,tip-5.5);c.lineTo(x,tip);c.closePath();c.fill();
+          c.fillStyle="#fff";c.textBaseline="top";L.forEach((s,k)=>{c.font=`${k?600:800} ${fs}px IBM Plex Sans, system-ui, sans-serif`;c.fillText(s,x,by+pad+k*lh)})}}
+      c.restore()})}})}]}}
+function vpChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts,vp=vpRun();if(!vp||vp.none)return vp;const {W,res}=vp,B=res.bars,{ui}=vpOpt();
+  const ix={};T.forEach((t,i)=>ix[t]=i);const atr=window.VPCI31._.rma(rows.map((q,i)=>i?Math.max(q.h-q.l,Math.abs(q.h-rows[i-1].c),Math.abs(q.l-rows[i-1].c)):q.h-q.l),14);
+  const gap=i=>0.6*(isNum(atr[i])?atr[i]:(rows[i].h-rows[i].l)),items=[];
+  for(const e of res.events){const i=ix[e.t];if(i==null)continue;const r=rows[i];
+    if(e.type==="buy")items.push({k:"buy",i,p:r.l-gap(i),c:P.up,a:!!e.gradeA});
+    else if(e.type==="exit"){const pl=`${e.pnl>=0?"+":"−"}${Math.abs(e.pnl).toFixed(1)}% | ${e.held}w`;
+      items.push({k:"exit",i,p:r.h+gap(i),c:e.trailExit?(P.s1):P.down,lines:e.trailExit?["TRAIL ✓",pl]:["▼ EXIT",pl,e.why.join("+")]})}
+    else if(e.type==="ext"&&ui.ext)items.push({k:"ext",i,p:r.l-gap(i),c:P.accent})}
+  if(items.length)cs.attachPrimitive(new VpMarks(items,{phone}));
   /* trail and in-trade shading: weekly = that week's value; daily = the level set at the previous week's close */
   let wi=0;const at=iv==="W"?T.map(t=>vp.idx[t]):T.map(t=>{while(wi<W.length&&W[wi].t<t)wi++;return wi-1});
   const tr=at.map(j=>j>=0&&B[j]?.inTradeAfter?B[j].trailAfter:null),inT=at.map(j=>j>=0&&!!B[j]?.inTradeAfter);
-  const bg=chart.addSeries(L.HistogramSeries,{priceScaleId:"vpbg",priceLineVisible:false,lastValueVisible:false,base:0,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},0);
+  if(ui.shade){const bg=chart.addSeries(L.HistogramSeries,{priceScaleId:"vpbg",priceLineVisible:false,lastValueVisible:false,base:0,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},0);
   chart.priceScale("vpbg",0).applyOptions({scaleMargins:{top:0,bottom:0},visible:false});
-  bg.setData(T.map((t,i)=>inT[i]?{time:t,value:1,color:rgba(P.up,.08)}:{time:t}));try{bg.setSeriesOrder?.(0)}catch(e){}
+  bg.setData(T.map((t,i)=>inT[i]?{time:t,value:1,color:rgba(P.up,.08)}:{time:t}));try{bg.setSeriesOrder?.(0)}catch(e){}}
   /* one stepped line per trade, so nothing joins one trade's stop to the next */
   let seg=[];const flush=()=>{if(seg.length){const s2=chart.addSeries(L.LineSeries,{color:P.s1,lineWidth:2,lineType:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},0);s2.setData(seg);seg=[]}};
-  T.forEach((t,i)=>{if(isNum(tr[i])){if(i&&isNum(tr[i-1])&&at[i]!==at[i-1]&&B[at[i]]?.buy)flush();seg.push({time:t,value:tr[i]})}else flush()});flush();
-  if(isNum(tr[T.length-1]))axisTag(cs,tr[T.length-1],P.s1,phone?"":"VPCI trail");
+  if(ui.trail){T.forEach((t,i)=>{if(isNum(tr[i])){if(i&&isNum(tr[i-1])&&at[i]!==at[i-1]&&B[at[i]]?.buy)flush();seg.push({time:t,value:tr[i]})}else flush()});flush();
+  if(isNum(tr[T.length-1]))axisTag(cs,tr[T.length-1],P.s1,phone?"":"VPCI trail")}
   return vp}
 function vpBox(){let el=$("#vp31");if(el)return el;const box=$("#schartbox");if(!box)return null;box.insertAdjacentHTML("beforeend",`<div class="vp31" id="vp31" hidden></div>`);el=$("#vp31");
   el.addEventListener("click",e=>{const b=e.target.closest("[data-vpui]");if(!b)return;e.stopPropagation();const k=b.dataset.vpui,{ui}=vpOpt();
     if(k==="min")vpSave({min:!ui.min});else if(k==="set")vpSave({set:!ui.set});else if(k==="compact")vpSave({compact:!ui.compact});vpPaint(SCH?.lastT)});
-  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo){vpSave({[t.dataset.vpo]:t.checked});sRender(true);return}
+  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo||t.dataset.vpd){vpSave({[t.dataset.vpo||t.dataset.vpd]:t.checked});sRender(true);return}
     if(t.dataset.vpsel){vpSave({[t.dataset.vpsel]:t.value});vpPaint(SCH?.lastT)}});
   el.addEventListener("pointerdown",e=>e.stopPropagation());return el}
 /* the dashboard: same rows, labels and colours as the Pine table (full or compact) */
@@ -5255,8 +5289,9 @@ function vpPaint(t){const el=vpBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swI
   const gA=`This week A-grade ${b.gA?"✓":"✗"} · ATR ${f(b.atrp)}% ${b.atrp<=o.gradeAtr?"≤":">"} ${o.gradeAtr} · close at ${f(b.cls*100,0)}% of range ${b.cls>=o.gradeCls?"≥":"<"} ${o.gradeCls*100}`;
   const gc=b.gc>=7?"vpu":b.gc>=6?"vpw":b.gc>=5?"vpo":"vpd",pN=100-b.p52,hC=pN>=90?"vpu":pN>=75?"vpw":"vpd",ex="Exit: "+[o.useTrail&&"Trail",o.useVpciEx&&"VPCI",o.useEmaEx&&"EMA",o.useSwEx&&"SwL",o.use40wEx&&"<40w"].filter(Boolean).join(" ");
   const tc={up:"vpu",warn:"vpw",orange:"vpo",down:"vpd"}[vt.k],S=vp.st,SA=E.stats(res,true),stl=(S.n?`This stock, ${W.length} weeks: ${S.n} closed trade${S.n>1?"s":""} · ${f(S.win,0)}% won · avg ${sgn(S.avg,1)}${isFinite(S.pf)?` · PF ${f(S.pf,2)}`:""}${SA.n?` · A-grade: ${SA.n}, ${f(SA.win,0)}% won, avg ${sgn(SA.avg,1)}`:""}`:"No closed trade on this stock in the weeks shipped")+". A-grade = weekly ATR ≤ 6% and the week closes in the top 10% of its range; across NSE in 2024–26, A-grade BUYs won 56% vs 43–44% for the rest.";
-  const sets=ui.set?`<div class="vpset">${VP_SW.map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
-    <label>Size <select data-vpsel="size">${["S","M","L"].map(s=>`<option${s===ui.size?" selected":""}>${s}</option>`).join("")}</select></label>
+  const sets=ui.set?`<div class="vpset"><p class="vpsh">Signals</p>${VP_SW.map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
+    <p class="vpsh">On the chart</p>${[["shade","Shade weeks in a trade"],["trail","Trail stop line"],["ext","7/7 extended marks (◆)"]].map(([k2,lab])=>`<label><input type="checkbox" data-vpd="${k2}"${ui[k2]?" checked":""}> ${lab}</label>`).join("")}
+    <p class="vpsh">Table</p><label>Size <select data-vpsel="size">${["S","M","L"].map(s=>`<option${s===ui.size?" selected":""}>${s}</option>`).join("")}</select></label>
     <label>Position <select data-vpsel="pos">${[["TL","Top left"],["TR","Top right"],["BL","Bottom left"],["BR","Bottom right"]].map(([v,n])=>`<option value="${v}"${v===ui.pos?" selected":""}>${n}</option>`).join("")}</select></label></div>`:"";
   let body;
   if(!ui.compact){const g=b.g,row=(a,v,c,ck,tier,tc2)=>`<tr><td>${a}</td><td class="${c}">${v}</td><td class="${c}">${ck}</td><td class="${tc2}">${tier}</td></tr>`;
@@ -5287,6 +5322,30 @@ function vpPaint(t){const el=vpBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swI
       ${b.inT?`<tr><td class="${b.pnl>0?"vpu":"vpd"}">${sgn(b.pnl,1)}</td><td class="vpb">${b.held}w Tr: ${f(b.tr,0)}</td></tr>`:""}
       <tr><td class="${miss?"vpd":"vpu"}">${miss?"Miss: G"+miss:"All pass!"}</td><td>${inr(b.cl)}</td></tr></tbody></table>`}
   el.innerHTML=hdr+sets+body+stEl+`<p class="vpnote">${esc(stl)}</p>`}
+/* 📷 Save a picture of the chart: the chart as drawn (with the PKCSCREEN mark), a header with the stock, bars and last
+   candle, and - when VPCI v3.1 is on - a summary of its table. Phones offer the share sheet; elsewhere it downloads. */
+function swShot(){if(!SCH||!SCX)return;const P=gpal(),src=SCH.chart.takeScreenshot(true),box=$("#schartbox"),k=src.width/(box?.clientWidth||src.width);
+  const head=Math.round(54*k),cv=document.createElement("canvas");cv.width=src.width;cv.height=src.height+head;const c=cv.getContext("2d");
+  c.fillStyle=P.card;c.fillRect(0,0,cv.width,cv.height);c.drawImage(src,0,head);
+  const rows=SCH.rows,q=rows[rows.length-1],p=rows[rows.length-2],x=D.by[SCX.sym]||{},iv={D:"1D",W:"1W",M:"1M"}[SCH.iv],ch=p?(q.c/p.c-1)*100:null,F=v=>inr(Math.round(v*100)/100);
+  const font=(w,s)=>`${w} ${Math.round(s*k)}px IBM Plex Sans, system-ui, sans-serif`;c.textBaseline="top";
+  c.font=font(800,18);c.fillStyle=P.ink;c.fillText(SCX.sym,12*k,8*k);let xx=12*k+c.measureText(SCX.sym).width+10*k;
+  c.font=font(500,14);c.fillStyle=P.muted;const nm=`${x.n||""} · ${iv}`;c.fillText(nm,xx,11*k);
+  c.font=font(600,13);c.fillStyle=P.ink;c.fillText(`${fmtDate(q.t)}   O ${F(q.o)}  H ${F(q.h)}  L ${F(q.l)}  C ${F(q.c)}`,12*k,32*k);
+  if(isNum(ch)){const t=`${fmtDate(q.t)}   O ${F(q.o)}  H ${F(q.h)}  L ${F(q.l)}  C ${F(q.c)}`,w=c.measureText(t).width;c.fillStyle=ch>=0?P.up:P.down;c.fillText(` ${ch>=0?"+":"−"}${Math.abs(ch).toFixed(2)}%`,12*k+w,32*k)}
+  c.textAlign="right";c.font=font(800,15);c.fillStyle=P.accent;c.fillText("PKCSCREEN",cv.width-12*k,10*k);c.font=font(500,12);c.fillStyle=P.muted;c.fillText(new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),cv.width-12*k,30*k);c.textAlign="left";
+  const vp=SCH.vp;if(vp&&!vp.none&&swInd("vpci")){const b=vp.res.bars[vp.res.bars.length-1],run=!vp.done,ok=v=>v?"✓":"✗";
+    const L=[[`VPCI v3.1 [W] · ${fmtDate(b.t)}${run?" · week running":""}`,"#fff",800],[`${b.gc}/7  ${b.g.map(ok).join("")}${b.q?"  Q✓":"  Q✗"}`,b.gc>=7?P.up:b.gc>=6?P.accent:P.down,700],
+      [`A-grade ${ok(b.gA)}  ATR ${b.atrp.toFixed(1)}% · close ${Math.round(b.cls*100)}% of range`,b.gA?P.up:P.muted,600],
+      b.inT?[`▶ LONG (${b.held}w) ${b.rlx?"[6/7]":"[7/7]"}${b.tA?" · A":""} · ${b.pnl>=0?"+":"−"}${Math.abs(b.pnl).toFixed(1)}%   Trail ${F(b.tr)}`,P.up,800]:["■ WAIT",P.muted,800]];
+    c.font=font(700,13);const bw=Math.max(...L.map(l=>c.measureText(l[0]).width))+20*k,lh=20*k,bh=L.length*lh+12*k,bx=12*k,by=head+44*k;
+    c.fillStyle=rgba(P.card.length>=7?P.card:"#ffffff",.93);c.strokeStyle=P.line;c.lineWidth=k;c.beginPath();c.rect(bx,by,bw,bh);c.fill();c.stroke();
+    c.fillStyle="#1A237E";c.fillRect(bx,by,bw,lh+4*k);
+    L.forEach(([t,col,w],i)=>{c.font=font(w,13);c.fillStyle=col;c.fillText(t,bx+10*k,by+6*k+i*lh)})}
+  const name=`PKCSCREEN_${SCX.sym}_${iv}_${q.t}.png`;
+  cv.toBlob(async bl=>{if(!bl)return;const file=new File([bl],name,{type:"image/png"});
+    if(matchMedia("(max-width:760px)").matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},"image/png")}
 function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gpal();if(!box||!L||!SCX)return;const {sym,C,F,ov}=SCX,iv=SST.int,W=iv!=="D";
   let lr=null;if(SCH){if(keep)lr=SCH.chart.timeScale().getVisibleLogicalRange();SCH.ro?.disconnect();SCH.dk?.destroy();SCH.chart.remove();SCH=null}
   box.querySelectorAll(".empty").forEach(e=>e.remove());
@@ -5302,6 +5361,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
   const cs=chart.addSeries(L.CandlestickSeries,{upColor:P.up,downColor:P.down,borderUpColor:P.up,borderDownColor:P.down,wickUpColor:P.up,wickDownColor:P.down,priceLineVisible:true,priceLineStyle:2,priceLineColor:rgba(P.muted,.7),priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},0);
   cs.setData(rows.map(q=>({time:q.t,open:q.o,high:q.h,low:q.l,close:q.c})));
+  try{L.createTextWatermark(chart.panes()[0],{horzAlign:"left",vertAlign:"bottom",lines:[{text:"PKCSCREEN",color:rgba(P.ink,.16),fontSize:phone?18:26,fontFamily:"Archivo, Arial Narrow, Arial, sans-serif",fontStyle:"800"}]})}catch(e){}
   /* moving averages: EMAs continue the state shipped with the file (exact); SMAs and the monthly EMAs from the bars shown */
   const ec=emaCol(P),es={},ev={},seed=iv==="D"?F.sd:iv==="W"?F.sw:null;
   for(const n of EMA_N){ev[n]=emaRun(Cl,n,seed?.[n]);es[n]=chart.addSeries(L.LineSeries,line({color:ec[n],lineWidth:n===200?2:1.6,visible:swInd("ema"+n)}),0);
@@ -5402,6 +5462,7 @@ function sModalClick(e){
     if(k==="full"){const both=m.classList.contains("nolist")&&m.classList.contains("nopanel");m.classList.toggle("nolist",!both);m.classList.toggle("nopanel",!both);
       if(!matchMedia("(max-width:760px)").matches){SST.list=both;SST.panel=both;sSave()}swTogState();return}
     if(k==="list"||k==="panel"){const phone=matchMedia("(max-width:760px)").matches,cl="no"+k,on=m.classList.contains(cl);m.classList.toggle(cl,!on);if(phone&&on)m.classList.add(k==="list"?"nopanel":"nolist");if(!phone){SST[k]=on;sSave()}swTogState();return}
+    if(k==="shot"){swShot();return}
     if(k==="scale"){SST.scale=SST.scale==="log"?"lin":"log";tg.setAttribute("aria-pressed",SST.scale==="log");sSave();if(SCH)SCH.chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});return}
     if(k==="draw"){if(matchMedia("(max-width:760px)").matches){const on=m.classList.contains("nodraw");SST.drawPh=on;m.classList.toggle("nodraw",!on);tg.setAttribute("aria-pressed",on);return}SST.draw=SST.draw===false;tg.setAttribute("aria-pressed",SST.draw!==false);m.classList.toggle("nodraw",SST.draw===false);sSave();return}}
   const ci=e.target.closest("[data-swind]");if(ci){swSetInd(ci.dataset.swind,ci.checked);sRender(true);return}
