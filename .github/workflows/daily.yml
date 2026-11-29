@@ -2,8 +2,11 @@ name: Daily update
 
 on:
   schedule:
-    # 13:10 UTC = 6:40 PM IST, Monday to Friday (after NSE close and bhavcopy)
-    - cron: "10 13 * * 1-5"
+    # 10:55 UTC = 4:25 PM IST, Monday to Friday only (no Saturday or Sunday run).
+    # The first step below then waits until exactly 4:30 PM IST, so the update never runs before 4:30.
+    # GitHub sometimes starts scheduled jobs a few minutes late; then it runs as soon as it starts.
+    # Manual runs ("Run workflow") can be started at any time and do not change this schedule.
+    - cron: "55 10 * * 1-5"
   workflow_dispatch:
     inputs:
       source:
@@ -33,6 +36,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Wait until 4:30 PM IST (scheduled runs only)
+        if: github.event_name == 'schedule'
+        run: |
+          target=$(TZ=Asia/Kolkata date -d "today 16:30" +%s)
+          now=$(date +%s)
+          if [ "$now" -lt "$target" ]; then
+            echo "Waiting $((target - now)) seconds until 4:30 PM IST"
+            sleep $((target - now))
+          fi
+          echo "Starting at $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S IST')"
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v6
