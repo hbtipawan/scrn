@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-11-27",
- "scan_timestamp": "2026-11-29T15:30:47+05:30",
+ "scan_timestamp": "2026-11-29T16:55:51+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -2565,9 +2565,9 @@
   },
   {
    "sector": "Retail",
-   "stocks_passing": 17,
+   "stocks_passing": 18,
    "total_in_universe": 28,
-   "hit_rate_%": 60.7
+   "hit_rate_%": 64.3
   },
   {
    "sector": "E Commerce and App based Aggregator",
@@ -3940,6 +3940,12 @@
    "hit_rate_%": 100.0
   },
   {
+   "industry": "Retail Vehicles",
+   "stocks_passing": 2,
+   "total_in_universe": 2,
+   "hit_rate_%": 100.0
+  },
+  {
    "industry": "Shipping and Dredging",
    "stocks_passing": 2,
    "total_in_universe": 2,
@@ -4607,12 +4613,6 @@
   },
   {
    "industry": "Resorts",
-   "stocks_passing": 1,
-   "total_in_universe": 2,
-   "hit_rate_%": 50.0
-  },
-  {
-   "industry": "Retail Vehicles",
    "stocks_passing": 1,
    "total_in_universe": 2,
    "hit_rate_%": 50.0
