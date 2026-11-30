@@ -130,6 +130,18 @@ jobs:
         continue-on-error: true
         run: python scripts/vpci_app_run.py
 
+      # VPCI screener v2: the v3.1 engine of the chart indicator (docs/vpci31.js) checked on every session, signals on
+      # any day of the week -> docs/data/vpci2.json, read only by the "VPCI v2" view of the VPCI tab. Needs the chart
+      # files written by compute.py. If it fails, the rest of the site is published as usual.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: VPCI screener v2 (v3.1 engine, signals on any day)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/vpci2_scan.js
+
       - name: Telegram evening digest (only if the Telegram secrets are set)
         continue-on-error: true
         env:
