@@ -1,14 +1,25 @@
 name: Daily update
 
 on:
+  # The daily update runs at 4:30 PM IST, Monday to Friday.
+  # 1) The exact 4:30 PM start comes from cron-job.org, which presses "Run workflow" with run_kind = auto
+  #    (GitHub's own scheduler gives no time guarantee - it has started these runs hours late).
+  # 2) GitHub's schedule below is only a backup (4:30, 5:07, 6:13, 7:19 PM IST). The "check" job lets an automatic run
+  #    through only on Monday-Friday, at or after 4:29 PM IST, and only if no update has succeeded since 4:29 PM today -
+  #    so the update runs once a day, and a late or failed run is retried the same evening. Nothing ever waits.
+  # Manual runs (run_kind = manual, the default) always run, at any time, and do not count as the 4:30 PM update.
   schedule:
-    # 10:55 UTC = 4:25 PM IST, Monday to Friday only (no Saturday or Sunday run).
-    # The first step below then waits until exactly 4:30 PM IST, so the update never runs before 4:30.
-    # GitHub sometimes starts scheduled jobs a few minutes late; then it runs as soon as it starts.
-    # Manual runs ("Run workflow") can be started at any time and do not change this schedule.
-    - cron: "55 10 * * 1-5"
+    - cron: "0 11 * * 1-5"     # 4:30 PM IST
+    - cron: "37 11 * * 1-5"    # 5:07 PM IST
+    - cron: "43 12 * * 1-5"    # 6:13 PM IST
+    - cron: "49 13 * * 1-5"    # 7:19 PM IST
   workflow_dispatch:
     inputs:
+      run_kind:
+        description: "manual = run now; auto = the daily 4:30 PM run (cron-job.org)"
+        type: choice
+        options: [manual, auto]
+        default: manual
       source:
         description: "Price source"
         type: choice
@@ -29,24 +40,52 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Decides in a few seconds whether this run should update (see the notes at the top). Never sleeps.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          KIND: ${{ inputs.run_kind }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          go=true; why="manual run"
+          if [ "$EVENT" = "schedule" ] || [ "$KIND" = "auto" ]; then
+            dow=$(TZ=Asia/Kolkata date +%u)                       # 1 = Monday ... 7 = Sunday
+            hm=$(TZ=Asia/Kolkata date +%H%M)
+            since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 16:29 +0530" +%Y-%m-%dT%H:%M:%SZ)
+            if [ "$dow" -ge 6 ]; then go=false; why="Saturday or Sunday"
+            elif [ "$hm" -lt 1629 ]; then go=false; why="before 4:29 PM IST (a late start from an earlier trigger)"
+            else
+              why="no update has succeeded since 4:29 PM today"
+              ids=$(gh api -X GET "repos/$REPO/actions/workflows/daily.yml/runs" -f created=">=$since" -f per_page=50 \
+                      --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id" 2>/dev/null) || ids=""
+              for id in $ids; do
+                c=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '.jobs[] | select(.name == "update") | .conclusion' 2>/dev/null)
+                if [ "$c" = "success" ]; then go=false; why="today's update already succeeded (run $id)"; break; fi
+              done
+            fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "$(TZ=Asia/Kolkata date '+%a %d %b %H:%M IST') - $EVENT ${KIND:-} - update: $go ($why)" | tee -a "$GITHUB_STEP_SUMMARY"
+
   update:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 130
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Wait until 4:30 PM IST (scheduled runs only)
-        if: github.event_name == 'schedule'
-        run: |
-          target=$(TZ=Asia/Kolkata date -d "today 16:30" +%s)
-          now=$(date +%s)
-          if [ "$now" -lt "$target" ]; then
-            echo "Waiting $((target - now)) seconds until 4:30 PM IST"
-            sleep $((target - now))
-          fi
-          echo "Starting at $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S IST')"
-
       - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v6
