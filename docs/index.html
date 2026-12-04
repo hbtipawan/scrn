@@ -682,6 +682,11 @@ svg text{fill:var(--muted);font:500 13px var(--body)}
 .badge{display:inline-block;padding:2px 11px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
 .badge.ok{border-color:var(--up);color:var(--up-t)} .badge.off{border-color:var(--down);color:var(--down-t)}
 .subtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:12px 0 12px;scrollbar-width:thin}
+.sh-ctl.lsc{margin-bottom:4px}.sh-ctl.lsc .select{font-size:16px;min-width:120px}
+.scfbox{margin:12px 0 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.scfbox>summary{cursor:pointer;padding:10px 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px;list-style:none}
+.scfbox>summary::-webkit-details-marker{display:none}.scfbox>summary::before{content:"▸";font-weight:800;color:var(--muted)}.scfbox[open]>summary::before{content:"▾"}
+.scfbox>summary span{color:var(--muted);font-size:15px}.scfin{padding:0 14px 12px}.scfacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
 .subtabs button{flex:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:16px;white-space:nowrap}
 .subtabs button .c{font-size:13px;color:var(--muted);margin-left:6px;font-weight:700}
 .subtabs button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
@@ -1013,7 +1018,7 @@ body{background:var(--wash),var(--desk);background-attachment:scroll;min-height:
   .rcard:hover{transform:translateY(-2px)}
   .rail button{transition:background .12s ease,border-color .12s ease}
 }
-/* Eleven tabs: on PCs and tablets every tab stays in view - tighter spacing, short names for the three longest
+/* Eight tabs since update 24 (RS, Upside, Multibagger, Bases and Patterns are sub-tabs of Multi): on PCs and tablets every tab stays in view - tighter spacing, short names for the three longest
    (RS, Bases, VPCI); below 1360px every tab uses its short name, below 1100px the counts are dropped */
 @media (min-width:721px){
   .tab{padding-inline:9px;gap:6px}
@@ -1054,6 +1059,10 @@ body{background:var(--wash),var(--desk);background-attachment:scroll;min-height:
 .brand b.wm i{font-style:normal;font-weight:500;color:#C9D7EB;letter-spacing:.07em}
 .tab[data-v="upside"],#view[data-v="upside"]{--t:#6D28D9}
 .tab[data-v="multi"],#view[data-v="multi"]{--t:#4D7C0F}
+.tab[data-v="mx"]{--t:#15803D}
+.swvma{padding-left:30px!important;gap:8px}.swvma input{width:68px;font:inherit;font-size:16px;padding:3px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.mxnav .subtabs{margin:14px 0 0;padding-bottom:4px}.mxnav .subtabs button{font-size:17px;padding:9px 18px}
+@media (max-width:720px){.mxnav .subtabs{flex-wrap:wrap;overflow:visible;gap:6px}.mxnav .subtabs button{font-size:16px;padding:8px 13px}}
 :root{--pe20:#7C3AED;--pe50:#0F8A7A;--pe100:#D9640F;--pe200:#1F5FAE}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pe20:#A78BFA;--pe50:#2DD4BF;--pe100:#FB923C;--pe200:#6AA3EC}}
 :root[data-theme="dark"]{--pe20:#A78BFA;--pe50:#2DD4BF;--pe100:#FB923C;--pe200:#6AA3EC}
@@ -1645,19 +1654,17 @@ details.exp,.drawer header{background:var(--card)}
   <div class="wrap" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="rotation" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3H3zm0 5.5h16v3H3zM3 16h8v3H3z"/></svg>Rotation</button>
     <button class="tab" role="tab" data-v="breadth" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 13h4l2.5-6 4 11 2.5-6H21"/></svg>Breadth</button>
-    <button class="tab" role="tab" data-v="rs" aria-selected="false" title="RS ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 18l6-6 4 4 6-8M15 8h5v5"/></svg><span class="lf">RS ranking</span><span class="ls">RS</span></button>
-    <button class="tab" role="tab" data-v="upside" aria-selected="false" title="Upside score"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 20V5M6 10.5L12 4.5l6 6M5 20.5h4M15 20.5h4"/></svg><span class="lf">Upside</span><span class="ls">Upside</span></button>
-    <button class="tab" role="tab" data-v="multi" aria-selected="false" title="Multibagger checks"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M12 21v-9.5M12 11.5c0-4 2.9-6.6 7-6.6 0 4-2.9 6.600-7 6.600zM12 15c0-3-2.100-5-5.500-5 0 3 2.100 5 5.500 5z"/></svg><span class="lf">Multibagger</span><span class="ls">Multi</span></button>
+    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, Upside, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
     <button class="tab" role="tab" data-v="screener" aria-selected="false" title="Screener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h17l-6.5 7.6V19l-4 1.8v-8.2z"/></svg><span class="lf">Screener</span><span class="ls">Screen</span></button>
     <button class="tab" role="tab" data-v="scanners" aria-selected="false" title="Scanners"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16 16l4.5 4.5"/></svg><span class="lf">Scanners</span><span class="ls">Scans</span><span class="cnt" id="scanCnt"></span></button>
-    <button class="tab" role="tab" data-v="bases" aria-selected="false" title="Long bases"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 19h18M5 15c2-1 3 1 5 0s3-2 5-1 2 1 4 0"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round" d="M4 8h16"/></svg><span class="lf">Long bases</span><span class="ls">Bases</span></button>
-    <button class="tab" role="tab" data-v="patterns" aria-selected="false" title="Chart patterns"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7l4 10 5.5-8 5.5 8 4-11"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.6 2.4" stroke-linecap="round" d="M8 9.5h8"/></svg><span class="lf">Patterns</span><span class="ls">Patterns</span><span class="cnt" id="patCnt"></span></button>
     <button class="tab" role="tab" data-v="results" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5V8"/></svg>Results<span class="cnt" id="resCnt"></span></button>
     <button class="tab" role="tab" data-v="watch" aria-selected="false" title="Watchlists"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3.6l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.3 7 19l1-5.6-4.1-3.9 5.6-.7z"/></svg><span class="lf">Watchlists</span><span class="ls">Lists</span><span class="cnt" id="wlCnt"></span></button>
     <button class="tab" role="tab" data-v="vpci" aria-selected="false" title="VPCI screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span class="lf">VPCI screener</span><span class="ls">VPCI</span></button>
   </div>
 </nav>
 
+<div class="wrap mxnav" id="mxnav" hidden><div class="subtabs" role="tablist" aria-label="Multi">
+  <button type="button" role="tab" data-mx="rs" aria-pressed="false">RS</button><button type="button" role="tab" data-mx="multi" aria-pressed="false">Multibagger</button><button type="button" role="tab" data-mx="upside" aria-pressed="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-pressed="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-pressed="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
 <main class="wrap" id="view"><div class="empty">Loading…</div></main>
 
 <footer class="wrap foot" id="foot"></footer>
@@ -1673,6 +1680,8 @@ details.exp,.drawer header{background:var(--card)}
 const PERIODS=["1D","1W","1M","3M","6M","YTD","1Y"];
 const PL={"1D":"Today","1W":"1W","1M":"1M","3M":"3M","6M":"6M","YTD":"YTD","1Y":"1Y"};
 const TABS=["rotation","breadth","rs","upside","multi","screener","scanners","bases","patterns","results","watch","vpci"];
+/* "Multi" in the tab bar (update 24): RS, Multibagger, Upside, Bases and Pattern as sub-tabs of one tab */
+const MXG=["rs","multi","upside","bases","patterns"];
 const st={sx:{uni:"lq",f:[],cols:[],name:""},sxq:"",up:{q:"",sec:"",min:"0",s2:false,a50:false,cap:false},brange:"6M",tab:"rotation",period:"1M",group:"Themes",agg:"mean",sort:"ret",view:"bars",open:null,scan:"combo3",scanTop:0,scanFund:0,uni:"all",
   rs:{q:"",sec:"",theme:"",min:0,fmin:0,tt:false,s2:false,a50:false,all:false},tbl:{}};
 let D={};
@@ -1706,9 +1715,11 @@ function index(){
   D.by=Object.fromEntries(D.stocks.map(s=>[s.s,s]));
   D.themesOf={};for(const [t,ss] of Object.entries(D.groups.Themes||{}))for(const s of ss)(D.themesOf[s]=D.themesOf[s]||[]).push(t);
   D.scansOf={};const sc=D.scans||{};
-  if(sc.meta)for(const m of sc.meta)for(const s of (sc.hits[m.id]||[]))(D.scansOf[s]=D.scansOf[s]||[]).push(m.id);
-  D.scanMeta=Object.fromEntries((sc.meta||[]).map(m=>[m.id,m]));
+  if(sc.meta)for(const m of sc.meta)if(!m.local)for(const s of (sc.hits[m.id]||[]))(D.scansOf[s]=D.scansOf[s]||[]).push(m.id);
   D.liq=D.stocks.filter(x=>x.lq!==0);
+  addLocalScans(sc);
+  D.scanMeta=Object.fromEntries((sc.meta||[]).map(m=>[m.id,m]));
+  eyeGapRun();emxRun();
 }
 /* Breadth and rotation can use every stock trading on NSE (default) or only the liquid universe that the
    scanners and the RS ranking use. */
@@ -1721,7 +1732,7 @@ const uniWord=()=>st.uni==="lq"?`the ${D.meta.universe.toLocaleString("en-IN")} 
 function renderHeader(){
   const m=D.meta;
   $("#asof").textContent=`Prices to ${fmtDate(m.asof)} · updated ${m.generated.replace(/^\d{4}-\d{2}-\d{2} /,"")}`;
-  const n=Object.values(D.scans?.hits||{}).filter(a=>a.length).length;$("#scanCnt").textContent=n||"";
+  const n=(D.scans?.meta||[]).filter(m=>!m.local&&(D.scans.hits[m.id]||[]).length).length;$("#scanCnt").textContent=n||"";
   const rc=D.meta.results?.n;$("#resCnt").textContent=rc||"";
   const pm=D.meta.pat;$("#patCnt").textContent=pm?(pm.bo+pm.fm+pm.bd)||"":"";
 }
@@ -2744,7 +2755,7 @@ function wireRsChart(s){const box=$("#rssec");if(!box)return;const svg=box.query
   const out=()=>{tip.hidden=true;xh.setAttribute("opacity","0")};svg.addEventListener("mousemove",mv);svg.addEventListener("touchmove",mv,{passive:true});svg.addEventListener("touchstart",mv,{passive:true});svg.addEventListener("mouseleave",out);svg.addEventListener("touchend",out)}
 
 /* ════════════════════ SCANNERS ════════════════════ */
-function fmtMetric(m,v){if(!isNum(v))return "–";return m.fmt==="pct"?(v>=999?"≥999%":sgn(v,1)):m.fmt==="x"?v.toFixed(1)+"×":m.fmt==="int"?v.toFixed(0):v.toFixed(Math.abs(v)<100?1:0)}
+function fmtMetric(m,v){if(!isNum(v))return "–";if(m.fmt==="days")return emxDays(v);return m.fmt==="pct"?(v>=999?"≥999%":sgn(v,1)):m.fmt==="x"?v.toFixed(1)+"×":m.fmt==="int"?v.toFixed(0):v.toFixed(Math.abs(v)<100?1:0)}
 const scanViewSeg=()=>`<div class="subtabs">${seg("scanView",["lib","s2",...(D.meta.mf?["mf"]:[]),...(D.meta.vcp?["vb"]:[])],st.scanView,{lib:"Scanner library",s2:"Stage 2: early · mid · late",mf:"Fund flows",vb:"VCP scanner"})}</div>`;
 /* sub-views of Scanners that have their own address */
 const VIEWHASH={s2:"stage2",mf:"fundflows",vb:"vcpscan"},HASHVIEW={stage2:"s2",fundflows:"mf",vcpscan:"vb"};
@@ -2791,6 +2802,9 @@ function renderScanners(){
   const S=D.scans;if(!S?.meta){$("#view").innerHTML=`<div class="err">Scanner data is in an older format. Run “Daily update” once.</div>`;return}
   if(!D.scanMeta[st.scan])st.scan=S.meta[0].id;
   if(st.scanQ==null)st.scanQ="";
+  emxLoad();
+  if(st.scan==="eye_gap"&&(!VPX||(D.meta.grp&&!GXD))&&!renderScanners.el){renderScanners.el=1;Promise.all([vpxLoad(),D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{eyeGapRun();if(st.tab==="scanners"&&st.scanView==="lib")renderScanners()})}
+  {const nd=scfNeed();if(nd.length&&!renderScanners.fl){renderScanners.fl=1;Promise.all(nd).catch(()=>{}).then(()=>{renderScanners.fl=0;if(st.tab==="scanners"&&st.scanView==="lib")renderScanners()})}}
   const m=D.scanMeta[st.scan],hits=S.hits[m.id]||[],g=gcol(m.cat);
   const pick=`<select class="select" id="scanSel" style="width:100%" aria-label="Choose a scanner">${S.cats.map(c=>`<optgroup label="${esc(c)}">${S.meta.filter(x=>x.cat===c).map(x=>`<option value="${x.id}" ${x.id===m.id?"selected":""}>${esc(x.name)} (${(S.hits[x.id]||[]).length})</option>`).join("")}</optgroup>`).join("")}</select>`;
   let rows=hits.map(s=>D.by[s]).filter(Boolean);const metric=S.metric?.[m.id]||{};
@@ -2804,13 +2818,22 @@ function renderScanners(){
   if(st.scanTop){const top=new Set(groupStats(false,st.period,"Themes").sort((a,b)=>b.v-a.v).slice(0,st.scanTop).map(g=>g.name));
     const before=rows.length;rows=rows.filter(r=>(D.themesOf[r.s]||[]).some(t=>top.has(t)));
     topNote+=`${rows.length} of ${before} stocks are in the top ${st.scanTop} themes by ${PL[st.period]||st.period} return: ${[...top].join(", ")}.`}
+  const preScf=rows;rows=scfApply(rows);
   const cols=[C.stock,C.px,C.mc,C.ret("1D")];
   const DUP={"Day %":"r.1D","Vol ×":"vr","From 52wH %":"h52","Close range %":"dcr","ADR %":"adr","Profit YoY %":"pat_yoy","P/E":"pe","Net bought ₹Cr":"mfn","Net sold ₹Cr":"mfn","Months in a row":"mfst"},dup=DUP[m.metric];
   if(m.metric&&!dup)cols.push({k:"metric",label:m.metric,fmt:r=>`<span class="num">${fmtMetric(m,metric[r.s])}</span>`,sort:r=>metric[r.s]});
+  if(m.id==="eye_gap")cols.push({k:"_eyes",label:"PKC Eye",fmt:r=>{const E=eyeSum(r);return E.n?`<button type="button" class="wlchk ${E.cls} eyebtn" data-eye-open="${esc(r.s)}" title="Open the PKC Eye card"><b>${E.p}</b>/${E.n}</button>`:"–"},sort:r=>eyeSum(r).p,csv:r=>{const E=eyeSum(r);return E.n?`${E.p}/${E.n}`:""}});
+  if(m.id==="ema_x"){const o=emxOpt(),pc=(a,b)=>isNum(a)&&isNum(b)&&b>0?(a/b-1)*100:null;
+    cols.push({k:"_emf",label:`EMA ${o.f}`,fmt:r=>`<span class="num">${isNum(emxEma(r.s,o.f))?inr(emxEma(r.s,o.f)):"–"}</span>`,sort:r=>emxEma(r.s,o.f)},
+      {k:"_ems",label:`EMA ${o.s}`,fmt:r=>`<span class="num">${isNum(emxEma(r.s,o.s))?inr(emxEma(r.s,o.s)):"–"}</span>`,sort:r=>emxEma(r.s,o.s)},
+      {k:"_emd",label:`EMA ${o.f} vs ${o.s} %`,fmt:r=>{const v=pc(emxEma(r.s,o.f),emxEma(r.s,o.s));return `<span class="num ${cls(v)}">${sgn(v,1)}</span>`},sort:r=>pc(emxEma(r.s,o.f),emxEma(r.s,o.s))},
+      {k:"_emp",label:`Close vs EMA ${o.s} %`,fmt:r=>{const v=pc(r.px,emxEma(r.s,o.s));return `<span class="num ${cls(v)}">${sgn(v,1)}</span>`},sort:r=>pc(r.px,emxEma(r.s,o.s))})}
   const FCATS=["Earnings & growth","Quality & value","Ownership","Fundamental red flags"];
   if(m.cat==="Fund flows")cols.push(C.mfn,C.mfst,C.rs,C.fr,C.ret("1M"),C.h52,C.st,C.sec,C.themes);
   else if(FCATS.includes(m.cat))cols.push(C.patg,C.revg,C.pe,C.roe,C.rs,C.fr,C.ret("1M"),C.h52,C.st,C.sec,C.themes);
   else cols.push(C.ret("1M"),C.vr,C.dcr,C.adr,C.rs,C.fr,C.h52,C.st,C.sec,C.themes);
+  /* a column for each screener filter that is on (after the scanner's own columns) */
+  {const on=[...new Set(scfList().filter(scfOn).map(f=>f.id))].filter(id=>SXB[id]);if(on.length)cols.splice(cols.findIndex(c=>c===C.sec)>=0?cols.indexOf(C.sec):cols.length,0,...on.map(id=>sxCol(SXB[id])))}
   const tid="scan_"+m.id,mk=dup||"metric";
   if(!st.tbl[tid])st.tbl[tid]={key:m.sort==="metric"||m.sort==="metric_asc"?mk:"rs",dir:m.sort==="metric_asc"?1:-1,show:100};
   const nL=S.meta.filter(x=>x.cat==="Ready-made lists").length,nT=S.meta.filter(x=>TECH_CATS.includes(x.cat)).length,nF=S.meta.filter(x=>FCATS.includes(x.cat)).length,nP=S.meta.filter(x=>x.cat==="Fund flows").length,nM=S.meta.length-nT-nF-nP-nL;
@@ -2822,14 +2845,23 @@ function renderScanners(){
   <div class="scanand"><span class="sak">AND also in</span>${andIds.map(id=>{const x=D.scanMeta[id];return `<span class="andchip" style="--g:${gcol(x.cat)}">${bead(x.cat)}${esc(x.name)} <small class="num">${(S.hits[id]||[]).length}</small><button type="button" data-scan-and-rm="${id}" aria-label="Remove ${esc(x.name)}">✕</button></span>`}).join("")}
     <select class="select sasel" id="scanAndSel" aria-label="Add a scanner to combine with"><option value="">+ Combine with another scanner…</option>${S.cats.map(c=>{const a=S.meta.filter(x=>x.cat===c&&x.id!==m.id&&!andIds.includes(x.id));return a.length?`<optgroup label="${esc(c)}">${a.map(x=>`<option value="${x.id}">${esc(x.name)} (${(S.hits[x.id]||[]).length})</option>`).join("")}</optgroup>`:""}).join("")}</select>
     ${andIds.length?`<button type="button" class="ghost" data-scan-and-clr>Clear</button>`:""}</div>
+  ${m.id==="eye_gap"?`<div class="sh-ctl lsc"><div class="ctl"><span>Gap up to</span>${seg("eyeGap",["all","0","1","2","3","5"],eyeGapMax(),{all:"All","0":"0","1":"1","2":"2","3":"3","5":"5"})}</div></div>`:""}
+  ${m.id==="ema_x"?(()=>{const o=emxOpt(),N=LSC.emx?.n||[5,8,9,10,13,20,21,26,34,50,100,150,200];return `<div class="sh-ctl lsc">
+    <div class="ctl"><span>Faster EMA</span><select class="select" id="emxF" aria-label="Faster EMA">${N.slice(0,-1).map(n=>`<option value="${n}"${n===o.f?" selected":""}>EMA ${n}</option>`).join("")}</select></div>
+    <div class="ctl"><span>Slower EMA</span><select class="select" id="emxS" aria-label="Slower EMA">${N.filter(n=>n>o.f).map(n=>`<option value="${n}"${n===o.s?" selected":""}>EMA ${n}</option>`).join("")}</select></div>
+    <div class="ctl"><span>Cross</span>${seg("emxDir",["up","down"],o.dir,{up:`▲ ${o.f} above ${o.s}`,down:`▼ ${o.f} below ${o.s}`})}</div>
+    <div class="ctl"><span>Crossed within</span>${seg("emxWin",EMX_WIN,String(o.win),{"1":"Today","3":"3 days","5":"5 days","10":"10 days","20":"20 days","50":"50 days","100":"100 days",all:"Any time"})}</div></div>`})():""}
   <div class="sh-ctl"><div class="ctl"><span>Stocks shown</span>${seg("scanTop",["0","5","10"],String(st.scanTop),{"0":"All","5":"Top 5 themes","10":"Top 10 themes"})}</div>
   ${D.meta.fund?`<div class="ctl"><span>Fundamentals</span>${seg("scanFund",["0","60","80"],String(st.scanFund),{"0":"Any","60":"Fund 60+","80":"Fund 80+"})}</div>`:""}
-  ${rows.length?`<div class="ctl"><span>&nbsp;</span><button type="button" class="ghost" data-wl-addall="${esc(JSON.stringify(rows.map(r=>r.s)))}" data-label="${esc(andIds.length?[m.name,...andIds.map(id=>D.scanMeta[id].name)].join(" + "):m.name)} stocks">☆ Add all ${rows.length} to a watchlist</button></div>`:""}</div>${topNote?`<p class="note" style="margin:8px 0 0">${esc(topNote)}</p>`:""}</div>
+  ${rows.length?`<div class="ctl"><span>&nbsp;</span><button type="button" class="ghost" data-wl-addall="${esc(JSON.stringify(rows.map(r=>r.s)))}" data-label="${esc(andIds.length?[m.name,...andIds.map(id=>D.scanMeta[id].name)].join(" + "):m.name)} stocks">☆ Add all ${rows.length} to a watchlist</button></div>`:""}</div>${topNote?`<p class="note" style="margin:8px 0 0">${esc(topNote)}</p>`:""}${scfBox(preScf,rows.length)}</div>
   <div class="cgbar">${cgCtl("scan")}</div>
-  <div id="scanT">${cgOn("scan")?cgHtml("scan",tSorted(tid,rows,cols).map(r=>r.s)):dtable(tid,rows,cols,{empty:andIds.length?"No stock is in all of these scanners today. Remove one to widen it.":"No stocks triggered this scan today."})}</div></section></div>`;
+  <div id="scanT">${cgOn("scan")?cgHtml("scan",tSorted(tid,rows,cols).map(r=>r.s)):dtable(tid,rows,cols,{empty:m.id==="ema_x"&&!D.meta.emax?"The EMA cross data is made by the daily update. Run “Daily update” once after uploading these files.":m.id==="ema_x"&&!LSC.emx?"Loading the EMA data…":m.id==="ema_x"&&LSC.emx?.err?"Could not load the EMA data. Reload the page to try again.":scfList().some(scfOn)&&preScf.length?"No stock passes the screener filters. Loosen or remove one.":andIds.length?"No stock is in all of these scanners today. Remove one to widen it.":m.id==="ema_x"?"No stock has this cross in the window chosen. Widen “Crossed within”.":"No stocks triggered this scan today."})}</div></section></div>`;
   drawRail();
   if(cgOn("scan"))cgWire($("#scanT"),tSorted(tid,rows,cols).map(r=>r.s),m.name);else{cgClear();wireTables($("#scanT"),renderScanners)}
   $("#scanSel").addEventListener("change",e=>{st.scan=e.target.value;store.set("scan2",st.scan);renderScanners()});
+  scfWire();
+  const emxSel=(k,v)=>{const o=emxOpt();o[k]=+v;if(k==="f"&&!(o.s>o.f)){const N=LSC.emx?.n||[5,8,9,10,13,20,21,26,34,50,100,150,200];o.s=N.find(n=>n>o.f)}store.set("emx",o);emxRun();if(st.tbl.scan_ema_x)st.tbl.scan_ema_x.show=100;renderScanners()};
+  $("#emxF")?.addEventListener("change",e=>emxSel("f",e.target.value));$("#emxS")?.addEventListener("change",e=>emxSel("s",e.target.value));
   $("#scanAndSel").addEventListener("change",e=>{if(e.target.value){st.scanAnd=[...andIds,e.target.value];store.set("scanAnd",st.scanAnd);renderScanners()}});
   $("#view").querySelectorAll("[data-scan-and-rm]").forEach(b=>b.addEventListener("click",()=>{st.scanAnd=andIds.filter(id=>id!==b.dataset.scanAndRm);store.set("scanAnd",st.scanAnd);renderScanners()}));
   $("#view").querySelector("[data-scan-and-clr]")?.addEventListener("click",()=>{st.scanAnd=[];store.set("scanAnd",[]);renderScanners()});
@@ -2840,6 +2872,93 @@ function renderScanners(){
   $("#scanRail [aria-current=true]")?.scrollIntoView({block:"nearest"});
 }
 
+/* ════════ Ready-made lists worked out in the browser (update 24) ════════
+   EYE GAP: every liquid stock's PKC Eye score read as a gap — checks with an answer minus checks passed (26/28 → gap 2),
+   smallest gap first. EMA cross: the last cross of two EMAs you pick (21 / 50 by default), from emax.json (ema_cross.py),
+   sorted by the days since it happened. Both sit in "Ready-made lists"; neither is added to a stock's list of scans. */
+const LSC={emx:null,busy:false};
+const EMX_DEF={f:21,s:50,dir:"up",win:"20"},EMX_WIN=["1","3","5","10","20","50","100","all"];
+const emxOpt=()=>{const o={...EMX_DEF,...store.get("emx",{})};o.f=+o.f;o.s=+o.s;if(!(o.f<o.s)){o.f=EMX_DEF.f;o.s=EMX_DEF.s}if(!EMX_WIN.includes(String(o.win)))o.win=EMX_DEF.win;return o};
+const eyeGapMax=()=>{const v=String(store.get("eyeGap","all"));return ["all","0","1","2","3","5"].includes(v)?v:"all"};
+const emxDays=v=>!isNum(v)?"–":v===0?"Today":v===1?"1 day":v+" days";
+function localScanMeta(){const o=emxOpt();return [
+  {id:"eye_gap",name:"EYE GAP",cat:"Ready-made lists",local:1,metric:"Gap",fmt:"int",sort:"metric_asc",
+   desc:"Every liquid stock's PKC Eye score as a gap: checks with an answer minus checks passed. 26/28 is a gap of 2. Smallest gap first.",
+   doc:{what:"The PKC Eye card on every stock counts the checks that have a clear answer today (the number after the slash) and how many of them are going for the stock (the number before it). The gap is the difference — the checks against the stock. 26/28 is a gap of 2, 20/22 is also a gap of 2.",
+     rules:["Liquid stocks, as in every scanner","Gap = checks with an answer − checks passed, from the same PKC Eye checks as the stock card","Sorted by gap, smallest first; equal gaps by the number of checks passed, most first","“Gap up to” narrows the list; All shows every stock"],
+     use:"Start from a gap of 0–2: stocks with almost nothing against them on trend, strength, setup, money and the business. Tap the score to open the PKC Eye card and read what is against each one.",
+     watch:"The gap is a count, not a tested score. A stock with few answered checks (little data) can show a small gap, so read the score next to it as well (26/28 says more than 7/9).",
+     src:"PKC Eye (stock card), worked out in your browser from today's data."}},
+  {id:"ema_x",name:"EMA cross",cat:"Ready-made lists",local:1,metric:"Days since cross",fmt:"days",sort:"metric_asc",
+   desc:`EMA ${o.f} crossed ${o.dir==="up"?"above":"below"} EMA ${o.s} ${o.win==="all"?"at any time":o.win==="1"?"today":`in the last ${o.win} sessions`}. Pick the two EMAs, the direction and how recent; the most recent cross comes first.`,
+   doc:{what:"For every liquid stock, the last session on which the faster EMA crossed the slower one. Pick the pair (21 and 50 by default), the direction and how recent the cross must be.",
+     rules:["Cross above: the faster EMA closes above the slower EMA, after being at or below it the session before","Cross below: the faster EMA closes at or below the slower EMA, after being above it the session before","Only the latest cross of the pair counts: a stock that crossed above and then back below is a cross below","EMAs on daily closes over the whole price history (since 2020, or since listing) — the same EMAs as the stock chart","Days are trading sessions since the cross; Today = the cross happened at today's close"],
+     use:"A fresh cross above (21 over 50, or 50 over 200 — the golden cross) with the close above both and a rising RS is a common early-trend sign. Sort by days to see the freshest first.",
+     watch:"Moving-average crosses lag price and whipsaw in sideways markets. Check the chart, the base and RS before acting.",
+     src:"emax.json, made by scripts/ema_cross.py in the daily update."}}]}
+function addLocalScans(sc){if(!sc?.meta)return;sc.hits=sc.hits||{};sc.metric=sc.metric||{};sc.cats=sc.cats||[];
+  if(!sc.cats.includes("Ready-made lists")){const at=sc.cats.indexOf("Confluence")+1;sc.cats.splice(at,0,"Ready-made lists")}
+  for(const m of localScanMeta()){const k=sc.meta.findIndex(x=>x.id===m.id);if(k>=0)sc.meta[k]=m;else sc.meta.push(m);sc.hits[m.id]=sc.hits[m.id]||[]}}
+function eyeGapRun(){const S=D.scans;if(!S?.hits||!D.liq)return;const mx=eyeGapMax(),lim=mx==="all"?Infinity:+mx,all={},a=[];
+  for(const x of D.liq){const E=eyeSum(x);if(!E.n)continue;const g=E.n-E.p;all[x.s]=g;if(g<=lim)a.push([x.s,g,E.p,x.rs??-1])}
+  a.sort((p,q)=>p[1]-q[1]||q[2]-p[2]||q[3]-p[3]||(p[0]<q[0]?-1:1));S.hits.eye_gap=a.map(z=>z[0]);S.metric.eye_gap=all}
+function emxRun(){const S=D.scans;if(!S?.hits)return;const X=LSC.emx,o=emxOpt(),m=D.scanMeta?.ema_x;if(m)Object.assign(m,localScanMeta()[1]);
+  S.hits.ema_x=[];S.metric.ema_x={};if(!X||X.err)return;
+  const k=X.pairs.findIndex(p=>p[0]===o.f&&p[1]===o.s);if(k<0)return;const sg=o.dir==="up"?1:-1,win=o.win==="all"?Infinity:+o.win,a=[];
+  for(const [s,v] of Object.entries(X.s)){const x=D.by[s];if(!x||x.lq===0)continue;const z=v[k];if(z==null||Math.sign(z)!==sg)continue;const ago=Math.abs(z)-1;
+    if(ago<win){a.push([s,ago,x.rs??-1]);S.metric.ema_x[s]=ago}}
+  a.sort((p,q)=>p[1]-q[1]||q[2]-p[2]||(p[0]<q[0]?-1:1));S.hits.ema_x=a.map(z=>z[0])}
+async function emxLoad(){if(LSC.emx||LSC.busy||!D.meta.emax)return;LSC.busy=true;
+  try{const r=await fetch(`data/emax.json?v=${gv()}`);LSC.emx=r.ok?await r.json():{err:1}}catch(e){LSC.emx={err:1}}
+  LSC.busy=false;LSC.ei=LSC.emx?.n?Object.fromEntries(LSC.emx.n.map((n,i)=>[n,i])):{};emxRun();
+  if(st.tab==="scanners"&&st.scanView==="lib"){if(st.scan==="ema_x")renderScanners();else drawRail()}}
+const emxEma=(s,n)=>{const e=LSC.emx?.e?.[s],i=LSC.ei?.[n];return e&&i!=null?e[i]:null};
+/* Scanners → screener filters: any of the Screener's stock filters, applied to the open scanner's stocks. Kept in this
+   browser ("scanSx") and applied to every scanner until cleared, like "AND also in". */
+const scfList=()=>{if(!st.scf){const z=store.get("scanSx",[]);st.scf=Array.isArray(z)?z.filter(f=>f&&SXB[f.id]):[]}return st.scf};
+const scfOn=f=>{const d=SXB[f.id];if(!d)return false;return d.t==="n"?isNum(f.min)||isNum(f.max):d.t==="b"?f.v===true||f.v===false:(f.in||[]).length>0};
+function scfSave(){store.set("scanSx",st.scf)}
+function scfNeed(){const ids=scfList().filter(scfOn).map(f=>f.id),need=[];
+  if(ids.some(id=>SXB[id]?.cl)&&!CL)need.push(clLoad());if(!VPX)need.push(vpxLoad());if(D.meta.grp&&!GXD)need.push(grpLoad().catch(()=>{}));
+  if(D.meta.pat&&!PAT&&ids.includes("pt"))need.push(patLoad().catch(()=>{}));return need}
+function scfApply(rows){const act=scfList().filter(scfOn);if(!act.length)return rows;return rows.filter(x=>act.every(f=>sxTest(SXB[f.id],f,x)))}
+function scfRowsHtml(base){const F=scfList();let prev=base.length,cur=base;
+  return F.map((f,i)=>{const d=SXB[f.id];if(!d)return "";let l=prev;if(scfOn(f)){cur=cur.filter(x=>sxTest(d,f,x));l=cur.length}
+    const keep=SXC;SXC=SXC_S;let h;try{h=sxRow(f,i,l,prev)}finally{SXC=keep}if(scfOn(f))prev=l;
+    return h.replace(/data-sx(min|max|ps|b|e|add|del)=/g,"data-scf$1=")}).join("")}
+function scfPicker(){const q=(st.scfq||"").trim().toLowerCase(),used=new Set(scfList().map(f=>f.id));
+  const cols=Object.entries(SXG).map(([g,[gn,gc]])=>{const a=SXF.filter(d=>d.g===g&&(!q||d.label.toLowerCase().includes(q)||gn.toLowerCase().includes(q)));if(!a.length)return "";
+    return `<div class="sxpg" style="--g:${gc}"><h4><i></i>${esc(gn)}</h4>${a.map(d=>`<button type="button" data-scfpick="${d.id}"${used.has(d.id)&&d.id!=="scan"&&d.id!=="th"?' class="used"':""}>${esc(d.label)}</button>`).join("")}</div>`}).join("");
+  return cols||`<p class="note" style="margin:6px 2px">No filter matches “${esc(st.scfq)}”.</p>`}
+function scfBox(base,after){const F=scfList(),n=F.filter(scfOn).length,open=store.get("scfOpen",false)||F.length>0,saved=store.get("sxSaved",[]);
+  return `<details class="scfbox" id="scfBox"${open?" open":""}><summary><b>Screener filters</b><span>${n?`${n} on · ${after.toLocaleString("en-IN")} of ${base.length.toLocaleString("en-IN")} stocks pass`:"Narrow this scanner with any filter from the Screener"}</span></summary>
+    <div class="scfin"><div class="scfacts"><select class="select sxsel" id="scfLoad" aria-label="Use the filters of a screen"><option value="">Use a screen's filters…</option>
+      <optgroup label="Ready screens">${SXP.map((p,i)=>`<option value="p${i}">${esc(p[0])}</option>`).join("")}</optgroup>${saved.length?`<optgroup label="My screens">${saved.map((p,i)=>`<option value="m${i}">${esc(p.name)}</option>`).join("")}</optgroup>`:""}</select>
+      ${F.length?`<button type="button" class="ghost" data-scfclr>Clear all filters</button>`:""}</div>
+    <div id="scfRows">${scfRowsHtml(base)}</div>
+    <details class="sxadd" id="scfAdd"${F.length?"":" open"}><summary><b>+ Add a filter</b><span>${SXF.length} to choose from</span></summary>
+      <div class="sxfind"><input class="search" type="search" id="scfq" placeholder="Find a filter — RS, pivot, ROE, delivery…" value="${esc(st.scfq||"")}" aria-label="Find a screener filter"></div>
+      <div class="sxpick" id="scfPick">${scfPicker()}</div></details>
+    <p class="note" style="margin:8px 0 0">These filters stay on for every scanner until you clear them. A stock with no value for a field does not pass a filter on it.</p></div></details>`}
+function scfWire(){const box=$("#scfBox");if(!box)return;const F=scfList(),re=()=>{scfSave();const y=window.scrollY;renderScanners();window.scrollTo(0,y)};
+  box.addEventListener("toggle",e=>{if(e.target===box)store.set("scfOpen",box.open)});
+  $("#scfq")?.addEventListener("input",e=>{st.scfq=e.target.value;$("#scfPick").innerHTML=scfPicker()});
+  $("#scfq")?.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$("#scfPick button[data-scfpick]");if(b)b.click()}});
+  $("#scfLoad")?.addEventListener("change",e=>{const v=e.target.value;if(!v)return;let f=null;
+    if(v[0]==="p")f=SXP[+v.slice(1)]?.[2];else f=store.get("sxSaved",[])[+v.slice(1)]?.f;
+    if(f){st.scf=JSON.parse(JSON.stringify(f)).filter(z=>z&&SXB[z.id]);re()}});
+  box.addEventListener("change",e=>{const t=e.target;
+    if(t.dataset.scfmin!=null||t.dataset.scfmax!=null){const i=+(t.dataset.scfmin??t.dataset.scfmax),v=t.value===""?null:+t.value;F[i][t.dataset.scfmin!=null?"min":"max"]=isNum(v)?v:null;re();return}
+    if(t.dataset.scfadd!=null&&t.value!==""){const f=F[+t.dataset.scfadd];f.in=[...(f.in||[]),t.value];re()}});
+  box.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.dataset.scfmin!=null||e.target.dataset.scfmax!=null))e.target.dispatchEvent(new Event("change",{bubbles:true}))});
+  box.addEventListener("click",e=>{const t=e.target.closest("[data-scfpick],[data-scfdel],[data-scfps],[data-scfb],[data-scfe],[data-scfclr]");if(!t)return;const ds=t.dataset;
+    if(ds.scfpick){const d=SXB[ds.scfpick];F.push(d.t==="n"?{id:d.id,min:null,max:null}:d.t==="b"?{id:d.id,v:true}:{id:d.id,in:[]});st.scfq="";store.set("scfOpen",true);re();
+      const r=$("#scfRows .sxrow:last-child");r?.scrollIntoView({block:"nearest"});r?.querySelector("input,select,button")?.focus();return}
+    if(ds.scfdel!=null){F.splice(+ds.scfdel,1);re();return}
+    if(ds.scfps){const [i,k]=ds.scfps.split("|").map(Number),f=F[i],p=SXB[f.id].ps[k],same=(p[1]??null)===(f.min??null)&&(p[2]??null)===(f.max??null);f.min=same?null:p[1];f.max=same?null:p[2];re();return}
+    if(ds.scfb){const [i,k]=ds.scfb.split("|").map(Number),f=F[i],v=k===1;f.v=f.v===v?null:v;re();return}
+    if(ds.scfe){const j=ds.scfe.indexOf("|"),f=F[+ds.scfe.slice(0,j)],v=ds.scfe.slice(j+1),a=(f.in||[]).map(String);f.in=a.includes(v)?a.filter(q=>q!==v):[...a,v];re();return}
+    if(ds.scfclr!=null){st.scf=[];re()}})}
 /* ── Chart grid (update 20): any list as small daily charts, 2–4 per row; a chart draws when it scrolls into view ── */
 const CG={charts:[],io:null,lim:{}};
 const cgOn=ctx=>store.get("cg_"+ctx,false);
@@ -4563,7 +4682,8 @@ function eyeChecks(x){if(!x)return [];const out=[],n=isNum,f1=v=>(v>0?"+":"")+(+
   if(x.a50!=null)add("Trend",x.a50,`Above the 50-day average (${f1(x.d50)}%)`,`Below the 50-day average (${f1(x.d50)}%)`,"Below 50-day","A close below the 50-day is the exit in the tested Upside plan.");
   // Strength
   if(n(x.rs))add("Strength",x.rs>=80,`RS rating ${x.rs} — in the top fifth of the market`,`RS rating ${x.rs} — under 80`,"RS under 80","Holding RS 90+ for 8 weeks beat the average stock by 4.2% over 3 months (2021–26).");
-  if(n(x.rs)&&n(x.rs4w)){const d=x.rs-x.rs4w;add("Strength",d>-15,d>=5?`RS rising: +${d} points in 4 weeks`:`RS holding: ${d>=0?"+":""}${d} points in 4 weeks`,`RS falling: ${d} points in 4 weeks`,"RS falling")}
+  /* RS rating over the last 4 weeks: increasing counts for the stock, declining counts against it, unchanged is left out */
+  if(n(x.rs)&&n(x.rs4w)){const d=x.rs-x.rs4w;add("Strength",d>0?true:d<0?false:null,`RS increasing over 4 weeks: ${x.rs4w} → ${x.rs} (+${d} points)`,`RS declining over 4 weeks: ${x.rs4w} → ${x.rs} (−${Math.abs(d)} points)`,"RS declining 4W")}
   if(x.rsdir)add("Strength",x.rsdir===1,"RS rating trending up over 12 weeks","RS rating trending down over 12 weeks","RS trending down");
   if(n(x.rsnhd)&&x.rsnhd<=10)add("Strength",true,`RS line at a 52-week high ${x.rsnhd===0?"today":x.rsnhd+" sessions ago"} (blue dot)`,"","");
   if(n(x.h52))add("Strength",x.h52>=-15,`Within 15% of its 52-week high (${f1(x.h52)}%)`,`${Math.abs(x.h52).toFixed(1)}% below its 52-week high`,"Far from high");
@@ -5095,7 +5215,7 @@ function emaChips(attr){const on=emaOn(),c=emaCol(gpal());
 const SC_ICON=`<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v3M4 13v3M9 4v2M9 14v2M14 3v3M14 11v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.3" y="5" width="3.4" height="8" rx="1" fill="currentColor"/><rect x="7.3" y="6" width="3.4" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12.3" y="6" width="3.4" height="5" rx="1" fill="currentColor"/></svg>`;
 const scBtn=s=>D.meta?.sc?`<button type="button" class="scbtn" data-schart="${esc(s)}" aria-label="Candle chart of ${esc(s)}" title="Candle chart">${SC_ICON}</button>`:"";
 let SCC=null,SCF={},SCH=null,SCH_BACK=false,SCX=null;
-const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true},rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
+const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
 const scName=s=>s.replace(/[^A-Za-z0-9]/g,ch=>"_"+ch.charCodeAt(0).toString(16).toUpperCase().padStart(2,"0"));
 async function scComLoad(){if(SCC)return SCC;let r=null;try{r=await fetch(`data/sc/_common.json?v=${gv()}`)}catch(e){}
   if(!r||!r.ok)throw new Error("Could not load the chart data. Check the connection and try again.");return SCC=await r.json()}
@@ -5110,9 +5230,9 @@ const SW={list:[],rows:{},src:"",sym:null,tok:0,hist:store.get("swHist",[]),open
 const swOpen=()=>SW.open&&$("#smodal")&&!$("#smodal").hidden;
 const SW_R={D:[["1M",21],["3M",63],["6M",126],["YTD","ytd"],["1Y",252],["2Y",504]],W:[["6M",26],["1Y",52],["2Y",104],["3Y",156],["5Y",260],["All",1e9]],M:[["2Y",24],["5Y",60],["All",1e9]]};
 const SW_IND=[["ema21","EMA 21","Moving averages"],["ema50","EMA 50","Moving averages"],["ema200","EMA 200","Moving averages"],["sma50","SMA 50","Moving averages"],["sma150","SMA 150","Moving averages"],["sma200","SMA 200","Moving averages"],
-  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + 50-bar average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"]];
+  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"]];
 function swInd(k){if(k.startsWith("ema"))return emaOn()[+k.slice(3)];if(k==="rs")return SST.rs!=="off";return !!SST.ind[k]}
-function swSetInd(k,v){if(k.startsWith("ema"))emaSet(+k.slice(3),v);else if(k==="rs")SST.rs=v?"on":"off";else SST.ind[k]=v;sSave()}
+function swSetInd(k,v){if(k.startsWith("ema"))emaSet(+k.slice(3),v);else if(k==="rs")SST.rs=v?"on":"off";else{SST.ind[k]=v;if(v&&k==="vpci")SST.ind.vp3=false;if(v&&k==="vp3")SST.ind.vpci=false}sSave()}
 /* the list a chart was opened from: the table's rows (and each row's cells, for the data panel), or the cards around it */
 function swCapture(b){const tbl=b.closest("table");let syms=[],rows={},src="";
   if(tbl){const heads=[...(tbl.tHead?.rows[0]?.cells||[])].map(c=>c.innerText.replace(/[▲▼↕⇅]/g,"").replace(/\s+/g," ").trim());
@@ -5121,12 +5241,14 @@ function swCapture(b){const tbl=b.closest("table");let syms=[],rows={},src="";
     const card=tbl.closest(".scan-main,.card,section");src=(card?.querySelector("h3,h2")?.innerText||"").trim()}
   else{const box=b.closest(".card,section,.rgrid,.vb-grid")||null;if(box){syms=[...new Set([...box.querySelectorAll("[data-schart]")].map(e=>e.dataset.schart))];src=(box.querySelector("h3,h2")?.innerText||"").trim()}}
   if(syms.length<2)return null;
-  const tab=document.querySelector(`#tabs .tab[aria-selected="true"]`)?.innerText.trim()||"";
+  const tab=(MXG.includes(st.tab)?document.querySelector(`#mxnav [data-mx="${st.tab}"]`)?.innerText.replace(/\d+$/,""):document.querySelector(`#tabs .tab[aria-selected="true"]`)?.innerText)?.trim()||"";
   return {syms,rows,src:(src||tab).slice(0,60)}}
 function smodalEl(){let m=$("#smodal");if(m)return m;
   document.body.insertAdjacentHTML("beforeend",`<div class="gscrim scscrim" id="scscrim" hidden></div><section class="gmodal smodal sws" id="smodal" hidden role="dialog" aria-modal="true" aria-label="Stock chart"></section>`);
   $("#scscrim").addEventListener("click",()=>closeStockChart());
-  m=$("#smodal");m.addEventListener("click",sModalClick);m.addEventListener("input",swInput);m.addEventListener("keydown",swSearchKeys);return m}
+  m=$("#smodal");m.addEventListener("click",sModalClick);m.addEventListener("input",swInput);m.addEventListener("keydown",swSearchKeys);
+  m.addEventListener("change",e=>{const t=e.target;if(t.dataset.swvma==null)return;const v=Math.round(+t.value);if(!(v>=2&&v<=250)){t.value=vmaN();return}SST.vma=v;sSave();if(SCH)sRender(true)});
+  m.addEventListener("keydown",e=>{if(e.target.dataset?.swvma!=null){e.stopPropagation();if(e.key==="Enter")e.target.dispatchEvent(new Event("change",{bubbles:true}))}});return m}
 /* the site's levels for this stock, each optional */
 async function scOverlays(s){const o={};
   try{const B=await basesLoad();if(B?.by?.[s])o.base=B.by[s]}catch(e){}
@@ -5161,6 +5283,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches;
     <details class="swmenu" id="swind"><summary class="swib wide">${SW_ICO.ind}<span>Indicators</span></summary><div class="swdrop" id="swinddrop"></div></details>
     <details class="swmenu" id="swlv"><summary class="swib wide"><span>Levels</span></summary><div class="swdrop" id="swlvdrop"></div></details>
     <button type="button" class="swib wide" data-swt="scale" aria-pressed="${SST.scale==="log"}" title="Logarithmic price scale">Log</button>
+    <button type="button" class="swib wide" data-swt="auto" aria-pressed="true" title="Fit the prices to the bars shown (on until you drag the chart up or down)">Auto</button>
     <button type="button" class="swib" data-swt="draw" aria-pressed="${SST.draw!==false}" title="Drawing tools">${SW_ICO.draw}</button>
     <button type="button" class="swib" data-swt="shot" title="Save a picture of the chart" aria-label="Save a picture of the chart">${SW_ICO.shot}</button>
     <span class="swgap"></span>
@@ -5267,7 +5390,7 @@ function swRange(N,rows){const iv=SST.int,k=SST.rng[iv]||{D:"1Y",W:"3Y",M:"All"}
   return {from:Math.max(-1,N-bars),to:N+(iv==="D"?4:2)}}
 function swRangeBar(){const el=$("#swrng");if(!el)return;const iv=SST.int,k=SST.rng[iv]||{D:"1Y",W:"3Y",M:"All"}[iv];
   el.innerHTML=SW_R[iv].map(([n])=>`<button type="button" data-swrng="${n}" aria-pressed="${n===k}">${n}</button>`).join("")}
-function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop");if(id){let g="";id.innerHTML=SW_IND.map(([k,lab,grp])=>{const h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return h+`<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>`}).join("")}
+function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop");if(id){let g="";id.innerHTML=SW_IND.map(([k,lab,grp])=>{const h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return h+`<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>`+(k==="vol"?`<label class="swck swvma"><span>Average of</span><input type="number" min="2" max="250" step="1" inputmode="numeric" data-swvma value="${vmaN()}" aria-label="Volume average, bars"><span>bars</span></label>`:"")}).join("")}
   const ld=$("#swlvdrop");if(ld){const ks=Object.keys(SC_LV).filter(k=>has[k]);ld.innerHTML=ks.length?`<p class="swdg">The site's levels for this stock</p>`+ks.map(k=>`<label class="swck"><input type="checkbox" data-swlv="${k}"${SST.lv[k]!==false?" checked":""}><i style="--c:${lvCol[k]}"></i><span>${esc(lvLab[k])}</span></label>`).join(""):`<p class="swdg">No levels for this stock</p>`;
     $("#swlv summary span").textContent=`Levels${ks.length?" · "+ks.filter(k=>SST.lv[k]!==false).length:""}`}}
 /* ════════════════════ VPCI v3.1 (port of the TradingView indicator "VPCI Investor v3.1 — Audited") ════════════════════
@@ -5283,15 +5406,20 @@ function viLoad(){if(window.VPCI31)return Promise.resolve(window.VPCI31);
   return VI_ENG=VI_ENG||new Promise((res,rej)=>{const s=document.createElement("script");s.src=`vpci31.js?v=${gv()}`;s.onload=()=>window.VPCI31?res(window.VPCI31):rej(new Error("VPCI engine did not start"));s.onerror=()=>{VI_ENG=null;rej(new Error("VPCI engine did not load"))};document.head.appendChild(s)})}
 const VI_SW=[["useTrail","Exit: ATR trail (3×ATR)"],["useVpciEx","Exit: VPCI<0 (3 wks)"],["useEmaEx","Exit: Cl<EMA26 (3 wks)"],["useSwEx","Exit: Swing low (8 wks)"],["use40wEx","Exit: Cl<40w SMA"],
   ["useQ","Quality filters (ATR% ≤ 8, 52w pos ≥ 90, vol ≤ 5×)"],["useRelax","Allow 6/7 entries"],["confirmOnly","Signals on closed week only"]];
-function viOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},o={};for(const [k] of VI_SW)o[k]=k in s?!!s[k]:D[k];o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
+/* v3 (Ultimate) next to v3.1: one at a time (switching one on switches the other off); display settings are shared */
+const VI_SW3=[["use40wEx","Exit: Cl<40w SMA (the one v3 exit that can be switched off)"],["useRelax","Allow 6/7 entries"]];
+const viVer=()=>swInd("vp3")?"v3":swInd("vpci")?"v31":null;
+function viOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},v3=viVer()==="v3";let o={};
+  if(v3){const s3=store.get("vp3",{});o={...(window.VPCI31?.V3||{}),use40wEx:s3.use40wEx??true,useRelax:!!s3.useRelax}}else for(const [k] of VI_SW)o[k]=k in s?!!s[k]:D[k];
+  o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
   return {o,ui:{shade:s.shade??true,trail:s.trail??true,ext:s.ext??true,compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??matchMedia("(max-width:760px)").matches,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
 function viSave(patch){store.set("vp31",{...store.get("vp31",{}),...patch})}
 /* is the last weekly bar a finished week? (its last session is a Friday, or that week's Friday has passed in India) */
 function viWeekDone(t){const d=new Date(t+"T00:00:00Z"),dow=d.getUTCDay();if(dow===5||dow===6)return true;
   const fri=new Date(d.getTime()+((5-dow+7)%7)*864e5).toISOString().slice(0,10),now=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10);return now>fri}
-function viRun(){const E=window.VPCI31;if(!E||!SCX)return null;const {o}=viOpt(),key=JSON.stringify(o);if(SCX.vp&&SCX.vp.key===key)return SCX.vp;
-  const W=scRows(SCX.C,SCX.F,"W");if(W.length<60)return SCX.vp={key,none:`Needs about 60 weeks of history (${W.length} so far).`};
-  const done=viWeekDone(W[W.length-1].t),res=E.run(W,o,done);return SCX.vp={key,W,res,done,st:E.stats(res),idx:Object.fromEntries(W.map((q,i)=>[q.t,i]))}}
+function viRun(){const E=window.VPCI31;if(!E||!SCX)return null;const {o}=viOpt(),ver=viVer(),key=ver+JSON.stringify(o);if(SCX.vp&&SCX.vp.key===key)return SCX.vp;
+  const W=scRows(SCX.C,SCX.F,"W");if(W.length<60)return SCX.vp={key,ver,none:`Needs about 60 weeks of history (${W.length} so far).`};
+  const done=viWeekDone(W[W.length-1].t),res=E.run(W,o,done);return SCX.vp={key,ver,W,res,done,st:E.stats(res),idx:Object.fromEntries(W.map((q,i)=>[q.t,i]))}}
 /* draws the signals on the chart; returns what the table needs */
 /* VPCI signal marks, drawn on the price pane: ▲ under the BUY week (no text; a small "A" under an A-grade BUY), a
    compact 2-3 line tag above the exit week (▼ EXIT / +12.3% | 18w / VPCI<0, or TRAIL ✓ / −4.1% | 9w), a small diamond
@@ -5325,9 +5453,9 @@ function viChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts
   const ix={};T.forEach((t,i)=>ix[t]=i);const atr=window.VPCI31._.rma(rows.map((q,i)=>i?Math.max(q.h-q.l,Math.abs(q.h-rows[i-1].c),Math.abs(q.l-rows[i-1].c)):q.h-q.l),14);
   const gap=i=>0.6*(isNum(atr[i])?atr[i]:(rows[i].h-rows[i].l)),items=[];
   for(const e of res.events){const i=ix[e.t];if(i==null)continue;const r=rows[i];
-    if(e.type==="buy")items.push({k:"buy",i,p:r.l-gap(i),c:P.up,a:!!e.gradeA});
+    if(e.type==="buy")items.push({k:"buy",i,p:r.l-gap(i),c:P.up,a:!!e.gradeA&&vp.ver!=="v3"});
     else if(e.type==="exit"){const pl=`${e.pnl>=0?"+":"−"}${Math.abs(e.pnl).toFixed(1)}% | ${e.held}w`;
-      items.push({k:"exit",i,p:r.h+gap(i),c:e.trailExit?(P.s1):P.down,lines:e.trailExit?["TRAIL ✓",pl]:["▼ EXIT",pl,e.why.join("+")]})}
+      items.push({k:"exit",i,p:r.h+gap(i),c:e.trailExit?(P.s1):P.down,lines:vp.ver==="v3"?[e.trailExit?"TRAIL ✓":"▼ EXIT",pl,e.why3]:e.trailExit?["TRAIL ✓",pl]:["▼ EXIT",pl,e.why.join("+")]})}
     else if(e.type==="ext"&&ui.ext)items.push({k:"ext",i,p:r.l-gap(i),c:P.accent})}
   if(items.length)cs.attachPrimitive(new VpMarks(items,{phone}));
   /* trail and in-trade shading: weekly = that week's value; daily = the level set at the previous week's close */
@@ -5344,26 +5472,27 @@ function viChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts
 function viBox(){let el=$("#vp31");if(el)return el;const box=$("#schartbox");if(!box)return null;box.insertAdjacentHTML("beforeend",`<div class="vp31" id="vp31" hidden></div>`);el=$("#vp31");
   el.addEventListener("click",e=>{const b=e.target.closest("[data-vpui]");if(!b)return;e.stopPropagation();const k=b.dataset.vpui,{ui}=viOpt();
     if(k==="min")viSave({min:!ui.min});else if(k==="set")viSave({set:!ui.set});else if(k==="compact")viSave({compact:!ui.compact});viPaint(SCH?.lastT)});
-  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo||t.dataset.vpd){viSave({[t.dataset.vpo||t.dataset.vpd]:t.checked});sRender(true);return}
+  el.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpo&&viVer()==="v3"){store.set("vp3",{...store.get("vp3",{}),[t.dataset.vpo]:t.checked});sRender(true);return}
+    if(t.dataset.vpo||t.dataset.vpd){viSave({[t.dataset.vpo||t.dataset.vpd]:t.checked});sRender(true);return}
     if(t.dataset.vpsel){viSave({[t.dataset.vpsel]:t.value});viPaint(SCH?.lastT)}});
   el.addEventListener("pointerdown",e=>e.stopPropagation());return el}
 /* the dashboard: same rows, labels and colours as the Pine table (full or compact) */
-function viPaint(t){const el=viBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swInd("vpci")||SCH.iv==="M"){el.hidden=true;return}el.hidden=false;
-  const {o,ui}=viOpt();el.className=`vp31 vp-${ui.pos} vp-${ui.size}${ui.compact?" vp-c":""}`;
-  if(vp.none){el.innerHTML=`<div class="vph"><b>VPCI v3.1 [W]</b></div><p class="vpnote">${esc(vp.none)}</p>`;return}
+function viPaint(t){const el=viBox();if(!el)return;const vp=SCH?.vp;if(!vp||!viVer()||SCH.iv==="M"){el.hidden=true;return}el.hidden=false;
+  const {o,ui}=viOpt(),v3=vp.ver==="v3",VN=v3?"VPCI v3":"VPCI v3.1";el.className=`vp31 vp-${ui.pos} vp-${ui.size}${ui.compact?" vp-c":""}`;
+  if(vp.none){el.innerHTML=`<div class="vph"><b>${VN} [W]</b></div><p class="vpnote">${esc(vp.none)}</p>`;return}
   const {W,res}=vp,B=res.bars,N=B.length;let j=N-1;
   if(t){if(SCH.iv==="W")j=vp.idx[t]??N-1;else{const k=W.findIndex(q=>q.t>=t);j=k<0?N-1:k}}
   const b=B[j],run=j===N-1&&!vp.done,E=window.VPCI31,vt=E.vpciTrend(b.vh),f=(v,d=1)=>isNum(v)?v.toFixed(d):"–",ok=x=>x?"✓":"✗",k=x=>x?"vpu":"vpd";
-  const hdr=`<div class="vph"><b>VPCI v3.1 [W] · ${esc(fmtDate(b.t))}${run?" · week running":j<N-1?" · past week":""}</b>
+  const hdr=`<div class="vph"><b>${VN} [W] · ${esc(fmtDate(b.t))}${run?(v3?" · week running, can change":" · week running"):j<N-1?" · past week":""}</b>
     <span><button type="button" data-vpui="set" title="Settings" aria-pressed="${ui.set}">⚙</button><button type="button" data-vpui="compact" title="Compact / full table">${ui.compact?"▣":"▤"}</button><button type="button" data-vpui="min" title="${ui.min?"Show the table":"Hide the table"}">${ui.min?"▴":"▾"}</button></span></div>`;
-  const status=b.inT?`▶ LONG (${b.held}w) ${b.rlx?"[6/7]":"[7/7]"}${b.tA?" · A":""} · ${sgn(b.pnl,1)}`:(b.gc===7&&b.ext&&b.q&&run&&o.confirmOnly?"■ WAIT — all gates met, BUY if it holds at the weekly close":"■ WAIT");
+  const status=b.inT?`▶ LONG (${b.held}w) ${b.rlx?"[6/7]":"[7/7]"}${b.tA&&!v3?" · A":""} · ${sgn(b.pnl,1)}`:(!v3&&b.gc===7&&b.ext&&b.q&&run&&o.confirmOnly?"■ WAIT — all gates met, BUY if it holds at the weekly close":"■ WAIT");
   const stEl=`<div class="vpst ${b.inT?"on":""}">${esc(status)}</div>`;
   if(ui.min){el.innerHTML=hdr.replace("<b>",`<b class="vpmin">`)+stEl;return}
   const q=!o.useQ?"":b.q?" | Q✓":" | Q✗"+(b.qA?"":` ATR${f(b.atrp)}%`)+(b.qP?"":` 52wPos${f(b.pos,0)}`)+(b.qV?"":` Vol${f(b.vx)}x`);
   const gA=`This week A-grade ${b.gA?"✓":"✗"} · ATR ${f(b.atrp)}% ${b.atrp<=o.gradeAtr?"≤":">"} ${o.gradeAtr} · close at ${f(b.cls*100,0)}% of range ${b.cls>=o.gradeCls?"≥":"<"} ${o.gradeCls*100}`;
-  const gc=b.gc>=7?"vpu":b.gc>=6?"vpw":b.gc>=5?"vpo":"vpd",pN=100-b.p52,hC=pN>=90?"vpu":pN>=75?"vpw":"vpd",ex="Exit: "+[o.useTrail&&"Trail",o.useVpciEx&&"VPCI",o.useEmaEx&&"EMA",o.useSwEx&&"SwL",o.use40wEx&&"<40w"].filter(Boolean).join(" ");
-  const tc={up:"vpu",warn:"vpw",orange:"vpo",down:"vpd"}[vt.k],S=vp.st,SA=E.stats(res,true),stl=(S.n?`This stock, ${W.length} weeks: ${S.n} closed trade${S.n>1?"s":""} · ${f(S.win,0)}% won · avg ${sgn(S.avg,1)}${isFinite(S.pf)?` · PF ${f(S.pf,2)}`:""}${SA.n?` · A-grade: ${SA.n}, ${f(SA.win,0)}% won, avg ${sgn(SA.avg,1)}`:""}`:"No closed trade on this stock in the weeks shipped")+". A-grade = weekly ATR ≤ 6% and the week closes in the top 10% of its range; across NSE in 2024–26, A-grade BUYs won 56% vs 43–44% for the rest.";
-  const sets=ui.set?`<div class="vpset"><p class="vpsh">Signals</p>${VI_SW.map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
+  const gc=b.gc>=7?"vpu":b.gc>=6?"vpw":b.gc>=5?"vpo":"vpd",pN=100-b.p52,hC=pN>=90?"vpu":pN>=75?"vpw":"vpd",ex=v3?"Exit: Trail | <40w | SwL | EMA | VPCI":"Exit: "+[o.useTrail&&"Trail",o.useVpciEx&&"VPCI",o.useEmaEx&&"EMA",o.useSwEx&&"SwL",o.use40wEx&&"<40w"].filter(Boolean).join(" ");
+  const tc={up:"vpu",warn:"vpw",orange:"vpo",down:"vpd"}[vt.k],S=vp.st,SA=v3?{n:0}:E.stats(res,true),stl=(S.n?`This stock, ${W.length} weeks: ${S.n} closed trade${S.n>1?"s":""} · ${f(S.win,0)}% won · avg ${sgn(S.avg,1)}${isFinite(S.pf)?` · PF ${f(S.pf,2)}`:""}${SA.n?` · A-grade: ${SA.n}, ${f(SA.win,0)}% won, avg ${sgn(SA.avg,1)}`:""}`:"No closed trade on this stock in the weeks shipped")+(v3?". v3 = the version before the audit: no quality filters, all five exits, and a signal on the running week can still disappear by Friday's close.":". A-grade = weekly ATR ≤ 6% and the week closes in the top 10% of its range; across NSE in 2024–26, A-grade BUYs won 56% vs 43–44% for the rest.");
+  const sets=ui.set?`<div class="vpset"><p class="vpsh">Signals${v3?" (v3)":""}</p>${(v3?VI_SW3:VI_SW).map(([k2,lab])=>`<label><input type="checkbox" data-vpo="${k2}"${o[k2]?" checked":""}> ${esc(lab)}</label>`).join("")}
     <p class="vpsh">On the chart</p>${[["shade","Shade weeks in a trade"],["trail","Trail stop line"],["ext","7/7 extended marks (◆)"]].map(([k2,lab])=>`<label><input type="checkbox" data-vpd="${k2}"${ui[k2]?" checked":""}> ${lab}</label>`).join("")}
     <p class="vpsh">Table</p><label>Size <select data-vpsel="size">${["S","M","L"].map(s=>`<option${s===ui.size?" selected":""}>${s}</option>`).join("")}</select></label>
     <label>Position <select data-vpsel="pos">${[["TL","Top left"],["TR","Top right"],["BL","Bottom left"],["BR","Bottom right"]].map(([v,n])=>`<option value="${v}"${v===ui.pos?" selected":""}>${n}</option>`).join("")}</select></label></div>`:"";
@@ -5375,20 +5504,20 @@ function viPaint(t){const el=viBox();if(!el)return;const vp=SCH?.vp;if(!vp||!swI
       ${row(`G3: EMA rise (3w)`,g[2]?"▲":"▼",g[2]?"vpu":"vpw",ok(g[2]),"T3","vpm")}
       ${row(`G4: 13w breakout`,`Hi: ${f(b.hiN)}`,k(g[3]),ok(g[3]),"T1★","vpo")}
       ${row(`G5: VPCI`,f(b.vpci,3),k(g[4]),ok(g[4]),"T1★","vpo")}
-      ${row(`G6: Ret (13w)`,f(b.ret*100)+"%",k(g[5]),ok(g[5]),"T3","vpm")}
+      ${row(v3?`G6: RS (13w)`:`G6: Ret (13w)`,f(b.ret*100)+"%",k(g[5]),ok(g[5]),"T3","vpm")}
       ${row(`G7: >SMA40`,f(b.s40),k(g[6]),ok(g[6]),"T1★","vpo")}
       <tr class="vphist"><td>VPCI 5w</td><td class="${tc}">${vt.arr}</td><td class="${tc}" colspan="1">${vt.label}${vt.acc?" ⚡":""}</td><td class="vpm">early</td></tr>
       <tr><td>Extended</td><td class="${b.ext?"vpu":"vpw"}">R:${f(b.cr)} 3xA:${f(b.atr)}</td><td class="${b.ext?"vpu":"vpw"}">${b.ext?"✓":"✗ Lmt:"+f(b.lim)}</td><td class="vpw">${b.isEx&&b.gc===7?"BUY DIP":""}</td></tr>
       <tr><td>52wH</td><td class="${hC}">${f(b.p52)}% away</td><td class="${hC}">${f(pN)}% of Hi</td><td class="vpm">info</td></tr>
       <tr><td colspan="4" class="vpc vp${b.scnK==="up"?"u":b.scnK==="warn"?"w":"d"}">${b.scn} | ${b.cLb}</td></tr>
-      <tr><td colspan="4" class="vpc vpgc ${gc}">${b.gc}/7${b.ext?"":" (Ext!)"}${o.useRelax?" [6/7]":""}${q}</td></tr>
-      <tr><td colspan="4" class="vpc ${b.gA?"vpA":"vpm"}">${gA}</td></tr>
-      ${b.inT?`<tr><td class="${b.pnl>0?"vpu":"vpd"}">P&L: ${sgn(b.pnl,1)} (${b.held}w)</td><td class="vpb">Tr: ${f(b.tr)}</td><td class="vpd">Ref: ${f(b.isl)}</td><td class="vpp">Sw: ${f(b.sw)}</td></tr>
+      <tr><td colspan="4" class="vpc vpgc ${gc}">${b.gc}/7${b.ext?"":" (Ext!)"}${o.useRelax?" [6/7]":""}${v3?"":q}</td></tr>
+      ${v3?"":`<tr><td colspan="4" class="vpc ${b.gA?"vpA":"vpm"}">${gA}</td></tr>`}
+      ${b.inT?`<tr><td class="${b.pnl>0?"vpu":"vpd"}">P&L: ${sgn(b.pnl,1)} (${b.held}w)</td><td class="vpb">Tr: ${f(b.tr)}</td><td class="vpd">${v3?"SL":"Ref"}: ${f(b.isl)}</td><td class="vpp">Sw: ${f(v3?b.swNow:b.sw)}</td></tr>
         <tr><td class="vpb">HWM: ${f(b.hwm)}</td><td class="${(b.cl-b.tr)/b.cl*100>5?"vpu":"vpw"}">${f((b.cl-b.tr)/b.cl*100)}% to tr</td><td colspan="2"></td></tr>`:""}
       <tr><td colspan="4" class="vpc vpm">${ex}</td></tr></tbody></table>`}
   else{const g=b.g,miss=g.map((x,i)=>x?"":i+1).join("");
     body=`<table class="vpct"><tbody>
-      <tr><td class="vpgc ${gc}">${b.gc}/7${b.ext?"":" Ext!"}${b.q?"":" Q✗"}${b.gA?' <span class="vpAt">A</span>':""}</td><td>${g.map(ok).join("")}</td></tr>
+      <tr><td class="vpgc ${gc}">${b.gc}/7${b.ext?"":" Ext!"}${v3||b.q?"":" Q✗"}${b.gA&&!v3?' <span class="vpAt">A</span>':""}</td><td>${g.map(ok).join("")}</td></tr>
       <tr><td class="${k(g[4])}">V: ${f(b.vpci,2)}</td><td class="${k(g[5])}">RS: ${f(b.ret*100)}%</td></tr>
       <tr class="vphist"><td class="${tc}">${vt.arr}</td><td class="${tc}">${vt.label}${vt.acc?" "+vt.acc:""}</td></tr>
       <tr><td class="${pN>=90?"vpu":"vpw"}">${f(pN,0)}% of 52H</td><td class="vp${b.scnK==="up"?"u":b.scnK==="warn"?"w":"d"}">${b.scn}</td></tr>
@@ -5408,10 +5537,10 @@ function swShot(){if(!SCH||!SCX)return;const P=gpal(),src=SCH.chart.takeScreensh
   c.font=font(600,13);c.fillStyle=P.ink;c.fillText(`${fmtDate(q.t)}   O ${F(q.o)}  H ${F(q.h)}  L ${F(q.l)}  C ${F(q.c)}`,12*k,32*k);
   if(isNum(ch)){const t=`${fmtDate(q.t)}   O ${F(q.o)}  H ${F(q.h)}  L ${F(q.l)}  C ${F(q.c)}`,w=c.measureText(t).width;c.fillStyle=ch>=0?P.up:P.down;c.fillText(` ${ch>=0?"+":"−"}${Math.abs(ch).toFixed(2)}%`,12*k+w,32*k)}
   c.textAlign="right";c.font=font(800,15);c.fillStyle=P.accent;c.fillText("PKCSCREEN",cv.width-12*k,10*k);c.font=font(500,12);c.fillStyle=P.muted;c.fillText(new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),cv.width-12*k,30*k);c.textAlign="left";
-  const vp=SCH.vp;if(vp&&!vp.none&&swInd("vpci")){const b=vp.res.bars[vp.res.bars.length-1],run=!vp.done,ok=v=>v?"✓":"✗";
-    const L=[[`VPCI v3.1 [W] · ${fmtDate(b.t)}${run?" · week running":""}`,"#fff",800],[`${b.gc}/7  ${b.g.map(ok).join("")}${b.q?"  Q✓":"  Q✗"}`,b.gc>=7?P.up:b.gc>=6?P.accent:P.down,700],
-      [`A-grade ${ok(b.gA)}  ATR ${b.atrp.toFixed(1)}% · close ${Math.round(b.cls*100)}% of range`,b.gA?P.up:P.muted,600],
-      b.inT?[`▶ LONG (${b.held}w) ${b.rlx?"[6/7]":"[7/7]"}${b.tA?" · A":""} · ${b.pnl>=0?"+":"−"}${Math.abs(b.pnl).toFixed(1)}%   Trail ${F(b.tr)}`,P.up,800]:["■ WAIT",P.muted,800]];
+  const vp=SCH.vp;if(vp&&!vp.none&&viVer()){const b=vp.res.bars[vp.res.bars.length-1],run=!vp.done,ok=v=>v?"✓":"✗",v3=vp.ver==="v3";
+    const L=[[`${v3?"VPCI v3":"VPCI v3.1"} [W] · ${fmtDate(b.t)}${run?" · week running":""}`,"#fff",800],[`${b.gc}/7  ${b.g.map(ok).join("")}${v3?"":b.q?"  Q✓":"  Q✗"}`,b.gc>=7?P.up:b.gc>=6?P.accent:P.down,700],
+      ...(v3?[]:[[`A-grade ${ok(b.gA)}  ATR ${b.atrp.toFixed(1)}% · close ${Math.round(b.cls*100)}% of range`,b.gA?P.up:P.muted,600]]),
+      b.inT?[`▶ LONG (${b.held}w) ${b.rlx?"[6/7]":"[7/7]"}${b.tA&&!v3?" · A":""} · ${b.pnl>=0?"+":"−"}${Math.abs(b.pnl).toFixed(1)}%   Trail ${F(b.tr)}`,P.up,800]:["■ WAIT",P.muted,800]];
     c.font=font(700,13);const bw=Math.max(...L.map(l=>c.measureText(l[0]).width))+20*k,lh=20*k,bh=L.length*lh+12*k,bx=12*k,by=head+44*k;
     c.fillStyle=rgba(P.card.length>=7?P.card:"#ffffff",.93);c.strokeStyle=P.line;c.lineWidth=k;c.beginPath();c.rect(bx,by,bw,bh);c.fill();c.stroke();
     c.fillStyle="#1A237E";c.fillRect(bx,by,bw,lh+4*k);
@@ -5421,7 +5550,7 @@ function swShot(){if(!SCH||!SCX)return;const P=gpal(),src=SCH.chart.takeScreensh
     if(matchMedia("(max-width:760px)").matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==="AbortError")return}}
     const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},"image/png")}
 function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gpal();if(!box||!L||!SCX)return;const {sym,C,F,ov}=SCX,iv=SST.int,W=iv!=="D";
-  let lr=null;if(SCH){if(keep)lr=SCH.chart.timeScale().getVisibleLogicalRange();SCH.ro?.disconnect();SCH.dk?.destroy();SCH.chart.remove();SCH=null}
+  let lr=null;if(SCH){if(keep)lr=SCH.chart.timeScale().getVisibleLogicalRange();SCH.ro?.disconnect();SCH.dk?.destroy();SCH.pan?.();SCH.chart.remove();SCH=null}
   box.querySelectorAll(".empty").forEach(e=>e.remove());
   $("#smodal")?.querySelectorAll("[data-swint]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.swint===iv));swRangeBar();
   const rows=scRows(C,F,iv);if(rows.length<2){box.insertAdjacentHTML("beforeend",`<div class="empty">Not enough history yet.</div>`);return}
@@ -5481,14 +5610,14 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   if(boxes.length){const bx=new VbBoxes(boxes);bx.noLabels=phone;cs.attachPrimitive(bx)}
   if(segs.length||rings.length){const cm=new ChartMarks(segs,rings);cm.bg=P.card;cm.noLabels=phone;cs.attachPrimitive(cm)}
   for(const [p,c,t] of tags)if(isNum(p))axisTag(cs,p,c,phone?"":t);
-  const vp=swInd("vpci")&&iv!=="M"?viChart(chart,cs,rows,T,iv,P,phone,mk):null;
+  const vp=viVer()&&iv!=="M"?viChart(chart,cs,rows,T,iv,P,phone,mk):null;
   mk.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);if(mk.length)L.createSeriesMarkers(cs,mk);
   swMenus(ov,lvLab,has,lvCol);
   /* panes below: volume, RS line, RSI, MACD - each optional */
   const pn={},lab=[{k:"price"}];let pi=0;
   if(swInd("vol")){pi++;pn.vol=pi;lab.push({k:"vol"});const vs=chart.addSeries(L.HistogramSeries,{priceFormat:{type:"volume"},priceLineVisible:false,lastValueVisible:false},pi);
     vs.setData(rows.map((q,i)=>({time:q.t,value:q.v||0,color:rgba(i&&q.c<rows[i-1].c?P.down:P.up,.5)})));
-    pn.v50=sma(rows.map(q=>q.v),50);const vl=chart.addSeries(L.LineSeries,line({color:P.muted,lineWidth:1.1}),pi);vl.setData(pn.v50.map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
+    pn.vma=sma(rows.map(q=>q.v),vmaN());const vl=chart.addSeries(L.LineSeries,line({color:P.muted,lineWidth:1.1}),pi);vl.setData(pn.vma.map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
   let rsv=null;
   if(swInd("rs")){const b0=rows.find(q=>isNum(q.b)),k0=b0?b0.c/b0.b:null;rsv=rows.map(q=>isNum(q.b)&&k0?q.c/q.b/k0*100:null);
     if(rsv.some(isNum)){pi++;pn.rs=pi;lab.push({k:"rs"});const rsS=chart.addSeries(L.LineSeries,line({color:P.ink,lineWidth:1.5,lastValueVisible:true,priceFormat:{type:"price",precision:1,minMove:0.1}}),pi);
@@ -5505,6 +5634,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});
   SCH={chart,rows,cs,es,ev,sv,bb,rsv,rsi,mc,pn,lab,iv,vp};
   SCH.dk=drawKit(chart,cs,box,"s:"+sym,rows,{weekly:W});
+  SCH.pan=swPan(chart,box);
   chart.timeScale().setVisibleLogicalRange(lr||swRange(N,rows));
   $("#swasof").textContent=`${{D:"Daily",W:"Weekly",M:"Monthly"}[iv]} bars to ${fmtDate(rows[N-1].t)}`;
   SCH.ro=new ResizeObserver(()=>requestAnimationFrame(()=>sReadout(SCH?.lastT)));SCH.ro.observe(box);
@@ -5516,7 +5646,7 @@ function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.row
     ...Object.keys(SCH.sv||{}).map(n=>`<span style="color:${({50:P.s4,150:P.muted,200:P.ink})[n]}">SMA ${n} <b class="num">${f(SCH.sv[n][i])}</b></span>`),
     ...(SCH.bb?[`<span style="color:${P.s1}">BB 20 2 <b class="num">${f(SCH.bb.u[i])} · ${f(SCH.bb.d[i])}</b></span>`]:[])].join("");
   const L={price:`<div class="swl0"><b class="swls">${esc(SCX.sym)}</b><span class="swlt">${{D:"1D",W:"1W",M:"1M"}[SCH.iv]}</span></div>${ma?`<div class="swl1">${ma}</div>`:""}`,
-    vol:`<span style="color:${P.muted}">Volume · 50-bar average</span>`,
+    vol:`<span style="color:${P.muted}">Volume <b class="num">${vol(q.v)}</b> · ${vmaN()}-bar average <b class="num">${vol(SCH.pn?.vma?.[i])}</b></span>`,
     rs:`<span>RS line vs NIFTY 500 <b class="num">${isNum(SCH.rsv?.[i])?SCH.rsv[i].toFixed(1):"–"}</b></span><span style="color:${P.bdot}">● RS line at a 52-week high</span>`,
     rsi:`<span style="color:${P.s3}">RSI 14 <b class="num">${isNum(SCH.rsi?.[i])?SCH.rsi[i].toFixed(1):"–"}</b></span>`,
     macd:`<span>MACD 12 26 9 <b class="num" style="color:${P.s1}">${isNum(SCH.mc?.m[i])?SCH.mc.m[i].toFixed(2):"–"}</b> <b class="num" style="color:${P.s2}">${isNum(SCH.mc?.sig[i])?SCH.mc.sig[i].toFixed(2):"–"}</b> <b class="num ${cls(SCH.mc?.h[i])}">${isNum(SCH.mc?.h[i])?SCH.mc.h[i].toFixed(2):"–"}</b></span>`};
@@ -5537,11 +5667,31 @@ function sModalClick(e){
       if(!matchMedia("(max-width:760px)").matches){SST.list=both;SST.panel=both;sSave()}swTogState();return}
     if(k==="list"||k==="panel"){const phone=matchMedia("(max-width:760px)").matches,cl="no"+k,on=m.classList.contains(cl);m.classList.toggle(cl,!on);if(phone&&on)m.classList.add(k==="list"?"nopanel":"nolist");if(!phone){SST[k]=on;sSave()}swTogState();return}
     if(k==="shot"){swShot();return}
+    if(k==="auto"){if(SCH){SCH.chart.priceScale("right",0).applyOptions({autoScale:true});swAutoBtn()}return}
     if(k==="scale"){SST.scale=SST.scale==="log"?"lin":"log";tg.setAttribute("aria-pressed",SST.scale==="log");sSave();if(SCH)SCH.chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});return}
     if(k==="draw"){if(matchMedia("(max-width:760px)").matches){const on=m.classList.contains("nodraw");SST.drawPh=on;m.classList.toggle("nodraw",!on);tg.setAttribute("aria-pressed",on);return}SST.draw=SST.draw===false;tg.setAttribute("aria-pressed",SST.draw!==false);m.classList.toggle("nodraw",SST.draw===false);sSave();return}}
   const ci=e.target.closest("[data-swind]");if(ci){swSetInd(ci.dataset.swind,ci.checked);sRender(true);return}
   const cl=e.target.closest("[data-swlv]");if(cl){SST.lv[cl.dataset.swlv]=cl.checked;sSave();sRender(true);return}}
-function sSave(){store.set("schart",{int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
+/* Drag the price pane in any direction, as on TradingView. The chart library pans the price scale with the mouse only
+   when the scale is not auto-fitting, so a press on the price pane switches auto-fit off; a press that ends without
+   moving up or down (a click, or a sideways drag) switches it back on. "Auto" in the top bar (or a double-click on
+   the price axis) fits the prices again. A press a drawing tool takes (drawKit, registered first) is left alone. */
+function swPan(chart,box){let g=null;const ps=()=>chart.priceScale("right",0);
+  const at=e=>{const r=box.getBoundingClientRect(),q=e.touches?e.touches[0]:e;return q?{x:q.clientX-r.left,y:q.clientY-r.top}:null};
+  const down=e=>{if(e.defaultPrevented||(!e.touches&&e.button!==0)||(e.touches&&e.touches.length>1))return;const p=at(e);if(!p)return;
+    const h=chart.panes()[0]?.getHeight()||0,w=chart.timeScale().width();if(p.x<0||p.y<0||p.x>w||p.y>h)return;
+    const auto=ps().options().autoScale!==false;if(auto)ps().applyOptions({autoScale:false});g={y:p.y,auto,moved:false}};
+  const move=e=>{if(!g||g.moved)return;const p=at(e);if(p&&Math.abs(p.y-g.y)>=4)g.moved=true};
+  const up=()=>{if(!g)return;if(g.auto&&!g.moved)ps().applyOptions({autoScale:true});g=null;swAutoBtn()};
+  const o={capture:true};box.addEventListener("mousedown",down,o);box.addEventListener("touchstart",down,{capture:true,passive:true});
+  box.addEventListener("mousemove",move,o);box.addEventListener("touchmove",move,{capture:true,passive:true});
+  window.addEventListener("mouseup",up,true);box.addEventListener("touchend",up,{capture:true,passive:true});box.addEventListener("dblclick",()=>setTimeout(swAutoBtn,0));swAutoBtn();
+  return ()=>{box.removeEventListener("mousedown",down,o);box.removeEventListener("touchstart",down,{capture:true});box.removeEventListener("mousemove",move,o);
+    box.removeEventListener("touchmove",move,{capture:true});window.removeEventListener("mouseup",up,true);box.removeEventListener("touchend",up,{capture:true})}}
+function swAutoBtn(){const b=$('#smodal [data-swt="auto"]');if(b&&SCH)b.setAttribute("aria-pressed",SCH.chart.priceScale("right",0).options().autoScale!==false)}
+function sSave(){store.set("schart",{int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,vma:SST.vma,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
+/* volume average length: whole bars, 2 to 250 (20 if unset or not a number) */
+const vmaN=()=>{const v=Math.round(+SST.vma);return Number.isFinite(v)&&v>=2&&v<=250?v:20};
 
 /* ════════════════════ MARKET CHARTS (Breadth tab: the five Nifty indices, gold, silver, bitcoin) ════════════════════
    data/mkt.json carries the eight cards; data/mkt/<key>.json one chart each (scripts/markets.py): ~3 years of daily and
@@ -6667,7 +6817,7 @@ const SXF=[],SXB={};
   N("vptr","Price above the VPCI trailing stop","vp",x=>{const v=vpOf(x);if(!(vpOpen(v)&&v.trail_stop>0&&isNum(x.px)))return null;const g=(x.px/v.trail_stop-1)*100;return g<-40?null:g},{u:"%",sg:1,ps:[le("Within 5% (close to the exit)",5),ge("10%+",10),le("Below it",0)]});
   N("vpwk","Weeks since the VPCI entry","vp",x=>{const v=vpOf(x);if(!vpOpen(v))return null;if(/FRESH/.test(v.status||"")||!v.last_entry_date)return 0;const we=v.week_ending||v.asof||D.meta.asof;return Math.max(0,Math.round((new Date(String(we).slice(0,10)+"T00:00:00")-new Date(v.last_entry_date+"T00:00:00"))/6048e5))},{dec:0,ps:[le("This week",0),le("4 or less (new)",4),["5–26",5,26],ge("26+",26)]});
   N("nscan","Scanners the stock is in today","sig",x=>(D.scansOf[x.s]||[]).length||null,{dec:0,ps:[ge("3+",3),ge("5+",5)]});
-  E("scan","In scanner","sig",x=>D.scansOf[x.s]||[],()=>(D.scans.meta||[]).map(m=>[m.id,m.name,m.cat]),{big:1});
+  E("scan","In scanner","sig",x=>D.scansOf[x.s]||[],()=>(D.scans.meta||[]).filter(m=>!m.local).map(m=>[m.id,m.name,m.cat]),{big:1});
   N("nsc","Bullish signal groups today (of 7)","sig",x=>x.nsc,{dec:0,ps:[ge("3+",3),ge("4+",4)]});
   E("wl","In watchlist","sig",x=>wlListsOf(x.s).map(l=>l.id),()=>wlGet().lists.map(l=>[l.id,l.name]));
   for(const f of SXF)SXB[f.id]=f})();
@@ -6919,7 +7069,8 @@ function sxClick(e){
 /* ════════════════════ routing & wiring ════════════════════ */
 function render(){
   cgClear();renderPulse();$("#view").dataset.v=st.tab;
-  document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===st.tab));
+  document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===st.tab||(b.dataset.v==="mx"&&MXG.includes(st.tab))));
+  {const mn=$("#mxnav"),on=MXG.includes(st.tab);mn.hidden=!on;if(on){store.set("mxLast",st.tab);mn.querySelectorAll("[data-mx]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mx===st.tab))}}
   const tw=$("#tabs"),ta=tw.querySelector('.tab[aria-selected="true"]');tw.classList.toggle("ovf",tw.scrollWidth>tw.clientWidth+1);if(ta&&tw.scrollWidth>tw.clientWidth+1){const l=ta.offsetLeft-tw.offsetLeft,r=l+ta.offsetWidth;if(l<tw.scrollLeft||r>tw.scrollLeft+tw.clientWidth)tw.scrollLeft=Math.max(0,l-24)}
   ({rotation:renderRotation,breadth:renderBreadth,rs:renderRS,upside:renderUpside,multi:renderMulti,screener:renderScreener,scanners:renderScanners,bases:renderBases,patterns:renderPatterns,results:renderResults,watch:renderWatch,vpci:renderVpci})[st.tab]();
 }
@@ -6993,7 +7144,8 @@ $("#gq").addEventListener("keydown",e=>{const box=$("#gqres");
 $("#gqres").addEventListener("mousedown",e=>{const b=e.target.closest(".opt");if(b){e.preventDefault();pickSearch(+b.dataset.i)}});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")&&$("#drawer").hidden){e.preventDefault();$("#gq").focus()}});
 
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;if(b.dataset.v==="mx"){if(!MXG.includes(st.tab)){const l=store.get("mxLast","rs");go(MXG.includes(l)?l:"rs")}return}go(b.dataset.v)});
+$("#mxnav").addEventListener("click",e=>{const b=e.target.closest("[data-mx]");if(b&&b.dataset.mx!==st.tab)go(b.dataset.mx)});
 $("#tabs").addEventListener("scroll",e=>{const t=e.currentTarget;t.classList.toggle("end",t.scrollLeft+t.clientWidth>=t.scrollWidth-4)},{passive:true});
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-pulse]");if(pb){st.pulseOpen=pb.dataset.pulse==="1";store.set("pulseOpen",st.pulseOpen);renderPulse();return}
@@ -7026,6 +7178,8 @@ document.addEventListener("click",e=>{
     if(k.startsWith("p_")){st.px[k.slice(2)]=v;store.set("px",{...st.px,q:""});if(st.tbl.pat)st.tbl.pat.show=100;s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawPatterns();return}
     if(k.startsWith("b_")){st.bx[k.slice(2)]=v;store.set("bx",st.bx);if(st.tbl.bases)st.tbl.bases.show=100;s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawBases();return}
     if(k==="scanTop"){st.scanTop=+v;store.set("scanTop",st.scanTop);renderScanners();return}
+    if(k==="eyeGap"){store.set("eyeGap",v);eyeGapRun();if(st.tbl.scan_eye_gap)st.tbl.scan_eye_gap.show=100;renderScanners();return}
+    if(k==="emxDir"||k==="emxWin"){const o=emxOpt();o[k==="emxDir"?"dir":"win"]=v;store.set("emx",o);emxRun();if(st.tbl.scan_ema_x)st.tbl.scan_ema_x.show=100;renderScanners();return}
     if(k==="scanFund"){st.scanFund=+v;store.set("scanFund",st.scanFund);renderScanners();return}
     if(k==="fundmin"){st.rs.fmin=+v;store.set("rs",st.rs);s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawRS();return}
     if(k==="rrgset"){st.rrgset=v;store.set("rrgset",v);renderRRG();return}
@@ -7064,7 +7218,8 @@ $("#themeBtn").addEventListener("click",()=>{const d=document.documentElement,cu
   Object.assign(st.mf,store.get("mf",{}));st.mf.q="";
   const h=location.hash.slice(1);if(HASHVIEW[h]){st.scanView=HASHVIEW[h];st.tab="scanners"}else{if(h==="scanners")st.scanView="lib";st.tab=TABS.includes(h)?h:store.get("tab","rotation")}})();
 
-load().then(()=>{index();renderHeader();renderFoot();render();updateWlBadge();wlCheckShared();syncPull();vpxLoad().then(()=>{refreshStars();updateWlBadge()})}).catch(err=>{
+load().then(()=>{index();renderHeader();renderFoot();render();updateWlBadge();wlCheckShared();syncPull();vpxLoad().then(()=>{refreshStars();updateWlBadge()});
+  Promise.all([vpxLoad(),D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{eyeGapRun();if(st.tab==="scanners"&&st.scanView==="lib"){if(st.scan==="eye_gap")renderScanners();else drawRail()}})}).catch(err=>{
   $("#asof").textContent="";
   $("#view").innerHTML=`<div class="err"><b>Data files could not be loaded.</b><br>${esc(err.message)}. The evening job may not have run yet — open the Actions tab on GitHub, run “Daily update” once, then reload.</div>`;
 });
