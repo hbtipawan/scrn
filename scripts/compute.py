@@ -853,6 +853,15 @@ def main():
         import traceback
         traceback.print_exc()
         print(f"ready-made lists skipped: {e}")
+    # ---------------- EMA cross list (ema_cross.py): last cross of every EMA pair, for the Scanners tab's "EMA cross"
+    emax_meta = None
+    try:
+        import ema_cross as EX
+        emax_meta = EX.build(PFULL, [r["s"] for r in rows if r.get("lq") != 0], last, OUT / "emax.json")  # the liquid universe
+    except Exception as e:  # never break the daily run
+        import traceback
+        traceback.print_exc()
+        print(f"ema cross skipped: {e}")
     # detailed documentation for every scanner (shown in a collapsible panel on the site)
     try:
         import scan_docs as SD
@@ -879,7 +888,7 @@ def main():
                                       if (CFG / "nse" / "fo_list.csv").exists() else set()) if x in aset),
             "filters": {"min_price": S["min_price"], "min_median_turnover_cr": S["min_median_turnover_cr"],
                         "min_market_cap_cr": S["min_market_cap_cr"] if mcap is not None else None},
-            "min_group_size": S["min_group_size"], "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta}
+            "min_group_size": S["min_group_size"], "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta}
 
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
