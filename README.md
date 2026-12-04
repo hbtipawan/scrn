@@ -55,7 +55,7 @@ python scripts\fetch_prices.py --limit 20
 3. On the empty repo page click **uploading an existing file** and drag in everything from the folder. Make sure the `.github` folder goes in too (on Windows, turn on "show hidden items" if you can't see it). Commit.
 4. Go to **Actions** → enable workflows if asked → **Daily update** → **Run workflow**. It takes about 10 minutes. A green tick means `docs/data` now holds fresh data.
 
-From now on it runs by itself at 4:30 PM IST every weekday (Monday to Friday; never on Saturday or Sunday). It is scheduled for 4:25 PM and its first step waits until exactly 4:30 PM; GitHub sometimes starts scheduled jobs a few minutes late. Manual runs can be started at any time and do not move the daily run. At 4:30 PM today's prices come from Upstox's end-of-day candle (NSE's official bhavcopy and delivery file are usually published later in the evening); the next day's run adds today's NSE delivery and index files and corrects any close that differs from NSE's official close. There are no secrets to add. A private repo gets 2,000 free Action minutes a month; this uses about 250.
+From now on it runs at 4:30 PM IST every weekday (Monday to Friday, never Saturday or Sunday). GitHub's own scheduler gives no time guarantee (it has started runs hours late), so the exact 4:30 PM start comes from a free cron-job.org job that presses *Run workflow* with `run_kind = auto` (set-up in HOW-TO-UPDATE.txt of update 23). GitHub's schedule stays as a backup at 4:30, 5:07, 6:13 and 7:19 PM IST. A quick *check* job lets an automatic run through only on a weekday, at or after 4:29 PM IST, and only if no update has succeeded since 4:29 PM that day, so the update runs once a day, a late or failed run is retried the same evening, and nothing ever sits waiting (the old *wait until 4:30* step made early starts hit the 2 h 10 min limit and get cancelled). Manual runs (`run_kind = manual`, the default) always run, at any time. At 4:30 PM today's prices come from Upstox's end-of-day candle (NSE's official bhavcopy and delivery file are usually published later in the evening); the next day's run adds today's NSE delivery and index files and corrects any close that differs from NSE's official close.
 
 ## Step 3 — Host the website (free)
 
@@ -465,7 +465,7 @@ Every stock has a small candle icon next to its symbol (and a **Candle chart** b
 - **Left: the list you came from.** Open a chart from any table (a scanner, RS, Upside, a watchlist…) and every stock in that table is listed on the left with its change and price. Click a name, or press **↑ / ↓**, to move through the list. The list title says which table it came from.
 - **Top: symbol search.** Just start typing (no need to click): a search box takes the letters, shows matching stocks, and **Enter** opens the first one. ← / → pan the chart.
 - **D / W / M** — daily (about 2 years), weekly (about 6 years) and monthly bars (all history since 2020). Range buttons under the chart (1M to All) depend on the interval.
-- **Indicators** menu: EMA 21 / 50 / 200, SMA 50 / 150 / 200, Bollinger Bands (20, 2), volume with its 50-bar average, RS line vs NIFTY 500 with blue dots, RSI 14 and MACD (12, 26, 9). Each lower indicator gets its own pane; values for the bar under the cursor show at the top of each pane, as on TradingView. Choices are remembered.
+- **Indicators** menu: EMA 21 / 50 / 200, SMA 50 / 150 / 200, Bollinger Bands (20, 2), volume with its average (20 bars by default, any length — update 24), RS line vs NIFTY 500 with blue dots, RSI 14 and MACD (12, 26, 9). Each lower indicator gets its own pane; values for the bar under the cursor show at the top of each pane, as on TradingView. Choices are remembered.
 - **Levels** menu: long base box and pivot, VCP contractions, pattern lines, 52-week high, your watchlist pivot / stop / target (daily and weekly only).
 - **Full chart** hides the list and the data panel together (press again to bring them back); **Data** hides or shows the data panel alone; the panel also has its own ✕, and a **Show data panel** button appears under the chart while it is hidden.
 - The chart itself carries no open / high / low / close / volume numbers — only the symbol, interval and the indicator values.
@@ -493,6 +493,35 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Provisional:** a mid-week signal can disappear by Friday. The page shows how often that happened in the last 65 sessions (on the data to 9 Nov 2026: 190 finished signal weeks, 111 still a BUY at the weekly close; 135 seen before the close, of which 56 held and 79 faded).
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
+
+## Update 24 — EYE GAP, EMA cross, screener filters in Scanners, the Multi tab, chart drag, volume average, VPCI v3
+
+- **Multi tab.** RS, Multibagger, Upside, Bases and Pattern are now sub-tabs of one tab, **Multi**, with the same names
+  and the same pages. Their addresses still work (`#rs`, `#multi`, `#upside`, `#bases`, `#patterns`), and Multi opens on
+  the sub-tab you used last.
+- **Scanners → Ready-made lists → EYE GAP.** Every liquid stock's PKC Eye score read as a gap: checks with an answer
+  minus checks passed (26/28 → gap 2). Smallest gap first (equal gaps: more checks passed first). “Gap up to” narrows
+  it; the PKC Eye column opens the card. Worked out in the browser from the same checks as the stock card.
+- **Scanners → Ready-made lists → EMA cross.** Pick the faster and slower EMA (21 and 50 by default; 5, 8, 9, 10, 13,
+  20, 21, 26, 34, 50, 100, 150, 200), the direction (cross above / below) and how recent (today, 3, 5, 10, 20, 50,
+  100 days or any time). Sorted by days since the cross. Data: `docs/data/emax.json`, made by
+  `scripts/ema_cross.py` in the daily run — the last cross of every pair over the whole price history, with the same
+  EMA definition as the charts (checked against the chart's own EMAs). The list is empty until the first Daily update
+  after this update.
+- **Scanners → Screener filters.** Every filter of the Screener can be added under any scanner (or “Use a screen's
+  filters” to copy a ready or saved screen). The filters stay on for every scanner until cleared, and each one adds a
+  column to the table.
+- **PKC Eye: RS over 4 weeks.** RS rating up over the last 4 weeks counts for the stock (“RS increasing”); down counts
+  against it (“RS declining”); unchanged is left out. (Before: only a fall of 15+ points counted against.)
+- **Stock chart: drag in every direction.** Press and drag on the price pane to move the chart left, right, up and
+  down, as on TradingView. Moving it up or down switches price auto-fit off; **Auto** in the top bar (or a
+  double-click on the price axis) fits the prices again. Drawing tools work as before.
+- **Volume average.** Indicators → Volume: the average line is 20 bars by default and can be set to any length
+  (2–250); the read-out shows the volume and the average.
+- **VPCI v3 (Ultimate)** as a separate chart indicator next to VPCI v3.1 (Indicators → Systems; one at a time): no
+  quality filters, all five exits (only the 40-week exit can be switched off), exit tags naming one cause, and a signal
+  can appear on the running week. `docs/vpci31.js` gained `V3` and an exit field `why3`; v3.1, the VPCI tab and the
+  VPCI v2 screener are unchanged.
 
 ## Update 20 — breadth, the Tracker, group labels, ready-made lists, chart grids
 
