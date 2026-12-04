@@ -494,6 +494,26 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 25 — S: structural rotation (Rotation tab)
+
+A green **S** next to a theme, sector, industry or NSE index means all five checks hold on the last session:
+
+1. **Leading** — group RS rating 70+ and not lower than 20 sessions ago
+2. **Lasting** — RS 70+ on at least 15 of the last 20 sessions (not a one-week jump)
+3. **Broad** — at least 60% of the group's stocks above their 50-day *and* 200-day averages
+4. **Trend** — the group index closes above its 50-day EMA, and the 50-day EMA is above the 200-day EMA
+5. **Near the high** — the close is within 10% of its 52-week closing high
+
+It shows on the Rotation rows (before the RS trail), in the Tracker next to the label, and in the group card, which
+lists the five checks with today's values (✓/✗), so a group that is "not yet" S shows what is missing.
+
+**Tested** (`scripts/test_group_labels.py`, every 5th session 2021-08 to 2026-08, next-3-month return minus the
+median group of the same kind): S groups beat the median 63% of the time (+5.2% on average) against 57% (+3.3%) for
+Leading groups that were not S; S was ahead in both halves (2021–23 and 2024–26) and in all four kinds of group. It
+does **not** cut big losses: a 3-month shortfall of 10%+ happened in about 9% of S cases and 10% of the others. The
+rule was set from the checklist before the test and not tuned. Worked out daily in `group_index.struct_rot`; the test
+checks that it gives the same answer as the backtest on the last day for every group.
+
 ## Update 24 — EYE GAP, EMA cross, screener filters in Scanners, the Multi tab, chart drag, volume average, VPCI v3
 
 - **Multi tab.** RS, Multibagger, Upside, Bases and Pattern are now sub-tabs of one tab, **Multi**, with the same names
