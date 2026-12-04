@@ -202,6 +202,52 @@ def signals(df, bench, rk, s2start=None):
 
 
 # ═════════════════════════════════════════════ build everything for the site
+def _ema_sma(a, n):
+    """EMA with the first value = simple average of the first n values (NaN before), as on the site's charts"""
+    out = np.full(len(a), np.nan)
+    v = np.flatnonzero(np.isfinite(a))
+    if len(v) < n:
+        return out
+    k0 = v[n - 1]
+    e = float(np.mean(a[v[:n]]))
+    out[k0] = e
+    for i in range(k0 + 1, len(a)):
+        if np.isfinite(a[i]):
+            e += 2.0 / (n + 1) * (a[i] - e)
+        out[i] = e
+    return out
+
+
+def struct_rot(d):
+    """Structural rotation (S), update 25. Tested with scripts/test_group_labels.py on the stored series (the same
+    rounding as the JSON files), and worked out the same way here. All five must hold on the last session:
+      lead  RS rating 70+ and not lower than 20 sessions ago (the Leading label)
+      per   RS rating 70+ on at least 15 of the last 20 sessions (lasting, not a one-week jump)
+      br    at least 60% of the group's stocks above their 50-day and 200-day averages (broad)
+      tr    index close above its 50-day EMA, and the 50-day EMA above the 200-day EMA (trend)
+      hi    index close within 10% of its 52-week closing high"""
+    c = np.round(d.c.to_numpy(dtype=float), 2)
+    rk = np.round(d.rk.to_numpy(dtype=float), 0)
+    b50 = np.round(d.b50.to_numpy(dtype=float), 0)
+    b200 = np.round(d.b200.to_numpy(dtype=float), 0)
+    fin = np.flatnonzero(np.isfinite(c))
+    if not len(fin):
+        return None
+    L = int(fin[-1])
+    if L < 20 or not np.isfinite(rk[L]) or not np.isfinite(rk[L - 20]):
+        return None
+    e50, e200 = _ema_sma(c, 50), _ema_sma(c, 200)
+    hi = pd.Series(c).rolling(252, min_periods=200).max().to_numpy()
+    per = int(np.sum(rk[L - 19:L + 1] >= 70))
+    chk = {"lead": bool(rk[L] >= 70 and rk[L] - rk[L - 20] >= 0), "per": per >= 15,
+           "br": bool(b50[L] >= 60 and b200[L] >= 60), "tr": bool(c[L] > e50[L] > e200[L]),
+           "hi": bool(np.isfinite(hi[L]) and c[L] >= 0.9 * hi[L])}
+    return {"on": int(all(chk.values())), **{k: int(v) for k, v in chk.items()}, "pn": per,
+            "c": _r(c[L], 2), "e50": _r(e50[L], 2), "e200": _r(e200[L], 2),
+            "h52c": _r(hi[L], 2) if np.isfinite(hi[L]) else None, "b50": _r(b50[L], 0), "b200": _r(b200[L], 0),
+            "rk": _r(rk[L], 0), "rk20": _r(rk[L - 20], 0)}
+
+
 def _r(x, nd=2):
     return None if x is None or not np.isfinite(x) else round(float(x), nd)
 
@@ -340,7 +386,8 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
                       "nh": _r(df.nh.iloc[L], 0), "nl": _r(df.nl.iloc[L], 0), "cnt": _r(df.n.iloc[L], 0),
                       "nhp": _r(share * 100, 0), "mr": _r(mr, 2), "to": _r(v.iloc[max(0, L - 19):L + 1].mean(), 1),
                       "sp": [_r(x, 2) for x in wk.iloc[-26:]], "rkp": [_r(x, 0) for x in rkw.iloc[-26:]],
-                      "sig": sorted(fired, key=lambda k: fired[k]), "ago": fired}
+                      "sig": sorted(fired, key=lambda k: fired[k]), "ago": fired,
+                      "sr": struct_rot(d)}
             today.setdefault(u, {})[sl] = [k for k in fired if fired[k] == 0]
         rows.append(rec)
         (out_dir / f"{sl}.json").write_text(json.dumps(file, separators=(",", ":"), allow_nan=False))
