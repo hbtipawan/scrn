@@ -1308,6 +1308,10 @@ body.ssopen{overflow:hidden}
 .swgad{font-size:13px;font-weight:600}.swg .nm{font-size:12.5px;text-align:right}
 .swstar{font-size:22px;margin-left:2px}.ghstar{font-size:24px;align-self:center}
 .glab{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);white-space:nowrap}
+.gS{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:6px;background:#15803D;color:#fff;font-weight:800;font-size:15px;line-height:1;margin-right:6px;vertical-align:middle;cursor:help;box-shadow:0 0 0 2px color-mix(in srgb,#15803D 30%,transparent)}
+.gSbox{margin:10px 0;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}.gSbox summary{cursor:pointer;font-size:16px}
+.gSck{list-style:none;margin:8px 0;padding:0;font-size:15.5px;line-height:1.55}.gSck b{display:inline-block;width:1.2em}
+.gSrow td{border-top:2px solid var(--line)}
 .glabev{padding:0;margin-bottom:14px}.glabev summary{padding:14px 18px;cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px}.glabev summary span{color:var(--muted);font-size:14px}
 .glabev .cnote,.glabev .tscroll{margin:0 18px 12px}
 .rsp{font-weight:800;color:var(--muted);margin-left:1px}
@@ -1883,16 +1887,29 @@ function gLabEv(l){const E=GXD?.labels;const u=E?.u?.[st.uni==="lq"?"l":"a"]||E?
 function gLabPill(l){if(!l)return "–";const e=gLabEv(l),r=GXD?.labels?.rules?.[l]||"";
   const t=`${l}: ${r}.${e?` In testing (${GXD.labels.from.slice(0,4)}–${GXD.labels.to.slice(0,4)}) groups with this label did ${sgn(e.x63,1)} against the median group over the next 3 months, beating it ${Math.round(e.beat63)}% of the time.`:""}`;
   return `<span class="glab" style="--c:${GLC[l]}" title="${esc(t)}">${l}</span>`}
+/* S = structural rotation (update 25): worked out in the daily run (group_index.struct_rot), tested in
+   test_group_labels.py. x.sr = {on, lead, per, br, tr, hi (1 = check holds), pn (sessions with RS 70+ of the last 20), c, e50, e200, h52c, b50, b200, rk, rk20} */
+function gSEv(){const S=GXD?.labels?.S;return S?.[st.uni==="lq"?"l":"a"]||S?.a||null}
+function gSText(){const e=gSEv(),L=GXD?.labels;if(!e)return "S = structural rotation: all five checks hold (Leading, lasting, broad, trend, near the high).";
+  return `S = structural rotation: all five checks hold — ${L.S_rule}. In testing (${L.from.slice(0,4)}–${L.to.slice(0,4)}) S groups beat the median group over the next 3 months ${Math.round(e.S.beat63)}% of the time (${sgn(e.S.x63,1)} on average), against ${Math.round(e.LeadNotS.beat63)}% (${sgn(e.LeadNotS.x63,1)}) for Leading groups that were not S. A 3-month loss of 10%+ against the median was about as common (${e.S.big_loss}% vs ${e.LeadNotS.big_loss}%), so it is an edge, not protection.`}
+function gSBadge(x){return x?.sr?.on?`<span class="gS" title="${esc(gSText())}" aria-label="Structural rotation">S</span>`:""}
+function gSChecks(x){const z=x?.sr;if(!z)return "–";const f=v=>isNum(v)?inr(v):"–",ok=v=>v?'<b class="up">✓</b>':'<b class="dn">✗</b>';
+  const L=[[z.lead,`Leading: RS ${z.rk} (20 sessions ago ${z.rk20}) — 70+ and not lower`],[z.per,`Lasting: RS 70+ on ${z.pn} of the last 20 sessions (needs 15)`],
+    [z.br,`Broad: ${z.b50}% of stocks above the 50-day and ${z.b200}% above the 200-day average (needs 60% each)`],
+    [z.tr,`Trend: close ${f(z.c)} · 50-day EMA ${f(z.e50)} · 200-day EMA ${f(z.e200)} (close > 50 > 200)`],
+    [z.hi,`Near the high: ${isNum(z.h52c)&&isNum(z.c)?sgn((z.c/z.h52c-1)*100,1):"–"} from the 52-week closing high (needs within 10%)`]];
+  return `<ul class="gSck">${L.map(([v,t])=>`<li>${ok(v)} ${esc(t)}</li>`).join("")}</ul>`}
 function gLabTable(){const E=GXD?.labels,u=E?.u?.[st.uni==="lq"?"l":"a"];if(!u)return "";
   return `<details class="card glabev"><summary><b>What the labels mean and how they tested</b><span>${esc(E.from.slice(0,7))} to ${esc(E.to.slice(0,7))} · ${st.uni==="lq"?"liquid stocks":"all stocks"}</span></summary>
     <p class="cnote">Each group gets a label from its RS rating today and how much the rating moved in the last 4 weeks (20 sessions). ${esc(E.method)}</p>
     <div class="tscroll"><table class="dt"><thead><tr><th class="l">Label</th><th class="l">Rule</th><th>Next 1 month</th><th>Next 3 months</th><th>Beat the median</th><th>${esc(E.split.slice(0,4)>"2023"?"2021–23":"First half")}</th><th>2024–26</th><th>Cases</th></tr></thead><tbody>
-    ${GLAB.filter(l=>u[l]).map(l=>{const e=u[l];return `<tr><td class="l">${gLabPill(l)}</td><td class="l">${esc(E.rules[l])}</td><td><span class="num ${cls(e.x21)}">${sgn(e.x21,1)}</span></td><td><span class="num ${cls(e.x63)}">${sgn(e.x63,1)}</span></td><td><span class="num">${Math.round(e.beat63)}%</span></td><td><span class="num ${cls(e.x63_a)}">${sgn(e.x63_a,1)}</span></td><td><span class="num ${cls(e.x63_b)}">${sgn(e.x63_b,1)}</span></td><td><span class="num">${e.n.toLocaleString("en-IN")}</span></td></tr>`}).join("")}</tbody></table></div>
+    ${GLAB.filter(l=>u[l]).map(l=>{const e=u[l];return `<tr><td class="l">${gLabPill(l)}</td><td class="l">${esc(E.rules[l])}</td><td><span class="num ${cls(e.x21)}">${sgn(e.x21,1)}</span></td><td><span class="num ${cls(e.x63)}">${sgn(e.x63,1)}</span></td><td><span class="num">${Math.round(e.beat63)}%</span></td><td><span class="num ${cls(e.x63_a)}">${sgn(e.x63_a,1)}</span></td><td><span class="num ${cls(e.x63_b)}">${sgn(e.x63_b,1)}</span></td><td><span class="num">${e.n.toLocaleString("en-IN")}</span></td></tr>`}).join("")}${(()=>{const e=gSEv();if(!e)return "";const r=(lab,rule,q)=>`<tr class="gSrow"><td class="l">${lab}</td><td class="l">${esc(rule)}</td><td><span class="num ${cls(q.x21)}">${sgn(q.x21,1)}</span></td><td><span class="num ${cls(q.x63)}">${sgn(q.x63,1)}</span></td><td><span class="num">${Math.round(q.beat63)}%</span></td><td><span class="num ${cls(q.x63_a)}">${sgn(q.x63_a,1)}</span></td><td><span class="num ${cls(q.x63_b)}">${sgn(q.x63_b,1)}</span></td><td><span class="num">${q.n.toLocaleString("en-IN")}</span></td></tr>`;
+      return r(`<span class="gS">S</span> Structural`,"Leading + RS 70+ on 15 of 20 sessions + 60%+ of stocks above 50 & 200 DMA + close > 50 EMA > 200 EMA + within 10% of 52W high",e.S)+r(`${gLabPill("Leading")} not S`,"Leading, but at least one of the four S checks fails",e.LeadNotS)})()}</tbody></table></div>
     <p class="cnote">Returns are the group's index return minus the median group of the same kind. Strength persisted: Leading and Holding groups kept beating the field, Lagging ones kept trailing. A weak group jumping 10+ points (Igniting) had no edge on its own — wait for it to reach Improving or Leading.</p></details>`}
 /* the Tracker view: every group with its label, RS, member RS, advancers and return; a row opens the 3-pane tracker */
 function trkGroups(){const now=groupStats(false).filter(g=>!gMixed(st.group,g.name)),P=st.period;
   const out=now.map(g=>{const r=gRow(st.group,g.name),x=r&&r[gU(r)],rets=g.syms.map(s=>D.by[s].r?.[P]).filter(isNum),rs=g.syms.map(s=>D.by[s].rs).filter(isNum);
-    return {name:g.name,n:g.n,v:g.v,br:g.br,syms:g.syms,rk:x?.rk,pv:x?gPrev(x):null,lab:x?gLabel(x.rk,x.rk4):null,mrs:rs.length?Math.round(median(rs)):null,
+    return {name:g.name,n:g.n,v:g.v,br:g.br,syms:g.syms,rk:x?.rk,pv:x?gPrev(x):null,lab:x?gLabel(x.rk,x.rk4):null,x,mrs:rs.length?Math.round(median(rs)):null,
       adv:rets.filter(v=>v>0).length,dec:rets.filter(v=>v<0).length}});
   const v=g=>!isNum(g.rk)?-999:st.sort==="rs"?g.rk:isNum(g.pv)?g.rk-g.pv:-998;
   if(st.sort==="name")out.sort((a,b)=>a.name.localeCompare(b.name));else if(st.sort==="br")out.sort((a,b)=>(b.br??-1)-(a.br??-1));
@@ -1903,7 +1920,7 @@ function renderTracker(h){if(!GXD){grpLoad().then(()=>{if(st.tab==="rotation")re
   h+=`<div class="card trkhead"><p>Every ${esc(st.group==="NSE Index"?"NSE index":st.group.toLowerCase().replace(/s$/,""))} with its <b>label</b> (RS rating and its 4-week change), the <b>median RS</b> of its stocks, how many of its stocks are <b>up and down ${esc(pl)}</b>, and its ${st.agg} return. <b>Tap a row</b> to open the tracker: groups on the left, the group's stocks next to them, the chart on the right. Keys: ↑ ↓ stocks, ← → groups.</p></div>
   ${gLabTable()}
   <div class="card"><div class="tscroll"><table class="dt trk"><thead><tr><th class="l">${esc(st.group==="NSE Index"?"Index":st.group.replace(/s$/,""))}</th><th class="l">Label</th><th>RS</th><th>Median stock RS</th><th class="l">Up / down ${esc(pl)}</th><th>Return ${esc(pl)}</th></tr></thead><tbody>
-  ${G.map((g,i)=>{const t=g.adv+g.dec;return `<tr data-trk="${i}" tabindex="0" role="button" aria-label="Open ${esc(g.name)} in the tracker"><td class="l"><b>${esc(g.name)}</b> <span class="nm">${g.n}</span></td><td class="l">${gLabPill(g.lab)}</td>
+  ${G.map((g,i)=>{const t=g.adv+g.dec;return `<tr data-trk="${i}" tabindex="0" role="button" aria-label="Open ${esc(g.name)} in the tracker"><td class="l"><b>${esc(g.name)}</b> <span class="nm">${g.n}</span></td><td class="l">${gLabPill(g.lab)} ${gSBadge(g.x)}</td>
     <td>${isNum(g.rk)?`${rsPill(g.rk)} ${gMove(g.rk,g.pv,P)}`:"–"}</td><td>${isNum(g.mrs)?rsPill(g.mrs):"–"}</td>
     <td class="l"><div class="trkad"><span class="up num">${g.adv}</span><span class="capbar sm"><i class="u" style="width:${t?g.adv/t*100:0}%"></i><i class="d" style="width:${t?g.dec/t*100:0}%"></i></span><span class="down num">${g.dec}</span></div></td>
     <td><span class="num ${cls(g.v)}">${sgn(g.v,1)}</span></td></tr>`}).join("")}</tbody></table></div></div>`;
@@ -2293,6 +2310,7 @@ function drawGroupChart(){
   m.querySelector(".gbody").innerHTML=`
    <p class="gsrc">${esc(src)}${r.l?"":` · fewer than 3 liquid members, so the liquid view shows all members`}</p>
    <dl class="gstats">${kv("Group RS rating",`${gpill(r,u)}`)}${kv("Stage",stx)}${kv("1 month",sgn(x.r["1M"],1),cls(x.r["1M"]))}${kv("3 months",sgn(x.r["3M"],1),cls(x.r["3M"]))}${kv("1 year",sgn(x.r["1Y"],1),cls(x.r["1Y"]))}${kv("From 52W high",sgn(x.h52,1))}${kv("Above 50 DMA",isNum(x.b50)?x.b50+"%":"–")}${kv("At 52W highs",isNum(x.nh)?`${x.nh} of ${x.cnt}`:"–")}${kv("Turnover vs usual",isNum(x.mr)?x.mr.toFixed(2)+"×":"–",x.mr>=1.5?"up":"")}</dl>
+   ${x.sr?`<details class="gSbox"${x.sr.on?" open":""}><summary>${x.sr.on?`${gSBadge(x)} <b>Structural rotation</b> — all five checks hold`:`<b>Structural rotation: not yet</b> — ${[x.sr.lead,x.sr.per,x.sr.br,x.sr.tr,x.sr.hi].filter(Boolean).length} of 5 checks hold`}</summary>${gSChecks(x)}<p class="cnote">${esc(gSText())}</p></details>`:""}
    ${path?`<p class="gpath">Group RS rating ${x.rk}: ${path} · ranked against the other ${(GXD.kinds[kind]||[]).length-1} ${({Themes:"themes",Sector:"sectors","NSE Index":"NSE indices",Industry:"industries"})[kind]||"groups"}.</p>`:""}
    ${(x.sig||[]).length?`<div class="gsigrow">${gsigChips(r,u,19,true)}</div>`:""}
    <div class="gtools gmain">
@@ -2425,7 +2443,7 @@ async function gMountMini(){const el=document.querySelector(".gmini[data-gopen]"
 function gMiniHtml(kind,name){return `<div class="gmini" data-gopen="${esc(kind+"|"+name)}" role="button" tabindex="0" aria-label="Open the full chart of ${esc(name)}"><div class="gmh">Loading chart…</div><div class="gmc"></div><span class="gmo">Open full chart ⤢</span></div>`}
 /* ── badges on the rotation rows ── */
 function gBadges(kind,name){const r=gRow(kind,name);if(!r)return "";const u=gU(r),x=r[u];if(!x)return "";
-  return `<span class="gbadges">${isNum(x.rk)?`${gTrail(x)}${gMove(x.rk,gPrev(x),st.period)}`:""}${gsigChips(r,u,4)}</span>`}
+  return `<span class="gbadges">${gSBadge(x)}${isNum(x.rk)?`${gTrail(x)}${gMove(x.rk,gPrev(x),st.period)}`:""}${gsigChips(r,u,4)}</span>`}
 /* the group RS rating at the last 6 weekly closes, this week first (rkp: one rating per week, oldest first, the last = this week) */
 function gTrail(x){const p=(x.rkp||[]).slice(-6).reverse(),t=p.length>=2&&p[0]===x.rk?p:[x.rk];
   const w=i=>i===0?"this week":i===1?"1 week ago":i+" weeks ago";
