@@ -586,6 +586,13 @@ def main():
         import indices as IX
         IR = IX.build(last)
         if IR:
+            try:  # index fundamentals (index_fund.py): growth bars, P/E history and valuation tiles for 5 broad indices
+                import index_fund as IF
+                IR["fund"] = IF.build(rows)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                print(f"index fundamentals skipped: {e}")
             dump_later["indices.json"] = IR
             p50 = next((x for x in IR["rows"] if x["n"] == "Nifty 50"), {})
             idx_meta = {"asof": IR["asof"], "vix": {k: IR["vix"][k] for k in ("v", "d1", "p1y")} if IR["vix"] else None,
