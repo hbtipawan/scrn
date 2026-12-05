@@ -494,6 +494,27 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 26 — Index fundamentals (Breadth → Valuation)
+
+A card for **Nifty 50, Nifty 500, Nifty Midcap 150, Nifty Smallcap 250 and Nifty Microcap 250** (buttons switch the
+index; the choice is remembered), made daily by `scripts/index_fund.py` into `indices.json` → `fund`:
+
+- **Tiles:** P/E (with its gap to the median since Mar 2021), 3-year average P/E, P/E range since Mar 2021, P/B and
+  dividend yield (all NSE's official figures), P/S (members' market cap ÷ last-4-quarter sales), median member P/E
+  (market cap ÷ last-4-quarter profit, profitable members), median EV/EBITDA (non-lenders; EBITDA = operating profit
+  before depreciation, other income and exceptional items left out), total market cap.
+- **Quarterly sales and profit growth, year on year, like for like:** today's members that filed the quarter and the
+  same quarter a year earlier on the same basis; figures summed, then the growth taken; the number of companies
+  counted is under each bar. Profit = continuing operations before exceptional items, after tax (PBT − exceptional −
+  tax): with reported profit, Tata Motors PV's ₹76,170 Cr demerger gain (Sep 2025) alone added 23 points to Nifty
+  500's Q2FY26 growth and took about 20 off Q2FY27. Quarters with fewer than half the members counted are left out.
+- **P/E at each month-end** since 31 Mar 2021 (NSE's consolidated basis) with the median line.
+
+Checked against an outside Nifty 500 summary (27 Nov 2026): sales growth within about 1.5 points each quarter, the
+same 16 loss-making members, median member P/E 33.2 vs 32.6. Profit growth differs in two quarters (that summary's
+figures are read off a chart and its profit definition is not stated). Note: the `pat_own` field is 0 for some
+companies in the filings data (e.g. Hindustan Zinc); reported profit is used for those.
+
 ## Update 25 — S: structural rotation (Rotation tab)
 
 A green **S** next to a theme, sector, industry or NSE index means all five checks hold on the last session:
