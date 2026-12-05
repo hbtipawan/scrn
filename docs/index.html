@@ -1312,6 +1312,14 @@ body.ssopen{overflow:hidden}
 .gSbox{margin:10px 0;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}.gSbox summary{cursor:pointer;font-size:16px}
 .gSck{list-style:none;margin:8px 0;padding:0;font-size:15.5px;line-height:1.55}.gSck b{display:inline-block;width:1.2em}
 .gSrow td{border-top:2px solid var(--line)}
+.card.ixf{padding:16px 18px}.ixf .ixfh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ixf h3{margin:0}
+.ixftiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.ixft{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}.ixft .k{font-size:14px;color:var(--muted);font-weight:600}.ixft .v{font-size:24px;font-weight:800;margin-top:2px}.ixft .d{font-size:13.5px;color:var(--muted);margin-top:2px}
+.ixfgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.ixfgrid h4{margin:0 0 4px;font-size:16px}
+.ixf svg text{font-size:14px;fill:var(--muted)}.ixf svg text.ixfv{font-size:14px;font-weight:700;fill:var(--ink)}.ixf svg text.ixfq{font-size:14px;font-weight:600;fill:var(--ink)}.ixf svg text.ixfn{font-size:12.5px}
+.ixfhow{margin-top:12px;font-size:15px}.ixfhow summary{cursor:pointer;font-weight:700}.ixfhow li{margin:4px 0}
+@media (max-width:900px){.ixfgrid{grid-template-columns:1fr}.ixftiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.card.ixf{padding:12px}.ixft{padding:8px 10px}.ixft .v{font-size:20px}.ixf svg text{font-size:16px}.ixf svg text.ixfv,.ixf svg text.ixfq{font-size:16px}.ixf svg text.ixfn{font-size:14px}}
 .glabev{padding:0;margin-bottom:14px}.glabev summary{padding:14px 18px;cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px}.glabev summary span{color:var(--muted);font-size:14px}
 .glabev .cnote,.glabev .tscroll{margin:0 18px 12px}
 .rsp{font-weight:800;color:var(--muted);margin-left:1px}
@@ -2171,6 +2179,53 @@ function renderBreadth(){
 }
 /* ── valuation and volatility: NSE's official index P/E, P/B, dividend yield and India VIX ── */
 const PEC={"Nifty 50":"var(--s1)","Nifty 500":"var(--s2)","Nifty Midcap 150":"var(--s3)","Nifty Smallcap 250":"var(--s4)"};
+/* ── Index fundamentals (update 26): five broad indices, from index_fund.py (indices.json → fund) ──
+   Left: quarterly sales and profit growth against the same quarter a year earlier, like for like (members that filed
+   both quarters on the same basis; profit = continuing operations before exceptional items, after tax).
+   Right: NSE's official P/E at each month-end since Mar 2021 with its median. Tiles: valuation today. */
+const IXF_C={s:"var(--s1)",p:"var(--s2)"};
+function ixfName(){const F=IXD?.fund;if(!F?.names?.length)return null;const v=store.get("ixf","Nifty 500");return F.names.includes(v)?v:F.names.includes("Nifty 500")?"Nifty 500":F.names[0]}
+function ixfCard(){const F=IXD?.fund,nm=ixfName();if(!nm)return "";const x=F.data[nm],cr=v=>isNum(v)?`₹${Math.round(v).toLocaleString("en-IN")} Cr`:"–",f1=v=>isNum(v)?v.toFixed(1)+"×":"–";
+  const pctOf=isNum(x.pe)&&isNum(x.pe_med)?(x.pe/x.pe_med-1)*100:null,G=x.growth||[],last=G[G.length-1];
+  const tile=(k,v,d)=>`<div class="ixft"><div class="k">${k}</div><div class="v num">${v}</div>${d?`<div class="d">${d}</div>`:""}</div>`;
+  const tiles=[tile("P/E",f1(x.pe),isNum(pctOf)?`${pctOf>=0?"+":"−"}${Math.abs(pctOf).toFixed(0)}% vs median ${x.pe_med}`:""),tile("3-year average P/E",f1(x.pe_avg3),""),
+    tile("P/E range since Mar 2021",`${x.pe_lo}–${x.pe_hi}×`,`low ${fmtDate(x.pe_lo_d)} · high ${fmtDate(x.pe_hi_d)}`),tile("P/B",isNum(x.pb)?x.pb.toFixed(2)+"×":"–",isNum(x.dy)?`dividend yield ${x.dy.toFixed(2)}%`:""),
+    tile("P/S",isNum(x.ps)?x.ps.toFixed(2)+"×":"–",`${x.ps_n} members, last 4 quarters`),tile("Median member P/E",f1(x.pe_mid),`${x.pe_mid_n} profitable members`),
+    tile("Median EV/EBITDA",f1(x.ev_ebitda),`${x.ev_n} non-lenders`),tile("Market cap",cr(x.mc).replace(" Cr",""),"₹ crore")].join("");
+  /* growth bars */
+  const ph=matchMedia("(max-width:600px)").matches,CW=ph?430:620,CH=ph?300:330;
+  let gs="";if(G.length){const W=CW,Hh=CH,pl=ph?46:40,pr=ph?4:10,pt=26,pb=ph?40:54,vals=G.flatMap(g=>[g[2],g[3]]).filter(isNum),lo=Math.min(0,Math.floor(Math.min(...vals)/5)*5),hi=Math.max(5,Math.ceil(Math.max(...vals)/5)*5);
+    const n=G.length,gw=(W-pl-pr)/n,bw=Math.min(30,gw*0.32),y=v=>pt+(1-(v-lo)/(hi-lo))*(Hh-pt-pb),y0=y(0);
+    for(const t of nticks(lo,hi,5))gs+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--track)"/><text x="${pl-6}" y="${y(t)+4}" text-anchor="end">${t}%</text>`;
+    gs+=`<line x1="${pl}" x2="${W-pr}" y1="${y0}" y2="${y0}" stroke="var(--muted)" stroke-width="1.2"/>`;
+    G.forEach((g,i)=>{const cx=pl+gw*i+gw/2;[[g[2],IXF_C.s,-1,"Sales"],[g[3],IXF_C.p,1,"Profit"]].forEach(([v,c,side,lab])=>{if(!isNum(v))return;const bx=cx+side*(bw/2+1)-bw/2,yy=y(v),top=Math.min(yy,y0),h=Math.max(1.5,Math.abs(yy-y0));
+        gs+=`<rect x="${bx.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${c}"><title>${g[0]} ${lab} ${v>0?"+":""}${v}% (${lab==="Sales"?g[4]:g[5]} companies)</title></rect>`;
+        gs+=`<text x="${(bx+bw/2).toFixed(1)}" y="${(v>=0?yy-5:yy+15).toFixed(1)}" text-anchor="middle" class="ixfv">${v>0?"":v<0?"−":""}${Math.abs(Math.round(v))}</text>`});
+      gs+=ph?`<text x="${cx}" y="${Hh-pb+18}" text-anchor="middle" class="ixfq">${g[0].slice(0,2)}</text><text x="${cx}" y="${Hh-pb+34}" text-anchor="middle" class="ixfn">${g[0].slice(2)}</text>`:`<text x="${cx}" y="${Hh-pb+20}" text-anchor="middle" class="ixfq">${g[0]}</text><text x="${cx}" y="${Hh-pb+38}" text-anchor="middle" class="ixfn">${g[4]} cos</text>`});
+    gs=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Quarterly sales and profit growth of ${esc(nm)}, year on year" style="display:block">${gs}</svg>`}
+  /* P/E month-end line */
+  let ps="";const M=x.pe_m||[];if(M.length>3){const W=CW,Hh=CH,pl=ph?46:40,pr=ph?8:16,pt=26,pb=ph?40:54,v=M.map(m=>m[1]),lo=Math.floor(Math.min(...v.filter(isNum))-1),hi=Math.ceil(Math.max(...v.filter(isNum))+1),n=M.length;
+    const X=i=>pl+i*(W-pl-pr)/(n-1),Y=t=>pt+(1-(t-lo)/(hi-lo))*(Hh-pt-pb);
+    for(const t of nticks(lo,hi,5))ps+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--track)"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end">${t}×</text>`;
+    const yrs=[...new Set(M.map(m=>m[0].slice(0,4)))];for(const yy of yrs){const i=M.findIndex(m=>m[0].startsWith(yy));if(i>=0&&i<n-2)ps+=`<text x="${X(i)}" y="${Hh-pb+20}" text-anchor="middle" class="ixfq">${M[i][0].slice(5)==="01"||i>0||ph?yy:"Mar "+yy}</text><line x1="${X(i)}" x2="${X(i)}" y1="${Hh-pb}" y2="${Hh-pb+5}" stroke="var(--muted)"/>`}
+    ps+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(x.pe_med)}" y2="${Y(x.pe_med)}" stroke="var(--muted)" stroke-dasharray="6 5" stroke-width="1.4"/><text x="${pl+6}" y="${Y(x.pe_med)-7}" text-anchor="start" class="ixfn">median ${x.pe_med}×</text>`;
+    ps+=`<polyline points="${M.map((m,i)=>isNum(m[1])?`${X(i).toFixed(1)},${Y(m[1]).toFixed(1)}`:null).filter(Boolean).join(" ")}" fill="none" stroke="${IXF_C.s}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    M.forEach((m,i)=>{if(isNum(m[1]))ps+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(m[1]).toFixed(1)}" r="7" fill="transparent"><title>${m[0]}: P/E ${m[1]}×${isNum(m[2])?` · P/B ${m[2]}×`:""}</title></circle>`});
+    const li=n-1;ps+=`<circle cx="${X(li)}" cy="${Y(M[li][1])}" r="5" fill="${IXF_C.s}" stroke="var(--card)" stroke-width="2"/>`;
+    ps=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Month-end P/E of ${esc(nm)} since March 2021" style="display:block">${ps}</svg>`}
+  const gNote=last?`Latest quarter (${last[0]}): sales ${sgn(last[2],1)}, profit ${sgn(last[3],1)} year on year, ${last[4]} of ${x.n} members counted.`:"";
+  return `<div class="card ixf" id="ixf"><div class="ixfh"><h3>Index fundamentals: ${esc(nm)}</h3>${seg("ixf",F.names,nm,Object.fromEntries(F.names.map(n=>[n,n.replace("Nifty ","")])))}</div>
+    <p class="cnote">${esc(gNote)} P/E ${x.pe}× against a median of ${x.pe_med}× since Mar 2021.</p>
+    <div class="ixftiles">${tiles}</div>
+    <div class="ixfgrid"><div><h4>Quarterly sales and profit growth, year on year (like for like, %)</h4><div class="legend"><span><i style="--c:${IXF_C.s}"></i>Sales</span><span><i style="--c:${IXF_C.p}"></i>Profit</span></div>${gs||'<p class="note">Not enough results yet.</p>'}</div>
+      <div><h4>P/E at each month-end</h4><div class="legend"><span><i style="--c:${IXF_C.s}"></i>P/E (NSE), now <b>${x.pe}×</b></span><span><i style="--c:var(--muted)"></i>Median since Mar 2021, <b>${x.pe_med}×</b></span></div>${ps}</div></div>
+    <details class="ixfhow"><summary>How these are worked out</summary><ul>
+      <li><b>Growth</b>: today's ${x.n} members; a company counts in a quarter only if it filed that quarter and the same quarter a year earlier on the same basis (consolidated or standalone). Their figures are added up, then the growth is taken. The number under each quarter is how many companies were counted.</li>
+      <li><b>Sales</b> = revenue from operations (for banks and lenders, mostly interest income). <b>Profit</b> = profit from continuing operations before exceptional items, after tax, so a demerger gain, a sold business or a one-off write-off does not swing a bar.</li>
+      <li><b>P/E, P/B, dividend yield</b>: NSE's official index figures; month-ends since 31 Mar 2021, when NSE moved to consolidated earnings (older readings are on another basis).</li>
+      <li><b>P/S</b> = members' market cap ÷ their last 4 quarters of sales. <b>Median member P/E</b> = middle value of market cap ÷ last-4-quarter profit, profitable members only (${x.loss} loss-making, ${x.nodata} without 4 quarters of results). <b>EV/EBITDA</b>: EV = market cap + debt − cash (latest balance sheet); EBITDA = last 4 quarters of operating profit before depreciation (other income and exceptional items left out); lenders excluded.</li>
+      <li>Data: company results filed with NSE (to ${esc(G.length?G[G.length-1][1]:"–")}), NSE index files (to ${fmtDate(x.asof)}).</li></ul></details></div>`}
+function ixfWire(){const el=$("#ixf");if(!el)return;el.addEventListener("click",e=>{const b=e.target.closest('[data-seg="ixf"]');if(!b)return;e.stopPropagation();store.set("ixf",b.dataset.val);el.outerHTML=ixfCard();ixfWire()})}
 function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map(r=>[r.n,r])),v=X.vix,ph=X.pe_hist||{weeks:[],series:{}};
   const tile=(n)=>{const r=by[n];if(!r||!isNum(r.pe))return "";return `<div class="card tile"><div class="k">${esc(n)} P/E</div><div class="v num">${r.pe.toFixed(1)}</div><div class="d" style="color:var(--muted)">${isNum(r.pe_p)?`${ordp(r.pe_p)} since ${new Date(X.basis+"T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"numeric"})} · median ${r.pe_m}`:""}</div><div class="bar"><i style="width:${r.pe_p??0}%;background:${r.pe_p>=80?"var(--down)":r.pe_p<=20?"var(--up)":"var(--s1)"}"></i></div></div>`};
   let h=`<div class="sec-head" style="margin-top:22px"><div><h2>Valuation and volatility</h2><p>NSE's own P/E, P/B and dividend yield for each index, compared with every reading since ${fmtDate(X.basis)} — the day NSE moved to consolidated earnings, so older figures are not comparable. India VIX is the market's expected volatility for the next 30 days.</p></div></div>
@@ -2187,6 +2242,7 @@ function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map
     g+=`<line class="xh" x1="0" x2="0" y1="${pt}" y2="${Hh-pb}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`;
     h+=`<div class="card chart" id="chpe"><h3>Index P/E, weekly</h3><div class="legend">${names.map(k=>`<span><i style="--c:${PEC[k]}"></i>${esc(k)}</span>`).join("")}</div>
       <svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Weekly P/E of Nifty indices since ${esc(X.basis)}" style="touch-action:pan-y;display:block">${g}<rect x="${pl}" y="0" width="${W-pl-pr}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div></div>`}
+  h+=ixfCard();
   if(v&&v.hist?.length>20){const a=v.hist,n2=a.length,W=1000,Hh=220,pl=46,pr=14,pt=12,pb=28,vals=a.filter(isNum),lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
     const x=i=>pl+i*(W-pl-pr)/(n2-1),y=t=>pt+(1-(t-lo)/(hi-lo))*(Hh-pt-pb);let g="";
     for(const t of nticks(lo,hi,4))g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--track)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
@@ -2203,7 +2259,7 @@ function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map
     {k:"pb",label:"P/B",fmt:r=>`<span class="num">${isNum(r.pb)?r.pb.toFixed(2):"–"}</span>`},{k:"pb_p",label:"P/B percentile",fmt:r=>pctBar(r.pb_p)},{k:"dy",label:"Div yield %",fmt:r=>`<span class="num">${isNum(r.dy)?r.dy.toFixed(2):"–"}</span>`}],{limit:60})}</div>
   <p class="note">Percentile: share of daily readings since ${fmtDate(X.basis)} below today's (green 20 or less: cheap against its own history; red 80+: expensive). Indices launched later are compared with what exists, from 250 readings up. Source: NSE's daily index closing file, ${fmtDate(X.asof)}.</p>`;
   return `<div id="valsec">${h}</div>`}
-function wireVal(){const box=$("#chpe");const ph=IXD.pe_hist;
+function wireVal(){ixfWire();const box=$("#chpe");const ph=IXD.pe_hist;
   if(box){const svg=box.querySelector("svg"),tip=box.querySelector(".tip"),xh=svg.querySelector(".xh"),n=ph.weeks.length,W=1000,pl=46,pr=150,names=Object.keys(ph.series);
     const mv=e=>{const r=svg.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left,i=Math.max(0,Math.min(n-1,Math.round((cx/r.width*W-pl)/((W-pl-pr)/(n-1))))),sx=pl+i*(W-pl-pr)/(n-1);
       xh.setAttribute("x1",sx);xh.setAttribute("x2",sx);xh.setAttribute("opacity",".7");tip.hidden=false;tip.innerHTML=`<b>Week of ${fmtDate(ph.weeks[i])}</b>`+names.map(k=>`<br>${esc(k)}: <b>${isNum(ph.series[k][i])?ph.series[k][i].toFixed(1):"–"}</b>`).join("");
