@@ -494,6 +494,29 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 27 — Group charts in the chart workspace, FNO mark
+
+- **Every group chart icon** (theme, sector, industry, NSE index: Rotation rows, the radar, group tables, the stock
+  card's group links, Compare) now opens the group in the same full-screen workspace as a stock chart:
+  - **left:** the groups of the list it was opened from (same order; click, or ← →), with label colour, return for the
+    Rotation period, up / down counts and the S mark;
+  - **middle:** the group's own chart with all workspace tools (D / W / M bars, ranges, indicators, drawings, Auto,
+    log, screenshot) and four group-only indicators (Indicators → *Group chart*): tested group signals ▲, other
+    signals (● breakouts, ▼ weakness), % of members above the 50- and 200-day averages, and the group RS rating.
+    The volume pane is the members' turnover (₹ Cr). VPCI is not run on group charts. Drawings are shared with the
+    old group window (same key);
+  - **right:** the group's data panel (close, today, group RS with its 4-week move, label, stage, up / down,
+    returns 1D–1Y, breadth and turnover, the five S checks, signals of the last 20 sessions, index source). ✕ or the
+    *Data* button hides it.
+- **Constituents** (panel button, the ☰ button, or the list's ✕) opens a second column with the member stocks, sorted
+  by the period's return; it works like a scanner list: click or ↑ ↓ opens a stock's chart (with the stock's own data
+  panel), and the top row "◂ … chart" goes back to the group chart.
+- **Group card / Signal history ↗** opens the old group window (signal history, test results, member table,
+  compare) on top of the workspace; Esc closes it and returns to the workspace.
+- **FNO:** stocks with futures and options on NSE carry an **FNO** box at the top right of their chart and an F&O tag in
+  the workspace lists (from the daily F&O list, Scanners → F&O stocks).
+- The Tracker keeps its behaviour (a group row loads its stocks and the first stock's chart).
+
 ## Update 26 — Index fundamentals (Breadth → Valuation)
 
 A card for **Nifty 50, Nifty 500, Nifty Midcap 150, Nifty Smallcap 250 and Nifty Microcap 250** (buttons switch the
