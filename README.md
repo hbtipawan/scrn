@@ -494,6 +494,38 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 28 — Volume Pro (stock chart volume pane)
+
+Rebuilt from the published rules of "Simple Volume Pro (HVE/HVY/HVQ)" and "Simple Volume with Pocket Pivots"
+(TradingView, finallynitin; the source is not published, so this follows the descriptions), with the site's own checks.
+
+- **Bar colours:** blue = pocket pivot (up bar whose volume beats the largest down-bar volume of the previous 10 bars —
+  the same rule as Scanners → Pocket pivot). **Solid blue** when it also passes the scanner's checks (close above the
+  10- and 50-bar averages, ≤ 5% above the 10-bar, 50-bar not falling, within 15% of the 52-week high), **pale blue**
+  when it does not. Green / red = up / down bar above the colour average (50 bars). Orange = dry: ≤ 0.5 × the
+  average, or the lowest volume of a quarter / year. Grey = the rest.
+- **Labels on the volume bars:** HVE / HVY / HVQ (highest volume since the data begins in Jul 2020 or since listing /
+  of the last 252 sessions / of the last 63), orange Y / Q (lowest of the year / quarter), IPO on the listing day.
+  Latest of each by default; All or Off in the settings. Weekly bars use 52 / 13, monthly 12 / 3. A bar needs some
+  history first (daily: 62 sessions for HVQ and HVE, 200 for HVY). Daily marks are worked out in the daily run over
+  the whole history (`stock_charts.vol_marks`, shipped as `vm` in each chart file, because the daily chart holds 500
+  sessions); weekly / monthly in the browser with the same rules (checked identical on 22,518 bars).
+- **Listing day** (`lst`): a stock's first session counts as its listing when it comes more than 10 sessions after the
+  download began and at most 10 stocks start that day (dozens on one date is the data growing, not IPOs). It is left
+  out of averages and marks. Known IPOs check out (LIC 17 May 2022, Swiggy 13 Nov 2024, Hyundai 22 Oct 2024).
+- **Bull Snort:** volume ≥ 3 × the average on an up bar closing in the top third of its range — purple column on the
+  price pane and a purple dot on the volume bar.
+- **Power volume** (off by default): moves of ≥ 5% on ≥ 5 lakh shares shaded green / red on the price pane.
+- **Paint bars** (off by default): candles in the volume colours.
+- **Read-out** (follows the cursor): volume, the average line, RVol against the colour average, turnover ₹ Cr and its
+  average, up/down volume ratio over 50 bars, pocket pivots in the last 20 bars, accumulation / distribution bars in
+  the last 25 (±0.2% on higher volume than the bar before), the bar's class and any HV / LV mark, Bull Snort.
+- **Pane height:** the volume pane is 22% of the chart by default (18% on phones), against 13% for other lower panes;
+  *Volume settings* → Volume pane height: Normal (13%) / Tall (22%) / Extra tall (30%).
+- **Settings:** Indicators → Volume → *Volume settings* (pane height, pocket-pivot lookback 5/10/20, colour average, dry fraction,
+  label mode, Q/Y, IPO, snort multiple and close, power thresholds, paint bars, reset). Group charts keep the plain
+  turnover read-out.
+
 ## Update 27 — Group charts in the chart workspace, FNO mark
 
 - **Every group chart icon** (theme, sector, industry, NSE index: Rotation rows, the radar, group tables, the stock
