@@ -76,6 +76,50 @@ def monthly(d):
                          "low": g["low"].min(), "close": g["close"].last(), "volume": g["volume"].sum()}).reset_index(drop=True)
 
 
+# volume marks (update 28): highest / lowest volume of a quarter, a year, ever. Bars per quarter and year, the history a
+# bar needs before it can be marked, by interval. The same rules run in the browser for weekly and monthly bars
+# (volMarks in index.html); daily marks come from here because the daily file holds only the last DAYS sessions.
+VM_RULES = {"D": dict(q=63, y=252, qmin=62, ymin=200, emin=62),
+            "W": dict(q=13, y=52, qmin=12, ymin=40, emin=12),
+            "M": dict(q=3, y=12, qmin=2, ymin=10, emin=2)}
+
+
+def vol_marks(v, skip, iv="D"):
+    """codes per bar: 3 = highest ever (HVE), 2 = highest of the last year's bars incl. this one (HVY), 1 = of the last
+    quarter (HVQ); -2 = lowest of the year (LVY), -1 = lowest of the quarter (LVQ); 0 = none. 'skip' (the listing bar,
+    or -1) is left out of every comparison and never marked. Zero-volume bars are ignored for lows. Ties count."""
+    R = VM_RULES[iv]
+    x = pd.Series(np.asarray(v, dtype=float))
+    if 0 <= skip < len(x):
+        x.iloc[skip] = np.nan
+    pos = x.where(x > 0)
+    prev = x.shift(1)
+    hist = prev.notna().cumsum()                                   # bars of history before each bar
+    hq = prev.rolling(R["q"] - 1, min_periods=1).max()
+    hy = prev.rolling(R["y"] - 1, min_periods=1).max()
+    he = prev.expanding(min_periods=1).max()
+    pp = pos.shift(1)
+    lq = pp.rolling(R["q"] - 1, min_periods=1).min()
+    ly = pp.rolling(R["y"] - 1, min_periods=1).min()
+    out = np.zeros(len(x), dtype=int)
+    for i in range(len(x)):
+        vi = x.iat[i]
+        if not np.isfinite(vi) or vi <= 0:
+            continue
+        h = hist.iat[i]
+        if h >= R["emin"] and vi >= he.iat[i]:
+            out[i] = 3
+        elif h >= R["ymin"] and vi >= hy.iat[i]:
+            out[i] = 2
+        elif h >= R["qmin"] and vi >= hq.iat[i]:
+            out[i] = 1
+        elif h >= R["ymin"] and np.isfinite(ly.iat[i]) and vi <= ly.iat[i]:
+            out[i] = -2
+        elif h >= R["qmin"] and np.isfinite(lq.iat[i]) and vi <= lq.iat[i]:
+            out[i] = -1
+    return out
+
+
 def pack_dated(w):
     return {"t": list(w["date"]), "o": [rd(x) for x in w.open], "h": [rd(x) for x in w.high],
             "l": [rd(x) for x in w.low], "c": [rd(x) for x in w.close], "v": [int(x) for x in w.volume]}
@@ -107,6 +151,11 @@ def build(PFULL, symbols, bench, last, out_dir):
                                                       "m": {"k": list(bm.index), "b": [rd(x) for x in bm]}},
                                                      separators=(",", ":")))
     want = set(symbols)
+    # listing days: a stock's first session counts as its listing only when it comes more than 10 sessions after the
+    # download began and at most 10 stocks start on that same date (more than that is the data growing, not IPOs)
+    firsts = PFULL[PFULL.date <= last].groupby("symbol")["date"].min()
+    nstart = firsts.value_counts()
+    lst_ok = {sy: f for sy, f in firsts.items() if len(cal_all) > 10 and f > cal_all[10] and nstart.get(f, 0) <= 10}
     P = PFULL[PFULL.symbol.isin(want)][["symbol", "date", "open", "high", "low", "close", "volume"]]
     P = P[P.date <= last].sort_values(["symbol", "date"])
     n_ok, n_short, files, worst = 0, 0, {}, 0.0
@@ -129,9 +178,16 @@ def build(PFULL, symbols, bench, last, out_dir):
         if not len(dd):
             n_short += 1
             continue
+        # listing day: the first session, when the stock started trading after the price download began
+        lst = d.date.iat[0] if lst_ok.get(sym) == d.date.iat[0] else None
+        vm = vol_marks(d.volume.to_numpy(dtype=float), 0 if lst else -1, "D")
+        vmd = dict(zip(d.date, vm))
         rec = {"s": sym, "d": pack(dd, pos), "w": pack(ww, pos), "m": pack_dated(monthly(d)),
+               "vm": [[k, int(vmd[t])] for k, t in enumerate(dd.date) if vmd.get(t, 0)],
                "sd": {str(n): ema_state(c[:k0], n) for n in EMAS},
                "sw": {str(n): ema_state(wc[:j0], n) for n in EMAS}}
+        if lst:
+            rec["lst"] = lst
         # self-check on a sample: continuing the seed must give the full-history EMA on the last bar
         if n_ok % 97 == 0:
             for n in EMAS:
