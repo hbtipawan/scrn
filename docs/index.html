@@ -1331,6 +1331,53 @@ body.ssopen{overflow:hidden}
 .vxnum{width:86px;font:inherit;font-size:15px;padding:2px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .vxsel{font:inherit;font-size:15px;padding:2px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .vxh{margin:10px 0 2px;font-weight:800;font-size:14px;color:var(--muted)}
+/* portfolio analysis (update 30) */
+.pfsub{margin:0 0 14px}.pfsub button{font-size:17px;padding:9px 18px}
+.pfup{padding:16px 18px;margin-bottom:14px}.pfuprow{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between}
+.pfupl{flex:1 1 420px;min-width:0}.pfupl h3{font-size:20px;margin:0 0 4px}.pfupl p{font-size:16px;margin:4px 0 10px;max-width:70ch}
+.pfbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pffile{cursor:pointer}.pftxt{width:100%;font:15px/1.4 ui-monospace,monospace;margin:10px 0 6px;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pfstat{font-size:16px;margin:10px 0 0}.pfupr{display:flex;flex-direction:column;gap:12px;align-items:flex-start;flex:0 1 380px}
+.pfnums{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;font-weight:600}.pfnums input{width:64px;font-size:16px;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pfgo{font-size:18px;min-width:180px}.pfgo[disabled]{opacity:.45;cursor:not-allowed}
+.pftiles{grid-template-columns:repeat(4,minmax(0,1fr))}.pftiles .v small{font-size:18px;color:var(--muted);font-weight:700}.pftiles .warn{color:var(--accent-ink)}
+@media (max-width:900px){.pftiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pfacts{padding:12px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.pfact{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16px}.pfact>b{font-size:20px;min-width:24px}
+.pfpill{font-size:15px;padding:3px 12px;min-width:76px;text-align:center}.pfsyms{display:flex;flex-wrap:wrap;gap:6px}
+.pfjump{background:none;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}.pfjump:hover{border-color:var(--muted)}
+.pfth{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px 16px 4px}.pfth h3{font-size:20px;margin:0}
+.pftab td,.pftab th{font-size:16px}.pftab .pfsym{font-size:17px;margin-right:8px}.pfrow{cursor:pointer}.pfrow:hover td{background:var(--hover,rgba(127,127,127,.06))}.pfrow.open td{background:var(--hover,rgba(127,127,127,.08))}
+.pfsc{font-size:16px;min-width:44px;text-align:center}.pftab td.pfwhy{max-width:46ch;min-width:28ch;white-space:normal;line-height:1.35}
+.pfdet>td{padding:0!important;white-space:normal}.pfd{padding:14px 18px 18px;border-left:4px solid var(--line);font-size:16px;line-height:1.45}
+.pfdh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:16px}.pfdh .ghost{margin-left:auto}
+.pfover{background:var(--warn-bg);border-radius:8px;padding:8px 12px;margin:10px 0}
+.pfdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin-top:8px}@media (max-width:900px){.pfdg{grid-template-columns:1fr}}
+.pfd h5{font-size:15px;margin:12px 0 4px;color:var(--muted);font-weight:700}.pfd ul{margin:0;padding-left:20px}.pfd li{margin:3px 0}
+.pfpro li::marker{color:var(--up)}.pfcon li::marker{color:var(--down)}.pfsc2{margin:0}
+.pflv{display:flex;flex-wrap:wrap;gap:10px 26px}.pflv>div{display:flex;flex-direction:column;min-width:150px;max-width:300px}.pflv .k{font-size:14px;color:var(--muted);font-weight:700}.pflv b{font-size:18px}.pflv .nm{font-size:14px}
+.pfideas{display:flex;flex-wrap:wrap;gap:8px}
+.pfgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:14px 0}@media (max-width:900px){.pfgrid{grid-template-columns:1fr}}
+.pfchk,.pfsec{padding:14px 18px}.pfchk h3,.pfsec h3{font-size:20px;margin:0 0 8px}.pfchk ul{margin:0;padding-left:22px;font-size:16px;line-height:1.5}.pfchk li{margin:5px 0}
+.pf-warn::marker{color:var(--down)}.pf-ok::marker{color:var(--up)}.pf-info::marker{color:var(--s1)}.pf-warn{font-weight:600}
+.pfbar{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(80px,1fr) 64px;gap:10px;align-items:center;font-size:15.5px;margin:6px 0}.pfbar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfbar .b{height:12px;background:var(--track);border-radius:6px;overflow:hidden}.pfbar i{display:block;height:100%;background:var(--s1);border-radius:6px}.pfbar i.over{background:var(--down)}.pfbar b{text-align:right}
+.pfhow{margin-top:14px;padding:12px 18px}.pfhow summary{cursor:pointer;font-size:17px;padding:4px 0}.pfhowb{font-size:16px;line-height:1.5;max-width:110ch}.pfhowb h4{font-size:18px;margin:18px 0 6px}.pfhowb h5{font-size:16px;margin:14px 0 4px}
+@media (max-width:720px){.pftab,.pftab tbody{display:block;width:100%}.pftab thead{display:none}
+  .pftab tr.pfrow{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .pftab tr.pfrow td{display:block;border:0;padding:0!important;background:none!important;text-align:left}
+  .pftab tr.pfrow td:first-child,.pftab tr.pfsrow td:first-child,.pftab tr.pfsrow td.pfbr{flex:1 1 100%}
+  .pftab tr.pfsrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.pftab tr.pfsrow td{display:block;border:0;padding:0!important;text-align:left}
+  .pftab tr.pfsrow td[data-l]:not([data-l=""])::before{content:attr(data-l) " ";color:var(--muted);font-size:14px;font-weight:600}.pftab tr.pfrow td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:14px;font-weight:600}
+  .pftab tr.pfrow td.pfwhy{flex:1 1 100%;max-width:none;font-size:15px}.pftab tr.pfdet{display:block}.pftab tr.pfdet>td{display:block}
+  .pfdh .ghost{margin-left:0}.pftiles .v{font-size:28px}}
+.pftscroll{max-height:none}
+.pfsold{margin-top:14px}.pfsoldp{margin:0 16px 10px;font-size:16px;color:var(--muted);max-width:95ch}.pfback{margin:4px 16px 8px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);font-size:16px}
+.pfin{font-size:15px;padding:4px 7px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}.pfinp{width:110px;text-align:right}
+.pfzone{display:block;font-size:14px;margin-top:3px}.pfbr{min-width:24ch;white-space:normal!important}
+.pfsadd{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 16px 0;font-size:15px}.pfsadd .k{font-weight:700;color:var(--muted)}.pfsadd #pfsSym{width:150px;text-transform:uppercase}.pfsadd #pfsPx{width:230px;text-align:left}
+.pfsold .note{margin:10px 16px 14px}
+
+.pfevg{display:grid;grid-template-columns:1fr;gap:6px;max-width:900px}.pfhowb .pfev{max-width:900px}.pfev td,.pfev th{font-size:15px}
 .vptbl{position:absolute;display:flex;flex-direction:column;align-items:stretch;gap:3px;pointer-events:none;z-index:2}.vptbl .vpchip{margin-left:0;text-align:right;font-size:13px}.vptbl.nar{position:static;flex-direction:row;flex-wrap:wrap;margin-top:2px}.vptbl.nar .vpchip{font-size:12px}
 .vpchip{display:inline-block;padding:1px 7px;border-radius:5px;font-weight:700;font-size:.92em;margin-left:4px;color:#fff}.vpchip.ok{background:rgba(38,166,154,.85)}.vpchip.no{background:rgba(242,54,69,.8)}
 .glabev{padding:0;margin-bottom:14px}.glabev summary{padding:14px 18px;cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px}.glabev summary span{color:var(--muted);font-size:14px}
@@ -4819,7 +4866,7 @@ function eyeCard(x){const E=eyeSum(x);if(!E.n)return "";const G=["Trend","Streng
     <p class="note" style="margin:8px 0 0">Every number the site already measures, read as yes or no. Only checks with a clear answer are counted. A summary, not a tested score — hover a line for the test behind it where there is one.</p></div>`}
 
 /* ── the Watchlists tab ── */
-st.wl={view:store.get("wlview","decide"),flag:"",cols:store.get("wlcols",null)};
+st.wl={view:store.get("wlview","decide"),flag:"",cols:store.get("wlcols",null),sub:store.get("wlsub","lists")};st.pf={go:false};
 const WLCOLS0=["up","rs","rsd4","r1M","r3M","h52","st","d50","irs","irot","vpst","dp20","rq","nres"];
 function wlChecks(r){const v=VPX?.[r.s];
   const list=[["Upside 80+",isNum(r.up)&&r.up>=80],["RS 70+",isNum(r.rs)&&r.rs>=70],["Stage 2",r.st===2],["Above the 50-day",r.a50===true],["Industry RS 60+",isNum(r.irs)&&r.irs>=60],["VPCI 6+ gates or in a VPCI position",!!v&&(v.gate_count>=6||vpOpen(v))]];
@@ -4836,7 +4883,8 @@ function wlColPicker(){const cur=st.wl.cols||WLCOLS0;
   return `<div class="wlcols"><span class="sxk">Columns</span>${cur.filter(id=>SXB[id]).map(id=>`<button type="button" class="chipbtn" data-wlcol-rm="${id}" title="Remove this column">${esc(SXB[id].label.replace(/,? ?\(.*\)$/,""))} ✕</button>`).join("")}
     <select class="select" id="wlcoladd" aria-label="Add a column"><option value="">+ Add a column…</option>${opt}</select><button type="button" class="ghost" data-wlcol-reset>Reset</button></div>`}
 function renderWatch(){
-  $("#view").innerHTML=`<div class="empty">Loading watchlists…</div>`;
+  if(st.wl.sub==="pfa"){renderPfa();return}
+  $("#view").innerHTML=pfSubnav()+`<div class="empty">Loading watchlists…</div>`;
   Promise.all([vpxLoad(),clLoad(),D.meta.corp?.n?caLoad():null,D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{if(st.tab==="watch")drawWatch();updateWlBadge()})}
 /* ── ready-made index lists and the Today card (update 20) ── */
 function wlIxSyms(name){const b=D.meta.broad?.[name];if(b)return b.filter(s=>D.by[s]);const g=D.groups?.["NSE Index"]?.[name];return g?g.filter(s=>D.by[s]):null}
@@ -4868,7 +4916,7 @@ function drawWatch(){
   const sinceA=vals("since"),alphaA=vals("alpha"),best=[...rows].filter(r=>isNum(r.since)).sort((a,b)=>b.since-a.since);
   const alerts=L.ro?[]:wlAlerts(L.items.map(i=>i.s));
   const tile=(k,v,sub)=>`<div class="card tile"><div class="k">${k}</div><div class="v num">${v}</div><div class="d" style="color:var(--muted)">${sub}</div></div>`;
-  let h=`<div class="sec-head"><div><h2>Watchlists</h2><p>Track ideas from first spot to buy point. Return since added uses the close on the day you added the stock; ★ next to any stock name anywhere on the site adds it. ${sync?`Synced across your devices${sync.err?` <span class="down">— last sync failed</span>`:""}.`:"Saved in this browser."}</p></div></div>
+  let h=pfSubnav()+`<div class="sec-head"><div><h2>Watchlists</h2><p>Track ideas from first spot to buy point. Return since added uses the close on the day you added the stock; ★ next to any stock name anywhere on the site adds it. ${sync?`Synced across your devices${sync.err?` <span class="down">— last sync failed</span>`:""}.`:"Saved in this browser."}</p></div></div>
   <div class="card toolbar" style="display:block">
     <div class="wlbar" role="group" aria-label="Your lists">${w.lists.map(l=>`<button type="button" class="wlchip" data-wl-list="${l.id}" aria-pressed="${l.id===w.active&&!L.ro}">${esc(l.name)}<span class="c">${l.items.length}</span></button>`).join("")}
       <button type="button" class="wlchip add" data-wl-act="new">+ New list</button></div>
@@ -4959,6 +5007,295 @@ function historyHtml(){const w=wlGet();if(!w.log.length)return "";
   return `<details class="card" style="margin-top:16px"><summary style="padding:14px 16px;font-weight:700;font-size:18px;cursor:pointer">Removed stocks &amp; your track record (${rows.length})</summary>
     <div class="track-rec"><span><b>${r.length?Math.round(win/r.length*100)+"%":"–"}</b> went up while on a list</span><span><b>${r.length?Math.round(beat/r.length*100)+"%":"–"}</b> beat ${esc(benchName())}</span><span><b>${sgn(avg(r.map(x=>x.ret)),1)}</b> average return</span><span><b>${sgn(avg(r.filter(x=>isNum(x.alpha)).map(x=>x.alpha)),1," pts")}</b> average vs index</span></div>
     ${dtable("wlhist",rows,cols,{limit:50})}<div style="padding:0 16px 14px"><button type="button" class="ghost" data-wl-act="clearlog">Clear history</button></div></details>`}
+
+/* ════════════════════ PORTFOLIO ANALYSIS (update 30) ════════════════════
+   Watchlists → Portfolio analysis. Your holdings file is read in this browser and kept only here (never uploaded or
+   synced). Scores come from data/pfa.json (scripts/portfolio.py): Technical T and Fundamental F, 0-100, exactly as
+   tested; the action rules below are the ones tested in config/portfolio_evidence.json (README "Update 30"). The
+   position-size checks (max position, max sector) are your settings and classic risk rules, not tested signals. */
+let PFA=null;
+async function pfaLoad(){if(PFA)return PFA;if(window.EMBED?.pfa)return PFA=window.EMBED.pfa;if(!D.meta.pfa)return null;
+  try{const r=await fetch(`data/pfa.json?v=${encodeURIComponent(D.meta.generated||Date.now())}`);PFA=r.ok?await r.json():null}catch(e){PFA=null}return PFA}
+const PF_DEF={style:"pos",maxPos:10,maxSec:30};
+const pfSet=()=>Object.assign({},PF_DEF,store.get("pfset",{}));
+const pfHold=()=>store.get("pfhold",null);
+/* CSV: Zerodha Kite / Console holdings (Instrument, Qty., Avg. cost, LTP, Invested, Cur. val, P&L ...) and most broker
+   exports with a symbol, quantity and average-price column. Quoted fields and Indian number formats are handled. */
+function pfSplit(line,sep){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];
+    if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"')q=true;else if(ch===sep){out.push(cur);cur=""}else cur+=ch}
+  out.push(cur);return out.map(s=>s.trim())}
+const pfNum=v=>{if(v==null)return null;const s=String(v).replace(/[₹,\s]/g,"").replace(/^\((.*)\)$/,"-$1");if(s===""||s==="-")return null;const n=+s;return isFinite(n)?n:null};
+function pfSym(raw){let s=String(raw||"").toUpperCase().trim().replace(/^(NSE|BSE)[:\s]+/,"").replace(/\.(NS|BO)$/,"");
+  s=s.replace(/-(EQ|BE|BZ|SM|ST|IL|T)$/,"").replace(/\s+/g,"");return s}
+function pfParse(text){
+  const lines=String(text||"").replace(/^﻿/,"").split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return {err:"The file is empty."};
+  const sep=(lines[0].match(/\t/g)||[]).length>(lines[0].match(/,/g)||[]).length?"\t":lines[0].includes(";")&&!lines[0].includes(",")?";":",";
+  let hi=-1,hd=null;for(let i=0;i<Math.min(lines.length,15);i++){const c=pfSplit(lines[i],sep).map(x=>x.toLowerCase());if(c.some(x=>/^(instrument|symbol|trading ?symbol|stock|scrip|stock symbol|security)/.test(x))){hi=i;hd=c;break}}
+  if(hi<0)return {err:"No header row with a symbol column (Instrument / Symbol) was found."};
+  const find=re=>hd.findIndex(x=>re.test(x));
+  const ix={s:find(/^(instrument|symbol|trading ?symbol|stock symbol|stock|scrip|security)/),q:find(/^(qty|quantity|quantity available|total quantity|net qty)/),
+    a:find(/(avg|average).*(cost|price)|^buy ?(avg|price)/),l:find(/^(ltp|last( traded)? price|close|current price|cmp|market price)/),
+    i:find(/^(invested|buy value|investment|cost value)/),c:find(/^(cur\.? ?val|current value|market value|present value|value)/)};
+  if(ix.q<0)return {err:"No quantity column (Qty. / Quantity) was found."};
+  const rows=[],seen={};
+  for(const line of lines.slice(hi+1)){const c=pfSplit(line,sep);const s=pfSym(c[ix.s]);const q=pfNum(c[ix.q]);
+    if(!s||/^TOTAL/.test(s)||!isNum(q)||q<=0)continue;
+    const a=ix.a>=0?pfNum(c[ix.a]):null,l=ix.l>=0?pfNum(c[ix.l]):null,inv=ix.i>=0?pfNum(c[ix.i]):null,cur=ix.c>=0?pfNum(c[ix.c]):null;
+    if(seen[s]){const o=seen[s],nq=o.q+q;o.a=isNum(o.a)&&isNum(a)?(o.a*o.q+a*q)/nq:o.a??a;o.q=nq;o.i=(o.i||0)+(inv||0)||null;o.c=(o.c||0)+(cur||0)||null;continue}
+    const r={s,q,a,l,i:inv,c:cur};seen[s]=r;rows.push(r)}
+  if(!rows.length)return {err:"No holdings with a quantity were found under the header row."};
+  return {rows}}
+/* ── the engine ── */
+const PF_ACT={add:["Add","p-up","Strong on price and business, and near support: the tested place to add"],hold:["Hold","p-mut","Keep it: the scores are fine, nothing to do"],
+  trim:["Trim","p-acc","Strong stock, but take part of it off for risk: too big a slice of the portfolio, or a climax run"],
+  reduce:["Reduce","p-acc","Weakening: cut the position, don't add"],exit:["Exit","p-down","Weak on the tested scores: sell and move the money to a stronger stock"],
+  na:["Not scored","p-mut","Not in the site's data (an ETF, SME, suspended or very new stock)"]};
+const pfCr=v=>!isNum(v)?"–":Math.abs(v)>=1e7?`₹${(v/1e7).toFixed(2)} Cr`:Math.abs(v)>=1e5?`₹${(v/1e5).toFixed(2)} L`:`₹${inr(Math.round(v))}`;
+const PF_ORDER=["exit","reduce","trim","add","hold","na"];
+function pfBand(q){return !isNum(q)?null:q>=80?"80+":q>=65?"65-79":q>=50?"50-64":q>=35?"35-49":q>=20?"20-34":"under 20"}
+function pfOne(h,ctx){
+  const x=D.by[h.s],p=PFA?.s?.[h.s],S=ctx.S;
+  const px=x?.px??h.l,cur=isNum(h.c)?h.c:isNum(px)?h.q*px:null,inv=isNum(h.i)?h.i:isNum(h.a)?h.q*h.a:null;
+  const o={s:h.s,n:x?.n||nameOf?.(h.s)||"",q:h.q,a:h.a,px,cur,inv,pnl:isNum(cur)&&isNum(inv)?cur-inv:null,pnlp:isNum(cur)&&isNum(inv)&&inv>0?(cur/inv-1)*100:null,sec:x?.sec||"",ind:x?.ind||"",x,p,over:[],pros:[],cons:[],notes:[],L:[]};
+  if(!x||!p||!isNum(p.t)){o.act="na";o.pros=[];o.cons=[];o.notes=[x?"The site has prices for this stock but not enough history to score it.":"Not in the site's data: ETFs, REITs, SME stocks, suspended and very new listings are not scored."];return o}
+  const wT=S.style==="long"?.45:.6,T=p.t,F=p.f,Q=Math.round(isNum(F)?wT*T+(1-wT)*F:T);
+  Object.assign(o,{T,F,Q,wT});
+  const d200=x.d200,d50=x.d50,r15=p.r15,clim=isNum(d200)&&(d200>=100||(d200>=70&&isNum(r15)&&r15>=25));
+  const dead=isNum(p.r252)&&p.r252>=-10&&p.r252<=10&&isNum(x.rs)&&x.rs<50;
+  let act;
+  if(Q<35||T<20)act="exit";else if(Q<50&&dead)act="exit";else if(Q<50||T<35)act="reduce";
+  else if(Q>=65&&T>=65&&x.st===2&&!clim&&isNum(d50)&&d50>=-3&&d50<=10)act="add";else act="hold";
+  o.tested=act==="hold"&&clim?"hold (climax)":act;o.clim=clim;o.dead=dead;
+  /* your position-size settings (classic risk rules, not tested signals) */
+  o.w=isNum(cur)&&ctx.tot>0?cur/ctx.tot*100:null;const big=isNum(o.w)&&o.w>=S.maxPos+0.05,eqw=100/ctx.n;
+  if(big&&act==="add"){act="hold";o.over.push(`Already ${o.w.toFixed(1)}% of the portfolio, over your ${S.maxPos}% limit: no more adding`)}
+  else if(big&&act==="hold"){act="trim";o.over.push(`${o.w.toFixed(1)}% of the portfolio is over your ${S.maxPos}% limit: trim back toward ${S.maxPos}%`)}
+  if(clim&&act==="hold"&&isNum(o.w)&&o.w>=1.5*eqw){act="trim";o.over.push(`Climax run while ${o.w.toFixed(1)}% of the portfolio (1.5× an equal share): take part off, keep the core`)}
+  if(act==="add"&&ctx.secW[o.sec]>S.maxSec){act="hold";o.over.push(`Its sector (${o.sec}) is already ${ctx.secW[o.sec].toFixed(0)}% of the portfolio, over your ${S.maxSec}% limit: no more adding`)}
+  o.act=act;
+  /* reasons */
+  const pros=[],cons=[],notes=[],tp=p.tp||[],fp=p.fp||[],f0=v=>isNum(v)?v.toFixed(0):"–";
+  const add=(ok,t,v)=>(ok?pros:cons).push({t,v:isNum(v)?v:50});
+  if(isNum(x.rs))add(x.rs>=60,`RS rating ${x.rs}${x.rs>=80?": a market leader":x.rs<40?": lagging most stocks":": middle of the market"}`,x.rs);
+  if(isNum(x.h52))add(x.h52>=-15,x.h52>=-5?`Within 5% of its 52-week high`:`${Math.abs(x.h52).toFixed(0)}% below its 52-week high`,tp[1]);
+  if(isNum(p.ip))add(p.ip>=50,`Industry ${p.ip>=70?"strong":p.ip<40?"weak":"middling"}: ${esc(o.ind)} ranks ${p.ip} of 100 on 6-month return`,p.ip);
+  if(x.st){const ea=p.ea===1;add(x.st===2,x.st===2?(ea?"Stage 2 uptrend, EMA 21 > 50 > 200 with price on top":"Stage 2 uptrend (EMAs not fully stacked)"):x.st===4?"Stage 4 downtrend on the weekly chart":x.st===3?"Stage 3: topping on the weekly chart":"Stage 1: basing, no uptrend yet",tp[3])}
+  if(isNum(F)){if(isNum(x.fr))add(x.fr>=60,`Fund rating ${x.fr}`,x.fr);
+    if(isNum(x.rev_ttm_g))add(x.rev_ttm_g>=15,`Revenue ${x.rev_ttm_g>=0?"up":"down"} ${Math.abs(x.rev_ttm_g).toFixed(0)}% over 4 quarters`,fp[1]);else if(isNum(x.rev_yoy))add(x.rev_yoy>=15,`Revenue ${x.rev_yoy>=0?"up":"down"} ${Math.abs(x.rev_yoy).toFixed(0)}% on the year (latest quarter)`,fp[1]);
+    if(isNum(x.opm_chg))add(x.opm_chg>=0,`Operating margin ${x.opm_chg>=0?"up":"down"} ${Math.abs(x.opm_chg).toFixed(1)} points on the year`,fp[2])}
+  else notes.push("No quarterly results on the site for this stock, so the score is the technical score alone.");
+  if(clim)notes.push(`Climax zone: ${d200.toFixed(0)}% above the 200-day${isNum(r15)&&r15>=25?`, +${r15.toFixed(0)}% in 3 weeks`:""}. Tested: such strong stocks kept beating the market on average, but about 1 in 4 fell 30%+ within 6 months.`);
+  if(dead)notes.push("Dead money: about flat for a year with RS under 50. Tested: −2.6% vs the market over the next 6 months.");
+  if(isNum(x.rs)&&isNum(x.rs4w)&&x.rs-x.rs4w<=-20)notes.push(`RS fell ${x.rs4w-x.rs} points in 4 weeks (${x.rs4w} → ${x.rs}).`);
+  if(p.vb)notes.push("Closed below the 50-day on heavy volume in the last week.");
+  if(isNum(p.ud)){const t=`Up-day volume ${p.ud.toFixed(2)}× down-day volume over 50 sessions`;p.ud>=1.5?pros.push({t,v:55}):p.ud<0.8?cons.push({t,v:45}):notes.push(t)}
+  if(isNum(p.atr)&&p.atr>6)notes.push(`Volatile: ATR ${p.atr.toFixed(1)}% of price — size it smaller.`);
+  if(x.next_results){const dd=Math.round((new Date(x.next_results+"T00:00:00")-new Date(D.meta.asof+"T00:00:00"))/864e5);if(dd>=0&&dd<=7)notes.push(`Results due in ${dd} day${dd===1?"":"s"} — gap risk either way.`)}
+  if(isNum(o.pnlp)&&o.pnlp<0&&(act==="exit"||act==="reduce"))notes.push(`Below your cost (${sgn(o.pnlp,1)}). The engine ignores your buy price: the market doesn't know it. Waiting to "get back to even" is the disposition trap.`);
+  if(isNum(o.pnlp)&&o.pnlp>0&&(act==="exit"||act==="reduce"||act==="trim"))notes.push("Selling at a profit: check whether you have held it 12 months (long-term vs short-term capital gains tax).");
+  o.pros=pros.sort((a,b)=>b.v-a.v).map(z=>z.t);o.cons=cons.sort((a,b)=>a.v-b.v).map(z=>z.t);o.notes=notes;
+  /* levels */
+  const L=[];
+  if(isNum(p.w30))L.push(["30-week average",p.w30,"Weinstein: a weekly close below it ends the Stage 2 advance"]);
+  if(isNum(p.s50))L.push(["50-day average",p.s50,"a close below it was the exit in the site's tested Upside plan"]);
+  if(act==="add"&&isNum(p.s50))L.push(["Add zone",null,`₹${inr(p.s50*0.97)} – ₹${inr(p.s50*1.1)} (3% under the 50-day to 10% above it)`]);
+  if(isNum(p.hi52))L.push(["52-week high",p.hi52,""]);
+  o.L=L;return o}
+function pfRun(){
+  const H=pfHold(),S=pfSet();if(!H?.rows?.length||!PFA)return null;
+  const pre=H.rows.map(h=>{const x=D.by[h.s],px=x?.px??h.l;return {h,cur:isNum(h.c)?h.c:isNum(px)?h.q*px:0,sec:x?.sec||"Not classified"}});
+  const tot=pre.reduce((a,r)=>a+(r.cur||0),0),secW={};pre.forEach(r=>{secW[r.sec]=(secW[r.sec]||0)+(tot>0?r.cur/tot*100:0)});
+  const ctx={S,tot,n:H.rows.length,secW};
+  const R=H.rows.map(h=>pfOne(h,ctx));
+  return {R,tot,secW,S,H}}
+/* ── replacement ideas: the strongest stocks in the same sector that you don't own ── */
+function pfIdeas(sec,own,S){const wT=S.style==="long"?.45:.6;if(!sec||!PFA)return [];
+  return D.stocks.filter(x=>x.sec===sec&&!own.has(x.s)&&x.lq!==0&&PFA.s[x.s]&&isNum(PFA.s[x.s].t)).map(x=>{const p=PFA.s[x.s];const q=isNum(p.f)?wT*p.t+(1-wT)*p.f:p.t;return {s:x.s,q:Math.round(q),t:p.t,st:x.st}})
+    .filter(r=>r.q>=70&&r.t>=65&&r.st===2).sort((a,b)=>b.q-a.q).slice(0,3)}
+/* ── view ── */
+function pfScoreCls(v){return !isNum(v)?"p-mut":v>=65?"p-up":v>=50?"p-mut":v>=35?"p-acc":"p-down"}
+function pfEvTable(rows,cap,col){if(!rows?.length)return "";
+  return `<div class="tscroll"><table class="dt pfev"><thead><tr><th class="l">${esc(cap)}</th><th>Cases</th><th>Average vs market</th><th>Median</th><th>Beat the market</th><th>Fell 30%+</th><th>${col||"Years better"}</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l"><b>${esc(r.k)}</b></td><td class="num">${r.n.toLocaleString("en-IN")}</td><td class="num ${cls(r.avg)}">${sgn(r.avg,1)}</td><td class="num ${cls(r.med)}">${sgn(r.med,1)}</td><td class="num">${isNum(r.win)?r.win.toFixed(0)+"%":"–"}</td><td class="num">${isNum(r.dd30)?r.dd30.toFixed(0)+"%":"–"}</td><td class="num">${r.pos} of ${r.of}</td></tr>`).join("")}</tbody></table></div>`}
+function pfHow(){const E=PFA?.ev,S=pfSet(),wT=S.style==="long"?45:60;
+  return `<details class="card pfhow"><summary><b>How the engine works</b> — the scores, the rules, and what 20 years of NSE data said</summary><div class="pfhowb">
+  <h4>1 · Two scores for every stock (0–100)</h4>
+  <p><b>Technical score</b> = 30% RS rating (3–12 months, the site's RS) + 30% closeness to the 52-week high + 20% industry strength (6-month return of the stock's industry) + 20% trend (weekly Stage 2 with price above EMA 21 > 50 > 200 scores highest, Stage 4 zero).
+  These four won the test: each beat the market on its own in 16–20 of 20 years, and together they carried the signal. Volume (up/down days), RS change over 4 weeks, ATR and short-term moves added little once these were known, so they appear as notes, not points.</p>
+  <p><b>Fundamental score</b> = 50% Fund rating (the site's growth + quality rating) + 30% revenue growth over 4 quarters + 20% operating-margin change. In the point-in-time test, ROE, debt, cash conversion and P/E did not separate winners from losers over 3–6 months, so they are not scored.</p>
+  <p><b>Overall</b> = ${wT}% technical + ${100-wT}% fundamental (${S.style==="long"?"Long-term":"Positional"} style; switch above). 60/40 had the widest gap between the best and worst stocks; 45/55 was almost the same, so the Long-term style leans on the business a bit more at no tested cost.</p>
+  <h4>2 · The action</h4>
+  <ul><li><b>Exit</b>: overall under 35, technical under 20, or under 50 and dead money (flat for a year, RS under 50).</li>
+  <li><b>Reduce</b>: overall 35–49, or technical under 35 however good the business (a weak chart was not rescued by a strong business in the test).</li>
+  <li><b>Add</b>: overall 65+, technical 65+, Stage 2, no climax run, and within −3% to +10% of the 50-day average (near support: same return, fewer 30% falls than adding when stretched).</li>
+  <li><b>Hold</b>: everything else, including climax runs (70%+ above the 200-day with +25% in 3 weeks, or 100%+ above it).</li>
+  <li><b>Trim</b> (your settings, not a tested signal): a Hold or Add over your max position (${S.maxPos}%), or a climax run that is 1.5× an equal share; and no adding into a sector over ${S.maxSec}%.</li></ul>
+  ${E?`<h4>3 · What happened next — tested actions, 6 months, against the average stock</h4>
+  <p class="note">Technical rules on 20 years of NSE daily prices (${esc(fmtDate(E.t20.from))} – ${esc(fmtDate(E.t20.to))}, every 10th session, liquid stocks listed today; ${E.t20.n.toLocaleString("en-IN")} cases). Rules were set on 2007–18 and checked on 2019–26.</p>
+  <div class="pfevg"><div><h5>2007–2018 (set the rules)</h5>${pfEvTable(E.a20.design,"Action")}</div><div><h5>2019–2026 (check)</h5>${pfEvTable(E.a20.holdout,"Action")}</div></div>
+  <p class="note">With the business score added (point-in-time results, ${esc(fmtDate(E.q.from))} – ${esc(fmtDate(E.q.to))}, ${E.q.n.toLocaleString("en-IN")} cases; months better = months in which the group beat the market):</p>
+  ${pfEvTable(E.q.acts,"Action","Months better")}
+  <h5>Overall score bands</h5>${pfEvTable(E.q.bands,"Overall score","Months better")}
+  <h5>When price and business disagree</h5><p class="note">A strong business does not rescue a weak chart: "price weak · business strong" still trailed the market. A strong chart with a weak business still did well. That is why the technical side carries more weight.</p>${pfEvTable(E.q.cells?E.q.cells:E.cells,"Price · business","Months better")}
+  <h5>Strong stocks by distance above the 200-day (why a climax run is a trim, not an exit)</h5>${pfEvTable(E.ext.holdout,"Above the 200-day (2019–26)")}`:""}
+  <h4>4 · Where the rules come from</h4>
+  <p>William O'Neil (<i>How to Make Money in Stocks</i>): sell the weakest first, add only to winners ("average up, never down"), and treat a 70–100% run above the 200-day as a warning. Mark Minervini: sell into strength on climax action, into weakness on a heavy-volume break of the 50-day. Stan Weinstein: own Stage 2, exit on a weekly close below the 30-week average, never hold Stage 4. Philip Fisher: sell when the reasons for buying are gone, or for a clearly better opportunity (the replacement ideas). Peter Lynch: sell when the story ends — slowing growth, shrinking margins. David Dreman: sell stocks that have gone nowhere for years (dead money). Every one of these was turned into a rule and tested on NSE data before it got any weight; the ones that did not hold up here (cutting losses at a fixed % from your cost, ROE, P/E, debt) are shown as notes or left out. Similar tools — Trendlyne's DVM, Stockopedia's StockRanks, MarketSmith India's portfolio evaluation, PrimeInvestor's review — combine quality, value and momentum; none publishes its NSE test, which is why this one shows its own.</p>
+  <p class="note">Limits: stocks listed today only (delisted stocks are missing, which flatters weak-stock returns a little); averages over many stocks, not a promise for one; the fundamental test covers 16 months. Not investment advice.</p></div></details>`}
+function pfUploadCard(){const H=pfHold(),S=pfSet();
+  return `<div class="card pfup"><div class="pfuprow">
+    <div class="pfupl"><h3>Your holdings</h3>
+      <p>Upload the holdings file from your broker (Zerodha Kite → Holdings → Download, or Console): a CSV with <b>Instrument</b>, <b>Qty.</b> and <b>Avg. cost</b> columns. It is read in this browser and stays here — never uploaded or synced.</p>
+      <div class="pfbtns"><label class="btn alt pffile"><input type="file" accept=".csv,.txt,text/csv" id="pfFile" hidden>Choose CSV file</label><button type="button" class="ghost" data-pf="paste">Paste instead</button>${H?`<button type="button" class="ghost" data-pf="clear">Remove holdings</button>`:""}</div>
+      <div id="pfPaste" hidden><textarea id="pfTxt" rows="6" class="pftxt" placeholder="Paste the CSV text here (header row first)"></textarea><button type="button" class="ghost" data-pf="pasteok">Use this text</button></div>
+      <p class="pfstat" id="pfStat">${H?`<b>${H.rows.length}</b> holdings from <b>${esc(H.name||"pasted text")}</b>, loaded ${esc(fmtDate(H.at))}.`:"No holdings loaded yet."}</p></div>
+    <div class="pfupr"><div class="ctl"><span>Style</span>${seg("pfstyle",["pos","long"],S.style,{pos:"Positional (3–6 months)",long:"Long-term"})}</div>
+      <div class="pfnums"><label>Max position <input type="number" min="2" max="50" step="1" id="pfMaxPos" value="${S.maxPos}"> %</label><label>Max sector <input type="number" min="10" max="100" step="5" id="pfMaxSec" value="${S.maxSec}"> %</label></div>
+      <button type="button" class="btn pfgo" data-pf="go"${H?"":" disabled"}>Analyse</button></div></div></div>`}
+function pfSubnav(){const on=st.wl.sub==="pfa";return `<div class="subtabs pfsub" role="tablist" aria-label="Watchlists"><button type="button" role="tab" data-wlsub="lists" aria-pressed="${!on}">Watchlists</button><button type="button" role="tab" data-wlsub="pfa" aria-pressed="${on}">Portfolio analysis</button></div>`}
+async function renderPfa(){
+  $("#view").innerHTML=pfSubnav()+`<div class="empty">Loading portfolio scores…</div>`;
+  await Promise.all([pfaLoad(),clLoad(),D.meta.grp?grpLoad().catch(()=>null):null]);if(st.tab!=="watch"||st.wl.sub!=="pfa")return;drawPfa()}
+function drawPfa(){
+  let h=pfSubnav()+`<div class="sec-head"><div><h2>Portfolio analysis</h2><p>Every holding gets a technical and a fundamental score and one action — Add, Hold, Trim, Reduce or Exit — from rules tested on 20 years of NSE data, then the portfolio is checked as a whole: concentration, sectors and what to swap.</p></div></div>`;
+  if(!PFA){$("#view").innerHTML=h+`<div class="card"><div class="empty">Portfolio scores are not in today's data yet. They appear after the next Daily update run.</div></div>`;pfWire();return}
+  h+=pfUploadCard();
+  const run=st.pf?.go?pfRun():null;
+  if(run)h+=pfResults(run);else{if(pfHold())h+=`<div class="card"><div class="empty">Press <b>Analyse</b> to score your ${pfHold().rows.length} holdings with today's data (${esc(fmtDate(D.meta.asof))}).</div></div>`;if(pfSold().length||pfHold())h+=pfSoldCard(pfSet())}
+  h+=pfHow();
+  $("#view").innerHTML=h;pfWire()}
+function pfResults(run){const {R,tot,secW,S}=run,ok=R.filter(r=>r.act!=="na");
+  const inv=R.reduce((a,r)=>a+(r.inv||0),0),pnl=tot-inv,wq=ok.reduce((a,r)=>a+(r.cur||0)*r.Q,0)/Math.max(1,ok.reduce((a,r)=>a+(r.cur||0),0));
+  const byAct=k=>R.filter(r=>r.act===k),vOf=a=>a.reduce((s,r)=>s+(r.cur||0),0)/Math.max(1,tot)*100;
+  const E=PFA.ev?.q?.bands||[],edge=ok.length?ok.reduce((a,r)=>{const b=E.find(z=>z.k===pfBand(r.Q));return a+(r.cur||0)*(b?.avg??0)},0)/Math.max(1,ok.reduce((a,r)=>a+(r.cur||0),0)):null;
+  const word=wq>=65?["Strong","up"]:wq>=50?["Fair",""]:wq>=35?["Weak in parts","warn"]:["Weak","down"];
+  const ws=R.filter(r=>isNum(r.w)).map(r=>r.w).sort((a,b)=>b-a),top5=ws.slice(0,5).reduce((a,b)=>a+b,0),effN=1/ws.reduce((a,w)=>a+(w/100)**2,0);
+  const b=uniB(),L=b.a50.length-1,a50=b.a50[L],mk=a50>=60?["Strong","up"]:a50>=40?["Mixed",""]:["Weak","down"];
+  const tile=(k,v,d,c="")=>`<div class="card tile"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="d">${d}</div></div>`;
+  let h=`<div class="tiles pftiles">${tile("Portfolio score",`${Math.round(wq)}<small> / 100</small>`,`<b class="${word[1]}">${word[0]}</b> · value-weighted overall score`,"")}
+    ${tile("Current value",pfCr(tot),`invested ${pfCr(inv)} · <span class="${cls(pnl)}">${pnl>=0?"+":"−"}${pfCr(Math.abs(pnl))} (${sgn(inv>0?pnl/inv*100:null,1)})</span>`)}
+    ${tile("Tested 6-month edge",sgn(edge,1),"what stocks with these scores did vs the average stock (2025–26 test); a guide, not a forecast",cls(edge))}
+    ${tile("Market breadth",`<span class="${mk[1]}">${mk[0]}</span>`,`${a50.toFixed(0)}% of stocks above their 50-day · context only`)}</div>`;
+  h+=`<div class="card pfacts">${PF_ORDER.filter(k=>byAct(k).length).map(k=>{const a=byAct(k);return `<div class="pfact"><span class="pill ${PF_ACT[k][1]} pfpill">${PF_ACT[k][0]}</span><b class="num">${a.length}</b><span class="nm">stock${a.length===1?"":"s"} · ${vOf(a).toFixed(0)}% of value</span><span class="pfsyms">${a.map(r=>`<button type="button" class="pfjump" data-pfgo="${esc(r.s)}">${esc(r.s)}</button>`).join(" ")}</span></div>`}).join("")}</div>`;
+  /* holdings table */
+  const sorted=[...R].sort((a,b)=>PF_ORDER.indexOf(a.act)-PF_ORDER.indexOf(b.act)||(a.Q??999)-(b.Q??999));
+  h+=`<div class="card"><div class="pfth"><h3>Holding by holding</h3><span class="nm">Tap a row for the reasons, levels and replacement ideas.</span></div><div class="tscroll pftscroll"><table class="dt pftab"><thead><tr><th class="l">Stock</th><th class="l">Action</th><th>Overall</th><th>Technical</th><th>Fundamental</th><th>Weight</th><th>P&amp;L</th><th class="l">Main reason</th></tr></thead><tbody>
+  ${sorted.map(r=>{const A=PF_ACT[r.act],why=r.over[0]||(r.act==="add"||r.act==="hold"?r.pros[0]:r.cons[0])||r.notes[0]||"";
+    return `<tr class="pfrow" data-pfrow="${esc(r.s)}" tabindex="0"><td class="l"><b class="pfsym">${esc(r.s)}</b><span class="nm">${esc((r.n||"").slice(0,28))}</span></td><td class="l"><span class="pill ${A[1]} pfpill">${A[0]}</span>${r.clim?` <span class="pill p-acc" title="Climax run">Climax</span>`:""}</td>
+      <td data-l="Overall"><span class="pill ${pfScoreCls(r.Q)} pfsc">${isNum(r.Q)?r.Q:"–"}</span></td><td class="num" data-l="Technical">${isNum(r.T)?r.T:"–"}</td><td class="num" data-l="Fundamental">${isNum(r.F)?r.F:"–"}</td>
+      <td class="num" data-l="Weight">${isNum(r.w)?r.w.toFixed(1)+"%":"–"}</td><td class="num ${cls(r.pnlp)}" data-l="P&amp;L">${sgn(r.pnlp,1)}</td><td class="l pfwhy">${esc(why)}</td></tr>
+      <tr class="pfdet" data-pfdet="${esc(r.s)}" hidden><td colspan="8">${pfDetail(r,run)}</td></tr>`}).join("")}</tbody></table></div></div>`;
+  h+=pfSoldCard(S);
+  /* portfolio checks */
+  const secs=Object.entries(secW).sort((a,b)=>b[1]-a[1]);
+  const inds={};ok.forEach(r=>{if(r.ind){(inds[r.ind]=inds[r.ind]||[]).push(r.s)}});const crowd=Object.entries(inds).filter(([,a])=>a.length>=3).sort((a,b)=>b[1].length-a[1].length);
+  const weakV=vOf([...byAct("exit"),...byAct("reduce")]);
+  const chk=[];
+  if(ws[0]>S.maxPos)chk.push(["warn",`Largest position ${ws[0].toFixed(1)}% is over your ${S.maxPos}% limit.`]);else chk.push(["ok",`Largest position ${ws[0]?.toFixed(1)}% — within your ${S.maxPos}% limit.`]);
+  chk.push([top5>50?"warn":"ok",`Top 5 holdings are ${top5.toFixed(0)}% of the portfolio; it behaves like ${effN.toFixed(0)} equal-sized stocks.`]);
+  secs.filter(([,v])=>v>S.maxSec).forEach(([k,v])=>chk.push(["warn",`${esc(k)} is ${v.toFixed(0)}% of the portfolio, over your ${S.maxSec}% sector limit.`]));
+  crowd.forEach(([k,a])=>chk.push(["info",`${a.length} holdings in one industry (${esc(k)}: ${a.join(", ")}) — they tend to move together.`]));
+  chk.push([weakV>25?"warn":weakV>10?"info":"ok",`${weakV.toFixed(0)}% of the money is in stocks marked Exit or Reduce. In the test, stocks scoring under 35 trailed the market by about 4% over 6 months.`]);
+  {const bk=pfSold().filter(z=>pfBuyRange(z.s,S)?.ok).map(z=>z.s);if(bk.length)chk.push(["info",`Sold earlier and back in the buy range: ${bk.join(", ")} (see Sold).`])}
+  if(R.some(r=>r.act==="na"))chk.push(["info",`Not scored: ${R.filter(r=>r.act==="na").map(r=>r.s).join(", ")}.`]);
+  if(mk[0]==="Weak")chk.push(["info","Market breadth is weak: fewer than 40% of stocks are above their 50-day. The scores are relative to other stocks; in a weak market even good scores can fall in price, so keep stops honest."]);
+  h+=`<div class="pfgrid"><div class="card pfchk"><h3>Portfolio checks</h3><ul>${chk.map(([k,t])=>`<li class="pf-${k}">${t}</li>`).join("")}</ul></div>
+    <div class="card pfsec"><h3>Sector weights</h3>${secs.map(([k,v])=>`<div class="pfbar"><span class="l">${esc(k)}</span><span class="b"><i style="width:${Math.min(100,v/Math.max(secs[0][1],1)*100)}%" class="${v>S.maxSec?"over":""}"></i></span><b class="num">${v.toFixed(1)}%</b></div>`).join("")}</div></div>`;
+  return h}
+function pfDetail(r,run){if(r.act==="na")return `<div class="pfd"><p>${esc(r.notes[0])}</p></div>`;
+  const A=PF_ACT[r.act],own=new Set(run.R.map(z=>z.s)),ideas=(r.act==="exit"||r.act==="reduce")?pfIdeas(r.sec,own,run.S):[];
+  const li=a=>a.map(t=>`<li>${t}</li>`).join("");
+  const rule={exit:"Fisher's first and second reasons to sell — the stock is not doing what you bought it for — and O'Neil's \"sell your weakest stocks first\". Weinstein: never hold a Stage 4 stock.",reduce:"Lynch: when the story weakens, cut before it is obvious. Don't add — O'Neil: average up, never down.",trim:"Minervini: sell into strength. Keep the core position; trimming controls risk, it is not a call that the run is over.",add:"O'Neil and Minervini: add to winners, near support (the 50-day), not when stretched.",hold:"Nothing to do. Let the winners run (Lynch's \"don't pull the flowers and water the weeds\")."}[r.act];
+  return `<div class="pfd"><div class="pfdh"><span class="pill ${A[1]} pfpill">${A[0]}</span><span>${esc(A[2])}</span><button type="button" class="ghost pfopen" data-sym="${esc(r.s)}">Open stock card</button></div>
+    ${r.over.length?`<p class="pfover"><b>Position size:</b> ${r.over.map(esc).join(" ")}</p>`:""}
+    <div class="pfdg"><div><h5>Going for it</h5><ul class="pfpro">${li(r.pros.map(esc))||"<li>–</li>"}</ul></div><div><h5>Against it</h5><ul class="pfcon">${li(r.cons.map(esc))||"<li>–</li>"}</ul></div>
+      <div><h5>Scores</h5><p class="pfsc2">Overall <b>${r.Q}</b> = ${Math.round(r.wT*100)}% technical <b>${r.T}</b>${isNum(r.F)?` + ${100-Math.round(r.wT*100)}% fundamental <b>${r.F}</b>`:" (no fundamental score)"}</p>
+        <p class="nm">Technical parts: RS ${r.p.tp[0]??"–"} · near high ${r.p.tp[1]??"–"} · industry ${r.p.tp[2]??"–"} · trend ${r.p.tp[3]??"–"}${isNum(r.F)?`<br>Fundamental parts: Fund rating ${r.p.fp[0]??"–"} · revenue growth ${r.p.fp[1]??"–"} · margin ${r.p.fp[2]??"–"}`:""}</p></div></div>
+    ${r.notes.length?`<h5>Notes</h5><ul class="pfnotes">${li(r.notes.map(esc))}</ul>`:""}
+    <h5>Levels</h5><div class="pflv">${r.L.map(([k,v,t])=>`<div><span class="k">${esc(k)}</span><b class="num">${isNum(v)?"₹"+inr(v):""}</b><span class="nm">${esc(t)}</span></div>`).join("")}<div><span class="k">Price</span><b class="num">₹${inr(r.px)}</b><span class="nm">${isNum(r.a)?`your average cost ₹${inr(r.a)}`:""}</span></div></div>
+    ${ideas.length?`<h5>Stronger stocks in the same sector (${esc(r.sec)})</h5><div class="pfideas">${ideas.map(z=>`<button type="button" class="ghost pfopen" data-sym="${esc(z.s)}"><b>${esc(z.s)}</b> overall ${z.q} · technical ${z.t}</button>`).join(" ")}</div>`:""}
+    <p class="note">${esc(rule)}</p></div>`}
+function pfWire(){
+  const V=$("#view");
+  const f=$("#pfFile");if(f)f.addEventListener("change",()=>{const file=f.files?.[0];if(!file)return;const rd=new FileReader();rd.onload=()=>pfLoadText(String(rd.result||""),file.name);rd.readAsText(file)});
+  V.querySelectorAll("[data-pf]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.pf;
+    if(a==="paste"){const p=$("#pfPaste");p.hidden=!p.hidden;if(!p.hidden)$("#pfTxt").focus()}
+    else if(a==="pasteok")pfLoadText($("#pfTxt").value,"");
+    else if(a==="clear"){if(confirm("Remove the holdings saved in this browser?")){store.set("pfhold",null);st.pf={go:false};drawPfa()}}
+    else if(a==="soldadd")pfSoldManual();
+    else if(a==="go"){st.pf={go:true};drawPfa();setTimeout(()=>document.querySelector(".pftiles")?.scrollIntoView({behavior:"smooth",block:"start"}),50)}}));
+  const num=(id,k,lo,hi)=>{const i=$(id);if(i)i.addEventListener("change",()=>{const v=Math.max(lo,Math.min(hi,+i.value||PF_DEF[k]));const s=pfSet();s[k]=v;store.set("pfset",s);drawPfa()})};
+  pfSoldWire();$("#pfsSym")?.addEventListener("keydown",e=>{if(e.key==="Enter")pfSoldManual()});
+  num("#pfMaxPos","maxPos",2,50);num("#pfMaxSec","maxSec",10,100);
+  V.querySelectorAll("[data-pfrow]").forEach(tr=>{const tog=()=>{const d=V.querySelector(`[data-pfdet="${CSS.escape(tr.dataset.pfrow)}"]`);if(d){d.hidden=!d.hidden;tr.classList.toggle("open",!d.hidden)}};tr.addEventListener("click",e=>{if(e.target.closest("button"))return;tog()});tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})});
+  V.querySelectorAll(".pfopen").forEach(b=>b.addEventListener("click",()=>openDrawer(b.dataset.sym)));
+  V.querySelectorAll("[data-pfgo]").forEach(b=>b.addEventListener("click",()=>{const s=b.dataset.pfgo,tr=V.querySelector(`[data-pfrow="${CSS.escape(s)}"]`),d=V.querySelector(`[data-pfdet="${CSS.escape(s)}"]`);if(d&&tr){d.hidden=false;tr.classList.add("open");tr.scrollIntoView({behavior:"smooth",block:"center"})}}))}
+/* ── Sold stocks (update 30b): a stock in your previous holdings file that is missing from the new one moves here, with
+   the date and price it was sold at (today's data date and close, which you can correct) and the NIFTY 500 close that
+   day. Each one is checked every day against the tested Add rule, so you see when it is back in the buy range, and how
+   it has done since you sold it. Kept in this browser with the holdings. A stock you buy again leaves the list. */
+const pfSold=()=>store.get("pfsold",[]);
+const pfSoldSave=a=>store.set("pfsold",a);
+function pfClose(s,d){const i=clIdx(d);const a=CL?.c?.[s];return i>=0&&a&&isNum(a[i])?a[i]:null}
+function pfSoldAdd(list,s,o){if(list.some(z=>z.s===s))return false;const d=o.d||D.meta.asof;let p=isNum(o.p)?o.p:pfClose(s,d)??D.by[s]?.px??null;
+  list.push({s,d,p:isNum(p)?p:null,b:pfClose(benchName(),d)??(d>=D.meta.asof?benchPx():null),q:o.q??null,a:o.a??null});return true}
+/* the tested Add rule, checked one by one */
+function pfBuyRange(s,S){const x=D.by[s],p=PFA?.s?.[s];if(!x||!p||!isNum(p.t))return null;
+  const wT=S.style==="long"?.45:.6,T=p.t,F=p.f,Q=Math.round(isNum(F)?wT*T+(1-wT)*F:T);
+  const clim=isNum(x.d200)&&(x.d200>=100||(x.d200>=70&&isNum(p.r15)&&p.r15>=25));
+  const ck=[[`Overall score 65+ (now ${Q})`,Q>=65],[`Technical score 65+ (now ${T})`,T>=65],[`Stage 2 uptrend (now Stage ${x.st||"–"})`,x.st===2],
+    ["No climax run",!clim],[`Within −3% to +10% of the 50-day (now ${isNum(x.d50)?sgn(x.d50,1):"–"})`,isNum(x.d50)&&x.d50>=-3&&x.d50<=10]];
+  const ok=ck.every(c=>c[1]),near=!ok&&Q>=65&&T>=65&&x.st===2&&!clim;  /* everything but the distance from the 50-day */
+  return {ok,near,ck,Q,T,F,zone:isNum(p.s50)?[p.s50*0.97,p.s50*1.1]:null,d50:x.d50}}
+function pfSoldCard(S){const L=pfSold();
+  const rows=L.map(z=>{const px=pxOf(z.s),bn=benchPx(),br=pfBuyRange(z.s,S);
+    const z0=v=>isNum(v)&&Math.abs(v)<0.05?0:v,since=z0(isNum(px)&&isNum(z.p)&&z.p>0?(px/z.p-1)*100:null),bret=z0(isNum(bn)&&isNum(z.b)&&z.b>0?(bn/z.b-1)*100:null);
+    const days=Math.max(0,Math.round((new Date(D.meta.asof+"T00:00:00")-new Date(z.d+"T00:00:00"))/864e5));
+    return {...z,px,since,bret,rel:isNum(since)&&isNum(bret)?since-bret:null,days,br}});
+  const back=rows.filter(r=>r.br?.ok);
+  const status=r=>{if(!r.br)return `<span class="pill p-mut">Not scored</span>`;
+    const tip=r.br.ck.map(c=>(c[1]?"✓ ":"✗ ")+c[0]).join("\n");
+    if(r.br.ok)return `<span class="pill p-up pfpill" title="${esc(tip)}">In buy range</span><span class="nm pfzone">add zone ₹${inr(r.br.zone[0])} – ₹${inr(r.br.zone[1])}</span>`;
+    const miss=r.br.ck.find(c=>!c[1]);
+    if(r.br.near)return `<span class="pill p-acc pfpill" title="${esc(tip)}">Nearly</span><span class="nm pfzone">${esc(miss[0])}${r.br.zone?` · zone ₹${inr(r.br.zone[0])} – ₹${inr(r.br.zone[1])}`:""}</span>`;
+    return `<span class="pill p-mut pfpill" title="${esc(tip)}">Not yet</span><span class="nm pfzone">${esc(miss[0])}</span>`};
+  const verdict=r=>!isNum(r.rel)?"":r.days<5?`<span class="nm">too early to tell</span>`:r.rel<=-5?`<span class="up">sold well</span>`:r.rel>=5?`<span class="down">ran on after you sold</span>`:`<span class="nm">about the market</span>`;
+  return `<div class="card pfsold" id="pfSold"><div class="pfth"><h3>Sold</h3></div><p class="pfsoldp">Stocks that left your holdings. Each is checked daily against the tested Add rule; <b>In buy range</b> means all five checks pass again. Sold date and price are filled from the data date — correct them if you sold at a different price.</p>
+    ${back.length?`<p class="pfback">Back in the buy range: ${back.map(r=>`<b>${esc(r.s)}</b>`).join(", ")}</p>`:""}
+    ${rows.length?`<div class="tscroll pftscroll"><table class="dt pftab pfsoldt"><thead><tr><th class="l">Stock</th><th class="l">Buy range</th><th>Sold on</th><th>Sold at</th><th>Now</th><th>Since sold</th><th>${esc(benchName().replace("NIFTY","Nifty"))}</th><th class="l">Verdict</th><th></th></tr></thead><tbody>
+    ${rows.sort((a,b)=>(b.br?.ok?2:b.br?.near?1:0)-(a.br?.ok?2:a.br?.near?1:0)||(a.d<b.d?1:-1)).map(r=>`<tr class="pfsrow"><td class="l"><button type="button" class="symbtn" data-sym="${esc(r.s)}">${esc(r.s)}</button><span class="nm">${esc((D.by[r.s]?.n||"").slice(0,26))}</span></td>
+      <td class="l pfbr" data-l="">${status(r)}</td>
+      <td data-l="Sold on"><input type="date" class="pfin" data-pfsd="${esc(r.s)}" value="${esc(r.d)}" max="${esc(D.meta.asof)}"></td>
+      <td data-l="Sold at ₹"><input type="number" class="pfin pfinp" step="0.05" min="0" data-pfsp="${esc(r.s)}" value="${isNum(r.p)?r.p:""}"></td>
+      <td class="num" data-l="Now">${isNum(r.px)?"₹"+inr(r.px):"–"}</td>
+      <td class="num ${cls(r.since)}" data-l="Since sold">${sgn(r.since,1)}<span class="nm"> · ${r.days}d</span></td>
+      <td class="num ${cls(r.bret)}" data-l="${esc(benchName().replace("NIFTY","Nifty"))}">${sgn(r.bret,1)}</td>
+      <td class="l" data-l="">${verdict(r)}</td>
+      <td><button type="button" class="ghost" data-pfsrm="${esc(r.s)}" title="Remove from Sold">✕</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Nothing sold yet. When you upload a newer holdings file, stocks missing from it are moved here. You can also add one below.</div>`}
+    <div class="pfsadd"><span class="k">Add a stock you sold</span><input type="text" class="pfin" id="pfsSym" placeholder="Symbol" list="pfsList" autocomplete="off"><input type="date" class="pfin" id="pfsDate" value="${esc(D.meta.asof)}" max="${esc(D.meta.asof)}"><input type="number" class="pfin pfinp" id="pfsPx" step="0.05" min="0" placeholder="Price (blank = that day's close)"><button type="button" class="ghost" data-pf="soldadd">Add</button></div>
+    <p class="note">Since sold = today's close against your sell price; ${esc(benchName())} over the same days for comparison. “Sold well” = the stock did 5+ points worse than the index after you sold, “ran on” = 5+ points better. The buy-range rule is the Add rule tested in <i>How the engine works</i> (Add: +3.3% vs the market over 6 months in 2019–26).</p></div>`}
+function pfSoldWire(){const V=$("#view");
+  V.querySelectorAll("[data-pfsrm]").forEach(b=>b.addEventListener("click",()=>{pfSoldSave(pfSold().filter(z=>z.s!==b.dataset.pfsrm));drawPfa()}));
+  V.querySelectorAll("[data-pfsd]").forEach(i=>i.addEventListener("change",()=>{const L=pfSold(),z=L.find(q=>q.s===i.dataset.pfsd);if(!z||!i.value)return;
+    z.d=i.value>D.meta.asof?D.meta.asof:i.value;z.b=pfClose(benchName(),z.d)??z.b;pfSoldSave(L);drawPfa()}));
+  V.querySelectorAll("[data-pfsp]").forEach(i=>i.addEventListener("change",()=>{const L=pfSold(),z=L.find(q=>q.s===i.dataset.pfsp),v=parseFloat(i.value);if(!z)return;
+    z.p=isFinite(v)&&v>0?v:pfClose(z.s,z.d);pfSoldSave(L);drawPfa()}));
+  const dl_=$("#pfsSym");if(dl_&&!$("#pfsList")){const d=document.createElement("datalist");d.id="pfsList";d.innerHTML=D.stocks.map(x=>`<option value="${esc(x.s)}">`).join("");V.appendChild(d)}}
+function pfSoldManual(){const s=pfSym($("#pfsSym")?.value),d=$("#pfsDate")?.value||D.meta.asof,p=parseFloat($("#pfsPx")?.value);
+  if(!s){$("#pfsSym")?.focus();return}if(!D.by[s]){toast(`${s} is not in the site's data`);return}
+  if(pfHold()?.rows?.some(h=>h.s===s)){toast(`${s} is still in your holdings`);return}
+  const L=pfSold();if(!pfSoldAdd(L,s,{d:d>D.meta.asof?D.meta.asof:d,p:isFinite(p)&&p>0?p:null})){toast(`${s} is already in Sold`);return}
+  pfSoldSave(L);drawPfa();setTimeout(()=>$("#pfSold")?.scrollIntoView({behavior:"smooth",block:"start"}),50)}
+/* compare the new holdings file with the previous one */
+function pfSoldDiff(prev,next){const nx=new Set(next.map(h=>h.s)),L=pfSold(),gone=[],back=[];
+  for(const h of prev||[])if(!nx.has(h.s)&&D.by[h.s]&&pfSoldAdd(L,h.s,{q:h.q,a:h.a}))gone.push(h.s);
+  const keep=L.filter(z=>{if(nx.has(z.s)){back.push(z.s);return false}return true});
+  pfSoldSave(keep);return {gone,back}}
+function pfLoadText(text,name){const r=pfParse(text),s=$("#pfStat");
+  if(r.err){if(s)s.innerHTML=`<span class="down">${esc(r.err)}</span>`;return}
+  const df=pfSoldDiff(pfHold()?.rows,r.rows);
+  store.set("pfhold",{name:name||"pasted text",at:new Date().toISOString().slice(0,10),rows:r.rows});st.pf={go:true};drawPfa();
+  const miss=r.rows.filter(h=>!D.by[h.s]).map(h=>h.s);
+  toast(`${r.rows.length} holdings loaded${df.gone.length?` · moved to Sold: ${df.gone.slice(0,4).join(", ")}${df.gone.length>4?"…":""}`:""}${df.back.length?` · bought again: ${df.back.join(", ")}`:""}${miss.length?` · not in the site's data: ${miss.slice(0,4).join(", ")}${miss.length>4?"…":""}`:""}`)}
 
 /* ── stock card: watchlist section + price chart ── */
 function wlCardHtml(s){const w=wlGet(),m=w.meta[s]||{},mem=wlListsOf(s);
@@ -7460,6 +7797,7 @@ $("#mxnav").addEventListener("click",e=>{const b=e.target.closest("[data-mx]");i
 $("#tabs").addEventListener("scroll",e=>{const t=e.currentTarget;t.classList.toggle("end",t.scrollLeft+t.clientWidth>=t.scrollWidth-4)},{passive:true});
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-pulse]");if(pb){st.pulseOpen=pb.dataset.pulse==="1";store.set("pulseOpen",st.pulseOpen);renderPulse();return}
+  const wsb=e.target.closest("[data-wlsub]");if(wsb){if(st.wl.sub!==wsb.dataset.wlsub){st.wl.sub=wsb.dataset.wlsub;store.set("wlsub",st.wl.sub);renderWatch()}return}
   const sb=e.target.closest(".symbtn");if(sb){openDrawer(sb.dataset.sym,sb.dataset.ex);return}
   if(st.tab==="screener"&&e.target.closest("#view")){if(e.target.closest("[data-sxcsv]")){downloadCsv("sx");return}if(sxClick(e))return}
   if(e.target.closest("[data-close]")||e.target.id==="scrim"){closeDrawer();return}
@@ -7480,6 +7818,7 @@ document.addEventListener("click",e=>{
     if(k==="vpprorate"){VP.prorate=v==="on";renderVpci();return}
     if(k==="vview"){VP.view=v;vpTab();return}
     if(k==="wlview"){st.wl.view=v;store.set("wlview",v);drawWatch();return}
+    if(k==="pfstyle"){const o=pfSet();o.style=v;store.set("pfset",o);drawPfa();return}
     if(k==="rsView"){st.rsView=v;store.set("rsView",v);renderRS();return}
     if(k.startsWith("g2_")){st.g2[k.slice(3)]=v;store.set("g2",{...st.g2,q:""});if(st.tbl.g2)st.tbl.g2.show=100;s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawRS2();return}
     if(k==="scanView"){st.scanView=v;store.set("scanView",v);const hh=VIEWHASH[v]||"scanners";if(location.hash.slice(1)!==hh)history.replaceState(null,"","#"+hh);renderScanners();return}
