@@ -494,6 +494,61 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 30 — Portfolio analysis (Watchlists → Portfolio analysis)
+
+A second sub-tab in Watchlists. Upload your broker's holdings file (Zerodha Kite → Holdings → Download: `Instrument,
+Qty., Avg. cost, LTP, Invested, Cur. val, P&L ...`; any CSV with a symbol, quantity and average-price column works, or
+paste the text) and press **Analyse**. The file is read in the browser and kept only there (`localStorage`), never
+uploaded or synced.
+
+- **Two scores per stock, 0–100** (`scripts/portfolio.py`, written daily to `docs/data/pfa.json`):
+  - **Technical** = 30% RS rating + 30% closeness to the 52-week high (percentile) + 20% industry strength (6-month
+    median return of the industry's liquid stocks, percentile among industries) + 20% trend (Stage 2 with close > EMA
+    21 > 50 > 200 = 1, other Stage 2 = 0.75, Stage 1/3 above the 200-day EMA = 0.5, other Stage 1/3 = 0.35, Stage 4 = 0).
+  - **Fundamental** = 50% Fund rating + 30% revenue growth over 4 quarters + 20% operating-margin change (percentiles;
+    missing parts re-weighted).
+  - **Overall** = 60% technical + 40% fundamental (Positional), or 45/55 (Long-term style).
+- **Action** (tested): **Exit** if overall < 35, technical < 20, or overall < 50 and dead money (1-year return within
+  ±10% and RS < 50); **Reduce** if overall < 50 or technical < 35; **Add** if overall ≥ 65, technical ≥ 65, Stage 2,
+  no climax run and within −3% to +10% of the 50-day; otherwise **Hold** (climax runs — 100%+ above the 200-day, or
+  70%+ with +25% in 3 weeks — are Holds). Your settings (not tested): **Trim** a Hold over your max position (default
+  10%) or a climax run that is 1.5× an equal share; no adding over the max position or into a sector over the max
+  sector weight (default 30%).
+- **Per holding:** the reasons for and against (most serious first), notes (climax, dead money, RS down 20+ points in 4
+  weeks, heavy-volume break of the 50-day, up/down volume, ATR, results due, below-cost and tax reminders), levels
+  (30-week average, 50-day, add zone, 52-week high) and, for Exit / Reduce, up to 3 stronger stocks in the same sector.
+- **Portfolio:** value-weighted score, value and P&L, the tested 6-month edge of the holdings' score bands, market
+  breadth (context), largest position, top-5 share and effective number of stocks, sector weights against your limit,
+  industries with 3+ holdings, money in Exit / Reduce stocks, unscored holdings (ETFs, SME, new listings).
+- **Sold** (below the holdings table): when you upload a newer holdings file, every stock in the previous file that is
+  missing from the new one moves to Sold, with the sold date and price filled from the data date's close (both
+  editable) and the NIFTY 500 close that day; you can also add a sold stock by hand (blank price = that day's close).
+  Each sold stock is checked daily against the tested Add rule — overall 65+, technical 65+, Stage 2, no climax run,
+  within −3% to +10% of the 50-day — and shows **In buy range** (with the add zone), **Nearly** (only the distance from
+  the 50-day fails) or **Not yet** (the first check that fails; hover for all five). Performance since sold: the stock
+  and NIFTY 500 since the sold date, and a verdict (sold well = 5+ points worse than the index, ran on = 5+ points
+  better). A stock that appears in your holdings again leaves the list. Kept in the browser with the holdings.
+- **How it was tested** (`config/portfolio_evidence.json`, shown under *How the engine works*): NSE daily prices
+  2006–2026 from Upstox (split/bonus adjusted), stocks listed today, every 10th session, liquid stocks (median 50-day
+  turnover ≥ ₹1 Cr, price ≥ 20, a year of history) — 277,538 stock-dates, 260,660 with a 6-month outcome. Returns are 6-month excess over the
+  equal-weight average of the same stocks. Weights were chosen on 2007–18 and checked on 2019–26:
+  technical 80+ did +4.5% / +4.7%, under 20 −3.4% / −4.8%; the tested actions did Add +3.3% / +3.3%, Hold +1.6% /
+  +2.0%, Reduce −2.3% / −1.0%, Exit −2.7% / −3.3% (Exit beat the market in 3 of 12 and 1 of 8 years). RS, 52-week
+  high, industry and trend each worked alone in 16–20 of 20 years; up/down volume, RS change over 4 weeks, ATR and
+  last month's move added little once they were known (notes only). Fundamentals point-in-time (results used only
+  after their original filing date), May 2025 – Aug 2026, 42,820 stock-dates: Fund rating 80+ +4.8% over 6 months
+  (better in 16 of 16 months), revenue falling −2.6% (0 of 16), margin down 3+ points −3.0%; ROE, debt, P/E and cash
+  conversion showed no edge and are not scored. Combined: overall 80+ +10.8%, under 20 −5.2%; Add +4.6%, Hold +3.3%,
+  Reduce −0.1%, Exit −3.8% (1 of 14 months better). Strong stocks 100%+ above the 200-day kept outperforming (+11%)
+  but 25% of them fell 30%+ within 6 months (hence Trim, not Exit); a weak chart with a strong business still lagged
+  (−1.1%), hence technical < 35 → Reduce. Dead money: −2.6% (better in 4 of 20 years).
+- Sources of the rules that were tested: O'Neil (sell the weakest first, average up not down, 70–100% above the
+  200-day), Minervini (sell into strength / weakness), Weinstein (Stage 2 / Stage 4, 30-week average), Fisher (three
+  reasons to sell), Lynch (story ends: slowing growth, margins), Dreman (dead money). Fixed-% loss cuts from your cost
+  are not used: your buy price is not information about the stock.
+- Not investment advice. Limits: survivorship (stocks listed today), averages over many stocks, a 16-month
+  fundamental test.
+
 ## Update 29 — Volume Pro rebuilt from the published source, old Volume kept
 
 Update 28's Volume Pro was rebuilt to follow the open Pine source of "Simple Volume Pro - HVE/HVY/HVQ" (PriceEV),
