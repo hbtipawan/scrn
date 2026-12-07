@@ -76,47 +76,46 @@ def monthly(d):
                          "low": g["low"].min(), "close": g["close"].last(), "volume": g["volume"].sum()}).reset_index(drop=True)
 
 
-# volume marks (update 28): highest / lowest volume of a quarter, a year, ever. Bars per quarter and year, the history a
-# bar needs before it can be marked, by interval. The same rules run in the browser for weekly and monthly bars
-# (volMarks in index.html); daily marks come from here because the daily file holds only the last DAYS sessions.
-VM_RULES = {"D": dict(q=63, y=252, qmin=62, ymin=200, emin=62),
-            "W": dict(q=13, y=52, qmin=12, ymin=40, emin=12),
-            "M": dict(q=3, y=12, qmin=2, ymin=10, emin=2)}
+# Volume Pro (update 29) follows the "Simple Volume Pro - HVE/HVY/HVQ" source: a bar is the highest volume ever (running
+# maximum, this bar included), of the year (last 252 bars incl. this one) or of the quarter (63); the lowest of the year /
+# quarter likewise. The listing day is left out (counts as 0 for highs, skipped for lows). The up-day rule and the
+# HVE > HVY > HVQ priority are applied in the browser, so daily flags ship raw. Weekly / monthly flags are worked out in
+# the browser with the same function (volFlags in index.html). The download starts in Jul 2020, so for a stock listed
+# before that a bar needs a full window of history behind it (a year for HVE / HVY / LVY, a quarter for HVQ / LVQ);
+# a stock listed since then is treated like the source, from its listing day.
+VF_LEN = {"D": (252, 63), "W": (52, 13), "M": (12, 3)}
 
 
-def vol_marks(v, skip, iv="D"):
-    """codes per bar: 3 = highest ever (HVE), 2 = highest of the last year's bars incl. this one (HVY), 1 = of the last
-    quarter (HVQ); -2 = lowest of the year (LVY), -1 = lowest of the quarter (LVQ); 0 = none. 'skip' (the listing bar,
-    or -1) is left out of every comparison and never marked. Zero-volume bars are ignored for lows. Ties count."""
-    R = VM_RULES[iv]
+def vol_flags(v, skip, iv="D", listed=False):
+    """bit mask per bar: 1 HVE, 2 HVY, 4 HVQ, 8 LVY, 16 LVQ"""
+    y, q = VF_LEN[iv]
     x = pd.Series(np.asarray(v, dtype=float))
     if 0 <= skip < len(x):
         x.iloc[skip] = np.nan
-    pos = x.where(x > 0)
-    prev = x.shift(1)
-    hist = prev.notna().cumsum()                                   # bars of history before each bar
-    hq = prev.rolling(R["q"] - 1, min_periods=1).max()
-    hy = prev.rolling(R["y"] - 1, min_periods=1).max()
-    he = prev.expanding(min_periods=1).max()
-    pp = pos.shift(1)
-    lq = pp.rolling(R["q"] - 1, min_periods=1).min()
-    ly = pp.rolling(R["y"] - 1, min_periods=1).min()
+    xm = x.fillna(0.0)
+    he = xm.cummax()
+    hy = xm.rolling(y, min_periods=1).max()
+    hq = xm.rolling(q, min_periods=1).max()
+    ly = x.rolling(y, min_periods=1).min()
+    lq = x.rolling(q, min_periods=1).min()
     out = np.zeros(len(x), dtype=int)
     for i in range(len(x)):
-        vi = x.iat[i]
-        if not np.isfinite(vi) or vi <= 0:
-            continue
-        h = hist.iat[i]
-        if h >= R["emin"] and vi >= he.iat[i]:
-            out[i] = 3
-        elif h >= R["ymin"] and vi >= hy.iat[i]:
-            out[i] = 2
-        elif h >= R["qmin"] and vi >= hq.iat[i]:
-            out[i] = 1
-        elif h >= R["ymin"] and np.isfinite(ly.iat[i]) and vi <= ly.iat[i]:
-            out[i] = -2
-        elif h >= R["qmin"] and np.isfinite(lq.iat[i]) and vi <= lq.iat[i]:
-            out[i] = -1
+        okY = listed or i >= y - 1
+        okQ = listed or i >= q - 1
+        m = 0
+        if xm.iat[i] > 0:
+            if okY and xm.iat[i] >= he.iat[i]:
+                m |= 1
+            if okY and xm.iat[i] >= hy.iat[i]:
+                m |= 2
+            if okQ and xm.iat[i] >= hq.iat[i]:
+                m |= 4
+        if np.isfinite(x.iat[i]):
+            if okY and x.iat[i] <= ly.iat[i]:
+                m |= 8
+            if okQ and x.iat[i] <= lq.iat[i]:
+                m |= 16
+        out[i] = m
     return out
 
 
@@ -180,10 +179,10 @@ def build(PFULL, symbols, bench, last, out_dir):
             continue
         # listing day: the first session, when the stock started trading after the price download began
         lst = d.date.iat[0] if lst_ok.get(sym) == d.date.iat[0] else None
-        vm = vol_marks(d.volume.to_numpy(dtype=float), 0 if lst else -1, "D")
-        vmd = dict(zip(d.date, vm))
+        vf = vol_flags(d.volume.to_numpy(dtype=float), 0 if lst else -1, "D", bool(lst))
+        vfd = dict(zip(d.date, vf))
         rec = {"s": sym, "d": pack(dd, pos), "w": pack(ww, pos), "m": pack_dated(monthly(d)),
-               "vm": [[k, int(vmd[t])] for k, t in enumerate(dd.date) if vmd.get(t, 0)],
+               "vf": [[k, int(vfd[t])] for k, t in enumerate(dd.date) if vfd.get(t, 0)],
                "sd": {str(n): ema_state(c[:k0], n) for n in EMAS},
                "sw": {str(n): ema_state(wc[:j0], n) for n in EMAS}}
         if lst:
