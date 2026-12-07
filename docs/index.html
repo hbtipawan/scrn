@@ -1330,6 +1330,9 @@ body.ssopen{overflow:hidden}
 .vxrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.vxck{display:flex;gap:8px;align-items:center;margin:6px 0}
 .vxnum{width:86px;font:inherit;font-size:15px;padding:2px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .vxsel{font:inherit;font-size:15px;padding:2px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.vxh{margin:10px 0 2px;font-weight:800;font-size:14px;color:var(--muted)}
+.vptbl{position:absolute;display:flex;flex-direction:column;align-items:stretch;gap:3px;pointer-events:none;z-index:2}.vptbl .vpchip{margin-left:0;text-align:right;font-size:13px}.vptbl.nar{position:static;flex-direction:row;flex-wrap:wrap;margin-top:2px}.vptbl.nar .vpchip{font-size:12px}
+.vpchip{display:inline-block;padding:1px 7px;border-radius:5px;font-weight:700;font-size:.92em;margin-left:4px;color:#fff}.vpchip.ok{background:rgba(38,166,154,.85)}.vpchip.no{background:rgba(242,54,69,.8)}
 .glabev{padding:0;margin-bottom:14px}.glabev summary{padding:14px 18px;cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px}.glabev summary span{color:var(--muted);font-size:14px}
 .glabev .cnote,.glabev .tscroll{margin:0 18px 12px}
 .rsp{font-weight:800;color:var(--muted);margin-left:1px}
@@ -5299,7 +5302,7 @@ function emaChips(attr){const on=emaOn(),c=emaCol(gpal());
 const SC_ICON=`<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v3M4 13v3M9 4v2M9 14v2M14 3v3M14 11v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.3" y="5" width="3.4" height="8" rx="1" fill="currentColor"/><rect x="7.3" y="6" width="3.4" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12.3" y="6" width="3.4" height="5" rx="1" fill="currentColor"/></svg>`;
 const scBtn=s=>D.meta?.sc?`<button type="button" class="scbtn" data-schart="${esc(s)}" aria-label="Candle chart of ${esc(s)}" title="Candle chart">${SC_ICON}</button>`:"";
 let SCC=null,SCF={},SCH=null,SCH_BACK=false,SCX=null;
-const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false,gsig:true,gsiga:false,gbr:true,grk:true},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
+const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false,gsig:true,gsiga:false,gbr:true,grk:true,vpro:true},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
 const scName=s=>s.replace(/[^A-Za-z0-9]/g,ch=>"_"+ch.charCodeAt(0).toString(16).toUpperCase().padStart(2,"0"));
 async function scComLoad(){if(SCC)return SCC;let r=null;try{r=await fetch(`data/sc/_common.json?v=${gv()}`)}catch(e){}
   if(!r||!r.ok)throw new Error("Could not load the chart data. Check the connection and try again.");return SCC=await r.json()}
@@ -5314,9 +5317,9 @@ const SW={list:[],rows:{},src:"",sym:null,tok:0,hist:store.get("swHist",[]),open
 const swOpen=()=>SW.open&&$("#smodal")&&!$("#smodal").hidden;
 const SW_R={D:[["1M",21],["3M",63],["6M",126],["YTD","ytd"],["1Y",252],["2Y",504]],W:[["6M",26],["1Y",52],["2Y",104],["3Y",156],["5Y",260],["All",1e9]],M:[["2Y",24],["5Y",60],["All",1e9]]};
 const SW_IND=[["ema21","EMA 21","Moving averages"],["ema50","EMA 50","Moving averages"],["ema200","EMA 200","Moving averages"],["sma50","SMA 50","Moving averages"],["sma150","SMA 150","Moving averages"],["sma200","SMA 200","Moving averages"],
-  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"],
+  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["vpro","Volume Pro (pocket pivots, HVE / HVY / HVQ, liquidity table)","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"],
   ["gsig","Tested group signals (▲ RS↑ S2 S2₹ ₹)","Group chart"],["gsiga","Other group signals (breakouts ●, weakness ▼)","Group chart"],["gbr","% of members above 50 & 200-day average","Group chart"],["grk","Group RS rating (1–99)","Group chart"]];
-const SW_GONLY=new Set(["gsig","gsiga","gbr","grk"]),SW_SONLY=new Set(["vpci","vp3"]);
+const SW_GONLY=new Set(["gsig","gsiga","gbr","grk"]),SW_SONLY=new Set(["vpci","vp3","vpro"]);
 function swInd(k){if(k.startsWith("ema"))return emaOn()[+k.slice(3)];if(k==="rs")return SST.rs!=="off";return !!SST.ind[k]}
 function swSetInd(k,v){if(k.startsWith("ema"))emaSet(+k.slice(3),v);else if(k==="rs")SST.rs=v?"on":"off";else{SST.ind[k]=v;if(v&&k==="vpci")SST.ind.vp3=false;if(v&&k==="vp3")SST.ind.vpci=false}sSave()}
 /* the list a chart was opened from: the table's rows (and each row's cells, for the data panel), or the cards around it */
@@ -5334,8 +5337,8 @@ function smodalEl(){let m=$("#smodal");if(m)return m;
   $("#scscrim").addEventListener("click",()=>closeStockChart());
   m=$("#smodal");m.addEventListener("click",sModalClick);m.addEventListener("input",swInput);m.addEventListener("keydown",swSearchKeys);
   m.addEventListener("toggle",e=>{if(e.target.classList?.contains("vxset"))SW.vxOpen=e.target.open},true);
-  m.addEventListener("change",e=>{const t=e.target;if(t.dataset.vx!=null){vxSet(t);return}if(t.dataset.swvma==null)return;const v=Math.round(+t.value);if(!(v>=2&&v<=250)){t.value=vmaN();return}SST.vma=v;sSave();if(SCH)sRender(true)});
-  m.addEventListener("keydown",e=>{if(e.target.dataset?.swvma!=null||e.target.dataset?.vx!=null){e.stopPropagation();if(e.key==="Enter")e.target.dispatchEvent(new Event("change",{bubbles:true}))}});return m}
+  m.addEventListener("change",e=>{const t=e.target;if(t.dataset.vpro!=null){vproSet(t);return}if(t.dataset.swvma==null)return;const v=Math.round(+t.value);if(!(v>=2&&v<=250)){t.value=vmaN();return}SST.vma=v;sSave();if(SCH)sRender(true)});
+  m.addEventListener("keydown",e=>{if(e.target.dataset?.swvma!=null||e.target.dataset?.vpro!=null){e.stopPropagation();if(e.key==="Enter")e.target.dispatchEvent(new Event("change",{bubbles:true}))}});return m}
 /* the site's levels for this stock, each optional */
 async function scOverlays(s){const o={};
   try{const B=await basesLoad();if(B?.by?.[s])o.base=B.by[s]}catch(e){}
@@ -5492,54 +5495,88 @@ function swPanelG(){const el=$("#swpanel"),G=SW.grp;if(!el||!G)return;const g=G.
     ${x.sr?`<section><h5>${x.sr.on?`${gSBadge(x)} Structural rotation`:`Structural rotation: ${[x.sr.lead,x.sr.per,x.sr.br,x.sr.tr,x.sr.hi].filter(Boolean).length} of 5 checks`}</h5>${gSChecks(x)}</section>`:""}
     ${(x.sig||[]).filter(k=>x.ago[k]<=19).length?`<section><h5>Signals, last 20 sessions</h5><div class="gsigrow">${gsigChips(r,u,19,true)}</div></section>`:""}
     <p class="swnote">${esc(src)}${r.l?"":" · fewer than 3 liquid members, so the liquid view shows all members"}.</p>`}
-/* ════════ Volume Pro (update 28) — after "Simple Volume Pro (HVE/HVY/HVQ)", rebuilt from its published rules ════════
-   Bar colours:  blue = pocket pivot (up bar whose volume beats the biggest down-bar volume of the previous N bars; solid
-   when it also passes the site's Pocket-pivot scanner checks — close above the 10- and 50-bar averages, ≤ 5% above the
-   10-bar, the 50-bar not falling, within 15% of the 52-week high — pale when it does not) · green / red = up / down bar
-   above the colour average · orange = dry (≤ a fraction of the average, or the lowest volume of a quarter / year) ·
-   grey = the rest. Labels: HVE / HVY / HVQ (highest volume ever / of a year / of a quarter), Y / Q (lowest), IPO.
-   Bull Snort: volume ≥ 3× the average on an up bar closing in the top third of its range (purple). Power volume: big
-   moves (≥ 5%) on big volume (≥ 5 lakh shares) shaded on the price pane. Listing day is left out of averages and marks. */
-const VX_DEF={ppN:10,clsN:50,dry:0.5,snort:3,snortCl:0.67,hv:"latest",lv:true,ipo:true,snortOn:true,pwr:false,pwrV:500000,pwrR:5,pwrDn:true,paint:false,ppq:true,ht:"tall"};
-const VX_C={pp:"#2962FF",ppl:"rgba(41,98,255,.55)",dry:"#F57C00",snort:"#8E24AA"};
-const vxOpt=()=>({...VX_DEF,...(SST.vx||{})});
-const VM_R={D:{q:63,y:252,qmin:62,ymin:200,emin:62},W:{q:13,y:52,qmin:12,ymin:40,emin:12},M:{q:3,y:12,qmin:2,ymin:10,emin:2}};
-/* same rules as stock_charts.vol_marks: 3 HVE, 2 HVY, 1 HVQ, -2 LVY, -1 LVQ, 0 none */
-function volMarks(v,skip,iv){const R=VM_R[iv]||VM_R.D,n=v.length,x=v.map((a,i)=>i===skip||!isNum(a)?null:a),out=new Array(n).fill(0);let hist=0,he=null;
-  for(let i=0;i<n;i++){const vi=x[i];
-    if(isNum(vi)&&vi>0){let hq=null,hy=null,lq=null,ly=null;
-      for(let j=i-1;j>=Math.max(0,i-(R.y-1));j--){const a=x[j];if(!isNum(a))continue;const inQ=j>=i-(R.q-1);
-        if(hy==null||a>hy)hy=a;if(inQ&&(hq==null||a>hq))hq=a;if(a>0){if(ly==null||a<ly)ly=a;if(inQ&&(lq==null||a<lq))lq=a}}
-      out[i]=hist>=R.emin&&he!=null&&vi>=he?3:hist>=R.ymin&&hy!=null&&vi>=hy?2:hist>=R.qmin&&hq!=null&&vi>=hq?1:hist>=R.ymin&&ly!=null&&vi<=ly?-2:hist>=R.qmin&&lq!=null&&vi<=lq?-1:0}
-    if(isNum(vi)){hist++;if(he==null||vi>he)he=vi}}
+/* ════════ Volume Pro (update 29) — follows the "Simple Volume Pro - HVE/HVY/HVQ" Pine source (PriceEV) ════════
+   Same inputs and defaults: pocket pivot 10, volume average 50 (SMA, listing day left out), relative volume 20, up / down
+   by close vs open (or vs the previous close), dry < 1/5 of the average, power > 5,00,000 shares (off), HVE / HVY / HVQ on
+   up days with the volume shown, Y / Q lowest volumes, Bull Snort (volume > 3 × its 50-bar SMA, close within the top 35%
+   of the range, close above the previous close) as a purple dot, the liquidity table (average ₹ volume, projected RVol,
+   1-minute liquidity), paint price bars (off). Bar colour order: listing day, pocket pivot, power up / down, high up, high
+   down, dry, the rest. Added for the site: spike clipping (the pane scales to ordinary days; taller bars are cut and
+   marked with their value), and in the read-out the scanner's pocket-pivot check, up/down volume (50), pocket pivots
+   (20) and accumulation / distribution days (25). The old "Volume" indicator is unchanged and can be on at the same time. */
+const VPRO_DEF={ppN:10,avgN:50,avgT:"SMA",rvN:20,prevC:false,dry:true,dryF:5,pwr:false,pwrV:500000,avgLine:true,exIpo:true,
+  hv:true,hvUp:true,hvVal:true,hvPct:false,onlyE:false,onlyY:false,onlyQ:false,lv:true,onlyLY:false,onlyLQ:false,
+  snort:true,snN:50,snM:3,snR:0.35,snBg:false,snDot:true,tAvg:true,tProj:true,tRv:false,t1m:true,toTh:5,rvTh:100,omTh:0.5,
+  paint:false,clip:true,ht:"tall",ppq:false};
+const VPRO_C={pp:"#2962ff",ipo:"#2962ff",hv:"#2196f3",dry:"#FF9800",snort:"#9C27B0",pwrUp:"rgba(59,163,62,.4)",pwrDn:"rgba(242,54,69,.4)",up:"#26A69A",dn:"#F23645"};
+const vproOpt=()=>({...VPRO_DEF,...(SST.vpro||{})});
+const VF_LEN={D:[252,63],W:[52,13],M:[12,3]};
+/* bit mask per bar, same as stock_charts.vol_flags: 1 HVE, 2 HVY, 4 HVQ, 8 LVY, 16 LVQ */
+function volFlags(v,skip,iv,listed){const [y,q]=VF_LEN[iv]||VF_LEN.D,n=v.length,x=v.map((a,i)=>i===skip||!isNum(a)?null:a),out=new Array(n).fill(0);let he=-Infinity;
+  for(let i=0;i<n;i++){const xm=x[i]??0;he=Math.max(he,xm);const okY=listed||i>=y-1,okQ=listed||i>=q-1;let hy=-Infinity,hq=-Infinity,ly=Infinity,lq=Infinity;
+    for(let j=Math.max(0,i-y+1);j<=i;j++){const a=x[j]??0,b=x[j];if(a>hy)hy=a;if(j>i-q&&a>hq)hq=a;if(b!=null){if(b<ly)ly=b;if(j>i-q&&b<lq)lq=b}}
+    let m=0;if(xm>0){if(okY&&xm>=he)m|=1;if(okY&&xm>=hy)m|=2;if(okQ&&xm>=hq)m|=4}
+    if(x[i]!=null){if(okY&&x[i]<=ly)m|=8;if(okQ&&x[i]<=lq)m|=16}out[i]=m}
   return out}
-/* everything the volume pane, the price-pane shading and the read-out need, per bar */
-function volPro(rows,iv,F){const o=vxOpt(),n=rows.length,v=rows.map(q=>q.v||0),c=rows.map(q=>q.c);
-  /* the listing bar (IPO day, or the week / month that holds it) */
-  let lb=-1;if(F?.lst&&rows.length){lb=iv==="D"?rows.findIndex(q=>q.t===F.lst):rows[0].t>=F.lst?0:-1}
-  const vx=v.map((a,i)=>i===lb?null:a),avg=new Array(n).fill(null);{let s=0,k=0;for(let i=0;i<n;i++){if(isNum(vx[i])){s+=vx[i];k++}const j=i-o.clsN;if(j>=0&&isNum(vx[j])){s-=vx[j];k--}if(k>=Math.min(o.clsN,Math.max(10,Math.round(o.clsN*0.6))))avg[i]=s/k}}
-  let mk;if(iv==="D"&&Array.isArray(F?.vm)){mk=new Array(n).fill(0);const t2i=new Map(rows.map((q,i)=>[q.t,i])),dt=SCX?.C?.d;for(const [k,code] of F.vm){const t=dt?.[F.d.t[k]];const i=t2i.get(t);if(i!=null)mk[i]=code}}
-  else mk=volMarks(v,lb,iv);
-  const s10=sma(c,10),s50=sma(c,50),hiN=iv==="D"?252:iv==="W"?52:12,qy=iv==="D"?"day":iv==="W"?"week":"month";
-  const out=rows.map((q,i)=>{const p=rows[i-1],a=avg[i],up=p&&q.c>p.c,dn=p&&q.c<p.c,r={cls:"n",mk:mk[i]||0,lst:i===lb,avg:a};
-    if(i===lb){r.cls="ipo";return r}
-    let md=null;for(let j=Math.max(1,i-o.ppN);j<i;j++)if(rows[j].c<rows[j-1].c&&(md==null||rows[j].v>md))md=rows[j].v;
-    r.pp=!!(up&&md!=null&&q.v>md);
-    if(r.pp){let hi=null;for(let j=Math.max(0,i-hiN+1);j<=i;j++)if(hi==null||rows[j].h>hi)hi=rows[j].h;
-      r.ppq=isNum(s10[i])&&isNum(s50[i])&&isNum(s50[i-5])&&q.c>s10[i]&&q.c<=s10[i]*1.05&&q.c>s50[i]&&s50[i]>=s50[i-5]&&q.c>=hi*0.85}
-    const cl=q.h>q.l?(q.c-q.l)/(q.h-q.l):null;r.snort=!!(up&&isNum(a)&&q.v>=o.snort*a&&isNum(cl)&&cl>=o.snortCl);
-    const ch=p?(q.c/p.c-1)*100:0;r.pwr=q.v>=o.pwrV&&Math.abs(ch)>=o.pwrR?(ch>0?1:-1):0;
-    r.dry=isNum(a)&&q.v>0&&(q.v<=o.dry*a||r.mk<0);
-    r.cls=r.pp?(r.ppq||!o.ppq?"pp":"ppl"):r.dry?"dry":isNum(a)&&q.v>a?(up?"up":dn?"dn":"n"):"n";return r});
-  /* read-out figures: up/down volume ratio and pocket pivots over the last 50 / 20 bars, accumulation / distribution bars (25) */
+function vproCalc(rows,iv,F){const o=vproOpt(),n=rows.length,G=!!SCX?.grp;
+  let lb=-1;if(F?.lst&&n){lb=iv==="D"?rows.findIndex(q=>q.t===F.lst):rows[0].t>=F.lst?0:-1}
+  const up=rows.map((q,i)=>o.prevC?(i>0&&q.c>rows[i-1].c):q.c>q.o),dn=rows.map((q,i)=>o.prevC?(i>0&&q.c<rows[i-1].c):q.c<q.o);
+  const ve=rows.map((q,i)=>o.exIpo&&i===lb?null:(q.v||0)),rv=rows.map((q,i)=>o.exIpo&&i===lb?null:(q.v||0)*q.c);
+  const win=(arr,N)=>{const out=new Array(n).fill(null);let s=0,k=0;for(let i=0;i<n;i++){if(arr[i]!=null){s+=arr[i];k++}const j=i-N;if(j>=0&&arr[j]!=null){s-=arr[j];k--}out[i]=k>0?s/k:null}return out};
+  const emaS=(src,N)=>{const out=new Array(n).fill(null),a=2/(N+1);let e=null,s=0;for(let i=0;i<n;i++){const x=src[i];if(i<N-1){s+=x;continue}if(i===N-1){e=(s+x)/N}else e=e+a*(x-e);out[i]=e}return out};
+  let avg,avgR;if(o.avgT==="EMA"){const sv=rows.map((q,i)=>o.exIpo&&i===lb?(rows[i-1]?.v??q.v):q.v||0),sr=rows.map((q,i)=>o.exIpo&&i===lb?((rows[i-1]?.v??q.v)*(rows[i-1]?.c??q.c)):(q.v||0)*q.c);avg=emaS(sv,o.avgN);avgR=emaS(sr,o.avgN)}
+  else{avg=win(ve,o.avgN).map((a,i)=>a??(rows[i].v||0));avgR=win(rv,o.avgN).map((a,i)=>a??(rows[i].v||0)*rows[i].c)}
+  const avgRel=win(ve,o.rvN),snA=sma(rows.map(q=>q.v||0),o.snN);
+  let fl;if(iv==="D"&&!G&&Array.isArray(F?.vf)){fl=new Array(n).fill(0);const t2i=new Map(rows.map((q,i)=>[q.t,i])),dt=SCX?.C?.d;for(const [k,m] of F.vf){const i=t2i.get(dt?.[F.d.t[k]]);if(i!=null)fl[i]=m}}
+  else fl=volFlags(rows.map(q=>q.v||0),o.exIpo?lb:-1,iv,lb>=0||G);
+  const s10=sma(rows.map(q=>q.c),10),s50=sma(rows.map(q=>q.c),50),hiN=iv==="D"?252:iv==="W"?52:12;
+  const B=rows.map((q,i)=>{const v=ve[i],a=avg[i];
+    let hd=0;for(let k=1;k<=o.ppN&&i-k>=0;k++){const j=i-k;if(dn[j]&&ve[j]!=null)hd=Math.max(hd,ve[j])}
+    const b={lst:i===lb,up:up[i],dn:dn[i],avg:a,avgR:avgR[i],rel:isNum(avgRel[i])&&avgRel[i]>0?(q.v||0)/avgRel[i]*100:null};
+    b.pp=up[i]&&v!=null&&v>hd&&hd>0;
+    b.dry=o.dry&&v!=null&&isNum(a)&&v<a/o.dryF;b.pwr=o.pwr&&v!=null&&v>o.pwrV;
+    b.hu=up[i]&&v!=null&&isNum(a)&&v>a;b.hdn=dn[i]&&v!=null&&isNum(a)&&v>a;
+    const qual=!o.hvUp||up[i],f=fl[i]||0;
+    b.hv=o.hv&&qual?(f&1?"HVE":f&2?"HVY":f&4?"HVQ":null):null;b.lv=o.lv?(f&8?"Y":f&16?"Q":null):null;
+    b.snort=o.snort&&isNum(snA[i])&&(q.v||0)>o.snM*snA[i]&&q.c>=q.h-o.snR*(q.h-q.l)&&i>0&&q.c>rows[i-1].c;
+    if(b.pp){let hi=null;for(let j=Math.max(0,i-hiN+1);j<=i;j++)if(hi==null||rows[j].h>hi)hi=rows[j].h;
+      b.ppq=isNum(s10[i])&&isNum(s50[i])&&isNum(s50[i-5])&&q.c>s10[i]&&q.c<=s10[i]*1.05&&q.c>s50[i]&&s50[i]>=s50[i-5]&&q.c>=hi*0.85}
+    b.cls=b.lst?"ipo":b.pp?"pp":b.pwr&&up[i]?"pwrUp":b.pwr&&dn[i]?"pwrDn":b.hu?"up":b.hdn?"dn":b.dry?"dry":"n";return b});
   for(let i=0;i<n;i++){let u=0,d=0,pp=0,ac=0,ds=0;
-    for(let j=Math.max(1,i-49);j<=i;j++){const ch=rows[j].c-rows[j-1].c;if(ch>0)u+=rows[j].v;else if(ch<0)d+=rows[j].v}
-    for(let j=Math.max(0,i-19);j<=i;j++)if(out[j].pp)pp++;
-    for(let j=Math.max(1,i-24);j<=i;j++){const r2=rows[j].c/rows[j-1].c-1;if(rows[j].v>rows[j-1].v){if(r2>=0.002)ac++;else if(r2<=-0.002)ds++}}
-    Object.assign(out[i],{ud:d>0?u/d:null,pp20:pp,ac,ds})}
-  return {bars:out,lb,qy,o}}
-const VX_CLS={pp:"Pocket pivot ✓ (passes the scanner's checks)",ppl:"Pocket pivot (not in a buyable spot)",up:"Up bar above average",dn:"Down bar above average",dry:"Dry volume",n:"Ordinary",ipo:"Listing day"};
-const VX_MK={3:"HVE",2:"HVY",1:"HVQ","-2":"Y","-1":"Q"};
+    for(let j=Math.max(1,i-49);j<=i;j++){const ch=rows[j].c-rows[j-1].c;if(ch>0)u+=rows[j].v||0;else if(ch<0)d+=rows[j].v||0}
+    for(let j=Math.max(0,i-19);j<=i;j++)if(B[j].pp)pp++;
+    for(let j=Math.max(1,i-24);j<=i;j++){const r2=rows[j].c/rows[j-1].c-1;if((rows[j].v||0)>(rows[j-1].v||0)){if(r2>=0.002)ac++;else if(r2<=-0.002)ds++}}
+    Object.assign(B[i],{ud:d>0?u/d:null,pp20:pp,ac,ds})}
+  /* spike clipping: the pane scales to 1.25 × the 98th percentile of the bars (taller bars cut and marked) */
+  let cap=null;if(o.clip&&n>=40){const s=rows.map(q=>q.v||0).filter(v=>v>0).sort((a,b)=>a-b);if(s.length){const p=s[Math.min(s.length-1,Math.floor(s.length*0.98))]*1.25,mx=s[s.length-1];if(mx>p*1.15)cap=p}}
+  return {B,o,lb,cap}}
+const fmtVolK=v=>!isNum(v)?"–":v>=1e6?(v/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":v>=1e3?(v/1e3).toFixed(2).replace(/\.?0+$/,"")+"K":String(Math.round(v));
+const VPRO_CLS={pp:"Pocket pivot",ipo:"Listing day",pwrUp:"Power volume, up",pwrDn:"Power volume, down",up:"High volume, up",dn:"High volume, down",dry:"Dry volume",n:""};
+/* settings: Indicators → Volume Pro → Volume Pro settings */
+function vproMenu(){const o=vproOpt(),sel=(k,opts)=>`<select data-vpro="${k}" class="vxsel">${opts.map(([v,l])=>`<option value="${v}"${String(o[k])===String(v)?" selected":""}>${l}</option>`).join("")}</select>`,
+  num=(k,min,max,step,w)=>`<input type="number" data-vpro="${k}" min="${min}" max="${max}" step="${step}" value="${o[k]}" class="vxnum"${w?` style="width:${w}px"`:""}>`,ck=(k,l)=>`<label class="vxck"><input type="checkbox" data-vpro="${k}"${o[k]?" checked":""}> ${l}</label>`,h=t=>`<p class="vxh">${t}</p>`;
+  return `<details class="vxset"${SW.vxOpen?" open":""}><summary>Volume Pro settings</summary>
+    ${h("General")}<div class="vxrow"><span>Pane height</span>${sel("ht",[["normal","Normal"],["tall","Tall"],["xtall","Extra tall"]])}</div>
+    ${ck("clip","Clip spikes so ordinary bars stay readable (cut bars show their value)")}
+    <div class="vxrow"><span>Pocket pivot lookback</span>${num("ppN",2,50,1)}</div><div class="vxrow"><span>Volume average</span>${num("avgN",5,250,1)}${sel("avgT",[["SMA","SMA"],["EMA","EMA"]])}</div>
+    <div class="vxrow"><span>Relative volume lookback</span>${num("rvN",5,250,1)}</div>
+    ${ck("prevC","Colour by the previous close (else by the open)")}${ck("avgLine","Show the average line")}
+    ${ck("dry","Dry volume: less than 1 /")}<div class="vxrow" style="margin-left:26px">${num("dryF",2,20,1)}<span>of the average</span></div>
+    ${ck("pwr","Power volume: more than")}<div class="vxrow" style="margin-left:26px">${num("pwrV",10000,100000000,10000,120)}<span>shares</span></div>
+    ${ck("ppq","Fade pocket pivots that fail the site's scanner checks (extra)")}
+    ${h("IPO / listing day")}${ck("exIpo","Leave the listing day out of averages and highest / lowest volumes")}
+    ${h("Highest / lowest volume")}${ck("hv","Show highest volumes (HVE / HVY / HVQ)")}${ck("hvUp","Only on up days")}${ck("hvVal","Show the volume in the label")}${ck("hvPct","Show % of the average in the label")}
+    ${ck("onlyE","Only the latest HVE")}${ck("onlyY","Only the latest HVY")}${ck("onlyQ","Only the latest HVQ")}
+    ${ck("lv","Show lowest volumes (Y / Q)")}${ck("onlyLY","Only the latest Y")}${ck("onlyLQ","Only the latest Q")}
+    ${h("Bull Snort")}${ck("snort","Show Bull Snort")}<div class="vxrow"><span>Volume above</span>${num("snM",1,10,0.5)}<span>× its</span>${num("snN",5,250,1)}<span>-bar average, close within the top</span>${num("snR",0.05,1,0.05)}<span>of the range</span></div>
+    ${ck("snDot","Dot")}${ck("snBg","Background on the price pane")}
+    ${h("Table")}${ck("tAvg","Average ₹ volume")}${ck("tProj","Projected RVol")}${ck("tRv","RVol %")}${ck("t1m","1-minute liquidity")}
+    <div class="vxrow"><span>Green from ₹</span>${num("toTh",0,1000,0.5)}<span>Cr · RVol</span>${num("rvTh",0,1000,5)}<span>% · 1mL</span>${num("omTh",0,100,0.1)}<span>L</span></div>
+    ${h("Paint price bars")}${ck("paint","Paint price bars in the Volume Pro colours")}
+    <button type="button" class="swbtn" data-vproreset>Reset Volume Pro settings</button></details>`}
+function vproSet(t){const k=t.dataset.vpro,o={...(SST.vpro||{})};let v;if(t.type==="checkbox")v=t.checked;else if(t.tagName==="SELECT")v=["ht","avgT"].includes(k)?t.value:+t.value;
+  else{v=+t.value;const lo=+t.min,hi=+t.max;if(!isNum(v)||v<lo||v>hi){t.value=vproOpt()[k];return}}o[k]=v;SST.vpro=o;sSave();if(SCH)sRender(true)}
+
 /* data panel: the table row it came from, ratings, numbers and fundamentals */
 function swPanel(sym,F,C){const el=$("#swpanel");if(!el)return;const x=D.by[sym]||{};const kv=(k,v,c)=>v==null||v===""||v==="–"?"":`<div class="swkv"><dt>${k}</dt><dd class="num ${c||""}">${v}</dd></div>`;
   const n1=v=>isNum(v)?v.toFixed(1):null,pc=v=>isNum(v)?sgn(v,1):null,E=eyeSum(x),rsd=isNum(x.rs)&&isNum(x.rs4w)?x.rs-x.rs4w:null;
@@ -5607,7 +5644,7 @@ function swRange(N,rows){const iv=SST.int,k=SST.rng[iv]||{D:"1Y",W:"3Y",M:"All"}
   return {from:Math.max(-1,N-bars),to:N+(iv==="D"?4:2)}}
 function swRangeBar(){const el=$("#swrng");if(!el)return;const iv=SST.int,k=SST.rng[iv]||{D:"1Y",W:"3Y",M:"All"}[iv];
   el.innerHTML=SW_R[iv].map(([n])=>`<button type="button" data-swrng="${n}" aria-pressed="${n===k}">${n}</button>`).join("")}
-function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop"),GS=!!SCX?.grp;if(id){let g="";id.innerHTML=SW_IND.filter(([k])=>GS?!SW_SONLY.has(k):!SW_GONLY.has(k)).map(([k,lab0,grp])=>{const lab=GS&&k==="vol"?"Turnover of members + average":lab0,h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return h+`<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>`+(k==="vol"?`<label class="swck swvma"><span>Average line</span><input type="number" min="2" max="250" step="1" inputmode="numeric" data-swvma value="${vmaN()}" aria-label="Volume average, bars"><span>bars</span></label>${GS?"":vxMenu()}`:"")}).join("")}
+function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop"),GS=!!SCX?.grp;if(id){let g="";id.innerHTML=SW_IND.filter(([k])=>GS?!SW_SONLY.has(k):!SW_GONLY.has(k)).map(([k,lab0,grp])=>{const lab=GS&&k==="vol"?"Turnover of members + average":lab0,h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return h+`<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>`+(k==="vol"?`<label class="swck swvma"><span>Average line</span><input type="number" min="2" max="250" step="1" inputmode="numeric" data-swvma value="${vmaN()}" aria-label="Volume average, bars"><span>bars</span></label>`:k==="vpro"?vproMenu():"")}).join("")}
   const ld=$("#swlvdrop");if(ld){const ks=Object.keys(SC_LV).filter(k=>has[k]);ld.innerHTML=ks.length?`<p class="swdg">The site's levels for this stock</p>`+ks.map(k=>`<label class="swck"><input type="checkbox" data-swlv="${k}"${SST.lv[k]!==false?" checked":""}><i style="--c:${lvCol[k]}"></i><span>${esc(lvLab[k])}</span></label>`).join(""):`<p class="swdg">No levels for this chart</p>`;
     $("#swlv summary span").textContent=`Levels${ks.length?" · "+ks.filter(k=>SST.lv[k]!==false).length:""}`}}
 /* ════════════════════ VPCI v3.1 (port of the TradingView indicator "VPCI Investor v3.1 — Audited") ════════════════════
@@ -5839,25 +5876,32 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   swMenus(ov,lvLab,has,lvCol);
   /* panes below: volume, RS line, RSI, MACD - each optional */
   const pn={},lab=[{k:"price"}];let pi=0;
-  let VX=null;
-  if(swInd("vol")){VX=volPro(rows,iv,F);const o=VX.o,B=VX.bars,grey=rgba(P.muted,.42);pi++;pn.vol=pi;lab.push({k:"vol"});const vs=chart.addSeries(L.HistogramSeries,{priceFormat:{type:"volume"},priceLineVisible:false,lastValueVisible:false},pi);
-    const vcol=b=>({pp:VX_C.pp,ppl:VX_C.ppl,dry:VX_C.dry,up:P.up,dn:P.down,ipo:P.s1}[b.cls]||grey);
-    vs.setData(rows.map((q,i)=>({time:q.t,value:q.v||0,color:vcol(B[i])})));
-    /* labels on the volume bars: HVE / HVY / HVQ, Y / Q lows (latest of each, or all), IPO, Bull Snort ● */
-    const vm=[],last={};B.forEach((b,i)=>{if(b.mk)last[b.mk]=i});
-    B.forEach((b,i)=>{const t=rows[i].t;
-      if(b.mk>0&&o.hv!=="off"&&(o.hv==="all"||last[b.mk]===i))vm.push({time:t,position:"aboveBar",shape:"square",size:0.6,color:b.mk===3?P.down:b.mk===2?P.s1:P.muted,text:VX_MK[b.mk]});
-      else if(b.mk<0&&o.lv&&(o.hv==="all"||last[b.mk]===i))vm.push({time:t,position:"aboveBar",shape:"circle",size:0.4,color:VX_C.dry,text:VX_MK[b.mk]});
-      if(b.lst&&o.ipo)vm.push({time:t,position:"aboveBar",shape:"square",size:0.6,color:P.s1,text:"IPO"});
-      if(b.snort&&o.snortOn)vm.push({time:t,position:"belowBar",shape:"circle",size:0.7,color:VX_C.snort,text:""})});
-    if(vm.length)L.createSeriesMarkers(vs,vm);
-    /* price pane: Bull Snort bars in purple, power volumes in green / red */
-    if((o.snortOn&&B.some(b=>b.snort))||(o.pwr&&B.some(b=>b.pwr))){const bgv=chart.addSeries(L.HistogramSeries,{priceScaleId:"vxbg",priceLineVisible:false,lastValueVisible:false,base:0,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},0);
-      chart.priceScale("vxbg",0).applyOptions({scaleMargins:{top:0,bottom:0},visible:false});
-      bgv.setData(rows.map((q,i)=>{const b=B[i];return o.snortOn&&b.snort?{time:q.t,value:1,color:rgba(VX_C.snort,.13)}:o.pwr&&b.pwr&&(b.pwr>0||o.pwrDn)?{time:q.t,value:1,color:rgba(b.pwr>0?P.up:P.down,.1)}:{time:q.t}}));try{bgv.setSeriesOrder?.(0)}catch(e){}}
-    /* paint the candles in the volume colours (pocket pivots, above-average and dry bars) */
-    if(o.paint)cs.setData(rows.map((q,i)=>{const b=B[i],k=b.cls,col=k==="n"||k==="ipo"?null:vcol(b);return col?{time:q.t,open:q.o,high:q.h,low:q.l,close:q.c,color:col,borderColor:col,wickColor:col}:{time:q.t,open:q.o,high:q.h,low:q.l,close:q.c}}));
+  if(swInd("vol")){pi++;pn.vol=pi;lab.push({k:"vol"});const vs=chart.addSeries(L.HistogramSeries,{priceFormat:{type:"volume"},priceLineVisible:false,lastValueVisible:false},pi);
+    vs.setData(rows.map((q,i)=>({time:q.t,value:q.v||0,color:rgba(i&&q.c<rows[i-1].c?P.down:P.up,.5)})));
     pn.vma=sma(rows.map(q=>q.v),vmaN());const vl=chart.addSeries(L.LineSeries,line({color:P.muted,lineWidth:1.1}),pi);vl.setData(pn.vma.map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
+  /* Volume Pro (update 29) */
+  let VX=null;
+  if(swInd("vpro")&&!G){VX=vproCalc(rows,iv,F);const o=VX.o,B=VX.B,cap=VX.cap,grey=rgba(P.muted,.55);pi++;pn.vpro=pi;lab.push({k:"vpro"});
+    const col=b=>b.cls==="pp"&&o.ppq&&!b.ppq?"rgba(41,98,255,.42)":({pp:VPRO_C.pp,ipo:VPRO_C.ipo,pwrUp:VPRO_C.pwrUp,pwrDn:VPRO_C.pwrDn,up:VPRO_C.up,dn:VPRO_C.dn,dry:VPRO_C.dry}[b.cls]||grey);
+    const vs=chart.addSeries(L.HistogramSeries,{priceFormat:{type:"volume"},priceLineVisible:false,lastValueVisible:false,...(cap?{autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:cap}})}:{})},pi);
+    vs.setData(rows.map((q,i)=>({time:q.t,value:q.v||0,color:col(B[i])})));
+    if(o.avgLine){const al=chart.addSeries(L.LineSeries,line({color:rgba(P.muted,.7),lineWidth:1.2,...(cap?{autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:cap}})}:{})}),pi);al.setData(B.map((b,i)=>isNum(b.avg)?{time:T[i],value:b.avg}:{time:T[i]}))}
+    /* labels: HVE / HVY / HVQ with the volume, Y / Q, Bull Snort dot at the bottom; a cut bar's label sits at the top of the pane */
+    const last={};B.forEach((b,i)=>{if(b.hv)last[b.hv]=i;if(b.lv)last["L"+b.lv]=i});const only={HVE:o.onlyE,HVY:o.onlyY,HVQ:o.onlyQ,LY:o.onlyLY,LQ:o.onlyLQ},mk=[];
+    /* cut bars next to each other: their labels step down (86%, 66%, 46% of the pane) so they do not sit on one line */
+    const showHV=(b,i)=>b.hv&&(!only[b.hv]||last[b.hv]===i);let lastCut=-9,step=0;
+    B.forEach((b,i)=>{const q=rows[i],t=q.t,cut=cap&&q.v>cap;if(cut){step=i-lastCut<=4?(step+1)%3:0;lastCut=i}
+      const at=cut?{position:"atPriceTop",price:cap*[0.86,0.66,0.46][step]}:{position:"aboveBar"},nearHV=[-2,-1,1,2].some(k=>B[i+k]&&showHV(B[i+k],i+k));
+      if(showHV(b,i))mk.push({time:t,...at,shape:"circle",size:0.1,color:VPRO_C.hv,text:b.hv+(o.hvVal?" "+fmtVolK(q.v):"")+(o.hvPct&&isNum(b.avg)&&b.avg>0?` (${Math.round(q.v/b.avg*100)}%)`:"")});
+      else if(cut&&!nearHV)mk.push({time:t,...at,shape:"circle",size:0.1,color:P.muted,text:"▲ "+fmtVolK(q.v)});
+      if(b.lv&&(!only["L"+b.lv]||last["L"+b.lv]===i))mk.push({time:t,...at,shape:"circle",size:0.1,color:VPRO_C.dry,text:b.lv});
+      if(b.snort&&o.snDot)mk.push({time:t,position:"atPriceBottom",price:0,shape:"circle",size:0.6,color:VPRO_C.snort,text:""})});
+    if(mk.length)L.createSeriesMarkers(vs,mk);
+    if(o.snBg&&B.some(b=>b.snort)){const bgv=chart.addSeries(L.HistogramSeries,{priceScaleId:"vxbg",priceLineVisible:false,lastValueVisible:false,base:0,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},0);
+      chart.priceScale("vxbg",0).applyOptions({scaleMargins:{top:0,bottom:0},visible:false});bgv.setData(rows.map((q,i)=>B[i].snort?{time:q.t,value:1,color:rgba(VPRO_C.snort,.2)}:{time:q.t}));try{bgv.setSeriesOrder?.(0)}catch(e){}}
+    /* paint price bars, in the source's order */
+    if(o.paint)cs.setData(rows.map((q,i)=>{const b=B[i],c0=b.lst?VPRO_C.ipo:b.pp?VPRO_C.pp:b.hv?VPRO_C.hv:b.pwr&&b.up?VPRO_C.pwrUp:b.pwr&&b.dn?VPRO_C.pwrDn:b.dry?VPRO_C.dry:b.hu?VPRO_C.up:b.hdn?VPRO_C.dn:null;
+      return c0?{time:q.t,open:q.o,high:q.h,low:q.l,close:q.c,color:c0,borderColor:c0,wickColor:c0}:{time:q.t,open:q.o,high:q.h,low:q.l,close:q.c}}))}
   let rsv=null;
   if(swInd("rs")){const b0=rows.find(q=>isNum(q.b)),k0=b0?b0.c/b0.b:null;rsv=rows.map(q=>isNum(q.b)&&k0?q.c/q.b/k0*100:null);
     if(rsv.some(isNum)){pi++;pn.rs=pi;lab.push({k:"rs"});const rsS=chart.addSeries(L.LineSeries,line({color:P.ink,lineWidth:1.5,lastValueVisible:true,priceFormat:{type:"price",precision:1,minMove:0.1}}),pi);
@@ -5879,10 +5923,10 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   if(G&&swInd("grk")){gr=rows.map(q=>q.x?.[2]??null);pi++;pn.grk=pi;lab.push({k:"grk"});
     const rk=chart.addSeries(L.LineSeries,line({color:P.s3,lineWidth:1.8,lastValueVisible:true,autoscaleInfoProvider:fix(1,99),priceFormat:pf0}),pi);rk.setData(gr.map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}));
     rk.createPriceLine({price:80,color:P.up,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:"80"})}
-  /* pane heights: lower panes 13% each (14% on phones); the volume pane larger by the Volume setting (normal / tall / extra tall) */
-  const vh=pn.vol?({normal:phone?14:13,tall:phone?18:22,xtall:phone?24:30}[vxOpt().ht]||22):0,sh=phone?14:13;
-  const sub=pi,panes=chart.panes(),main=Math.max(30,100-(sub?(sub-(pn.vol?1:0))*sh+vh:0));panes.forEach((p,i)=>p.setStretchFactor(i===0?main:i===pn.vol?vh:sh));
-  if(pn.vol)try{chart.priceScale("right",pn.vol).applyOptions({scaleMargins:{top:0.06,bottom:0}})}catch(e){}
+  /* pane heights: lower panes 13% each (14% on phones); the Volume Pro pane by its height setting (normal / tall / extra tall) */
+  const vh=pn.vpro?({normal:phone?14:13,tall:phone?18:22,xtall:phone?24:30}[vproOpt().ht]||22):0,sh=phone?14:13;
+  const sub=pi,panes=chart.panes(),main=Math.max(30,100-(sub?(sub-(pn.vpro?1:0))*sh+vh:0));panes.forEach((p,i)=>p.setStretchFactor(i===0?main:i===pn.vpro?vh:sh));
+  if(pn.vpro)try{chart.priceScale("right",pn.vpro).applyOptions({scaleMargins:{top:0.08,bottom:0}})}catch(e){}
   chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});
   SCH={chart,rows,cs,es,ev,sv,bb,rsv,rsi,mc,pn,lab,iv,vp,gb,gr,G,VX};
   SCH.dk=drawKit(chart,cs,box,G?"g:"+G.id:"s:"+sym,rows,{weekly:W});
@@ -5898,16 +5942,23 @@ function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.row
     ...Object.keys(SCH.sv||{}).map(n=>`<span style="color:${({50:P.s4,150:P.muted,200:P.ink})[n]}">SMA ${n} <b class="num">${f(SCH.sv[n][i])}</b></span>`),
     ...(SCH.bb?[`<span style="color:${P.s1}">BB 20 2 <b class="num">${f(SCH.bb.u[i])} · ${f(SCH.bb.d[i])}</b></span>`]:[])].join("");
   const G=SCH.G,tov=v=>!isNum(v)?"–":"₹"+Math.round(v).toLocaleString("en-IN")+" Cr";
-  const L={price:`<div class="swl0"><b class="swls">${esc(G?G.name:SCX.sym)}</b><span class="swlt">${{D:"1D",W:"1W",M:"1M"}[SCH.iv]}</span></div>${ma?`<div class="swl1">${ma}</div>`:""}`,
-    vol:SCH.VX&&!G?(()=>{const b=SCH.VX.bars[i]||{},to=isNum(q.v)?q.v*q.c/1e7:null,av=b.avg,ta=isNum(av)?av*q.c/1e7:null,cc={pp:VX_C.pp,ppl:VX_C.pp,dry:VX_C.dry,up:P.up,dn:P.down}[b.cls]||P.muted;
-      return `<span style="color:${P.muted}">Volume <b class="num" style="color:${cc}">${vol(q.v)}</b> · ${vmaN()}-bar avg <b class="num">${vol(SCH.pn?.vma?.[i])}</b> · RVol <b class="num">${isNum(av)&&av>0?(q.v/av).toFixed(2)+"×":"–"}</b> <small>(vs ${SCH.VX.o.clsN})</small> · ₹ <b class="num">${isNum(to)?(to>=100?Math.round(to).toLocaleString("en-IN"):to.toFixed(1)):"–"}</b> Cr${isNum(ta)?` <small>(avg ${ta>=100?Math.round(ta).toLocaleString("en-IN"):ta.toFixed(1)})</small>`:""} · U/D 50 <b class="num">${isNum(b.ud)?b.ud.toFixed(2):"–"}</b> · PP 20 <b class="num">${b.pp20??"–"}</b> · Acc/Dist 25 <b class="num">${b.ac??"–"}/${b.ds??"–"}</b>${b.cls&&b.cls!=="n"?` · <b style="color:${cc}">${VX_CLS[b.cls]}</b>`:""}${b.mk?` · <b>${({3:"Highest volume ever (since 2020 data)",2:"Highest volume of the year",1:"Highest volume of the quarter","-2":"Lowest volume of the year","-1":"Lowest volume of the quarter"})[b.mk]}</b>`:""}${b.snort?` · <b style="color:${VX_C.snort}">Bull Snort</b>`:""}</span>`})():G?`<span style="color:${P.muted}">Turnover of members <b class="num">${tov(q.v)}</b> · ${vmaN()}-bar average <b class="num">${tov(SCH.pn?.vma?.[i])}</b></span>`:`<span style="color:${P.muted}">Volume <b class="num">${vol(q.v)}</b> · ${vmaN()}-bar average <b class="num">${vol(SCH.pn?.vma?.[i])}</b></span>`,
+  let VTB="";const L={price:`<div class="swl0"><b class="swls">${esc(G?G.name:SCX.sym)}</b><span class="swlt">${{D:"1D",W:"1W",M:"1M"}[SCH.iv]}</span></div>${ma?`<div class="swl1">${ma}</div>`:""}`,
+    vpro:SCH.VX?(()=>{const X=SCH.VX,b=X.B[i]||{},o=X.o,cc={pp:VPRO_C.pp,ipo:VPRO_C.ipo,up:VPRO_C.up,dn:VPRO_C.dn,dry:VPRO_C.dry,pwrUp:VPRO_C.up,pwrDn:VPRO_C.dn}[b.cls]||P.muted;
+      const ar=isNum(b.avgR)?b.avgR/1e7:null,pr=isNum(b.avg)&&b.avg>0?(q.v||0)/b.avg:null,om=isNum(b.avgR)?b.avgR/375/1e5:null,chip=(t,ok)=>`<b class="vpchip ${ok?"ok":"no"}">${t}</b>`,tb=[];
+      if(o.tAvg&&isNum(ar))tb.push(chip(`AvgRVol ₹${ar>=100?Math.round(ar).toLocaleString("en-IN"):ar.toFixed(2)} Cr`,ar>=o.toTh));
+      if(o.tProj&&isNum(pr))tb.push(chip(`RVol ${pr.toFixed(2)}×`,pr*100>=o.rvTh));
+      if(o.tRv&&isNum(b.rel))tb.push(chip(`RVol(${o.rvN}) ${b.rel.toFixed(0)}%`,b.rel>=o.rvTh));
+      if(o.t1m&&isNum(om))tb.push(chip(`1mL ${om.toFixed(2)} L`,om>=o.omTh));
+      const r=`<span style="color:${P.muted}">Volume Pro <b class="num" style="color:${cc}">${fmtVolK(q.v)}</b> · avg ${o.avgN} <b class="num">${fmtVolK(b.avg)}</b>${VPRO_CLS[b.cls]?` · <b style="color:${cc}">${VPRO_CLS[b.cls]}</b>${b.cls==="pp"?` <small>(scanner check ${b.ppq?"✓":"✗"})</small>`:""}`:""}${b.hv?` · <b style="color:${VPRO_C.hv}">${b.hv}</b>`:""}${b.lv?` · <b style="color:${VPRO_C.dry}">Lowest of the ${b.lv==="Y"?"year":"quarter"}</b>`:""}${b.snort?` · <b style="color:${VPRO_C.snort}">Bull Snort</b>`:""} · U/D 50 <b class="num">${isNum(b.ud)?b.ud.toFixed(2):"–"}</b> · PP 20 <b class="num">${b.pp20??"–"}</b> · Acc/Dist 25 <b class="num">${b.ac??"–"}/${b.ds??"–"}</b></span>`;VTB=tb.join("");return r})():"",
+    vol:G?`<span style="color:${P.muted}">Turnover of members <b class="num">${tov(q.v)}</b> · ${vmaN()}-bar average <b class="num">${tov(SCH.pn?.vma?.[i])}</b></span>`:`<span style="color:${P.muted}">Volume <b class="num">${vol(q.v)}</b> · ${vmaN()}-bar average <b class="num">${vol(SCH.pn?.vma?.[i])}</b></span>`,
     gbr:`<span>Members above <b style="color:${P.s1}">50-day <span class="num">${isNum(SCH.gb?.[i]?.[0])?SCH.gb[i][0]+"%":"–"}</span></b> · <b style="color:${P.s2}">200-day <span class="num">${isNum(SCH.gb?.[i]?.[1])?SCH.gb[i][1]+"%":"–"}</span></b> average</span>`,
     grk:`<span style="color:${P.s3}">Group RS rating <b class="num">${isNum(SCH.gr?.[i])?SCH.gr[i]:"–"}</b></span>`,
     rs:`<span>RS line vs NIFTY 500 <b class="num">${isNum(SCH.rsv?.[i])?SCH.rsv[i].toFixed(1):"–"}</b></span><span style="color:${P.bdot}">● RS line at a 52-week high</span>`,
     rsi:`<span style="color:${P.s3}">RSI 14 <b class="num">${isNum(SCH.rsi?.[i])?SCH.rsi[i].toFixed(1):"–"}</b></span>`,
     macd:`<span>MACD 12 26 9 <b class="num" style="color:${P.s1}">${isNum(SCH.mc?.m[i])?SCH.mc.m[i].toFixed(2):"–"}</b> <b class="num" style="color:${P.s2}">${isNum(SCH.mc?.sig[i])?SCH.mc.sig[i].toFixed(2):"–"}</b> <b class="num ${cls(SCH.mc?.h[i])}">${isNum(SCH.mc?.h[i])?SCH.mc.h[i].toFixed(2):"–"}</b></span>`};
   let top=0;const ps=SCH.chart.panes();
-  el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}</div>`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");viPaint(t)}
+  const nar=(el.clientWidth||SCH.chart.timeScale().width())<760;let psw=60;try{psw=SCH.chart.priceScale("right").width()||60}catch(e){}
+  el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}${o.k==="vpro"&&VTB&&nar?`<div class="vptbl nar">${VTB}</div>`:""}</div>${o.k==="vpro"&&VTB&&!nar?`<div class="vptbl" style="top:${top+6}px;right:${psw+8}px">${VTB}</div>`:""}`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");viPaint(t)}
 function swTogState(){const m=$("#smodal");if(!m)return;const hl=m.classList.contains("nolist"),hp=m.classList.contains("nopanel");
   m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('.sw-top [data-swt="list"]').forEach(b=>b.setAttribute("aria-pressed",!hl));
   m.querySelectorAll('[data-swt="full"]').forEach(b=>b.setAttribute("aria-pressed",hl&&hp));const r=$("#swreopen");if(r)r.hidden=!hp}
@@ -5915,7 +5966,7 @@ function sModalClick(e){
   if(e.target.closest("[data-sclose]")){closeStockChart();return}
   const gg=e.target.closest("[data-swgrp]");if(gg){swGroupGo(+gg.dataset.swgrp);return}
   const go=e.target.closest("[data-swgo]");if(go){$("#swres")&&($("#swres").hidden=true);swGo(go.dataset.swgo);return}
-  if(e.target.closest("[data-vxreset]")){SST.vx={};sSave();if(SCH)sRender(true);return}
+  if(e.target.closest("[data-vproreset]")){SST.vpro={};sSave();if(SCH)sRender(true);return}
   if(e.target.closest("[data-swgback]")){if(SW.grp)swGoG(SW.grp.i);return}
   if(e.target.closest("[data-swcons]")){swConsSet(!SW.cons);if(SW.gm)swPanelG();return}
   const cd=e.target.closest("[data-swcard]");if(cd){if(SW.gm&&!SW.sym){openGroupChart(SW.gm.kind,SW.gm.name,true);return}document.body.classList.add("swcard");openDrawer(SW.sym,null,cd.dataset.swcard==="eye"?"eye":undefined);return}
@@ -5949,25 +6000,8 @@ function swPan(chart,box){let g=null;const ps=()=>chart.priceScale("right",0);
   return ()=>{box.removeEventListener("mousedown",down,o);box.removeEventListener("touchstart",down,{capture:true});box.removeEventListener("mousemove",move,o);
     box.removeEventListener("touchmove",move,{capture:true});window.removeEventListener("mouseup",up,true);box.removeEventListener("touchend",up,{capture:true})}}
 function swAutoBtn(){const b=$('#smodal [data-swt="auto"]');if(b&&SCH)b.setAttribute("aria-pressed",SCH.chart.priceScale("right",0).options().autoScale!==false)}
-function sSave(){store.set("schart",{int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,vma:SST.vma,vx:SST.vx,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
+function sSave(){store.set("schart",{int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,vma:SST.vma,vpro:SST.vpro,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
 /* volume average length: whole bars, 2 to 250 (20 if unset or not a number) */
-/* Volume Pro settings (Indicators → Volume) */
-function vxMenu(){const o=vxOpt(),sel=(k,opts)=>`<select data-vx="${k}" class="vxsel">${opts.map(([v,l])=>`<option value="${v}"${String(o[k])===String(v)?" selected":""}>${l}</option>`).join("")}</select>`,
-  num=(k,min,max,step)=>`<input type="number" data-vx="${k}" min="${min}" max="${max}" step="${step}" value="${o[k]}" class="vxnum">`,ck=(k,l)=>`<label class="vxck"><input type="checkbox" data-vx="${k}"${o[k]?" checked":""}> ${l}</label>`;
-  return `<details class="vxset"${SW.vxOpen?" open":""}><summary>Volume settings</summary>
-    <div class="vxrow"><span>Volume pane height</span>${sel("ht",[["normal","Normal"],["tall","Tall"],["xtall","Extra tall"]])}</div>
-    <div class="vxrow"><span>Pocket pivot: beats down bars of the last</span>${sel("ppN",[[5,"5"],[10,"10"],[20,"20"]])}<span>bars</span></div>
-    ${ck("ppq","Solid blue only when the scanner's checks pass (else pale)")}
-    <div class="vxrow"><span>Colours against a</span>${num("clsN",10,200,1)}<span>-bar average</span></div>
-    <div class="vxrow"><span>Dry: at or below</span>${num("dry",0.1,0.9,0.05)}<span>× average</span></div>
-    <div class="vxrow"><span>HVE / HVY / HVQ labels</span>${sel("hv",[["latest","Latest"],["all","All"],["off","Off"]])}</div>
-    ${ck("lv","Q / Y marks for the lowest volume of a quarter / year")}${ck("ipo","IPO label on the listing day")}
-    ${ck("snortOn","Bull Snort (purple)")}<div class="vxrow"><span>Snort: volume ≥</span>${num("snort",1.5,10,0.5)}<span>× average, close in the top</span>${sel("snortCl",[[0.5,"half"],[0.67,"third"],[0.75,"quarter"]])}</div>
-    ${ck("pwr","Power volume shading on the price pane")}<div class="vxrow"><span>Power: ≥</span>${num("pwrV",10000,100000000,10000)}<span>shares and a move of ≥</span>${num("pwrR",1,20,0.5)}<span>%</span></div>
-    ${ck("pwrDn","Include down moves")}${ck("paint","Paint the price bars in the volume colours")}
-    <button type="button" class="swbtn" data-vxreset>Reset volume settings</button></details>`}
-function vxSet(t){const k=t.dataset.vx,o={...(SST.vx||{})};let v;if(t.type==="checkbox")v=t.checked;else if(t.tagName==="SELECT")v=["hv","ht"].includes(k)?t.value:+t.value;
-  else{v=+t.value;const lo=+t.min,hi=+t.max;if(!isNum(v)||v<lo||v>hi){t.value=vxOpt()[k];return}}o[k]=v;SST.vx=o;sSave();if(SCH)sRender(true)}
 const vmaN=()=>{const v=Math.round(+SST.vma);return Number.isFinite(v)&&v>=2&&v<=250?v:20};
 
 /* ════════════════════ MARKET CHARTS (Breadth tab: the five Nifty indices, gold, silver, bitcoin) ════════════════════
