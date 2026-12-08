@@ -494,6 +494,22 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 31 — iPad and tablets; ‹ › to change the chart by touch
+
+- **Chart workspace on tablets.** Up to 1100 px wide (iPad portrait) the chart takes the full width; the stock list
+  and the data panel slide in over it from their top-bar buttons (picking a stock from the list slides the list away).
+  Up to 1366 px (iPad landscape) the list and panel are narrower (212 / 292 px), the top bar shows icons without
+  labels ("TV ↗" for TradingView, no company name under 1280 px) and wraps onto a second line rather than cutting off
+  the last buttons (Full chart, Data, Close were off-screen before). Group columns show from 1101 px.
+- **‹ › next / previous** in the chart's top bar, with the position ("2 / 5"): the same as ↓ ↑ on a keyboard — the
+  next stock in the list the chart was opened from (or the recently viewed stocks); on a group's own chart, the next
+  group. A sideways swipe on the bar under the chart (1M · 3M · … · Daily bars to …) does the same. The buttons grey
+  out at the ends of the list. Works on PC too.
+- **Windows sized to the visible screen.** iPad Safari counts the area under its toolbar in `vh`, which cut off the
+  bottom of the stock card, group window and scanner summary; they now use `dvh` (the visible height) where the
+  browser supports it. The stock card's header wraps its buttons on tablets.
+- Portfolio analysis: the holdings table turns into cards up to 1100 px (it was cut off at the right on iPad).
+
 ## Update 30 — Portfolio analysis (Watchlists → Portfolio analysis)
 
 A second sub-tab in Watchlists. Upload your broker's holdings file (Zerodha Kite → Holdings → Download: `Instrument,
