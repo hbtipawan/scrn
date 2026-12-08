@@ -1,0 +1,126 @@
+{
+ "code": "helios",
+ "amc": "Helios Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-08 11:14",
+ "files": [
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-small-cap-fund-monthly-portfolio-as-on-30th-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 90
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-overnight-fund-monthly-portfolio-as-on-30th-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 0
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-flexi-cap-fund-monthly-portfolio-as-on-30th-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 71
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-balanced-advantage-fund-monthly-portfolio-as-on-30-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 56
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-financial-services-fund-monthly-portfolio-as-on-30th-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 27
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-large-mid-cap-fund-monthly-portfolio-as-on-30th-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 59
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-mid-cap-fund-monthly-portfolio-as-on-30th-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 77
+  },
+  {
+   "name": "November 2026",
+   "url": "https://www.heliosmf.in/wp-content/uploads/2026/12/helios-arbitrage-fund-monthly-portfolio-as-on-30-november-2026.xlsx",
+   "schemes": 1,
+   "eq_rows": 32
+  }
+ ],
+ "schemes": {
+  "Helios Small Cap Fund": {
+   "eq": 90,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2142.64,
+   "total_cr": 2150.41
+  },
+  "Helios Flexi Cap Fund": {
+   "eq": 71,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10425.26,
+   "total_cr": 10488.23
+  },
+  "Helios Balanced Advantage Fund": {
+   "eq": 56,
+   "fut": 22,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 243.24,
+   "total_cr": 287.09
+  },
+  "Helios Financial Services Fund": {
+   "eq": 27,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 219.19,
+   "total_cr": 223.08
+  },
+  "Helios Large & Mid Cap Fund": {
+   "eq": 59,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1696.33,
+   "total_cr": 1703.65
+  },
+  "Helios Mid Cap Fund": {
+   "eq": 77,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2744.61,
+   "total_cr": 2767.54
+  },
+  "Helios Arbitrage Fund": {
+   "eq": 32,
+   "fut": 66,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 97.19,
+   "total_cr": 142.47
+  }
+ },
+ "rows": 500,
+ "eq_cr": 17568.5,
+ "warn": []
+}

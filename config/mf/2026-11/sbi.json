@@ -1,0 +1,678 @@
+{
+ "code": "sbi",
+ "amc": "SBI Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-08 11:08",
+ "files": [
+  {
+   "name": "All Schemes Monthly Portfolio - as on 30th November 2026",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-portfolios/all-schemes-monthly-portfolio---as-on-30th-november-2026178a56e5-b4b8-4f5f-9e4d-94d0d77aaa7c.xlsx?sfvrsn=1891a80e_2",
+   "schemes": 117,
+   "eq_rows": 4366
+  }
+ ],
+ "schemes": {
+  "SBI ESG Exclusionary Strategy Fund": {
+   "eq": 48,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5508.47,
+   "total_cr": 5581.58
+  },
+  "SBI Large and Midcap Fund": {
+   "eq": 87,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 42130.39,
+   "total_cr": 43050.93
+  },
+  "SBI ELSS Tax Saver Fund": {
+   "eq": 88,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 31485.27,
+   "total_cr": 32872.28
+  },
+  "SBI MNC Fund": {
+   "eq": 48,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6438.48,
+   "total_cr": 6692.63
+  },
+  "SBI Aggressive Hybrid Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 71464.52,
+   "total_cr": 92395.11
+  },
+  "SBI Consumption Opportunities Fund": {
+   "eq": 47,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2567.21,
+   "total_cr": 2600.15
+  },
+  "SBI Technology Opportunities Fund": {
+   "eq": 23,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3880.52,
+   "total_cr": 4591.13
+  },
+  "SBI Healthcare Opportunities Fund": {
+   "eq": 36,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6698.7,
+   "total_cr": 6953.06
+  },
+  "SBI Contra Fund": {
+   "eq": 86,
+   "fut": 10,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 41710.87,
+   "total_cr": 48039.94
+  },
+  "SBI Nifty Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 15317.8,
+   "total_cr": 15310.29
+  },
+  "SBI Children's Fund - Savings Plan": {
+   "eq": 22,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 32.48,
+   "total_cr": 152.81
+  },
+  "SBI Focused Fund": {
+   "eq": 24,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 44760.42,
+   "total_cr": 55139.62
+  },
+  "SBI Conservative Hybrid Fund": {
+   "eq": 44,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2489.54,
+   "total_cr": 10093.38
+  },
+  "SBI Midcap Fund": {
+   "eq": 57,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 22893.46,
+   "total_cr": 23982.33
+  },
+  "SBI Comma Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1198.46,
+   "total_cr": 1227.96
+  },
+  "SBI Flexicap Fund": {
+   "eq": 56,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 22644.25,
+   "total_cr": 23384.38
+  },
+  "SBI Multi Asset Allocation Fund": {
+   "eq": 78,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10646.3,
+   "total_cr": 21493.27
+  },
+  "SBI Large Cap Fund": {
+   "eq": 56,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 57598.01,
+   "total_cr": 58228.2
+  },
+  "SBI Arbitrage Fund": {
+   "eq": 198,
+   "fut": 588,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 35649.94,
+   "total_cr": 47685.87
+  },
+  "SBI Infrastructure Fund": {
+   "eq": 46,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 4741.78,
+   "total_cr": 4964.13
+  },
+  "SBI PSU Fund": {
+   "eq": 24,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6669.97,
+   "total_cr": 6887.05
+  },
+  "SBI BSE Sensex ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 137034.49,
+   "total_cr": 137035.39
+  },
+  "SBI Smallcap Fund": {
+   "eq": 61,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 35204.75,
+   "total_cr": 42243.71
+  },
+  "SBI Banking And Financial Services Fund": {
+   "eq": 38,
+   "fut": 16,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10461.4,
+   "total_cr": 12024.73
+  },
+  "SBI Nifty Next 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3101.53,
+   "total_cr": 3101.65
+  },
+  "SBI Nifty Bank ETF": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 4061.27,
+   "total_cr": 4061.41
+  },
+  "SBI BSE 100 ETF": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10.27,
+   "total_cr": 10.27
+  },
+  "SBI Equity Savings Fund": {
+   "eq": 68,
+   "fut": 114,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3515.21,
+   "total_cr": 5414.38
+  },
+  "SBI Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 234451.44,
+   "total_cr": 234452.66
+  },
+  "SBI Long Term Advantage Fund - Series IV": {
+   "eq": 29,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 191.11,
+   "total_cr": 194.73
+  },
+  "SBI Long Term Advantage Fund - Series V": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 355.49,
+   "total_cr": 381.7
+  },
+  "SBI Long Term Advantage Fund - Series VI": {
+   "eq": 31,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 231.64,
+   "total_cr": 247.22
+  },
+  "SBI BSE Sensex Next 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 25.59,
+   "total_cr": 25.59
+  },
+  "SBI NIFTY 200 Quality 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 78.49,
+   "total_cr": 78.49
+  },
+  "SBI Equity Minimum Variance Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 211.39,
+   "total_cr": 212.75
+  },
+  "SBI Children's Fund - Investment Plan": {
+   "eq": 32,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6514.8,
+   "total_cr": 8550.69
+  },
+  "SBI Nifty IT ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 78.86,
+   "total_cr": 78.86
+  },
+  "SBI Nifty Private Bank ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2197.14,
+   "total_cr": 2197.19
+  },
+  "SBI RETIREMENT BENEFIT FUND - AGGRESSIVE PLAN": {
+   "eq": 57,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3335.15,
+   "total_cr": 3396.57
+  },
+  "SBI RETIREMENT BENEFIT FUND - AGGRESSIVE HYBRID PLAN": {
+   "eq": 57,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1327.93,
+   "total_cr": 1684.39
+  },
+  "SBI RETIREMENT BENEFIT FUND - CONSERVATIVE HYBRID PLAN": {
+   "eq": 57,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 99.53,
+   "total_cr": 253.59
+  },
+  "SBI RETIREMENT BENEFIT FUND - CONSERVATIVE PLAN": {
+   "eq": 56,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 26.34,
+   "total_cr": 133.28
+  },
+  "SBI Nifty Next 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2553.18,
+   "total_cr": 2551.87
+  },
+  "SBI Nifty Consumption ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 22.44,
+   "total_cr": 22.44
+  },
+  "SBI Balanced Advantage Fund": {
+   "eq": 83,
+   "fut": 54,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 29505.94,
+   "total_cr": 41901.21
+  },
+  "SBI MultiCap Fund": {
+   "eq": 72,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 24542.17,
+   "total_cr": 24950.24
+  },
+  "SBI Nifty Midcap 150 Index Fund": {
+   "eq": 149,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1305.05,
+   "total_cr": 1315.94
+  },
+  "SBI Nifty Smallcap 250 Index Fund": {
+   "eq": 249,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1768.54,
+   "total_cr": 1789.77
+  },
+  "SBI Dividend Yield Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7652.6,
+   "total_cr": 8334.38
+  },
+  "SBI BSE Sensex Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 335.24,
+   "total_cr": 335.18
+  },
+  "SBI Nifty50 Equal Weight Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1024.12,
+   "total_cr": 1024.16
+  },
+  "SBI Energy Opportunities Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7777.68,
+   "total_cr": 7902.92
+  },
+  "SBI Automotive Opportunities Fund": {
+   "eq": 35,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6327.61,
+   "total_cr": 6460.19
+  },
+  "SBI Nifty50 Equal Weight ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 41.23,
+   "total_cr": 41.23
+  },
+  "SBI Innovative Opportunities Fund": {
+   "eq": 35,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5140.52,
+   "total_cr": 5377.36
+  },
+  "SBI Nifty 500 Index Fund": {
+   "eq": 498,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 810.67,
+   "total_cr": 813.32
+  },
+  "SBI Nifty India Consumption Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 258.54,
+   "total_cr": 259.36
+  },
+  "SBI Quant Fund": {
+   "eq": 33,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2688.01,
+   "total_cr": 2731.02
+  },
+  "SBI Nifty Bank Index Fund": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 236.06,
+   "total_cr": 235.91
+  },
+  "SBI Nifty IT Index Fund": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 144.14,
+   "total_cr": 143.92
+  },
+  "SBI BSE PSU Bank ETF": {
+   "eq": 11,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 126.86,
+   "total_cr": 126.86
+  },
+  "SBI BSE PSU Bank Index Fund": {
+   "eq": 11,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 419.59,
+   "total_cr": 420.66
+  },
+  "SBI Nifty200 Quality 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 321.79,
+   "total_cr": 322.38
+  },
+  "SBI Nifty200 Momentum 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 119.01,
+   "total_cr": 119.21
+  },
+  "SBI Nifty100 Low Volatility 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 55.46,
+   "total_cr": 55.55
+  },
+  "SBI Quality Fund": {
+   "eq": 44,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2637.25,
+   "total_cr": 2840.63
+  },
+  "SBI Nifty Midcap 150 Momentum 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 149.63,
+   "total_cr": 149.69
+  },
+  "SBI Nifty Midcap150 ETF": {
+   "eq": 149,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 11.9,
+   "total_cr": 12.01
+  },
+  "SBI Nifty 200 Value 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 54.97,
+   "total_cr": 54.97
+  },
+  "SBI Nifty Small Cap 250 ETF": {
+   "eq": 249,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10.24,
+   "total_cr": 10.37
+  },
+  "SBI Balanced Hybrid Fund": {
+   "eq": 44,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1230.71,
+   "total_cr": 2156.6
+  },
+  "SBI BSE India Defence ETF": {
+   "eq": 33,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 26.24,
+   "total_cr": 26.26
+  },
+  "SBI Resurgent India Opportunities Scheme": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 810.13,
+   "total_cr": 913.06
+  }
+ },
+ "rows": 5160,
+ "eq_cr": 977148.2,
+ "warn": []
+}

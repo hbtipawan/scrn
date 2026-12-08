@@ -1,0 +1,60 @@
+{
+ "code": "oldbridge",
+ "amc": "Old Bridge Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-08 11:15",
+ "files": [
+  {
+   "name": "OBMF_Flexi_Cap_Portfolio_Nov_26_f09321650b.xlsx",
+   "url": "https://oldbridgemf.com/uploads/OBMF_Flexi_Cap_Portfolio_Nov_26_f09321650b.xlsx",
+   "schemes": 1,
+   "eq_rows": 31
+  },
+  {
+   "name": "OBMF_Arbitrage_Portfolio_Nov_26_f125be240e.xlsx",
+   "url": "https://oldbridgemf.com/uploads/OBMF_Arbitrage_Portfolio_Nov_26_f125be240e.xlsx",
+   "schemes": 1,
+   "eq_rows": 95
+  },
+  {
+   "name": "OBMF_Focused_Portfolio_Nov_26_b353bc96cf.xlsx",
+   "url": "https://oldbridgemf.com/uploads/OBMF_Focused_Portfolio_Nov_26_b353bc96cf.xlsx",
+   "schemes": 1,
+   "eq_rows": 25
+  }
+ ],
+ "schemes": {
+  "Old Bridge Flexi Cap Fund": {
+   "eq": 31,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 543.56,
+   "total_cr": 565.69
+  },
+  "Old Bridge Arbitrage Fund": {
+   "eq": 95,
+   "fut": 203,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 248.9,
+   "total_cr": 321.68
+  },
+  "Old Bridge Focused Fund": {
+   "eq": 25,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 4608.17,
+   "total_cr": 5013.06
+  }
+ },
+ "rows": 356,
+ "eq_cr": 5400.6,
+ "warn": []
+}

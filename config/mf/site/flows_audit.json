@@ -1880,20 +1880,53 @@
   },
   {
    "m": "2026-11",
-   "fund_houses": 0,
-   "active_schemes": 0,
-   "active_equity_cr": 0.0,
-   "active_net": 0.0,
+   "fund_houses": 8,
+   "active_schemes": 131,
+   "active_equity_cr": 997030.0,
+   "active_net": -2505.0,
    "left_out": {
     "new_funds": 0.0,
-    "new_funds_n": 0,
+    "new_funds_n": 3,
     "doubled": 0.0,
     "doubled_n": 0,
-    "new_listings": 0.0,
-    "only_one_month": 0.0
+    "new_listings": 93.0,
+    "only_one_month": 46.0
    },
    "merges": [],
-   "by_fund_house": {}
+   "by_fund_house": {
+    "absl": [
+     312.0,
+     71.0
+    ],
+    "canara": [
+     -1023.0,
+     0.0
+    ],
+    "helios": [
+     644.0,
+     0.0
+    ],
+    "hsbc": [
+     362.0,
+     22.0
+    ],
+    "oldbridge": [
+     159.0,
+     0.0
+    ],
+    "pgim": [
+     -386.0,
+     0.0
+    ],
+    "sbi": [
+     -1791.0,
+     0.0
+    ],
+    "uti": [
+     -781.0,
+     0.0
+    ]
+   }
   }
  ],
  "merges": [],
@@ -2275,6 +2308,146 @@
    "HSBC Value Fund",
    "HSBC Mutual Fund HSBC Value Fund HSBC Value Fund",
    0.969
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Aggressive Hybrid Fund HSBC Aggressive Hybrid Fund",
+   "HSBC Aggressive Hybrid Fund",
+   0.996
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Arbitrage Fund HSBC Arbitrage Fund",
+   "HSBC Arbitrage Fund",
+   0.911
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Balanced Advantage Fund HSBC Balanced Advantage Fund",
+   "HSBC Balanced Advantage Fund",
+   0.987
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Business Cycles Fund HSBC Business Cycles Fund",
+   "HSBC Business Cycles Fund",
+   0.981
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Conservative Hybrid Fund HSBC Conservative Hybrid Fund",
+   "HSBC Conservative Hybrid Fund",
+   0.987
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Consumption Fund HSBC Consumption Fund",
+   "HSBC Consumption Fund",
+   0.998
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC ELSS Tax saver Fund HSBC ELSS Tax saver Fund",
+   "HSBC ELSS Tax saver Fund",
+   0.996
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Equity Savings Fund HSBC Equity Savings Fund",
+   "HSBC Equity Savings Fund",
+   0.979
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Financial Services Fund HSBC Financial Services Fund",
+   "HSBC Financial Services Fund",
+   0.997
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Flexi Cap Fund HSBC Flexi Cap Fund",
+   "HSBC Flexi Cap Fund",
+   0.992
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Focused Fund HSBC Focused Fund",
+   "HSBC Focused Fund",
+   0.961
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC India Export Opportunities Fund HSBC India Export Opportunities Fund",
+   "HSBC India Export Opportunities Fund",
+   0.983
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Infrastructure Fund HSBC Infrastructure Fund",
+   "HSBC Infrastructure Fund",
+   0.989
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Large Cap Fund HSBC Large Cap Fund",
+   "HSBC Large Cap Fund",
+   0.988
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Midcap Fund HSBC Midcap Fund",
+   "HSBC Midcap Fund",
+   0.976
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Multi Cap Fund HSBC Multi Cap Fund",
+   "HSBC Multi Cap Fund",
+   0.956
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Nifty 50 Index Fund HSBC Nifty 50 Index Fund",
+   "HSBC Nifty 50 Index Fund",
+   0.998
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Nifty Next 50 Index Fund HSBC Nifty Next 50 Index Fund",
+   "HSBC Nifty Next 50 Index Fund",
+   0.997
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Small Cap Fund HSBC Small Cap Fund",
+   "HSBC Small Cap Fund",
+   0.972
+  ],
+  [
+   "2026-11",
+   "hsbc",
+   "HSBC Mutual Fund HSBC Value Fund HSBC Value Fund",
+   "HSBC Value Fund",
+   0.984
   ],
   [
    "2026-05",
@@ -4680,5 +4853,5 @@
    2
   ]
  ],
- "unmapped_share": 0.00211
+ "unmapped_share": 0.00207
 }
