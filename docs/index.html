@@ -1353,7 +1353,7 @@ body.ssopen{overflow:hidden}
 .pfover{background:var(--warn-bg);border-radius:8px;padding:8px 12px;margin:10px 0}
 .pfdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin-top:8px}@media (max-width:900px){.pfdg{grid-template-columns:1fr}}
 .pfd h5{font-size:15px;margin:12px 0 4px;color:var(--muted);font-weight:700}.pfd ul{margin:0;padding-left:20px}.pfd li{margin:3px 0}
-.pfpro li::marker{color:var(--up)}.pfcon li::marker{color:var(--down)}.pfsc2{margin:0}
+.pfd .pfdg p.nm{max-width:none;display:block}.pfpro li::marker{color:var(--up)}.pfcon li::marker{color:var(--down)}.pfsc2{margin:0}
 .pflv{display:flex;flex-wrap:wrap;gap:10px 26px}.pflv>div{display:flex;flex-direction:column;min-width:150px;max-width:300px}.pflv .k{font-size:14px;color:var(--muted);font-weight:700}.pflv b{font-size:18px}.pflv .nm{font-size:14px}
 .pfideas{display:flex;flex-wrap:wrap;gap:8px}
 .pfgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:14px 0}@media (max-width:900px){.pfgrid{grid-template-columns:1fr}}
@@ -1362,7 +1362,7 @@ body.ssopen{overflow:hidden}
 .pfbar{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(80px,1fr) 64px;gap:10px;align-items:center;font-size:15.5px;margin:6px 0}.pfbar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfbar .b{height:12px;background:var(--track);border-radius:6px;overflow:hidden}.pfbar i{display:block;height:100%;background:var(--s1);border-radius:6px}.pfbar i.over{background:var(--down)}.pfbar b{text-align:right}
 .pfhow{margin-top:14px;padding:12px 18px}.pfhow summary{cursor:pointer;font-size:17px;padding:4px 0}.pfhowb{font-size:16px;line-height:1.5;max-width:110ch}.pfhowb h4{font-size:18px;margin:18px 0 6px}.pfhowb h5{font-size:16px;margin:14px 0 4px}
-@media (max-width:720px){.pftab,.pftab tbody{display:block;width:100%}.pftab thead{display:none}
+@media (max-width:1100px){.pftab,.pftab tbody{display:block;width:100%}.pftab thead{display:none}
   .pftab tr.pfrow{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
   .pftab tr.pfrow td{display:block;border:0;padding:0!important;background:none!important;text-align:left}
   .pftab tr.pfrow td:first-child,.pftab tr.pfsrow td:first-child,.pftab tr.pfsrow td.pfbr{flex:1 1 100%}
@@ -1373,7 +1373,7 @@ body.ssopen{overflow:hidden}
 .pftscroll{max-height:none}
 .pfsold{margin-top:14px}.pfsoldp{margin:0 16px 10px;font-size:16px;color:var(--muted);max-width:95ch}.pfback{margin:4px 16px 8px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);font-size:16px}
 .pfin{font-size:15px;padding:4px 7px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}.pfinp{width:110px;text-align:right}
-.pfzone{display:block;font-size:14px;margin-top:3px}.pfbr{min-width:24ch;white-space:normal!important}
+.pfzone{display:block;font-size:14px;margin-top:3px;max-width:none;white-space:normal;overflow:visible}.pfth .nm,.pfact .nm{max-width:none}.pfbr{min-width:24ch;white-space:normal!important}
 .pfsadd{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 16px 0;font-size:15px}.pfsadd .k{font-weight:700;color:var(--muted)}.pfsadd #pfsSym{width:150px;text-transform:uppercase}.pfsadd #pfsPx{width:230px;text-align:left}
 .pfsold .note{margin:10px 16px 14px}
 
@@ -1484,6 +1484,35 @@ body.swcard .drawer{z-index:72}body.swcard .scrim{z-index:71}
   .sw-main{grid-column:1}.sw-list,.sw-panel{grid-column:1;grid-row:2;z-index:7;background:var(--card);box-shadow:0 0 0 100vmax rgba(5,12,22,.35)}
   .sw-list{width:84vw;justify-self:start}.sw-panel{width:90vw;justify-self:end}.swres{width:92vw}.swdrop{position:fixed;left:8px;right:8px;top:100px;min-width:0}}
 
+/* ── update 31: iPad and other tablets ── */
+.swnav{display:flex;align-items:center;gap:2px;flex:none}
+.swib.swstep{width:42px;min-width:42px;height:38px;font-size:28px;line-height:1;font-weight:700;padding:0 0 3px;display:inline-flex;align-items:center;justify-content:center}
+.swib.swstep:disabled{opacity:.3;cursor:default}
+.swpos{min-width:46px;text-align:center;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}.swpos:empty{display:none}
+.sw-top>*{flex-shrink:0}.sw-top>.swname{flex:1 1 60px;min-width:0}
+.swtvs{display:none}
+@media (max-width:1366px){
+  .sw-top .swib.wide>svg~span{display:none}
+  .sws{grid-template-rows:auto minmax(0,1fr)}.sw-top{flex-wrap:wrap;min-height:54px;row-gap:6px;padding-block:6px}
+  .sws{grid-template-columns:212px minmax(0,1fr) 292px}.sws.nolist{grid-template-columns:0 minmax(0,1fr) 292px}.sws.nopanel{grid-template-columns:212px minmax(0,1fr) 0}
+  .sws.hasgrp{grid-template-columns:200px 212px minmax(0,1fr) 292px}.sws.hasgrp.nopanel{grid-template-columns:200px 212px minmax(0,1fr) 0}}
+@media (max-width:1280px){.swtvl{display:none}.swtvs{display:inline}.sw-top>.swname,.sw-top>.swgap{display:none}.swsym input{width:104px}}
+@media (min-width:761px) and (max-width:1100px){
+  .sws,.sws.nolist,.sws.nopanel,.sws.hasgrp{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)}
+  .sw-top{flex-wrap:wrap;padding:6px 10px;row-gap:6px}.swname{display:none}
+  .sw-main{grid-column:1}.sw-list,.sw-panel{grid-column:1;grid-row:2;z-index:7;background:var(--card);box-shadow:0 0 0 100vmax rgba(5,12,22,.35)}
+  .sw-list{width:min(360px,70vw);justify-self:start}.sw-panel{width:min(400px,72vw);justify-self:end;overflow:auto}
+  .drawer header{grid-template-columns:minmax(0,1fr) auto}
+  .drawer .dprice{grid-column:1/-1;grid-row:2;justify-content:flex-start;text-align:left}
+  .drawer .dacts{grid-column:2;grid-row:1;align-self:start;flex-wrap:wrap;justify-content:flex-end}}
+@media (hover:none) and (pointer:coarse){.swlk{display:none}}
+/* iPad Safari: vh counts the area under the toolbar, so windows sized in vh were cut off at the bottom; dvh is the
+   height actually visible */
+@supports (height:1dvh){
+  .mdl{max-height:calc(100dvh - 40px)}
+  @media (min-width:1001px){.drawer{top:2.5dvh;height:95dvh}.rail-wrap{max-height:calc(100dvh - 90px)}}
+  @media (min-width:701px){.gmodal{top:2dvh;height:96dvh}}
+  @media (min-width:821px){.ssum{top:4dvh;max-height:92dvh}}}
 .emachips{gap:8px}
 .emachip{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:15.5px;font-weight:700;padding:4px 14px}
 .emachip i{display:inline-block;width:20px;height:4px;border-radius:2px;background:var(--c);flex:none}
@@ -1547,6 +1576,7 @@ body.gfocus .gcand .dkbar{grid-column:1/-1;grid-row:2;margin:6px 0 2px}
 body.gfocus .gcand .dkhint{display:none}
 body.gfocus .gcand .gchart{grid-column:1/-1;grid-row:3;align-self:stretch;height:auto!important;min-height:0;margin-top:2px}
 @media (min-width:701px){body.gfocus .gcand{top:1vh;height:98vh;width:min(1920px,99vw)}}
+@supports (height:1dvh){@media (min-width:701px){body.gfocus .gcand{top:1dvh;height:98dvh}}}
 @media (max-width:700px){.gfbtn{padding:0 11px}.gfbtn span{display:none}.ghacts{gap:8px}body.gfocus .gcand .ghead h2{font-size:21px}
   body.gfocus .gcand .gbody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr)}body.gfocus .gcand .gmain{grid-column:1;grid-row:1}body.gfocus .gcand .gread{grid-column:1;grid-row:2}body.gfocus .gcand .dkbar{grid-row:3}body.gfocus .gcand .gchart{grid-row:4}
   body.gfocus .gcand .gread>span:has(.emadot){display:none}body.gfocus .gcand .gread{font-size:14.5px;gap:2px 12px}body.gfocus .gcand .gmain .seg button{padding:5px 9px}}
@@ -5699,12 +5729,13 @@ async function openStockChart(sym,cap){
   if(!wasOpen){swShell(m);m.hidden=false;$("#scscrim").hidden=false;document.body.style.overflow="hidden";SW.open=true;
     if(!history.state?.schart)history.pushState({...(history.state||{}),schart:1},"",location.href)}
   swGo(sym)}
-function swShell(m){const phone=matchMedia("(max-width:760px)").matches;
-  m.classList.toggle("hasgrp",!!SW.grp&&!phone);
-  m.classList.toggle("nolist",phone||SST.list===false);m.classList.toggle("nopanel",phone||SST.panel===false);m.classList.toggle("nodraw",SST.draw===false||(phone&&SST.drawPh!==true));swTogState();
+function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNarrow();
+  m.classList.toggle("hasgrp",!!SW.grp&&!nar);
+  m.classList.toggle("nolist",nar||SST.list===false);m.classList.toggle("nopanel",nar||SST.panel===false);m.classList.toggle("nodraw",SST.draw===false||(phone&&SST.drawPh!==true));swTogState();
   m.innerHTML=`<div class="sw-top">
     <button type="button" class="swib" data-swt="list" title="Stock list (L)" aria-label="Show or hide the stock list">${SW_ICO.list}</button>
     <div class="swsym"><span class="swsico">${SW_ICO.search}</span><input id="swq" type="text" autocomplete="off" spellcheck="false" aria-label="Type a symbol or company name" placeholder="Symbol"><div class="swres" id="swres" hidden role="listbox"></div></div>
+    <div class="swnav" role="group" aria-label="Previous or next in the list"><button type="button" class="swib swstep" data-swstep="-1" title="Previous in the list (↑)" aria-label="Previous">‹</button><span class="swpos num" id="swpos"></span><button type="button" class="swib swstep" data-swstep="1" title="Next in the list (↓)" aria-label="Next">›</button></div>
     <div class="swname" id="swname"></div><span id="swstar"></span>
     <div class="swseg" role="group" aria-label="Bars">${["D","W","M"].map(k=>`<button type="button" data-swint="${k}" aria-pressed="${SST.int===k}" title="${{D:"Daily",W:"Weekly",M:"Monthly"}[k]} bars">${k}</button>`).join("")}</div>
     <details class="swmenu" id="swind"><summary class="swib wide">${SW_ICO.ind}<span>Indicators</span></summary><div class="swdrop" id="swinddrop"></div></details>
@@ -5715,7 +5746,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches;
     <button type="button" class="swib" data-swt="shot" title="Save a picture of the chart" aria-label="Save a picture of the chart">${SW_ICO.shot}</button>
     <span class="swgap"></span>
     <button type="button" class="swbtn" data-swcard title="Open the stock card">Stock card</button>
-    <a class="swbtn" id="swtv" target="_blank" rel="noopener" title="Open on TradingView">TradingView ↗</a>
+    <a class="swbtn" id="swtv" target="_blank" rel="noopener" title="Open on TradingView"><span class="swtvl">TradingView</span><span class="swtvs">TV</span> ↗</a>
     <button type="button" class="swib wide" data-swt="full" title="Full chart: hide the list and the data panel (press again to bring them back)" aria-label="Full chart">${SW_ICO.full}<span>Full chart</span></button>
     <button type="button" class="swib wide" data-swt="panel" title="Show or hide the data panel" aria-label="Show or hide the data panel">${SW_ICO.panel}<span>Data</span></button>
     <button type="button" class="swib swx" data-sclose title="Close (Esc)" aria-label="Close the chart">✕</button></div>
@@ -5724,6 +5755,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches;
   <div class="sw-main"><div class="sw-plot" id="swplot"><div class="gchart" id="schartbox"><div class="swleg" id="swleg"></div></div></div>
     <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel ›</button></div></div>
   <aside class="sw-panel" id="swpanel" aria-label="Data panel"></aside>`;
+  swSwipe(m.querySelector(".sw-bot"));
   document.addEventListener("click",swOutside,true)}
 function swOutside(e){if(!swOpen())return;document.querySelectorAll("#smodal details.swmenu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false});
   if(!e.target.closest(".swsym")){const r=$("#swres");if(r)r.hidden=true}}
@@ -5732,7 +5764,7 @@ async function swGo(sym){const m=$("#smodal");if(!m)return;const tok=++SW.tok;SW
   const x=D.by[sym]||{};const q=$("#swq");if(q&&document.activeElement!==q)q.value=sym;
   $("#swname").innerHTML=`<b>${esc(x.n||sym)}</b>${x.ind?`<span>${esc(x.ind)}</span>`:""}`;$("#swtv").href=tv(sym);
   const ws=$("#swstar");if(ws)ws.outerHTML=wlStar(sym).replace('class="wlbtn','id="swstar" class="wlbtn swstar');
-  swList();swGrp();swPanel(sym);
+  swList();swGrp();swPanel(sym);swNavUpd();
   const box=$("#schartbox");if(!SCH&&box)box.insertAdjacentHTML("beforeend",`<div class="swload">Loading ${esc(sym)}…</div>`);
   try{const [C,F]=await Promise.all([scComLoad(),scFileLoad(sym),lwcLoad(),viLoad().catch(()=>null)]);const ov=await scOverlays(sym);if(tok!==SW.tok||!swOpen())return;
     SCX={sym,C,F,ov};sRender();box?.querySelector(".swload")?.remove();swPanel(sym,F,C);swFnoMark(sym);
@@ -5752,6 +5784,18 @@ function swGrp(){const el=$("#swgrp"),G=SW.grp;if(!el||!G)return;const P=G.per,p
 function swGroupGo(i){const G=SW.grp;if(!G)return;i=Math.max(0,Math.min(G.rows.length-1,i));if(G.mode==="chart"){if(i!==G.i||!SW.gm)swGoG(i);return}if(i===G.i&&SW.list.length)return;G.i=i;const g=G.rows[i];
   SW.list=trkStocks(g);SW.rows={};SW.src=`${g.name} · ${G.per==="1D"?"today":PL[G.per]}`;swGrp();if(SW.list[0])swGo(SW.list[0])}
 function swStep(d){const L=SW.list.length>1?SW.list:SW.hist,i=L.indexOf(SW.sym);if(i<0&&!L.length)return;const j=Math.max(0,Math.min(L.length-1,(i<0?0:i+d)));if(L[j]&&L[j]!==SW.sym)swGo(L[j])}
+/* update 31: ‹ › in the top bar (and a sideways swipe on the bar under the chart) do what ↑ ↓ do on a keyboard: the
+   next or previous stock in the list; on a group's own chart, the next or previous group. For iPad and touch screens. */
+const swNarrow=()=>matchMedia("(max-width:1100px)").matches;
+function swNavStep(d){const G=SW.grp;if(G?.mode==="chart"&&SW.gm&&!SW.sym){swGroupGo(G.i+d);return}swStep(d)}
+function swNavUpd(){const el=$("#swpos");if(!el)return;const G=SW.grp;let i,n;
+  if(G?.mode==="chart"&&SW.gm&&!SW.sym){i=G.i;n=G.rows.length}else{const L=SW.list.length>1?SW.list:SW.hist;i=L.indexOf(SW.sym);n=L.length}
+  el.textContent=n>1&&i>=0?`${i+1} / ${n}`:"";
+  const [pv,nx]=document.querySelectorAll("#smodal .swstep");if(pv)pv.disabled=!(n>1&&i>0);if(nx)nx.disabled=!(n>1&&i>=0&&i<n-1)}
+function swSwipe(el){if(!el||el.dataset.sw)return;el.dataset.sw=1;let x0=null,y0=0,t0=0;
+  el.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest("input,select,details")){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  el.addEventListener("touchend",e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>=60&&Math.abs(dy)<45&&Date.now()-t0<700)swNavStep(dx<0?1:-1)},{passive:true})}
 /* ════════ Group charts in the chart workspace (update 27) ════════
    The chart icon of any theme, sector, industry or NSE index opens the group in the same workspace as a stock chart:
    the groups of the list it came from on the left (click, or ← →), the group's own chart in the middle with the
@@ -5795,17 +5839,17 @@ async function openGroupWS(kind,name,el){
     if(!history.state?.schart)history.pushState({...(history.state||{}),schart:1},"",location.href)}
   else swShell(m);
   swGoG(SW.grp.i)}
-function swConsSet(on){const m=$("#smodal");if(!m)return;SW.cons=on;m.classList.toggle("nolist",!on);if(on&&matchMedia("(max-width:760px)").matches)m.classList.add("nopanel");swTogState()}
+function swConsSet(on){const m=$("#smodal");if(!m)return;SW.cons=on;m.classList.toggle("nolist",!on);if(on&&swNarrow())m.classList.add("nopanel");swTogState()}
 function swSubj(g){const m=$("#smodal");if(!m)return;m.classList.toggle("gsubj",!!g);const cb=m.querySelector(".sw-top [data-swcard]");if(cb){cb.textContent=g?"Group card":"Stock card";cb.title=g?"Open the group card: signal history and test results":"Open the stock card"}
   const tvl=$("#swtv");if(tvl)tvl.hidden=!!g}
 async function swGoG(i){const G=SW.grp,m=$("#smodal");if(!G||!m)return;i=Math.max(0,Math.min(G.rows.length-1,i));G.i=i;const g=G.rows[i],r=g.r,tok=++SW.tok;
   SW.gm={kind:G.kind,name:g.name,id:r.id};SW.sym=null;m.dataset.s="";
   SW.list=[...g.syms].sort((a,b)=>(D.by[b].r?.[G.per]??-1e9)-(D.by[a].r?.[G.per]??-1e9));SW.rows={};SW.src=g.name;
-  if(!matchMedia("(max-width:760px)").matches)m.classList.toggle("nolist",!SW.cons);
+  if(!swNarrow())m.classList.toggle("nolist",!SW.cons);
   swSubj(true);const q=$("#swq");if(q&&document.activeElement!==q)q.value="";
   $("#swname").innerHTML=`<b>${esc(g.name)}</b><span>${esc(GKIND[G.kind]||G.kind)} · ${g.n} stocks</span>`;
   const ws=$("#swstar");if(ws)ws.outerHTML=`<span id="swstar"></span>`;$("#swfno")?.remove();
-  swList();swGrp();swPanelG();
+  swList();swGrp();swPanelG();swNavUpd();
   const box=$("#schartbox");if(!SCH&&box)box.insertAdjacentHTML("beforeend",`<div class="swload">Loading ${esc(g.name)}…</div>`);
   try{const [C]=await Promise.all([gcomLoad(),gfileLoad(r.id),lwcLoad()]);if(tok!==SW.tok||!swOpen())return;
     const z=gSC(r,GXF[r.id]);SCX={sym:"§"+r.id,grp:{kind:G.kind,name:g.name,id:r.id,r},C:z.C,F:z.F,ov:{},gev:z.ev};sRender();box?.querySelector(".swload")?.remove();swPanelG()}
@@ -6302,7 +6346,10 @@ function swTogState(){const m=$("#smodal");if(!m)return;const hl=m.classList.con
 function sModalClick(e){
   if(e.target.closest("[data-sclose]")){closeStockChart();return}
   const gg=e.target.closest("[data-swgrp]");if(gg){swGroupGo(+gg.dataset.swgrp);return}
-  const go=e.target.closest("[data-swgo]");if(go){$("#swres")&&($("#swres").hidden=true);swGo(go.dataset.swgo);return}
+  const sp=e.target.closest("[data-swstep]");if(sp){swNavStep(+sp.dataset.swstep);return}
+  const go=e.target.closest("[data-swgo]");if(go){$("#swres")&&($("#swres").hidden=true);
+    if(go.closest("#swlist")&&swNarrow()&&!matchMedia("(max-width:760px)").matches){const m=$("#smodal");m.classList.add("nolist");swTogState()}   /* tablet: the list slides away so the chart shows */
+    swGo(go.dataset.swgo);return}
   if(e.target.closest("[data-vproreset]")){SST.vpro={};sSave();if(SCH)sRender(true);return}
   if(e.target.closest("[data-swgback]")){if(SW.grp)swGoG(SW.grp.i);return}
   if(e.target.closest("[data-swcons]")){swConsSet(!SW.cons);if(SW.gm)swPanelG();return}
@@ -6311,9 +6358,9 @@ function sModalClick(e){
   const rg=e.target.closest("[data-swrng]");if(rg&&SCH){SST.rng[SST.int]=rg.dataset.swrng;sSave();swRangeBar();SCH.chart.timeScale().setVisibleLogicalRange(swRange(SCH.rows.length,SCH.rows));return}
   const tg=e.target.closest("[data-swt]");if(tg){const k=tg.dataset.swt,m=$("#smodal");
     if(k==="full"){const both=m.classList.contains("nolist")&&m.classList.contains("nopanel");m.classList.toggle("nolist",!both);m.classList.toggle("nopanel",!both);
-      if(!matchMedia("(max-width:760px)").matches){SST.list=both;SST.panel=both;sSave()}swTogState();return}
+      if(!swNarrow()){SST.list=both;SST.panel=both;sSave()}swTogState();return}
     if(k==="list"&&SW.grp?.mode==="chart"&&!matchMedia("(max-width:760px)").matches){swConsSet(!SW.cons);if(SW.gm)swPanelG();return}
-    if(k==="list"||k==="panel"){const phone=matchMedia("(max-width:760px)").matches,cl="no"+k,on=m.classList.contains(cl);m.classList.toggle(cl,!on);if(phone&&on)m.classList.add(k==="list"?"nopanel":"nolist");if(!phone){SST[k]=on;sSave()}swTogState();return}
+    if(k==="list"||k==="panel"){const phone=swNarrow(),cl="no"+k,on=m.classList.contains(cl);m.classList.toggle(cl,!on);if(phone&&on)m.classList.add(k==="list"?"nopanel":"nolist");if(!phone){SST[k]=on;sSave()}swTogState();return}
     if(k==="shot"){swShot();return}
     if(k==="auto"){if(SCH){SCH.chart.priceScale("right",0).applyOptions({autoScale:true});swAutoBtn()}return}
     if(k==="scale"){SST.scale=SST.scale==="log"?"lin":"log";tg.setAttribute("aria-pressed",SST.scale==="log");sSave();if(SCH)SCH.chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});return}
