@@ -1880,16 +1880,16 @@
   },
   {
    "m": "2026-11",
-   "fund_houses": 20,
-   "active_schemes": 364,
-   "active_equity_cr": 3233244.0,
-   "active_net": -7390.0,
+   "fund_houses": 24,
+   "active_schemes": 438,
+   "active_equity_cr": 3477687.0,
+   "active_net": -5537.0,
    "left_out": {
     "new_funds": 204.0,
-    "new_funds_n": 13,
+    "new_funds_n": 15,
     "doubled": 0.0,
-    "doubled_n": 1,
-    "new_listings": 3054.0,
+    "doubled_n": 2,
+    "new_listings": 3117.0,
     "only_one_month": 46.0
    },
    "merges": [],
@@ -1902,9 +1902,17 @@
      1676.0,
      7.0
     ],
+    "bandhan": [
+     636.0,
+     15.0
+    ],
     "baroda": [
      -187.0,
      28.0
+    ],
+    "boi": [
+     676.0,
+     3.0
     ],
     "canara": [
      -1023.0,
@@ -1937,6 +1945,14 @@
     "kotak": [
      1524.0,
      0.0
+    ],
+    "lic": [
+     93.0,
+     0.0
+    ],
+    "motilal": [
+     448.0,
+     44.0
     ],
     "nippon": [
      1521.0,
@@ -4908,5 +4924,5 @@
    2
   ]
  ],
- "unmapped_share": 0.00202
+ "unmapped_share": 0.00201
 }

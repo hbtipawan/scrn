@@ -2,17 +2,21 @@
  "code": "lic",
  "amc": "LIC Mutual Fund",
  "month": "2026-11",
- "complete": false,
- "failed_files": [
-  "scheme count 1 < 80% of 31"
- ],
- "fetched": "2026-12-09 11:22",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 17:23",
  "files": [
   {
    "name": "LIC MF Monthly Debt Portfolio_Nov-26.xlsx",
    "url": "https://www.licmf.com/assets/pdf/statuary_disclosure_new/21/LIC%20MF%20Monthly%20Debt%20Portfolio_Nov-26.xlsx",
    "schemes": 11,
    "eq_rows": 22
+  },
+  {
+   "name": "LIC MF Monthly Equity Portfolio_Nov-26.xlsx",
+   "url": "https://www.licmf.com/assets/pdf/statuary_disclosure_new/21/LIC%20MF%20Monthly%20Equity%20Portfolio_Nov-26.xlsx",
+   "schemes": 32,
+   "eq_rows": 1382
   }
  ],
  "schemes": {
@@ -24,11 +28,279 @@
    "price_match": 1.0,
    "eq_cr": 8.77,
    "total_cr": 46.05
+  },
+  "LIC MF Arbitrage Fund": {
+   "eq": 42,
+   "fut": 45,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 200.94,
+   "total_cr": 294.7
+  },
+  "LIC MF Balanced Advantage Fund": {
+   "eq": 41,
+   "fut": 5,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 534.77,
+   "total_cr": 685.93
+  },
+  "LIC MF Aggressive Hybrid Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 460.95,
+   "total_cr": 589.0
+  },
+  "LIC MF Banking and Financial Services Fund": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 263.11,
+   "total_cr": 277.99
+  },
+  "LIC MF Children\u2019s Fund": {
+   "eq": 33,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 13.2,
+   "total_cr": 16.06
+  },
+  "LIC MF Consumption Fund": {
+   "eq": 49,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 411.09,
+   "total_cr": 438.06
+  },
+  "LIC MF Dividend Yield Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 746.07,
+   "total_cr": 783.68
+  },
+  "LIC MF Healthcare Fund": {
+   "eq": 23,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 103.5,
+   "total_cr": 106.93
+  },
+  "LIC MF Mid cap Fund": {
+   "eq": 32,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 379.24,
+   "total_cr": 394.98
+  },
+  "LIC MF Equity Savings Fund": {
+   "eq": 57,
+   "fut": 27,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 28.06,
+   "total_cr": 39.62
+  },
+  "LIC MF Flexi Cap Fund": {
+   "eq": 33,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1097.37,
+   "total_cr": 1125.1
+  },
+  "LIC MF Small Cap Fund": {
+   "eq": 37,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 825.47,
+   "total_cr": 887.28
+  },
+  "LIC MF Focused Fund": {
+   "eq": 29,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 164.13,
+   "total_cr": 176.77
+  },
+  "LIC MF Large Cap Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1401.03,
+   "total_cr": 1453.6
+  },
+  "LIC MF Infrastructure Fund": {
+   "eq": 57,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1180.83,
+   "total_cr": 1197.9
+  },
+  "LIC MF Nifty 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 399.31,
+   "total_cr": 399.47
+  },
+  "LIC MF BSE Sensex Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 101.18,
+   "total_cr": 101.32
+  },
+  "LIC MF Value Fund": {
+   "eq": 59,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 416.37,
+   "total_cr": 425.5
+  },
+  "LIC MF Multi Asset Allocation Fund": {
+   "eq": 44,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 665.2,
+   "total_cr": 972.19
+  },
+  "LIC MF Nifty Midcap 100 ETF": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 667.51,
+   "total_cr": 668.48
+  },
+  "LIC MF Manufacturing Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 752.35,
+   "total_cr": 767.06
+  },
+  "LIC MF Large & Mid Cap Fund": {
+   "eq": 34,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3078.45,
+   "total_cr": 3155.4
+  },
+  "LIC MF Multi Cap Fund": {
+   "eq": 69,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2382.16,
+   "total_cr": 2420.06
+  },
+  "LIC MF Nifty Next 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 117.69,
+   "total_cr": 117.76
+  },
+  "LIC MF Nifty 100 ETF": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 792.63,
+   "total_cr": 793.13
+  },
+  "LIC MF ELSS Tax Saver Fund": {
+   "eq": 55,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1015.86,
+   "total_cr": 1059.51
+  },
+  "LIC MF Technology Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 97.21,
+   "total_cr": 102.28
+  },
+  "LIC MF Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 941.09,
+   "total_cr": 942.41
+  },
+  "LIC MF BSE Sensex ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 775.52,
+   "total_cr": 776.32
+  },
+  "LIC MF Unit Linked Insurance Scheme": {
+   "eq": 36,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 346.43,
+   "total_cr": 439.9
   }
  },
- "rows": 22,
- "eq_cr": 8.8,
- "warn": [
-  "only 1 schemes against 31 last month \u2014 marked incomplete"
- ]
+ "rows": 1481,
+ "eq_cr": 20367.5,
+ "warn": []
 }
