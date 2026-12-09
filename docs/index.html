@@ -1495,7 +1495,13 @@ body.swcard .drawer{z-index:72}body.swcard .scrim{z-index:71}
   .sw-top .swib.wide>svg~span{display:none}
   .sws{grid-template-rows:auto minmax(0,1fr)}.sw-top{flex-wrap:wrap;min-height:54px;row-gap:6px;padding-block:6px}
   .sws{grid-template-columns:212px minmax(0,1fr) 292px}.sws.nolist{grid-template-columns:0 minmax(0,1fr) 292px}.sws.nopanel{grid-template-columns:212px minmax(0,1fr) 0}
-  .sws.hasgrp{grid-template-columns:200px 212px minmax(0,1fr) 292px}.sws.hasgrp.nopanel{grid-template-columns:200px 212px minmax(0,1fr) 0}}
+  .sws.hasgrp{grid-template-columns:200px 212px minmax(0,1fr) 292px}.sws.hasgrp.nopanel{grid-template-columns:200px 212px minmax(0,1fr) 0}
+  .sws.nolist.nopanel{grid-template-columns:0 minmax(0,1fr) 0}.sws.hasgrp.nolist{grid-template-columns:0 0 minmax(0,1fr) 292px}.sws.hasgrp.nolist.nopanel{grid-template-columns:0 0 minmax(0,1fr) 0}}
+/* update 32: two-finger pinch zooms the chart, not the page (iPad Safari zoomed the whole page before) */
+#schartbox,#schartbox *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sws{overscroll-behavior:contain}.sws button,.sws a,.sws summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.swzoom{display:inline-flex;gap:4px;margin-left:8px}.swzoom button{min-width:40px;height:34px;font-size:22px;font-weight:700;line-height:1;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.swzoom button:active{background:var(--track)}
 @media (max-width:1280px){.swtvl{display:none}.swtvs{display:inline}.sw-top>.swname,.sw-top>.swgap{display:none}.swsym input{width:104px}}
 @media (min-width:761px) and (max-width:1100px){
   .sws,.sws.nolist,.sws.nopanel,.sws.hasgrp{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)}
@@ -5669,7 +5675,7 @@ function emaChips(attr){const on=emaOn(),c=emaCol(gpal());
 const SC_ICON=`<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v3M4 13v3M9 4v2M9 14v2M14 3v3M14 11v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.3" y="5" width="3.4" height="8" rx="1" fill="currentColor"/><rect x="7.3" y="6" width="3.4" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12.3" y="6" width="3.4" height="5" rx="1" fill="currentColor"/></svg>`;
 const scBtn=s=>D.meta?.sc?`<button type="button" class="scbtn" data-schart="${esc(s)}" aria-label="Candle chart of ${esc(s)}" title="Candle chart">${SC_ICON}</button>`:"";
 let SCC=null,SCF={},SCH=null,SCH_BACK=false,SCX=null;
-const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false,gsig:true,gsiga:false,gbr:true,grk:true,vpro:true},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
+const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false,gsig:true,gsiga:false,gbr:true,grk:true,vpro:false},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
 const scName=s=>s.replace(/[^A-Za-z0-9]/g,ch=>"_"+ch.charCodeAt(0).toString(16).toUpperCase().padStart(2,"0"));
 async function scComLoad(){if(SCC)return SCC;let r=null;try{r=await fetch(`data/sc/_common.json?v=${gv()}`)}catch(e){}
   if(!r||!r.ok)throw new Error("Could not load the chart data. Check the connection and try again.");return SCC=await r.json()}
@@ -5684,7 +5690,7 @@ const SW={list:[],rows:{},src:"",sym:null,tok:0,hist:store.get("swHist",[]),open
 const swOpen=()=>SW.open&&$("#smodal")&&!$("#smodal").hidden;
 const SW_R={D:[["1M",21],["3M",63],["6M",126],["YTD","ytd"],["1Y",252],["2Y",504]],W:[["6M",26],["1Y",52],["2Y",104],["3Y",156],["5Y",260],["All",1e9]],M:[["2Y",24],["5Y",60],["All",1e9]]};
 const SW_IND=[["ema21","EMA 21","Moving averages"],["ema50","EMA 50","Moving averages"],["ema200","EMA 200","Moving averages"],["sma50","SMA 50","Moving averages"],["sma150","SMA 150","Moving averages"],["sma200","SMA 200","Moving averages"],
-  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["vpro","Volume Pro (pocket pivots, HVE / HVY / HVQ, liquidity table)","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"],
+  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"],
   ["gsig","Tested group signals (▲ RS↑ S2 S2₹ ₹)","Group chart"],["gsiga","Other group signals (breakouts ●, weakness ▼)","Group chart"],["gbr","% of members above 50 & 200-day average","Group chart"],["grk","Group RS rating (1–99)","Group chart"]];
 const SW_GONLY=new Set(["gsig","gsiga","gbr","grk"]),SW_SONLY=new Set(["vpci","vp3","vpro"]);
 function swInd(k){if(k.startsWith("ema"))return emaOn()[+k.slice(3)];if(k==="rs")return SST.rs!=="off";return !!SST.ind[k]}
@@ -5721,7 +5727,7 @@ const SW_ICO={full:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h
   shot:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.4-2h5.2l1.4 2h3v9.5H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`,
   search:`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.5 12.5l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`};
 async function openStockChart(sym,cap){
-  const sv=store.get("schart",{});Object.assign(SST,sv,{lv:{...SST.lv,...(sv.lv||{})},ind:{...SST.ind,...(sv.ind||{})},rng:{...SST.rng,...(sv.rng||{})}});
+  const sv=store.get("schart",{});Object.assign(SST,sv,{lv:{...SST.lv,...(sv.lv||{})},ind:{...SST.ind,...(sv.ind||{})},rng:{...SST.rng,...(sv.rng||{})}});SST.ind.vpro=false;   /* update 32: Volume Pro removed from the chart (the old Volume + average stays) */
   const m=smodalEl(),wasOpen=!m.hidden;
   if(cap){SW.list=cap.syms;SW.rows=cap.rows;SW.src=cap.src;SW.grp=cap.grp||null}
   else if(!wasOpen&&!SW.list.includes(sym)){SW.list=[];SW.rows={};SW.src="";SW.grp=null}
@@ -5753,7 +5759,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNa
   ${SW.grp&&!phone?`<aside class="sw-grp" id="swgrp" aria-label="Groups"></aside>`:""}
   <aside class="sw-list" id="swlist" aria-label="Stocks"></aside>
   <div class="sw-main"><div class="sw-plot" id="swplot"><div class="gchart" id="schartbox"><div class="swleg" id="swleg"></div></div></div>
-    <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel ›</button></div></div>
+    <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swzoom" role="group" aria-label="Zoom"><button type="button" data-swzoom="out" title="Zoom out: more bars" aria-label="Zoom out">−</button><button type="button" data-swzoom="in" title="Zoom in: fewer bars" aria-label="Zoom in">+</button></span><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel ›</button></div></div>
   <aside class="sw-panel" id="swpanel" aria-label="Data panel"></aside>`;
   swSwipe(m.querySelector(".sw-bot"));
   document.addEventListener("click",swOutside,true)}
@@ -5787,6 +5793,16 @@ function swStep(d){const L=SW.list.length>1?SW.list:SW.hist,i=L.indexOf(SW.sym);
 /* update 31: ‹ › in the top bar (and a sideways swipe on the bar under the chart) do what ↑ ↓ do on a keyboard: the
    next or previous stock in the list; on a group's own chart, the next or previous group. For iPad and touch screens. */
 const swNarrow=()=>matchMedia("(max-width:1100px)").matches;
+/* update 32: − / + under the chart zoom the time axis, keeping the latest bar where it is */
+function swZoom(f){if(!SCH)return;const ts=SCH.chart.timeScale(),r=ts.getVisibleLogicalRange();if(!r)return;
+  const span=Math.max(8,Math.min(5000,(r.to-r.from)*f));ts.setVisibleLogicalRange({from:r.to-span,to:r.to})}
+/* turning the iPad: re-apply the tablet layout when the window crosses 1100 px (list and panel slide in below it,
+   sit beside the chart above it) */
+matchMedia("(max-width:1100px)").addEventListener?.("change",()=>{const m=$("#smodal");if(!m||m.hidden||!m.classList.contains("sws"))return;
+  const nar=swNarrow(),phone=matchMedia("(max-width:760px)").matches;
+  m.classList.toggle("hasgrp",!!SW.grp&&!nar);
+  m.classList.toggle("nolist",nar||phone||(SW.grp?.mode==="chart"?!SW.cons:SST.list===false));m.classList.toggle("nopanel",nar||phone||SST.panel===false);
+  swTogState?.()});
 function swNavStep(d){const G=SW.grp;if(G?.mode==="chart"&&SW.gm&&!SW.sym){swGroupGo(G.i+d);return}swStep(d)}
 function swNavUpd(){const el=$("#swpos");if(!el)return;const G=SW.grp;let i,n;
   if(G?.mode==="chart"&&SW.gm&&!SW.sym){i=G.i;n=G.rows.length}else{const L=SW.list.length>1?SW.list:SW.hist;i=L.indexOf(SW.sym);n=L.length}
@@ -5831,7 +5847,7 @@ function wgNames(kind,el){let names=[];const box=el?.closest?.(".brow")?.parentE
 async function openGroupWS(kind,name,el){
   try{await grpLoad()}catch(e){}
   if(!gRow(kind,name)){openGroupChart(kind,name);return}            /* no chart data: the old window says why */
-  const sv=store.get("schart",{});Object.assign(SST,sv,{lv:{...SST.lv,...(sv.lv||{})},ind:{...SST.ind,...(sv.ind||{})},rng:{...SST.rng,...(sv.rng||{})}});
+  const sv=store.get("schart",{});Object.assign(SST,sv,{lv:{...SST.lv,...(sv.lv||{})},ind:{...SST.ind,...(sv.ind||{})},rng:{...SST.rng,...(sv.rng||{})}});SST.ind.vpro=false;   /* update 32: Volume Pro removed from the chart (the old Volume + average stays) */
   const per=["1D","1W","1M","3M","6M","YTD","1Y"].includes(st.period)?st.period:"1M",names=wgNames(kind,el);if(!names.includes(name))names.unshift(name);
   const rows=wgRows(kind,per,names);SW.grp={kind,per,rows,i:Math.max(0,rows.findIndex(g=>g.name===name)),mode:"chart"};SW.cons=false;
   const m=smodalEl(),wasOpen=!m.hidden;
@@ -6195,7 +6211,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, IBM Plex Sans, system-ui, sans-serif",fontSize:phone?11:12,attributionLogo:false,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:grid},horzLines:{color:grid}},rightPriceScale:{borderVisible:false,minimumWidth:phone?50:62,scaleMargins:{top:.1,bottom:.08}},
     timeScale:{borderVisible:false,rightOffset:iv==="D"?6:3,minBarSpacing:0.5,barSpacing:iv==="D"?7:iv==="W"?9:12},crosshair:{mode:L.CrosshairMode.Normal,vertLine:{labelBackgroundColor:P.ink},horzLine:{labelBackgroundColor:P.ink}},
-    localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:true}}});
+    localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:true},pinch:false}});
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
   const cs=chart.addSeries(L.CandlestickSeries,{upColor:P.up,downColor:P.down,borderUpColor:P.up,borderDownColor:P.down,wickUpColor:P.up,wickDownColor:P.down,priceLineVisible:true,priceLineStyle:2,priceLineColor:rgba(P.muted,.7),priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},0);
   cs.setData(rows.map(q=>({time:q.t,open:q.o,high:q.h,low:q.l,close:q.c})));
@@ -6262,7 +6278,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
     pn.vma=sma(rows.map(q=>q.v),vmaN());const vl=chart.addSeries(L.LineSeries,line({color:P.muted,lineWidth:1.1}),pi);vl.setData(pn.vma.map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
   /* Volume Pro (update 29) */
   let VX=null;
-  if(swInd("vpro")&&!G){VX=vproCalc(rows,iv,F);const o=VX.o,B=VX.B,cap=VX.cap,grey=rgba(P.muted,.55);pi++;pn.vpro=pi;lab.push({k:"vpro"});
+  if(false&&swInd("vpro")&&!G){VX=vproCalc(rows,iv,F);const o=VX.o,B=VX.B,cap=VX.cap,grey=rgba(P.muted,.55);pi++;pn.vpro=pi;lab.push({k:"vpro"});
     const col=b=>b.cls==="pp"&&o.ppq&&!b.ppq?"rgba(41,98,255,.42)":({pp:VPRO_C.pp,ipo:VPRO_C.ipo,pwrUp:VPRO_C.pwrUp,pwrDn:VPRO_C.pwrDn,up:VPRO_C.up,dn:VPRO_C.dn,dry:VPRO_C.dry}[b.cls]||grey);
     const vs=chart.addSeries(L.HistogramSeries,{priceFormat:{type:"volume"},priceLineVisible:false,lastValueVisible:false,...(cap?{autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:cap}})}:{})},pi);
     vs.setData(rows.map((q,i)=>({time:q.t,value:q.v||0,color:col(B[i])})));
@@ -6347,6 +6363,7 @@ function sModalClick(e){
   if(e.target.closest("[data-sclose]")){closeStockChart();return}
   const gg=e.target.closest("[data-swgrp]");if(gg){swGroupGo(+gg.dataset.swgrp);return}
   const sp=e.target.closest("[data-swstep]");if(sp){swNavStep(+sp.dataset.swstep);return}
+  const zb=e.target.closest("[data-swzoom]");if(zb){swZoom(zb.dataset.swzoom==="in"?0.7:1/0.7);return}
   const go=e.target.closest("[data-swgo]");if(go){$("#swres")&&($("#swres").hidden=true);
     if(go.closest("#swlist")&&swNarrow()&&!matchMedia("(max-width:760px)").matches){const m=$("#smodal");m.classList.add("nolist");swTogState()}   /* tablet: the list slides away so the chart shows */
     swGo(go.dataset.swgo);return}
@@ -6371,7 +6388,16 @@ function sModalClick(e){
    when the scale is not auto-fitting, so a press on the price pane switches auto-fit off; a press that ends without
    moving up or down (a click, or a sideways drag) switches it back on. "Auto" in the top bar (or a double-click on
    the price axis) fits the prices again. A press a drawing tool takes (drawKit, registered first) is left alone. */
-function swPan(chart,box){let g=null;const ps=()=>chart.priceScale("right",0);
+function swPan(chart,box){let g=null,pz=null;const ps=()=>chart.priceScale("right",0);
+  /* two-finger pinch: zoom the time axis around the point between the fingers, like TradingView on a tablet */
+  const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  const pinS=e=>{if(!e.touches||e.touches.length!==2)return;const ts=chart.timeScale(),r=ts.getVisibleLogicalRange();if(!r)return;
+    const bx=box.getBoundingClientRect(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2-bx.left,w=ts.width()||1;
+    g=null;pz={d0:Math.max(10,dist(e)),r0:{from:r.from,to:r.to},fr:Math.max(0,Math.min(1,mx/w))};pz.an=r.from+(r.to-r.from)*pz.fr};
+  const pinM=e=>{if(!pz||!e.touches||e.touches.length!==2)return;const span0=pz.r0.to-pz.r0.from,span=Math.max(8,Math.min(5000,span0*pz.d0/Math.max(10,dist(e))));
+    const from=pz.an-pz.fr*span;chart.timeScale().setVisibleLogicalRange({from,to:from+span})};
+  const pinE=e=>{if(pz&&(!e.touches||e.touches.length<2))pz=null};
+  box.addEventListener("touchstart",pinS,{capture:true,passive:true});box.addEventListener("touchmove",pinM,{capture:true,passive:true});box.addEventListener("touchend",pinE,{capture:true,passive:true});box.addEventListener("touchcancel",pinE,{capture:true,passive:true});
   const at=e=>{const r=box.getBoundingClientRect(),q=e.touches?e.touches[0]:e;return q?{x:q.clientX-r.left,y:q.clientY-r.top}:null};
   const down=e=>{if(e.defaultPrevented||(!e.touches&&e.button!==0)||(e.touches&&e.touches.length>1))return;const p=at(e);if(!p)return;
     const h=chart.panes()[0]?.getHeight()||0,w=chart.timeScale().width();if(p.x<0||p.y<0||p.x>w||p.y>h)return;
@@ -6381,7 +6407,8 @@ function swPan(chart,box){let g=null;const ps=()=>chart.priceScale("right",0);
   const o={capture:true};box.addEventListener("mousedown",down,o);box.addEventListener("touchstart",down,{capture:true,passive:true});
   box.addEventListener("mousemove",move,o);box.addEventListener("touchmove",move,{capture:true,passive:true});
   window.addEventListener("mouseup",up,true);box.addEventListener("touchend",up,{capture:true,passive:true});box.addEventListener("dblclick",()=>setTimeout(swAutoBtn,0));swAutoBtn();
-  return ()=>{box.removeEventListener("mousedown",down,o);box.removeEventListener("touchstart",down,{capture:true});box.removeEventListener("mousemove",move,o);
+  return ()=>{box.removeEventListener("touchstart",pinS,{capture:true});box.removeEventListener("touchmove",pinM,{capture:true});box.removeEventListener("touchend",pinE,{capture:true});box.removeEventListener("touchcancel",pinE,{capture:true});
+    box.removeEventListener("mousedown",down,o);box.removeEventListener("touchstart",down,{capture:true});box.removeEventListener("mousemove",move,o);
     box.removeEventListener("touchmove",move,{capture:true});window.removeEventListener("mouseup",up,true);box.removeEventListener("touchend",up,{capture:true})}}
 function swAutoBtn(){const b=$('#smodal [data-swt="auto"]');if(b&&SCH)b.setAttribute("aria-pressed",SCH.chart.priceScale("right",0).options().autoScale!==false)}
 function sSave(){store.set("schart",{int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,vma:SST.vma,vpro:SST.vpro,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
