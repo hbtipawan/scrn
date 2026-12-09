@@ -220,8 +220,11 @@ def stock_metrics(q, hold):
     # quarterly table for the stock card (latest 10 quarters)
     detail = {}
     if len(q):
-        t = q.tail(10)
-        detail["q"] = [[d.strftime("%b %y"), _r(r.rev), _r(r.pat), _r(r.eps, 2), _r(r.get("opm"), 1), _r(r.npm, 1)] for d, r in t.iterrows()]
+        t = q.tail(12)                           # 12 quarters: the chart's earnings table shows 8 with a year-earlier quarter for each
+        # 7th field: shares (crore) = paid-up capital / face value, so the chart's earnings table can put EPS of
+        # quarters before a bonus issue or split on today's share count
+        sh = lambda r: _r(r.paidup / r.fv, 4) if "paidup" in r and "fv" in r and pd.notna(r.paidup) and pd.notna(r.fv) and r.fv > 0 and r.paidup > 0 else None
+        detail["q"] = [[d.strftime("%b %y"), _r(r.rev), _r(r.pat), _r(r.eps, 2), _r(r.get("opm"), 1), _r(r.npm, 1), sh(r)] for d, r in t.iterrows()]
         detail["basis"] = "Consolidated" if q["basis"].iloc[-1] == "C" else "Standalone"
     if hold is not None and len(hold):
         detail["h"] = [[d.strftime("%b %y"), _r(r.promoter, 2), _r(r.fii, 2), _r(r.dii, 2), _r(r.mf, 2), _r(r.retail, 2), None if pd.isna(r.holders) else int(r.holders)]
