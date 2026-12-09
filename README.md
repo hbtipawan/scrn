@@ -494,6 +494,21 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 33 — earnings table under the stock chart
+
+- **Earnings** strip below the chart in the chart workspace (stocks only; Indicators → *Earnings table* to turn it
+  off, ✕ hides it, ▾ folds it): the last 8 quarters as Q1–Q4 FY (Jun = Q1 … Mar = Q4), rows **EPS ₹**, **Sales ₹ Cr**
+  and **OPM %** (net margin for banks and lenders), latest quarter underlined.
+- **YoY / QoQ / Both:** each cell shows the change against the same quarter a year earlier, the quarter before, or
+  both (colour then follows YoY). Colour: green for growth, red for a fall, deepening smoothly with the size of the
+  change (no steps: 6% + 56% × (1 − e^(−|change|/60%)) tint; margins by percentage points, scale 4 pts). From or to a loss there is no meaningful %: "turnaround",
+  "loss narrowed", "loss widened" or "to loss".
+- **EPS on today's share count:** filed EPS is not adjusted for bonus issues and splits, so earlier quarters are scaled
+  by shares then / shares now (paid-up capital ÷ face value, new 7th field in fund.json); marked with *. MM Forgings'
+  1:1 bonus (Sep 2024) made its Q1 FY26 EPS look −68% before; now −36%, as on other platforms.
+- fund.json now carries 12 quarters (was 10) so every one of the 8 shown has its year-earlier quarter after the next
+  Daily update; the stock card still shows the latest 10.
+
 ## Update 32 — pinch zoom, − / + zoom, full-width chart on iPad landscape, Volume Pro removed
 
 - **Pinch to zoom** on the chart workspace: two fingers apart = fewer bars, together = more bars, around the point
