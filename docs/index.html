@@ -1371,6 +1371,20 @@ body.ssopen{overflow:hidden}
   .pftab tr.pfrow td.pfwhy{flex:1 1 100%;max-width:none;font-size:15px}.pftab tr.pfdet{display:block}.pftab tr.pfdet>td{display:block}
   .pfdh .ghost{margin-left:0}.pftiles .v{font-size:28px}}
 .pftscroll{max-height:none}
+/* earnings table under the stock chart (update 33) */
+.swearn{border-top:1px solid var(--line);padding:6px 10px 4px;background:var(--card);flex:none}
+.ewhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px}.ewhead>b{font-size:16px}.ewhead .nm{font-size:14px;flex:1 1 160px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ewbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-width:34px;height:30px;font-size:16px;cursor:pointer}
+.ewscroll{overflow-x:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+.ewtbl{border-collapse:separate;border-spacing:3px;width:100%;min-width:720px;font-variant-numeric:tabular-nums}
+.ewtbl th{font-size:14px;font-weight:700;color:var(--muted);text-align:center;padding:2px 6px;white-space:nowrap}.ewtbl thead th.cur{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ewtbl tbody th,.ewtbl thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card)}.ewtbl tbody th{text-align:left;color:var(--ink);font-size:15px;width:86px}
+.ewtbl td{text-align:center;padding:3px 6px;border-radius:6px;background:var(--soft);line-height:1.2;white-space:nowrap}
+.ewtbl td b{display:block;font-size:16px;color:var(--ink)}.ewtbl td small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.ewtbl td.eu small{color:color-mix(in srgb,var(--up) 75%,var(--ink))}.ewtbl td.ed small{color:color-mix(in srgb,var(--down) 75%,var(--ink))}
+.ewtbl td.edeep small{color:var(--ink)}
+@media (max-width:760px){.sw-bot .swasof{display:none}.ewtbl{min-width:640px}.ewtbl td b{font-size:15px}.swearn{max-height:34vh;overflow:auto}}
+
 .pfsold{margin-top:14px}.pfsoldp{margin:0 16px 10px;font-size:16px;color:var(--muted);max-width:95ch}.pfback{margin:4px 16px 8px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);font-size:16px}
 .pfin{font-size:15px;padding:4px 7px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}.pfinp{width:110px;text-align:right}
 .pfzone{display:block;font-size:14px;margin-top:3px;max-width:none;white-space:normal;overflow:visible}.pfth .nm,.pfact .nm{max-width:none}.pfbr{min-width:24ch;white-space:normal!important}
@@ -5675,7 +5689,7 @@ function emaChips(attr){const on=emaOn(),c=emaCol(gpal());
 const SC_ICON=`<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v3M4 13v3M9 4v2M9 14v2M14 3v3M14 11v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.3" y="5" width="3.4" height="8" rx="1" fill="currentColor"/><rect x="7.3" y="6" width="3.4" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12.3" y="6" width="3.4" height="5" rx="1" fill="currentColor"/></svg>`;
 const scBtn=s=>D.meta?.sc?`<button type="button" class="scbtn" data-schart="${esc(s)}" aria-label="Candle chart of ${esc(s)}" title="Candle chart">${SC_ICON}</button>`:"";
 let SCC=null,SCF={},SCH=null,SCH_BACK=false,SCX=null;
-const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false,gsig:true,gsiga:false,gbr:true,grk:true,vpro:false},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
+const SST={int:"D",scale:"lin",rs:"on",lv:{base:true,vcp:true,pat:true,hi:true,my:true},ind:{vol:true,rsi:false,macd:false,bb:false,sma50:false,sma150:false,sma200:false,vpci:true,vp3:false,gsig:true,gsiga:false,gbr:true,grk:true,vpro:false,earn:true},vma:20,rng:{D:"1Y",W:"3Y",M:"All"},list:true,panel:true,draw:true};
 const scName=s=>s.replace(/[^A-Za-z0-9]/g,ch=>"_"+ch.charCodeAt(0).toString(16).toUpperCase().padStart(2,"0"));
 async function scComLoad(){if(SCC)return SCC;let r=null;try{r=await fetch(`data/sc/_common.json?v=${gv()}`)}catch(e){}
   if(!r||!r.ok)throw new Error("Could not load the chart data. Check the connection and try again.");return SCC=await r.json()}
@@ -5690,9 +5704,9 @@ const SW={list:[],rows:{},src:"",sym:null,tok:0,hist:store.get("swHist",[]),open
 const swOpen=()=>SW.open&&$("#smodal")&&!$("#smodal").hidden;
 const SW_R={D:[["1M",21],["3M",63],["6M",126],["YTD","ytd"],["1Y",252],["2Y",504]],W:[["6M",26],["1Y",52],["2Y",104],["3Y",156],["5Y",260],["All",1e9]],M:[["2Y",24],["5Y",60],["All",1e9]]};
 const SW_IND=[["ema21","EMA 21","Moving averages"],["ema50","EMA 50","Moving averages"],["ema200","EMA 200","Moving averages"],["sma50","SMA 50","Moving averages"],["sma150","SMA 150","Moving averages"],["sma200","SMA 200","Moving averages"],
-  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"],
+  ["bb","Bollinger Bands (20, 2)","On the price"],["vol","Volume + average","Panes below"],["rs","RS line vs NIFTY 500 + blue dots","Panes below"],["rsi","RSI 14","Panes below"],["macd","MACD (12, 26, 9)","Panes below"],["earn","Earnings table: EPS, sales and margin by quarter, coloured by growth","Below the chart"],["vpci","VPCI v3.1 — BUY / EXIT signals + table (weekly)","Systems"],["vp3","VPCI v3 (Ultimate) — BUY / EXIT signals + table (weekly)","Systems"],
   ["gsig","Tested group signals (▲ RS↑ S2 S2₹ ₹)","Group chart"],["gsiga","Other group signals (breakouts ●, weakness ▼)","Group chart"],["gbr","% of members above 50 & 200-day average","Group chart"],["grk","Group RS rating (1–99)","Group chart"]];
-const SW_GONLY=new Set(["gsig","gsiga","gbr","grk"]),SW_SONLY=new Set(["vpci","vp3","vpro"]);
+const SW_GONLY=new Set(["gsig","gsiga","gbr","grk"]),SW_SONLY=new Set(["vpci","vp3","vpro","earn"]);
 function swInd(k){if(k.startsWith("ema"))return emaOn()[+k.slice(3)];if(k==="rs")return SST.rs!=="off";return !!SST.ind[k]}
 function swSetInd(k,v){if(k.startsWith("ema"))emaSet(+k.slice(3),v);else if(k==="rs")SST.rs=v?"on":"off";else{SST.ind[k]=v;if(v&&k==="vpci")SST.ind.vp3=false;if(v&&k==="vp3")SST.ind.vpci=false}sSave()}
 /* the list a chart was opened from: the table's rows (and each row's cells, for the data panel), or the cards around it */
@@ -5759,6 +5773,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNa
   ${SW.grp&&!phone?`<aside class="sw-grp" id="swgrp" aria-label="Groups"></aside>`:""}
   <aside class="sw-list" id="swlist" aria-label="Stocks"></aside>
   <div class="sw-main"><div class="sw-plot" id="swplot"><div class="gchart" id="schartbox"><div class="swleg" id="swleg"></div></div></div>
+    <div class="swearn" id="swearn" hidden></div>
     <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swzoom" role="group" aria-label="Zoom"><button type="button" data-swzoom="out" title="Zoom out: more bars" aria-label="Zoom out">−</button><button type="button" data-swzoom="in" title="Zoom in: fewer bars" aria-label="Zoom in">+</button></span><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel ›</button></div></div>
   <aside class="sw-panel" id="swpanel" aria-label="Data panel"></aside>`;
   swSwipe(m.querySelector(".sw-bot"));
@@ -6331,7 +6346,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   chart.timeScale().setVisibleLogicalRange(lr||swRange(N,rows));
   $("#swasof").textContent=`${{D:"Daily",W:"Weekly",M:"Monthly"}[iv]} bars to ${fmtDate(rows[N-1].t)}`;
   SCH.ro=new ResizeObserver(()=>requestAnimationFrame(()=>sReadout(SCH?.lastT)));SCH.ro.observe(box);
-  const sro=rafLatest(t=>sReadout(t));chart.subscribeCrosshairMove(prm=>{if(SCH){SCH.lastT=prm.time;sro(prm.time)}});sReadout(null)}
+  const sro=rafLatest(t=>sReadout(t));chart.subscribeCrosshairMove(prm=>{if(SCH){SCH.lastT=prm.time;sro(prm.time)}});sReadout(null);swEarn(SCX?.grp?null:SCX?.sym)}
 /* the read-out at the top of each pane (as on TradingView): the bar under the cursor, or the last one */
 function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.rows;let i=t?rows.findIndex(q=>q.t===t):rows.length-1;if(i<0)i=rows.length-1;
   const q=rows[i],p=rows[i-1],ch=p?(q.c/p.c-1)*100:null,ec=emaCol(gpal()),P=gpal(),f=v=>isNum(v)?inr(Math.round(v*100)/100):"–",vol=v=>!isNum(v)?"–":v>=1e7?(v/1e7).toFixed(2)+" Cr":v>=1e5?(v/1e5).toFixed(2)+" L":Math.round(v).toLocaleString("en-IN");
@@ -6363,6 +6378,9 @@ function sModalClick(e){
   if(e.target.closest("[data-sclose]")){closeStockChart();return}
   const gg=e.target.closest("[data-swgrp]");if(gg){swGroupGo(+gg.dataset.swgrp);return}
   const sp=e.target.closest("[data-swstep]");if(sp){swNavStep(+sp.dataset.swstep);return}
+  const em=e.target.closest("[data-earnm]");if(em){SST.earnm=em.dataset.earnm;sSave();swEarn(SW.sym);return}
+  if(e.target.closest("[data-earnc]")){SST.earnc=!SST.earnc;sSave();swEarn(SW.sym);return}
+  if(e.target.closest("[data-earnx]")){swSetInd("earn",false);if(SCH)sRender(true);else swEarn(null);return}
   const zb=e.target.closest("[data-swzoom]");if(zb){swZoom(zb.dataset.swzoom==="in"?0.7:1/0.7);return}
   const go=e.target.closest("[data-swgo]");if(go){$("#swres")&&($("#swres").hidden=true);
     if(go.closest("#swlist")&&swNarrow()&&!matchMedia("(max-width:760px)").matches){const m=$("#smodal");m.classList.add("nolist");swTogState()}   /* tablet: the list slides away so the chart shows */
@@ -6388,6 +6406,56 @@ function sModalClick(e){
    when the scale is not auto-fitting, so a press on the price pane switches auto-fit off; a press that ends without
    moving up or down (a click, or a sideways drag) switches it back on. "Auto" in the top bar (or a double-click on
    the price axis) fits the prices again. A press a drawing tool takes (drawKit, registered first) is left alone. */
+/* ── update 33: earnings table under the stock chart ──
+   The last 8 quarters from data/fund.json (company filings on NSE, the same figures as the stock card): EPS ₹, sales
+   ₹ Cr and operating margin % (net margin for banks and lenders). Each cell is coloured by its growth — against the
+   same quarter a year earlier (YoY), the quarter before (QoQ), or both shown with YoY setting the colour: deeper green
+   the faster the growth, deeper red the steeper the fall (smoothly, no steps: see earnShade). Margin cells are coloured by the
+   change in percentage points. Growth from a loss or to a loss has no meaningful % and shows
+   "turnaround", "loss narrowed", "loss widened" or "to loss" instead. Quarters are Indian financial-year quarters:
+   Jun = Q1, Sep = Q2, Dec = Q3, Mar = Q4. Turn it off in Indicators → Earnings table. */
+const EARN_MON={Jun:1,Sep:2,Dec:3,Mar:4};
+function earnQ(lab){const [m,y]=String(lab).split(" "),q=EARN_MON[m],yy=+y;if(!q||!isFinite(yy))return lab;return `Q${q} FY${String(q===4?yy:yy+1).padStart(2,"0")}`}
+function earnG(cur,prev){if(!isNum(cur)||!isNum(prev))return null;
+  if(prev>0)return {p:(cur/prev-1)*100};
+  if(prev===0)return cur>0?{t:"turnaround",s:1}:cur<0?{t:"to loss",s:-1}:null;
+  if(cur>0)return {t:"turnaround",s:1};
+  return cur>prev?{t:"loss narrowed",s:1}:cur<prev?{t:"loss widened",s:-1}:{t:"flat",s:0}}
+/* shade grows smoothly with the size of the change, with no steps: mix = 6% + 56% × (1 − e^(−|change| / scale)),
+   scale 60% for growth and 4 points for margins, so +10% is pale, +60% about half way and +300% nearly full */
+function earnShade(v,scale){if(!isNum(v)||v===0)return "";const m=6+56*(1-Math.exp(-Math.abs(v)/scale));
+  return ` class="${v>0?"eu":"ed"}${m>=40?" edeep":""}" style="background:color-mix(in srgb,var(--${v>0?"up":"down"}) ${m.toFixed(1)}%,var(--card))"`}
+function earnTxt(g){if(!g)return "–";if(g.t)return g.t;const v=g.p;return v>999?">+999%":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(0)+"%"}
+function earnCls(g){if(!g)return "";if(g.t)return g.s?earnShade(g.s*60,60):"";return earnShade(g.p,60)}
+async function swEarn(sym){const el=$("#swearn");if(!el)return;
+  if(!sym||!swInd("earn")){el.hidden=true;el.innerHTML="";return}
+  let fd=null;try{fd=(await fundLoad())?.[sym]||null}catch(e){}
+  if(sym!==SW.sym||!swInd("earn"))return;
+  const Q=(fd?.q||[]).map(r=>r.slice());if(Q.length<2){el.hidden=false;el.innerHTML=`<div class="ewhead"><b>Earnings</b><span class="nm">No quarterly results on the site for ${esc(sym)}.</span><button type="button" class="ewbtn" data-earnx title="Hide the earnings table (Indicators → Earnings table)">✕</button></div>`;return}
+  const mode=["yoy","qoq","both"].includes(SST.earnm)?SST.earnm:"yoy",col=!!SST.earnc,bank=Q.every(r=>!isNum(r[4]));
+  const n=Math.min(8,Q.length),st=Q.length-n,last=Q.length-1;
+  /* EPS on today's share count: quarters before a bonus issue or split are scaled (filed EPS is not adjusted) */
+  {const L=Q[last],snap=r=>{if(!isNum(r)||r<=0)return 1;if(Math.abs(r-1)<0.05)return 1;for(const k of [2,3,4,5,10])for(const c of [k,1/k])if(Math.abs(r/c-1)<0.05)return c;return 1};
+    const shL=isNum(L[6])&&L[6]>0?L[6]:null,impl=r=>isNum(r[2])&&isNum(r[3])&&Math.abs(r[2])>=0.5&&Math.abs(r[3])>=0.05&&r[2]*r[3]>0?r[2]/r[3]:null;
+    Q.forEach((r,i)=>{if(i===last||!isNum(r[3]))return;let k=1;
+      if(shL&&isNum(r[6])&&r[6]>0)k=Math.abs(r[6]/shL-1)<0.01?1:r[6]/shL;
+      else{const a=impl(r),b=impl(L);if(a&&b)k=snap(a/b)}
+      if(k!==1){Q[i]=r.slice();Q[i][3]=r[3]*k;Q[i].adj=1}})}
+  const cell=(i,vi,fmt,isM)=>{const r=Q[i],v=r[vi],y=Q[i-4],p=Q[i-1];
+    if(isM){const dy=y&&isNum(v)&&isNum(y[vi])?v-y[vi]:null,dq=p&&isNum(v)&&isNum(p[vi])?v-p[vi]:null,d=mode==="qoq"?dq:dy;
+      const t=x=>isNum(x)?(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)+" pts":"–";
+      return `<td${earnShade(d,4)}><b>${isNum(v)?v.toFixed(1)+"%":"–"}</b>${mode==="both"?`<small>YoY ${t(dy)}</small><small>QoQ ${t(dq)}</small>`:`<small>${t(d)}</small>`}</td>`}
+    const gy=y?earnG(v,y[vi]):null,gq=p?earnG(v,p[vi]):null,g=mode==="qoq"?gq:gy;
+    return `<td${earnCls(g)}${vi===3&&r.adj?' title="EPS put on today\'s share count (bonus issue or split since)"':""}><b>${isNum(v)?fmt(v):"–"}${vi===3&&r.adj?"*":""}</b>${mode==="both"?`<small>YoY ${earnTxt(gy)}</small><small>QoQ ${earnTxt(gq)}</small>`:`<small>${earnTxt(g)}</small>`}</td>`};
+  const idx=[...Array(n)].map((_,k)=>st+k);
+  const row=(lab,vi,fmt,isM)=>`<tr><th>${lab}</th>${idx.map(i=>cell(i,vi,fmt,isM)).join("")}</tr>`;
+  el.hidden=false;
+  el.innerHTML=`<div class="ewhead"><b>Earnings</b><span class="nm" title="Colour = ${mode==="qoq"?"change on the quarter before":"change on the same quarter a year earlier"}; deeper = bigger change (10% / 25% / 50%; margin 1 / 3 / 5 pts)">${esc(fd.basis||"")} · colour: ${mode==="qoq"?"vs previous quarter":"vs same quarter last year"}</span>
+    <span class="swseg sm" role="group" aria-label="Compare with">${[["yoy","YoY"],["qoq","QoQ"],["both","Both"]].map(([k,l])=>`<button type="button" data-earnm="${k}" aria-pressed="${mode===k}">${l}</button>`).join("")}</span>
+    <button type="button" class="ewbtn" data-earnc title="${col?"Show":"Hide"} the table" aria-expanded="${!col}">${col?"▴":"▾"}</button></div>
+    ${col?"":`<div class="ewscroll"><table class="ewtbl"><thead><tr><th>Quarter</th>${idx.map(i=>`<th class="${i===last?"cur":""}" title="Quarter to ${esc(Q[i][0])}">${esc(earnQ(Q[i][0]))}</th>`).join("")}</tr></thead><tbody>
+    ${row("EPS ₹",3,v=>v.toFixed(2))}${row("Sales Cr",1,v=>fmtCr(v))}${row(bank?"Net margin":"OPM",bank?5:4,null,true)}</tbody></table></div>`}`;
+  const sc=el.querySelector(".ewscroll");if(sc)sc.scrollLeft=sc.scrollWidth}
 function swPan(chart,box){let g=null,pz=null;const ps=()=>chart.priceScale("right",0);
   /* two-finger pinch: zoom the time axis around the point between the fingers, like TradingView on a tablet */
   const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -6411,7 +6479,7 @@ function swPan(chart,box){let g=null,pz=null;const ps=()=>chart.priceScale("righ
     box.removeEventListener("mousedown",down,o);box.removeEventListener("touchstart",down,{capture:true});box.removeEventListener("mousemove",move,o);
     box.removeEventListener("touchmove",move,{capture:true});window.removeEventListener("mouseup",up,true);box.removeEventListener("touchend",up,{capture:true})}}
 function swAutoBtn(){const b=$('#smodal [data-swt="auto"]');if(b&&SCH)b.setAttribute("aria-pressed",SCH.chart.priceScale("right",0).options().autoScale!==false)}
-function sSave(){store.set("schart",{int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,vma:SST.vma,vpro:SST.vpro,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
+function sSave(){store.set("schart",{earnm:SST.earnm,earnc:SST.earnc,int:SST.int,scale:SST.scale,rs:SST.rs,lv:SST.lv,ind:SST.ind,vma:SST.vma,vpro:SST.vpro,rng:SST.rng,list:SST.list,panel:SST.panel,draw:SST.draw})}
 /* volume average length: whole bars, 2 to 250 (20 if unset or not a number) */
 const vmaN=()=>{const v=Math.round(+SST.vma);return Number.isFinite(v)&&v>=2&&v<=250?v:20};
 
@@ -7819,7 +7887,7 @@ function fundSection(x,fd){
   </dl>`;
   const q=fd?.q||[];
   if(q.length){
-    const rows=q.map((r,i)=>{const ya=q[i-4];const yoy=ya&&isNum(ya[2])&&ya[2]>0&&isNum(r[2])?(r[2]/ya[2]-1)*100:null;
+    const rows=q.map((r,i)=>{if(i<q.length-10)return "";const ya=q[i-4];const yoy=ya&&isNum(ya[2])&&ya[2]>0&&isNum(r[2])?(r[2]/ya[2]-1)*100:null;
       return `<tr><td>${esc(r[0])}</td><td>${fmtCr(r[1])}</td><td>${fmtCr(r[2])}</td><td>${isNum(r[3])?r[3].toFixed(2):"–"}</td><td>${isNum(r[4])?r[4].toFixed(1):isNum(r[5])?r[5].toFixed(1):"–"}</td><td class="${cls(yoy)}">${yoy==null?"–":sgn(Math.max(-100,Math.min(999,yoy)),0)}</td></tr>`}).reverse().join("");
     h+=`<p class="dsub">Quarterly results · ₹ Cr · ${esc(fd.basis||"")}</p><div class="fscroll"><table class="ftbl"><thead><tr><th>Quarter</th><th>Revenue</th><th>Profit</th><th>EPS</th><th>${x.bank?"Net":"Op."} margin %</th><th>Profit YoY</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
