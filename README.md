@@ -494,6 +494,19 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 32 — pinch zoom, − / + zoom, full-width chart on iPad landscape, Volume Pro removed
+
+- **Pinch to zoom** on the chart workspace: two fingers apart = fewer bars, together = more bars, around the point
+  between the fingers. Before, iPad Safari zoomed the whole page instead (the chart area now takes all its touches:
+  `touch-action:none`). One finger still drags the chart in every direction.
+- **− / +** next to the range buttons under the chart zoom out / in (×1.43 per tap), keeping the latest bar in place.
+- **iPad landscape blank strip fixed:** with the list and the data panel both hidden, an empty 292 px column was left
+  on the right (the 1366 px rules lacked the "both hidden" case). Turning the iPad now re-applies the layout: list and
+  panel slide over the chart in portrait and sit beside it in landscape.
+- **Volume Pro removed** from the chart's indicator list (and switched off where it was saved on). The old
+  **Volume + average** stays. The daily volume flags (`vf`) are still written by stock_charts.py but nothing shows them.
+- Smoother touch: no grey tap flash or double-tap delay on the workspace buttons; the page behind no longer bounces.
+
 ## Update 31 — iPad and tablets; ‹ › to change the chart by touch
 
 - **Chart workspace on tablets.** Up to 1100 px wide (iPad portrait) the chart takes the full width; the stock list
