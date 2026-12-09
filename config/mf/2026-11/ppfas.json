@@ -1,0 +1,75 @@
+{
+ "code": "ppfas",
+ "amc": "PPFAS Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 11:12",
+ "files": [
+  {
+   "name": "Consolidated",
+   "url": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls?09122026",
+   "schemes": 7,
+   "eq_rows": 297
+  }
+ ],
+ "schemes": {
+  "Parag Parikh Flexi Cap Fund": {
+   "eq": 57,
+   "fut": 59,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 127736.77,
+   "total_cr": 161562.09
+  },
+  "Parag Parikh ELSS Tax Saver Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5505.99,
+   "total_cr": 5959.58
+  },
+  "Parag Parikh Conservative Hybrid Fund": {
+   "eq": 7,
+   "fut": 14,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 372.87,
+   "total_cr": 3450.74
+  },
+  "Parag Parikh Arbitrage Fund": {
+   "eq": 64,
+   "fut": 164,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1877.14,
+   "total_cr": 2762.64
+  },
+  "Parag Parikh Dynamic Asset Allocation Fund": {
+   "eq": 24,
+   "fut": 32,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 563.96,
+   "total_cr": 2436.95
+  },
+  "Parag Parikh Large Cap Fund": {
+   "eq": 102,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1071.05,
+   "total_cr": 1072.64
+  }
+ },
+ "rows": 570,
+ "eq_cr": 137127.8,
+ "warn": []
+}

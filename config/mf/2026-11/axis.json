@@ -1,0 +1,507 @@
+{
+ "code": "axis",
+ "amc": "Axis Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 11:12",
+ "files": [
+  {
+   "name": "Monthly Portfolio 30-11-2026",
+   "url": "https://www.axismf.com/1/5/464/560/3622/4687/Monthly_Portfolio_30_11_2026_c71955371c.xlsx",
+   "schemes": 87,
+   "eq_rows": 3506
+  }
+ ],
+ "schemes": {
+  "Axis Nifty 500 Index Fund": {
+   "eq": 498,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 354.93,
+   "total_cr": 355.99
+  },
+  "Axis Business Cycles Fund": {
+   "eq": 82,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2071.91,
+   "total_cr": 2151.1
+  },
+  "Axis NIFTY Bank ETF": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 336.86,
+   "total_cr": 336.86
+  },
+  "Axis BSE India Sector Leaders Index Fund": {
+   "eq": 59,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 30.04,
+   "total_cr": 30.25
+  },
+  "Axis BSE Sensex ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 141.55,
+   "total_cr": 141.58
+  },
+  "Axis NIFTY India Consumption ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 13.53,
+   "total_cr": 13.53
+  },
+  "Axis Children\u2019s Fund": {
+   "eq": 94,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 681.74,
+   "total_cr": 936.94
+  },
+  "Axis Nifty Capital Markets Index Fund": {
+   "eq": 17,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 166.61,
+   "total_cr": 166.51
+  },
+  "Axis Consumption Fund": {
+   "eq": 57,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2483.87,
+   "total_cr": 2497.83
+  },
+  "Axis Balanced Advantage Fund": {
+   "eq": 104,
+   "fut": 94,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3027.6,
+   "total_cr": 3925.86
+  },
+  "Axis Arbitrage Fund": {
+   "eq": 168,
+   "fut": 338,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6881.79,
+   "total_cr": 10346.63
+  },
+  "Axis Nifty Energy ETF": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7.44,
+   "total_cr": 7.45
+  },
+  "Axis Aggressive Hybrid Fund": {
+   "eq": 94,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1131.96,
+   "total_cr": 1511.34
+  },
+  "Axis Large Cap Fund": {
+   "eq": 48,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 31579.01,
+   "total_cr": 33371.92
+  },
+  "Axis Equity Savings Fund": {
+   "eq": 90,
+   "fut": 112,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 604.43,
+   "total_cr": 877.05
+  },
+  "Axis ESG Integration Strategy Fund": {
+   "eq": 46,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 948.02,
+   "total_cr": 1036.03
+  },
+  "Axis Focused Fund": {
+   "eq": 27,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10842.89,
+   "total_cr": 11567.0
+  },
+  "Axis Large & Mid Cap Fund": {
+   "eq": 85,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 16718.63,
+   "total_cr": 18035.67
+  },
+  "Axis NIFTY Healthcare ETF": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 25.89,
+   "total_cr": 25.89
+  },
+  "Axis India Manufacturing Fund": {
+   "eq": 69,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5488.28,
+   "total_cr": 5778.01
+  },
+  "Axis Conservative Hybrid Fund": {
+   "eq": 32,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 46.15,
+   "total_cr": 213.86
+  },
+  "Axis Nifty500 Low Volatility 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 22.49,
+   "total_cr": 22.48
+  },
+  "Axis Midcap Fund": {
+   "eq": 88,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 34417.08,
+   "total_cr": 36266.16
+  },
+  "Axis Momentum Fund": {
+   "eq": 41,
+   "fut": 12,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 819.48,
+   "total_cr": 876.73
+  },
+  "Axis Multicap Fund": {
+   "eq": 94,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 13709.84,
+   "total_cr": 14021.18
+  },
+  "Axis Flexi Cap Fund": {
+   "eq": 67,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 13191.77,
+   "total_cr": 14359.02
+  },
+  "Axis Nifty 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1176.8,
+   "total_cr": 1176.38
+  },
+  "Axis Nifty500 Momentum 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 185.82,
+   "total_cr": 185.82
+  },
+  "Axis Nifty EV & New Age Automotive Index Fund": {
+   "eq": 37,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 60.67,
+   "total_cr": 60.68
+  },
+  "Axis Nifty Bank Index Fund": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 218.96,
+   "total_cr": 219.09
+  },
+  "Axis Nifty India Defence Index Fund": {
+   "eq": 22,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 404.97,
+   "total_cr": 404.72
+  },
+  "Axis Nifty Energy Index Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 92.28,
+   "total_cr": 92.65
+  },
+  "Axis NIFTY 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1322.82,
+   "total_cr": 1322.88
+  },
+  "Axis Nifty 100 Index Fund": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2329.67,
+   "total_cr": 2329.02
+  },
+  "Axis Nifty IT Index Fund": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 146.66,
+   "total_cr": 146.72
+  },
+  "AXIS NIFTY MIDCAP 50 INDEX FUND": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 802.14,
+   "total_cr": 802.22
+  },
+  "Axis Nifty Next 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 598.5,
+   "total_cr": 598.63
+  },
+  "AXIS NIFTY SMALLCAP 50 INDEX FUND": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 787.43,
+   "total_cr": 788.32
+  },
+  "Axis Nifty500 Value 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 31.7,
+   "total_cr": 31.7
+  },
+  "Axis Nifty50 Equal Weight Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 94.24,
+   "total_cr": 94.57
+  },
+  "Axis Nifty500 Quality 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 80.98,
+   "total_cr": 81.07
+  },
+  "Axis Quant Fund": {
+   "eq": 26,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 716.99,
+   "total_cr": 796.23
+  },
+  "Axis Retirement Fund - Aggressive Plan": {
+   "eq": 89,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 548.45,
+   "total_cr": 716.91
+  },
+  "Axis Retirement Fund - Conservative Plan": {
+   "eq": 33,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 17.51,
+   "total_cr": 44.88
+  },
+  "Axis Retirement Fund - Dynamic Plan": {
+   "eq": 94,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 238.31,
+   "total_cr": 290.54
+  },
+  "Axis Small Cap Fund": {
+   "eq": 129,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 29534.81,
+   "total_cr": 31810.11
+  },
+  "Axis BSE Sensex Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 59.93,
+   "total_cr": 60.04
+  },
+  "Axis Services Opportunities Fund": {
+   "eq": 45,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1333.88,
+   "total_cr": 1363.0
+  },
+  "Axis Innovation Fund": {
+   "eq": 48,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1224.98,
+   "total_cr": 1425.43
+  },
+  "Axis Multi Asset Allocation Fund": {
+   "eq": 78,
+   "fut": 16,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1848.21,
+   "total_cr": 2799.21
+  },
+  "Axis NIFTY IT ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 59.93,
+   "total_cr": 59.93
+  },
+  "Axis ELSS- Tax Saver Fund": {
+   "eq": 74,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 33053.89,
+   "total_cr": 33848.55
+  },
+  "Axis Value Fund": {
+   "eq": 83,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1988.54,
+   "total_cr": 2129.84
+  },
+  "Axis Nifty500 Value 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 249.25,
+   "total_cr": 249.77
+  }
+ },
+ "rows": 4088,
+ "eq_cr": 224952.1,
+ "warn": []
+}

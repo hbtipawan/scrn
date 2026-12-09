@@ -1,0 +1,111 @@
+{
+ "code": "nj",
+ "amc": "NJ Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 11:22",
+ "files": [
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJVAF_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NVAF-November-2026-20261209063628.xlsx",
+   "schemes": 1,
+   "eq_rows": 75
+  },
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJOVERFD_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJOVERFD-November-2026-20261209063545.xlsx",
+   "schemes": 1,
+   "eq_rows": 0
+  },
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJMOF_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJMOF-November-2026-20261209063514.xlsx",
+   "schemes": 1,
+   "eq_rows": 40
+  },
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJFCP_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJFCP-November-2026-20261209063413.xlsx",
+   "schemes": 1,
+   "eq_rows": 51
+  },
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJELSTCH_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJELSTCH-November-2026-20261209063304.xlsx",
+   "schemes": 1,
+   "eq_rows": 25
+  },
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJBAF_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NBAF-November-2026-20261209063218.xlsx",
+   "schemes": 1,
+   "eq_rows": 112
+  },
+  {
+   "name": "NJ_MF_Monthly_Portfolio_NJABF_November_2026",
+   "url": "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJABF-November-2026-20261209063126.xlsx",
+   "schemes": 1,
+   "eq_rows": 67
+  }
+ ],
+ "schemes": {
+  "NJ Value Fund": {
+   "eq": 75,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 234.79,
+   "total_cr": null
+  },
+  "NJ Momentum Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 461.1,
+   "total_cr": null
+  },
+  "NJ Flexi Cap Fund": {
+   "eq": 51,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2776.46,
+   "total_cr": null
+  },
+  "NJ ELSS Tax Saver Fund": {
+   "eq": 25,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 339.24,
+   "total_cr": null
+  },
+  "NJ Balanced Advantage Fund": {
+   "eq": 112,
+   "fut": 192,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3122.43,
+   "total_cr": null
+  },
+  "NJ Arbitrage Fund": {
+   "eq": 67,
+   "fut": 196,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 181.44,
+   "total_cr": null
+  }
+ },
+ "rows": 758,
+ "eq_cr": 7115.5,
+ "warn": []
+}

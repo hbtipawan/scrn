@@ -1,0 +1,732 @@
+{
+ "code": "kotak",
+ "amc": "Kotak Mahindra Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 11:12",
+ "files": [
+  {
+   "name": "Consolidated SEBI Portfolio as on November 30, 2026",
+   "url": "https://vatseelabs-s3.kotakmf.com/FormsDownloads/Portfolios/Consolidated-SEBI-Portfolio-as-on-November-30%2C-2026/ConsolidatedSEBIPortfolioNovember2026.xlsx",
+   "schemes": 123,
+   "eq_rows": 4594
+  }
+ ],
+ "schemes": {
+  "Kotak Nifty200 Value 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 14.84,
+   "total_cr": 14.82
+  },
+  "Kotak Nifty India Tourism Index Fund": {
+   "eq": 11,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 38.88,
+   "total_cr": 38.85
+  },
+  "Kotak Technology Fund": {
+   "eq": 24,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 507.27,
+   "total_cr": 531.51
+  },
+  "Kotak Transportation & Logistics Fund": {
+   "eq": 33,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 543.5,
+   "total_cr": 558.89
+  },
+  "Kotak BSE Sensex ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 26.34,
+   "total_cr": 26.34
+  },
+  "Kotak Services Fund": {
+   "eq": 35,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 754.99,
+   "total_cr": 782.43
+  },
+  "Kotak Special Opportunities Fund": {
+   "eq": 47,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1806.31,
+   "total_cr": 1891.57
+  },
+  "Kotak Nifty Smallcap 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 269.96,
+   "total_cr": 269.88
+  },
+  "Kotak Flexi Cap Fund": {
+   "eq": 56,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 58314.31,
+   "total_cr": 58871.69
+  },
+  "Kotak Rural Opportunities Fund": {
+   "eq": 42,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 736.48,
+   "total_cr": 739.33
+  },
+  "Kotak Nifty200 Quality 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3.24,
+   "total_cr": 3.24
+  },
+  "Kotak Nifty 200 Quality 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 18.4,
+   "total_cr": 18.39
+  },
+  "Kotak Nifty Private Bank ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 120.88,
+   "total_cr": 120.88
+  },
+  "Kotak Nifty 50 Value 20 ETF": {
+   "eq": 20,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 83.87,
+   "total_cr": 83.87
+  },
+  "Kotak Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3576.97,
+   "total_cr": 3577.27
+  },
+  "Kotak Nifty Smallcap 250 Index Fund": {
+   "eq": 249,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 91.68,
+   "total_cr": 92.67
+  },
+  "Kotak Nifty Realty Index Fund": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 4.91,
+   "total_cr": 5.05
+  },
+  "Kotak Nifty Next 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1551.89,
+   "total_cr": 1550.03
+  },
+  "Kotak Nifty Next 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 24.32,
+   "total_cr": 24.35
+  },
+  "Kotak Nifty Midcap 150 Index Fund": {
+   "eq": 149,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 51.19,
+   "total_cr": 51.54
+  },
+  "Kotak Nifty Midcap 150 ETF": {
+   "eq": 149,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 16.45,
+   "total_cr": 16.6
+  },
+  "Kotak Nifty 100 Low Volatility 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 277.92,
+   "total_cr": 277.95
+  },
+  "Kotak Nifty 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1240.17,
+   "total_cr": 1239.72
+  },
+  "Kotak Nifty Financial Services Ex-Bank Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 101.21,
+   "total_cr": 101.54
+  },
+  "Kotak Nifty 100 Equal Weight ETF": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 43.43,
+   "total_cr": 43.44
+  },
+  "Kotak Nifty Commodities Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 280.26,
+   "total_cr": 290.94
+  },
+  "Kotak Nifty Bank Index Fund": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 13.86,
+   "total_cr": 13.8
+  },
+  "Kotak Nifty Top 10 Equal Weight Index Fund": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 45.93,
+   "total_cr": 45.98
+  },
+  "Kotak Nifty 500 Index Fund": {
+   "eq": 498,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 8.74,
+   "total_cr": 8.73
+  },
+  "Kotak Nifty 50 Equal Weight Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 73.53,
+   "total_cr": 73.48
+  },
+  "Kotak Nifty 100 Equal Weight Index Fund": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 58.41,
+   "total_cr": 58.0
+  },
+  "Kotak Multi Cap Fund": {
+   "eq": 72,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 33059.9,
+   "total_cr": 33544.12
+  },
+  "Kotak Nifty Midcap 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 218.31,
+   "total_cr": 218.48
+  },
+  "Kotak MSCI India ETF": {
+   "eq": 168,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2596.54,
+   "total_cr": 2599.37
+  },
+  "Kotak Nifty MNC ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 46.19,
+   "total_cr": 46.22
+  },
+  "Kotak Nifty Midcap 150 Momentum 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 506.27,
+   "total_cr": 506.05
+  },
+  "Kotak Nifty 200 Momentum 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 584.59,
+   "total_cr": 584.56
+  },
+  "Kotak Small Cap Fund": {
+   "eq": 80,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 18812.79,
+   "total_cr": 19296.02
+  },
+  "Kotak Nifty Midcap 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 90.22,
+   "total_cr": 90.49
+  },
+  "Kotak Multi Asset Allocation Fund": {
+   "eq": 66,
+   "fut": 3,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 11537.69,
+   "total_cr": 15691.22
+  },
+  "Kotak Nifty500 Momentum 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 30.65,
+   "total_cr": 30.59
+  },
+  "Kotak Nifty 200 Momentum 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 107.38,
+   "total_cr": 107.42
+  },
+  "Kotak Nifty 100 Low Volatility 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 103.4,
+   "total_cr": 103.37
+  },
+  "Kotak Equity Savings Fund": {
+   "eq": 95,
+   "fut": 76,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6774.43,
+   "total_cr": 10526.2
+  },
+  "Kotak Quant Fund": {
+   "eq": 46,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 431.34,
+   "total_cr": 435.13
+  },
+  "Kotak Pioneer Fund": {
+   "eq": 54,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3838.7,
+   "total_cr": 4567.62
+  },
+  "Kotak Large & Mid Cap Fund": {
+   "eq": 66,
+   "fut": 3,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 33674.4,
+   "total_cr": 34336.79
+  },
+  "Kotak MNC Fund": {
+   "eq": 45,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2182.09,
+   "total_cr": 2185.39
+  },
+  "Kotak Manufacture In India Fund": {
+   "eq": 57,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3183.97,
+   "total_cr": 3306.08
+  },
+  "Kotak Conservative Hybrid Fund": {
+   "eq": 45,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 617.5,
+   "total_cr": 2655.48
+  },
+  "Kotak Infrastructure & Economic Reform Fund": {
+   "eq": 49,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2391.57,
+   "total_cr": 2389.03
+  },
+  "Kotak Focused Fund": {
+   "eq": 29,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 4739.4,
+   "total_cr": 4849.15
+  },
+  "Kotak Energy Opportunities Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 270.43,
+   "total_cr": 273.31
+  },
+  "Kotak Business Cycle Fund": {
+   "eq": 46,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3652.92,
+   "total_cr": 3765.2
+  },
+  "Kotak Balanced Advantage Fund": {
+   "eq": 131,
+   "fut": 63,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 12647.88,
+   "total_cr": 17649.42
+  },
+  "Kotak Active Momentum Fund": {
+   "eq": 49,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1622.77,
+   "total_cr": 1664.01
+  },
+  "Kotak Large Cap Fund": {
+   "eq": 60,
+   "fut": 5,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 11412.52,
+   "total_cr": 11758.22
+  },
+  "Kotak Nifty IT ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 303.83,
+   "total_cr": 303.85
+  },
+  "Kotak Healthcare Fund": {
+   "eq": 34,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 997.18,
+   "total_cr": 1011.63
+  },
+  "Kotak ESG Exclusionary Strategy Fund": {
+   "eq": 44,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 741.55,
+   "total_cr": 753.57
+  },
+  "Kotak Mid Cap Fund": {
+   "eq": 69,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 68622.39,
+   "total_cr": 70763.1
+  },
+  "Kotak ELSS Tax Saver Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6619.97,
+   "total_cr": 6643.55
+  },
+  "Kotak Dividend Yield Fund": {
+   "eq": 59,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 294.63,
+   "total_cr": 306.61
+  },
+  "Kotak Nifty India Consumption ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 35.18,
+   "total_cr": 35.19
+  },
+  "Kotak Arbitrage Fund": {
+   "eq": 201,
+   "fut": 336,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 52613.86,
+   "total_cr": 77743.62
+  },
+  "Kotak Contra Fund": {
+   "eq": 63,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5585.37,
+   "total_cr": 5657.33
+  },
+  "Kotak Consumption Fund": {
+   "eq": 47,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1702.68,
+   "total_cr": 1725.08
+  },
+  "Kotak Nifty Capital Markets Index Fund": {
+   "eq": 17,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 18.13,
+   "total_cr": 17.56
+  },
+  "Kotak Nifty Chemicals ETF": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 103.06,
+   "total_cr": 103.09
+  },
+  "Kotak Nifty PSU Bank ETF": {
+   "eq": 12,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2783.66,
+   "total_cr": 2783.82
+  },
+  "Kotak BSE Sensex Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 25.8,
+   "total_cr": 25.78
+  },
+  "Kotak BSE PSU Index Fund": {
+   "eq": 60,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 81.09,
+   "total_cr": 81.16
+  },
+  "Kotak BSE Housing Index Fund": {
+   "eq": 25,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 12.73,
+   "total_cr": 12.7
+  },
+  "Kotak Banking & Financial Services Fund": {
+   "eq": 33,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1617.8,
+   "total_cr": 1645.99
+  },
+  "Kotak Nifty Bank ETF": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 4974.99,
+   "total_cr": 4975.44
+  },
+  "Kotak Aggressive Hybrid Fund": {
+   "eq": 58,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7698.38,
+   "total_cr": 9684.49
+  },
+  "Kotak Nifty Alpha 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 944.06,
+   "total_cr": 944.59
+  },
+  "KOTAK NIFTY ALPHA LOW VOLATILITY 30 INDEX FUND": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7.41,
+   "total_cr": 7.41
+  },
+  "Kotak Nifty Alpha 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 65.18,
+   "total_cr": 65.08
+  }
+ },
+ "rows": 5086,
+ "eq_cr": 381682.9,
+ "warn": []
+}

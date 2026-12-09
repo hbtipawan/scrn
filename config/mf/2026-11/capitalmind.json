@@ -1,0 +1,66 @@
+{
+ "code": "capitalmind",
+ "amc": "Capitalmind Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 11:22",
+ "files": [
+  {
+   "name": "CMFLEXI_Monthly_Portfolio_Disclosure_November_2026_3750730c77.xlsx",
+   "url": "https://capitalmindmf.com/uploads/CMFLEXI_Monthly_Portfolio_Disclosure_November_2026_3750730c77.xlsx",
+   "schemes": 1,
+   "eq_rows": 30
+  },
+  {
+   "name": "CMLIQ_Monthly_Portfolio_Disclosure_November_2026_719a8adffe.xlsx",
+   "url": "https://capitalmindmf.com/uploads/CMLIQ_Monthly_Portfolio_Disclosure_November_2026_719a8adffe.xlsx",
+   "schemes": 1,
+   "eq_rows": 0
+  },
+  {
+   "name": "CMMAAF_Monthly_Portfolio_Disclosure_November_2026_7e6f795d10.xlsx",
+   "url": "https://capitalmindmf.com/uploads/CMMAAF_Monthly_Portfolio_Disclosure_November_2026_7e6f795d10.xlsx",
+   "schemes": 1,
+   "eq_rows": 50
+  },
+  {
+   "name": "CMARB_Monthly_Portfolio_Disclosure_November_2026_da8b157f95.xlsx",
+   "url": "https://capitalmindmf.com/uploads/CMARB_Monthly_Portfolio_Disclosure_November_2026_da8b157f95.xlsx",
+   "schemes": 1,
+   "eq_rows": 61
+  }
+ ],
+ "schemes": {
+  "Capitalmind Flexi Cap Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2025-08-04",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 502.65,
+   "total_cr": 507.08
+  },
+  "Capitalmind Multi Asset Allocation Fund": {
+   "eq": 50,
+   "fut": 1,
+   "date": "2026-03-16",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 29.82,
+   "total_cr": 39.35
+  },
+  "Capitalmind Arbitrage Fund": {
+   "eq": 61,
+   "fut": 128,
+   "date": "2026-03-16",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 17.52,
+   "total_cr": 23.44
+  }
+ },
+ "rows": 270,
+ "eq_cr": 550.0,
+ "warn": []
+}

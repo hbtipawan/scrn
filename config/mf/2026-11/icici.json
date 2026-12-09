@@ -1,0 +1,930 @@
+{
+ "code": "icici",
+ "amc": "ICICI Prudential Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-09 11:10",
+ "files": [
+  {
+   "name": "Monthly-Portfolio-Disclosure-November-2026.zip",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Monthly%20Portfolio%20Disclosures/2026/Nov/Monthly-Portfolio-Disclosure-November-2026.zip",
+   "schemes": 152,
+   "eq_rows": 6437
+  }
+ ],
+ "schemes": {
+  "ICICI Prudential Retirement Fund - Pure Equity Plan": {
+   "eq": 84,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2162.59,
+   "total_cr": 2309.53
+  },
+  "ICICI Prudential Rural Opportunities Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1896.2,
+   "total_cr": 2009.86
+  },
+  "ICICI Prudential Small Cap Fund": {
+   "eq": 114,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 9445.08,
+   "total_cr": 9740.99
+  },
+  "ICICI Prudential Technology Fund": {
+   "eq": 66,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 12305.53,
+   "total_cr": 13316.03
+  },
+  "ICICI Prudential Transportation and Logistics Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3998.34,
+   "total_cr": 4155.04
+  },
+  "ICICI Prudential Value Fund": {
+   "eq": 61,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 60155.66,
+   "total_cr": 64212.28
+  },
+  "BHARAT 22 ETF": {
+   "eq": 22,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10314.22,
+   "total_cr": 10330.49
+  },
+  "ICICI Prudential Active Momentum Fund": {
+   "eq": 45,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2030.28,
+   "total_cr": 2094.7
+  },
+  "ICICI Prudential Aggressive Hybrid Fund": {
+   "eq": 124,
+   "fut": 7,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 41076.85,
+   "total_cr": 54556.74
+  },
+  "ICICI Prudential Arbitrage Fund": {
+   "eq": 186,
+   "fut": 312,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 24565.5,
+   "total_cr": 36220.42
+  },
+  "ICICI Prudential Balanced Advantage Fund": {
+   "eq": 90,
+   "fut": 6,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 52291.76,
+   "total_cr": 77495.02
+  },
+  "ICICI Prudential Balanced Hybrid Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 135.13,
+   "total_cr": 233.66
+  },
+  "ICICI Prudential Banking & Financial Services Fund": {
+   "eq": 50,
+   "fut": 5,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10872.92,
+   "total_cr": 11663.2
+  },
+  "ICICI Prudential Bharat Consumption Fund": {
+   "eq": 55,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3043.06,
+   "total_cr": 3257.75
+  },
+  "ICICI Prudential BSE 500 ETF": {
+   "eq": 501,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 385.29,
+   "total_cr": 385.34
+  },
+  "ICICI Prudential BSE Insurance ETF": {
+   "eq": 13,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 132.96,
+   "total_cr": 132.97
+  },
+  "ICICI Prudential BSE Midcap Select ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 117.04,
+   "total_cr": 117.07
+  },
+  "ICICI Prudential BSE Power ETF": {
+   "eq": 17,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 9.83,
+   "total_cr": 9.84
+  },
+  "ICICI Prudential BSE Sensex ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 38667.26,
+   "total_cr": 38670.57
+  },
+  "ICICI Prudential BSE Sensex Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2001.36,
+   "total_cr": 2003.78
+  },
+  "ICICI Prudential Business Cycle Fund": {
+   "eq": 70,
+   "fut": 7,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 13960.63,
+   "total_cr": 16449.5
+  },
+  "ICICI Prudential Children\u2019s Fund": {
+   "eq": 65,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1179.42,
+   "total_cr": 1438.99
+  },
+  "ICICI Prudential Commodities Fund": {
+   "eq": 46,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3734.86,
+   "total_cr": 4049.67
+  },
+  "ICICI Prudential Conglomerate Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 719.6,
+   "total_cr": 745.1
+  },
+  "ICICI Prudential Conservative Hybrid Fund": {
+   "eq": 56,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 820.0,
+   "total_cr": 3310.02
+  },
+  "ICICI Prudential Contra Fund": {
+   "eq": 38,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1655.22,
+   "total_cr": 1955.51
+  },
+  "ICICI Prudential Dividend Yield Fund": {
+   "eq": 68,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6744.96,
+   "total_cr": 6997.95
+  },
+  "ICICI Prudential ELSS \u2013 Tax Saver Fund": {
+   "eq": 85,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 14428.07,
+   "total_cr": 14853.41
+  },
+  "ICICI Prudential Energy Opportunities Fund": {
+   "eq": 86,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7381.98,
+   "total_cr": 7627.68
+  },
+  "ICICI Prudential Equity Minimum Variance Fund": {
+   "eq": 38,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2457.54,
+   "total_cr": 2639.98
+  },
+  "ICICI Prudential Equity Savings Fund": {
+   "eq": 71,
+   "fut": 65,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10197.15,
+   "total_cr": 14363.94
+  },
+  "ICICI Prudential ESG Exclusionary Strategy Fund": {
+   "eq": 42,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1302.51,
+   "total_cr": 1375.11
+  },
+  "ICICI Prudential Exports and Services Fund": {
+   "eq": 58,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1523.57,
+   "total_cr": 1600.68
+  },
+  "ICICI Prudential Flexi Cap Fund": {
+   "eq": 78,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 27562.07,
+   "total_cr": 28614.1
+  },
+  "ICICI Prudential FMCG Fund": {
+   "eq": 25,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1581.12,
+   "total_cr": 1667.44
+  },
+  "ICICI Prudential Focused Fund": {
+   "eq": 28,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 18529.53,
+   "total_cr": 19425.62
+  },
+  "ICICI Prudential Healthcare Fund": {
+   "eq": 37,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7387.58,
+   "total_cr": 7638.19
+  },
+  "ICICI PRUDENTIAL HOUSING OPPORTUNITIES FUND": {
+   "eq": 60,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2761.78,
+   "total_cr": 2815.87
+  },
+  "ICICI Prudential India Opportunities Fund": {
+   "eq": 65,
+   "fut": 5,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 37894.64,
+   "total_cr": 40581.04
+  },
+  "ICICI Prudential Infrastructure Fund": {
+   "eq": 74,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7740.83,
+   "total_cr": 8205.93
+  },
+  "ICICI Prudential Innovation Fund": {
+   "eq": 78,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7838.63,
+   "total_cr": 8068.23
+  },
+  "ICICI Prudential Large & Mid Cap Fund": {
+   "eq": 110,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 32230.76,
+   "total_cr": 33114.17
+  },
+  "ICICI Prudential Large Cap Fund": {
+   "eq": 75,
+   "fut": 3,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 80330.0,
+   "total_cr": 83737.79
+  },
+  "ICICI Prudential Life Cycle Fund 2031": {
+   "eq": 23,
+   "fut": 3,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 29.8,
+   "total_cr": 44.66
+  },
+  "ICICI Prudential Life Cycle Fund 2036": {
+   "eq": 22,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 23.82,
+   "total_cr": 32.57
+  },
+  "ICICI Prudential Life Cycle Fund 2041": {
+   "eq": 24,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 45.5,
+   "total_cr": 62.36
+  },
+  "ICICI Prudential Long Term Wealth Enhancement Fund": {
+   "eq": 23,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 39.64,
+   "total_cr": 41.13
+  },
+  "ICICI Prudential Manufacturing Fund": {
+   "eq": 66,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6849.03,
+   "total_cr": 7151.29
+  },
+  "ICICI Prudential Mid Cap Fund": {
+   "eq": 84,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 8302.87,
+   "total_cr": 8453.3
+  },
+  "ICICI Prudential MNC Fund": {
+   "eq": 51,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1724.12,
+   "total_cr": 1766.39
+  },
+  "ICICI Prudential Multi Asset Allocation Fund": {
+   "eq": 123,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 58360.39,
+   "total_cr": 87207.66
+  },
+  "ICICI Prudential Multi Cap Fund": {
+   "eq": 169,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 19163.34,
+   "total_cr": 19469.49
+  },
+  "ICICI Prudential Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 51004.41,
+   "total_cr": 51008.72
+  },
+  "ICICI Prudential Nifty 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 18873.54,
+   "total_cr": 18878.13
+  },
+  "ICICI Prudential Nifty 100 ETF": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 172.8,
+   "total_cr": 172.84
+  },
+  "ICICI Prudential Nifty 100 Low Volatility 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3351.43,
+   "total_cr": 3352.01
+  },
+  "ICICI Prudential Nifty 200 Momentum 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 535.98,
+   "total_cr": 536.12
+  },
+  "ICICI Prudential Nifty 200 Momentum 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 530.53,
+   "total_cr": 530.6
+  },
+  "ICICI Prudential Nifty 200 Quality 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 137.13,
+   "total_cr": 137.14
+  },
+  "ICICI Prudential Nifty 500 Index Fund": {
+   "eq": 498,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 115.55,
+   "total_cr": 115.57
+  },
+  "ICICI Prudential Nifty Alpha Low- Volatility 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1593.67,
+   "total_cr": 1593.73
+  },
+  "ICICI Prudential Nifty Auto ETF": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 228.49,
+   "total_cr": 228.52
+  },
+  "ICICI Prudential Nifty Auto Index Fund": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 263.25,
+   "total_cr": 263.31
+  },
+  "ICICI Prudential Nifty Bank ETF": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2839.95,
+   "total_cr": 2839.99
+  },
+  "ICICI Prudential Nifty Bank Index Fund": {
+   "eq": 14,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 864.37,
+   "total_cr": 864.81
+  },
+  "ICICI Prudential Nifty Commodities ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 124.84,
+   "total_cr": 124.85
+  },
+  "ICICI Prudential Nifty EV & New Age Automotive ETF": {
+   "eq": 37,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 82.87,
+   "total_cr": 82.87
+  },
+  "ICICI Prudential Nifty Financial Services Ex-Bank ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 210.29,
+   "total_cr": 210.35
+  },
+  "ICICI Prudential Nifty FMCG ETF": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 799.77,
+   "total_cr": 799.79
+  },
+  "ICICI Prudential Nifty Healthcare ETF": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 254.32,
+   "total_cr": 254.32
+  },
+  "ICICI Prudential Nifty India Consumption ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 56.58,
+   "total_cr": 56.59
+  },
+  "ICICI Prudential Nifty Infrastructure ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 262.83,
+   "total_cr": 262.93
+  },
+  "ICICI Prudential Nifty IT ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 557.57,
+   "total_cr": 557.6
+  },
+  "ICICI Prudential Nifty IT Index Fund": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 502.14,
+   "total_cr": 498.64
+  },
+  "ICICI Prudential Nifty LargeMidcap 250 Index Fund": {
+   "eq": 249,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 326.3,
+   "total_cr": 327.81
+  },
+  "ICICI Prudential Nifty Metal ETF": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 909.91,
+   "total_cr": 910.26
+  },
+  "ICICI Prudential Nifty Midcap 150 ETF": {
+   "eq": 149,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 782.1,
+   "total_cr": 789.03
+  },
+  "ICICI Prudential Nifty Midcap 150 Index Fund": {
+   "eq": 149,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1327.39,
+   "total_cr": 1339.24
+  },
+  "ICICI Prudential Nifty Next 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2821.2,
+   "total_cr": 2821.4
+  },
+  "ICICI Prudential Nifty Next 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10496.74,
+   "total_cr": 10499.23
+  },
+  "ICICI Prudential Nifty Oil & Gas ETF": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 281.03,
+   "total_cr": 281.23
+  },
+  "ICICI Prudential Nifty Pharma ETF": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 7.81,
+   "total_cr": 7.81
+  },
+  "ICICI Prudential Nifty Pharma Index Fund": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 221.48,
+   "total_cr": 221.28
+  },
+  "ICICI Prudential Nifty Private Bank ETF": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5728.74,
+   "total_cr": 5728.84
+  },
+  "ICICI Prudential Nifty Private Bank Index Fund": {
+   "eq": 10,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 72.73,
+   "total_cr": 75.37
+  },
+  "ICICI Prudential Nifty PSU Bank ETF": {
+   "eq": 12,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 93.93,
+   "total_cr": 93.94
+  },
+  "ICICI Prudential Nifty Smallcap 250 ETF": {
+   "eq": 249,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 10.42,
+   "total_cr": 10.55
+  },
+  "ICICI Prudential Nifty Smallcap 250 Index Fund": {
+   "eq": 249,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 778.71,
+   "total_cr": 788.51
+  },
+  "ICICI Prudential Nifty Top 15 Equal Weight ETF": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 14.06,
+   "total_cr": 14.06
+  },
+  "ICICI Prudential Nifty Top 15 Equal Weight Index Fund": {
+   "eq": 15,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 61.78,
+   "total_cr": 61.78
+  },
+  "ICICI Prudential Nifty50 Equal Weight Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 265.78,
+   "total_cr": 265.85
+  },
+  "ICICI Prudential Nifty50 Value 20 ETF": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 184.27,
+   "total_cr": 184.32
+  },
+  "ICICI Prudential Nifty50 Value 20 Index Fund": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 104.78,
+   "total_cr": 109.94
+  },
+  "ICICI Prudential Nifty200 Quality 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 26.56,
+   "total_cr": 26.57
+  },
+  "ICICI Prudential Nifty200 Value 30 ETF": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 48.4,
+   "total_cr": 48.42
+  },
+  "ICICI Prudential Nifty200 Value 30 Index Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 213.82,
+   "total_cr": 213.94
+  },
+  "ICICI PRUDENTIAL PSU EQUITY FUND": {
+   "eq": 47,
+   "fut": 2,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1754.03,
+   "total_cr": 1851.08
+  },
+  "ICICI Prudential Quality Fund": {
+   "eq": 65,
+   "fut": 1,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2041.91,
+   "total_cr": 2157.05
+  },
+  "ICICI Prudential Quant Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 168.43,
+   "total_cr": 176.95
+  },
+  "ICICI Prudential Retirement Fund - Hybrid Aggressive Plan": {
+   "eq": 58,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1048.52,
+   "total_cr": 1308.29
+  },
+  "ICICI Prudential Retirement Fund - Hybrid Conservative Plan": {
+   "eq": 20,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 22.53,
+   "total_cr": 96.82
+  }
+ },
+ "rows": 6885,
+ "eq_cr": 773283.5,
+ "warn": []
+}
