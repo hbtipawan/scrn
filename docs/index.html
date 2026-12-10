@@ -1291,7 +1291,7 @@ body.ssopen{overflow:hidden}
 .scscrim{z-index:64}.smodal{z-index:65}
 /* ── chart workspace (stock charts) ── */
 .sws[hidden]{display:none!important}
-.sws{display:grid!important;top:0!important;left:0;right:0;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;background:var(--card);
+.sws{display:grid!important;inset:0!important;margin:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:0!important;background:var(--card);
   grid-template-columns:248px minmax(0,1fr) 320px;grid-template-rows:54px minmax(0,1fr);font-family:var(--body)}
 .sws.nolist{grid-template-columns:0 minmax(0,1fr) 320px}.sws.nopanel{grid-template-columns:248px minmax(0,1fr) 0}.sws.nolist.nopanel{grid-template-columns:0 minmax(0,1fr) 0}
 .sws.nolist .sw-list,.sws.nopanel .sw-panel{display:none}
@@ -5813,6 +5813,12 @@ function swZoom(f){if(!SCH)return;const ts=SCH.chart.timeScale(),r=ts.getVisible
   const span=Math.max(8,Math.min(5000,(r.to-r.from)*f));ts.setVisibleLogicalRange({from:r.to-span,to:r.to})}
 /* turning the iPad: re-apply the tablet layout when the window crosses 1100 px (list and panel slide in below it,
    sit beside the chart above it) */
+/* update 34: iOS (Safari and Chrome) can keep a fixed window at the portrait width after the iPad is turned; the
+   workspace now hangs on all four screen edges (inset 0, no vw), and on every resize or turn the browser is made to
+   lay it out again so the chart takes the new width at once */
+{let tq=0;const relay=()=>{const m=$("#smodal");if(!m||m.hidden)return;m.style.display="none";void m.offsetHeight;m.style.display="";try{SCH?.chart?.applyOptions({})}catch(e){}};
+  const later=()=>{relay();clearTimeout(tq);tq=setTimeout(relay,350)};
+  addEventListener("orientationchange",later);addEventListener("resize",later);visualViewport?.addEventListener("resize",later)}
 matchMedia("(max-width:1100px)").addEventListener?.("change",()=>{const m=$("#smodal");if(!m||m.hidden||!m.classList.contains("sws"))return;
   const nar=swNarrow(),phone=matchMedia("(max-width:760px)").matches;
   m.classList.toggle("hasgrp",!!SW.grp&&!nar);
