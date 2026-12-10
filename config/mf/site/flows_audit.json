@@ -1880,20 +1880,24 @@
   },
   {
    "m": "2026-11",
-   "fund_houses": 26,
-   "active_schemes": 477,
-   "active_equity_cr": 3632297.0,
-   "active_net": -6299.0,
+   "fund_houses": 31,
+   "active_schemes": 528,
+   "active_equity_cr": 3931015.0,
+   "active_net": -5075.0,
    "left_out": {
-    "new_funds": 204.0,
-    "new_funds_n": 15,
+    "new_funds": 209.0,
+    "new_funds_n": 19,
     "doubled": 0.0,
     "doubled_n": 2,
-    "new_listings": 3144.0,
+    "new_listings": 3305.0,
     "only_one_month": -232.0
    },
    "merges": [],
    "by_fund_house": {
+    "360one": [
+     59.0,
+     0.0
+    ],
     "absl": [
      312.0,
      71.0
@@ -1930,6 +1934,10 @@
      739.0,
      0.0
     ],
+    "groww": [
+     257.0,
+     5.0
+    ],
     "hdfc": [
      171.0,
      345.0
@@ -1946,12 +1954,20 @@
      -9400.0,
      800.0
     ],
+    "invesco": [
+     1668.0,
+     156.0
+    ],
     "kotak": [
      1524.0,
      0.0
     ],
     "lic": [
      93.0,
+     0.0
+    ],
+    "mirae": [
+     -703.0,
      0.0
     ],
     "motilal": [
@@ -1981,6 +1997,10 @@
     "quant": [
      -908.0,
      187.0
+    ],
+    "samco": [
+     -57.0,
+     0.0
     ],
     "sbi": [
      -1791.0,
@@ -2170,6 +2190,20 @@
    "Groww Nifty Smallcap 250 Momentum Quality 100 Index Fund",
    "YK",
    0.994
+  ],
+  [
+   "2026-11",
+   "groww",
+   "Groww Nifty Smallcap 250Mom Qlty 100 ETF",
+   "Groww nifty smallcap 250 momentum quality 100 ETF",
+   0.995
+  ],
+  [
+   "2026-11",
+   "groww",
+   "YK",
+   "Groww nifty smallcap 250 momentum quality 100 index fund",
+   0.995
   ],
   [
    "2025-12",

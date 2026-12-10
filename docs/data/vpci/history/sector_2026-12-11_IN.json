@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-12-11",
- "scan_timestamp": "2026-12-10T10:22:56+05:30",
+ "scan_timestamp": "2026-12-10T17:07:30+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -2451,9 +2451,9 @@
   },
   {
    "sector": "Finance",
-   "stocks_passing": 75,
+   "stocks_passing": 74,
    "total_in_universe": 123,
-   "hit_rate_%": 61.0
+   "hit_rate_%": 60.2
   },
   {
    "sector": "Chemicals",
@@ -3016,12 +3016,6 @@
    "hit_rate_%": 68.2
   },
   {
-   "industry": "Finance Holding Company",
-   "stocks_passing": 14,
-   "total_in_universe": 20,
-   "hit_rate_%": 70.0
-  },
-  {
    "industry": "Hotels",
    "stocks_passing": 14,
    "total_in_universe": 20,
@@ -3038,6 +3032,12 @@
    "stocks_passing": 13,
    "total_in_universe": 17,
    "hit_rate_%": 76.5
+  },
+  {
+   "industry": "Finance Holding Company",
+   "stocks_passing": 13,
+   "total_in_universe": 20,
+   "hit_rate_%": 65.0
   },
   {
    "industry": "Hospitals",

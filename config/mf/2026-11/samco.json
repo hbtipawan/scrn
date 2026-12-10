@@ -1,0 +1,210 @@
+{
+ "code": "samco",
+ "amc": "Samco Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-10 11:21",
+ "files": [
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Special_Opportunities_Fund_1796878962.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Special_Opportunities_Fund_1796878962.xlsx",
+   "schemes": 1,
+   "eq_rows": 48
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Flexicap_Fund_1796878960.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Flexicap_Fund_1796878960.xlsx",
+   "schemes": 1,
+   "eq_rows": 23
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Small_Cap_Fund_1796878957.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Small_Cap_Fund_1796878957.xlsx",
+   "schemes": 1,
+   "eq_rows": 63
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoMultiCapFund_1796878897.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoMultiCapFund_1796878897.xlsx",
+   "schemes": 1,
+   "eq_rows": 98
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoMultiAssetAllocationFund_1796878895.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoMultiAssetAllocationFund_1796878895.xlsx",
+   "schemes": 1,
+   "eq_rows": 86
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoMid_CapFund_1796878891.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoMid_CapFund_1796878891.xlsx",
+   "schemes": 1,
+   "eq_rows": 31
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoLargeCapFund_1796878889.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoLargeCapFund_1796878889.xlsx",
+   "schemes": 1,
+   "eq_rows": 22
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoLargeMidCapFund_1796878887.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoLargeMidCapFund_1796878887.xlsx",
+   "schemes": 1,
+   "eq_rows": 32
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoELSSTaxSaverFund_1796878885.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoELSSTaxSaverFund_1796878885.xlsx",
+   "schemes": 1,
+   "eq_rows": 35
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoDynamicAssetAllocationFund_1796878882.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_SamcoDynamicAssetAllocationFund_1796878882.xlsx",
+   "schemes": 1,
+   "eq_rows": 66
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_EquitySavings_Fund_1796878880.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_EquitySavings_Fund_1796878880.xlsx",
+   "schemes": 1,
+   "eq_rows": 58
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Arbitrage_Fund_1796878878.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Arbitrage_Fund_1796878878.xlsx",
+   "schemes": 1,
+   "eq_rows": 18
+  },
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Active_Momentum_Fund_1796878876.xlsx",
+   "url": "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_November_2026_Samco_Active_Momentum_Fund_1796878876.xlsx",
+   "schemes": 1,
+   "eq_rows": 53
+  }
+ ],
+ "schemes": {
+  "SAMCO SPECIAL OPPORTUNITIES FUND": {
+   "eq": 48,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 115.61,
+   "total_cr": 115.57
+  },
+  "SAMCO FLEXICAP FUND": {
+   "eq": 23,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 219.36,
+   "total_cr": 228.93
+  },
+  "SAMCO SMALL CAP FUND": {
+   "eq": 63,
+   "fut": 31,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 244.22,
+   "total_cr": 305.68
+  },
+  "SAMCO MULTI CAP FUND": {
+   "eq": 98,
+   "fut": 46,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 188.61,
+   "total_cr": 218.43
+  },
+  "SAMCO MULTI ASSET ALLOCATION FUND": {
+   "eq": 86,
+   "fut": 81,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 203.87,
+   "total_cr": 376.55
+  },
+  "SAMCO MID CAP FUND": {
+   "eq": 31,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 71.45,
+   "total_cr": 78.9
+  },
+  "SAMCO LARGE CAP FUND": {
+   "eq": 22,
+   "fut": 34,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 77.06,
+   "total_cr": 90.18
+  },
+  "SAMCO LARGE & MID CAP FUND": {
+   "eq": 32,
+   "fut": 35,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 69.59,
+   "total_cr": 94.63
+  },
+  "SAMCO ELSS TAX SAVER FUND": {
+   "eq": 35,
+   "fut": 0,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 102.43,
+   "total_cr": 102.49
+  },
+  "SAMCO DYNAMIC ASSET ALLOCATION FUND": {
+   "eq": 66,
+   "fut": 88,
+   "date": null,
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 73.17,
+   "total_cr": 153.91
+  },
+  "SAMCO EQUITY SAVINGS FUND": {
+   "eq": 58,
+   "fut": 100,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 37.82,
+   "total_cr": 62.52
+  },
+  "SAMCO ARBITRAGE FUND": {
+   "eq": 18,
+   "fut": 37,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 17.42,
+   "total_cr": 21.23
+  },
+  "SAMCO ACTIVE MOMENTUM FUND": {
+   "eq": 53,
+   "fut": 22,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 670.84,
+   "total_cr": 806.65
+  }
+ },
+ "rows": 1107,
+ "eq_cr": 2091.5,
+ "warn": []
+}

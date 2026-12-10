@@ -1,0 +1,84 @@
+{
+ "code": "360one",
+ "amc": "360 ONE Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-10 11:20",
+ "files": [
+  {
+   "name": "IN_MF_MONTHLY_PORTFOLIO_Nov2026_Final_5f472efaad.xls",
+   "url": "https://x-docket.360.one/IN_MF_MONTHLY_PORTFOLIO_Nov2026_Final_5f472efaad.xls",
+   "schemes": 12,
+   "eq_rows": 416
+  }
+ ],
+ "schemes": {
+  "360 ONE Focused Fund": {
+   "eq": 30,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6937.04,
+   "total_cr": 6993.7
+  },
+  "360 ONE Quant Fund": {
+   "eq": 36,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 783.58,
+   "total_cr": 787.21
+  },
+  "360 ONE ELSS Tax Saver Nifty 50 Index Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 73.51,
+   "total_cr": 73.55
+  },
+  "360 ONE Flexicap Fund": {
+   "eq": 52,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2355.56,
+   "total_cr": 2419.25
+  },
+  "360 ONE Balanced Hybrid Fund": {
+   "eq": 46,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 329.98,
+   "total_cr": 665.91
+  },
+  "360 ONE Multi Asset Allocation Fund": {
+   "eq": 37,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 146.26,
+   "total_cr": 504.29
+  },
+  "360 ONE MSCI India ETF": {
+   "eq": 165,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6.83,
+   "total_cr": 7.04
+  }
+ },
+ "rows": 416,
+ "eq_cr": 10632.8,
+ "warn": []
+}
