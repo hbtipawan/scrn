@@ -1,0 +1,279 @@
+{
+ "code": "sundaram",
+ "amc": "Sundaram Mutual Fund",
+ "month": "2026-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-10 04:32",
+ "files": [
+  {
+   "name": "Monthly Portfolio Disclosure Fixed Income - Nov 2026",
+   "url": "https://www.sundarammutual.com/uploaddir/MonthlyPortfolio/monthlyportfolio_101226094548.xlsx",
+   "schemes": 10,
+   "eq_rows": 22
+  },
+  {
+   "name": "Monthly Portfolio Disclosure Equity & Fund of Funds - Nov 2026",
+   "url": "https://www.sundarammutual.com/uploaddir/MonthlyPortfolio/monthlyportfolio_101226094501.xlsx",
+   "schemes": 29,
+   "eq_rows": 1348
+  }
+ ],
+ "schemes": {
+  "Sundaram Conservative Hybrid Fund": {
+   "eq": 22,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3.59,
+   "total_cr": 19.91
+  },
+  "Sundaram Infrastructure Advantage Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 938.36,
+   "total_cr": 956.49
+  },
+  "Sundaram Mid Cap Fund": {
+   "eq": 70,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 14187.99,
+   "total_cr": 14675.74
+  },
+  "Sundaram Large And Mid Cap Fund": {
+   "eq": 39,
+   "fut": 6,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6610.6,
+   "total_cr": 7422.41
+  },
+  "Sundaram Long Term Advantage Fund Series III": {
+   "eq": 39,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 31.04,
+   "total_cr": 32.36
+  },
+  "Sundaram Long Term Advantage Fund Series IV": {
+   "eq": 38,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 19.92,
+   "total_cr": 20.56
+  },
+  "Sundaram Long Term Micro Cap Tax Advantage Fund Series IV": {
+   "eq": 39,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 33.2,
+   "total_cr": 34.18
+  },
+  "Sundaram Long Term Micro Cap Tax Advantage Fund Series V": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 28.21,
+   "total_cr": 29.54
+  },
+  "Sundaram Long Term Micro Cap Tax Advantage Fund Series VI": {
+   "eq": 38,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 32.97,
+   "total_cr": 34.51
+  },
+  "Sundaram Small Cap Fund": {
+   "eq": 75,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3918.93,
+   "total_cr": 4106.04
+  },
+  "Sundaram Aggressive Hybrid Fund": {
+   "eq": 52,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 6872.36,
+   "total_cr": 9363.61
+  },
+  "Sundaram Arbitrage Fund": {
+   "eq": 41,
+   "fut": 85,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 400.43,
+   "total_cr": 555.39
+  },
+  "Sundaram Dynamic Asset Allocation Fund": {
+   "eq": 54,
+   "fut": 16,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1316.68,
+   "total_cr": 1680.08
+  },
+  "Sundaram Dividend Yield Fund": {
+   "eq": 55,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 752.19,
+   "total_cr": 813.06
+  },
+  "Sundaram Equity Savings Fund": {
+   "eq": 56,
+   "fut": 30,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 718.5,
+   "total_cr": 909.15
+  },
+  "Sundaram Focused Fund": {
+   "eq": 29,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1069.49,
+   "total_cr": 1104.02
+  },
+  "Sundaram Multi Cap Fund": {
+   "eq": 77,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2962.34,
+   "total_cr": 3045.6
+  },
+  "Sundaram NIFTY 100 Equal Weight Fund": {
+   "eq": 100,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 156.4,
+   "total_cr": 158.37
+  },
+  "Sundaram ELSS Tax Saver Fund": {
+   "eq": 56,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1266.38,
+   "total_cr": 1323.63
+  },
+  "Sundaram Consumption Fund": {
+   "eq": 34,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1498.98,
+   "total_cr": 1525.65
+  },
+  "Sundaram Services Fund": {
+   "eq": 54,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 5159.82,
+   "total_cr": 5388.43
+  },
+  "Sundaram Value Fund": {
+   "eq": 45,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1276.73,
+   "total_cr": 1311.41
+  },
+  "Sundaram Large Cap Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 3198.94,
+   "total_cr": 3199.78
+  },
+  "Sundaram Business Cycle Fund": {
+   "eq": 34,
+   "fut": 6,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1324.49,
+   "total_cr": 1694.94
+  },
+  "Sundaram Flexi Cap Fund": {
+   "eq": 54,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1932.24,
+   "total_cr": 1968.92
+  },
+  "Sundaram Financial Services Opportunities Fund": {
+   "eq": 26,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 1699.31,
+   "total_cr": 1752.05
+  },
+  "Sundaram Multi Asset Allocation Fund": {
+   "eq": 51,
+   "fut": 4,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 2272.62,
+   "total_cr": 3251.66
+  },
+  "Sundaram Multi-Factor Fund": {
+   "eq": 59,
+   "fut": 3,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 805.44,
+   "total_cr": 820.92
+  }
+ },
+ "rows": 1532,
+ "eq_cr": 60488.2,
+ "warn": []
+}

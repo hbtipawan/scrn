@@ -1,27 +1,32 @@
 {
- "run": "2026-12-09 22:45",
+ "run": "2026-12-10 09:55",
  "delivery": {
-  "added": [
-   "2026-12-09"
-  ],
+  "added": [],
   "not_published": [],
   "last": "2026-12-09"
  },
  "indices": {
-  "added": [
-   "2026-12-09"
-  ],
+  "added": [],
   "not_published": [],
   "last": "2026-12-09"
  },
  "fo_list": 218,
  "close_check": {
   "date": "2026-12-09",
-  "checked": 2601,
-  "disagree": 0,
+  "checked": 2603,
+  "disagree": 2,
   "corrected": 0,
-  "skipped": 0,
+  "skipped": 2,
   "examples": {},
-  "skipped_examples": {}
+  "skipped_examples": {
+   "KAPSTON": [
+    138.4,
+    691.9
+   ],
+   "SPAL": [
+    196.8,
+    984.0
+   ]
+  }
  }
 }
