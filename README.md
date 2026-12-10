@@ -494,6 +494,16 @@ A second VPCI screener, kept completely apart from the first: its own data file 
 - **Checks every run:** the day-by-day read of the last session must equal the full engine run for every stock (it did for 2,131 of 2,131), and weekly bars rebuilt from daily bars equal the chart's weekly bars.
 - Runs in the daily job after compute.py (about 3 minutes); if it fails, the rest of the site is published as usual.
 
+## Update 34 — iPad turn fix, lighter daily run
+
+- **Blank area after turning the iPad to landscape:** iOS (Safari and Chrome) kept the chart window at its portrait
+  width because it was sized `100vw`. The window now hangs on all four screen edges (`inset:0`) and is laid out again
+  on every turn or resize, so the chart takes the full landscape width at once.
+- **Daily run:** the volume flags (`vf`) for the removed Volume Pro indicator are no longer computed or written
+  (about 25 s less per run and smaller chart files). Measured locally, `compute.py` takes about 4½ minutes in all
+  (stock chart files 60 s, chart patterns 67 s, group stages 48 s); the portfolio scores take 3 s and the EMA-cross
+  data 5 s. The rest of the ~35-minute Actions run is downloading (prices, NSE files, results).
+
 ## Update 33 — earnings table under the stock chart
 
 - **Earnings** strip below the chart in the chart workspace (stocks only; Indicators → *Earnings table* to turn it
