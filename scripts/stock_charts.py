@@ -179,10 +179,9 @@ def build(PFULL, symbols, bench, last, out_dir):
             continue
         # listing day: the first session, when the stock started trading after the price download began
         lst = d.date.iat[0] if lst_ok.get(sym) == d.date.iat[0] else None
-        vf = vol_flags(d.volume.to_numpy(dtype=float), 0 if lst else -1, "D", bool(lst))
-        vfd = dict(zip(d.date, vf))
+        # update 34: the daily volume flags ("vf") for Volume Pro are no longer written, as Volume Pro was removed
+        # from the chart in update 32 (vol_flags stays below for reference); this saves time in the daily run
         rec = {"s": sym, "d": pack(dd, pos), "w": pack(ww, pos), "m": pack_dated(monthly(d)),
-               "vf": [[k, int(vfd[t])] for k, t in enumerate(dd.date) if vfd.get(t, 0)],
                "sd": {str(n): ema_state(c[:k0], n) for n in EMAS},
                "sw": {str(n): ema_state(wc[:j0], n) for n in EMAS}}
         if lst:
