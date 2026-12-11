@@ -504,6 +504,28 @@ A second VPCI screener, kept completely apart from the first: its own data file 
   (stock chart files 60 s, chart patterns 67 s, group stages 48 s); the portfolio scores take 3 s and the EMA-cross
   data 5 s. The rest of the ~35-minute Actions run is downloading (prices, NSE files, results).
 
+
+## Update 35 — Mentors TC setup (Scanners → Ready-made lists)
+
+A new ready-made list built from the mentor's newsletters (Chartitude Chronicles, Dec 2024 – Jun 2026) and his
+written method letter of 11 Apr 2025. Code: `scripts/mentor_tc.py`; detail file `docs/data/mtc.json`.
+
+- **TC (tight consolidation):** the longest 7/6/5/4-session window whose high-low range is under 10%. 6% or less is
+  shown in green ("super tight").
+- **Gate:** close above EMA50 above EMA200, EMA200 rising over 20 sessions, RS 70+, close within 15% of the 52-week
+  high. Stocks listed 15-250 sessions ago may pass as IPO bases instead.
+- **Setups (any of):** long base (one-line, 40+ sessions, 35% deep at most, 2+ touches of the top); follow-through
+  base; flag (40%+ in 15 sessions, held within 15% of the top); IPO base (within 25% of the top since listing);
+  unfilled gap-up of 3%+ in the last 40 sessions; 21-EMA shakeout.
+- **Line (TBP):** the base top for long base / follow-through / flag / IPO, otherwise the TC high. Status: Trigger
+  today (close over the line on 1.5x volume), Near the line (0-3% below), Above the line (0-3% above), Setting up
+  (3-8% below). **Stop** = TC low. **Risk %** = line to stop (red above 8%). **Results** shows results due within 7 days.
+- **Chart:** Levels → "Mentors TC setup" draws the line, the TC box and the stop (daily chart).
+- **Backtest** (every 5th session 2008-2026, liquid stocks, 60-session return vs the median liquid stock):
+  hits vs other leaders — median +3.0% vs +2.2% (2008-18) and +3.2% vs +2.0% (2019-26); win rate 58% vs 56% and
+  55% vs 52%; median 60-day drawdown −7.7% vs −9.1% and −8.1% vs −9.7%. IPO bases vs other young stocks: median
+  +4.5% vs −0.9%. TC 6% or less: smaller median drawdown (−5.1% to −6.8% vs −7.2% to −8.8% for wider TCs). The edge is modest and mostly in smaller
+  drawdowns; it is a shortlist to study, not a buy signal.
 ## Update 33 — earnings table under the stock chart
 
 - **Earnings** strip below the chart in the chart workspace (stocks only; Indicators → *Earnings table* to turn it
