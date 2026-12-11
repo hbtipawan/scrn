@@ -803,6 +803,28 @@ DOCS = {
         use="Watch for the first base after listing and a breakout above the post-listing high (see ‘IPO high breakout’).",
         watch="Young stocks are volatile and their RS rating is provisional (less than a year of prices).",
         src="Site rule"),
+    "mentor_tc": dict(
+        what="The mentor's own entry, found automatically: a tight consolidation (TC) on the right side of the chart, in a "
+             "stock already in an uptrend and near its highs, on one of the bases he trades. Each row has his buy line "
+             "(TBP), the stop (TC low) and the risk; the line is drawn on the chart.",
+        rules=["TC: the high-to-low range of the last 4-7 sessions is under 10% of the price (6% or less = super tight)",
+               "Uptrend near the highs: close above EMA 50 above EMA 200, EMA 200 rising, RS 70+, within 15% of the 52-week high (IPOs exempt)",
+               "Base, at least one of: Long base / one-line (40+ sessions, top reached twice within 3%, no deeper than 35%); "
+               "Flag (a 40%+ rise inside 15 sessions, held within 15% of its top); Follow-through base (a small base after a "
+               "long-base breakout 10-40 sessions ago); IPO base (listed 15-250 sessions ago, within 25% of the post-listing high); "
+               "Unfilled gap-up of 3%+ in the last 40 sessions; 21-EMA shakeout (back above the 21 EMA on volume after a close below it)",
+               "Line (TBP): the base top / the high since the breakout / the top of the move / the post-listing high; otherwise the TC high",
+               "Status: Trigger today (close above the line on 1.5x volume), Near the line (within 3% below), Above the line "
+               "(broke out earlier, within 3% above), Setting up (3-8% below)",
+               "Stop = TC low; Risk % = line to stop. Results due within 7 days is flagged (he avoids building a position before results)",
+               "Liquid stocks only; sorted by status, then tightness, then RS"],
+        use="His process: this is the B list. Open the charts, keep the 7-8 cleanest (a clear line, a smooth prior advance, "
+            "a theme you understand) as your A list, and buy only on a close above the line with volume. Risk 0.25-0.5% "
+            "of capital per trade with the stop at the TC low; add only when the stock moves in your favour. Stand aside "
+            "when market breadth is poor.",
+        watch="A tight range alone is common among strong stocks — the line and the base matter more. Risk above 8% "
+              "means the TC is too wide for his rules. Judgement on the business, theme and extension stays with you.",
+        src="Chartitude Chronicles (The_Chartist), method letter of 11 Apr 2025 and newsletters Dec 2024 - Jun 2026"),
     "liq_large": dict(
         what="The big, liquid names — where large funds can buy and sell easily.",
         rules=["Among the 100 biggest companies by market cap (SEBI's large-cap line)",

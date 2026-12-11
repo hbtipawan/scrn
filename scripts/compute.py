@@ -844,6 +844,7 @@ def main():
         import traceback
         traceback.print_exc()
         print(f"fund flows skipped: {e}")
+    mtc_meta = None
     # ---------------- ready-made lists (ready_lists.py): broad one-click lists, not signals
     try:
         import ready_lists as RL
@@ -856,6 +857,18 @@ def main():
         at = cats.index("Confluence") + 1 if "Confluence" in cats else 0
         cats = cats[:at] + [RL.CAT] + cats[at:]
         print("ready-made lists: " + ", ".join(f"{m_['id']} {len(rl_hits[m_['id']])}" for m_ in rl_meta))
+        # Mentors TC setup (mentor_tc.py, update 35): one more ready-made list, with a detail file for its table and chart
+        try:
+            import mentor_tc as MTC
+            mt_meta, mt_hits, mt_metric = MTC.build(PFULL, rows, last, OUT / "mtc.json")
+            sc_meta.append(mt_meta)
+            sc_hits["mentor_tc"] = mt_hits
+            sc_metric["mentor_tc"] = mt_metric
+            mtc_meta = {"n": len(mt_hits)}
+        except Exception as e:  # never break the daily run
+            import traceback
+            traceback.print_exc()
+            print(f"mentors TC setup skipped: {e}")
     except Exception as e:  # never break the daily run
         import traceback
         traceback.print_exc()
@@ -911,7 +924,7 @@ def main():
                                       if (CFG / "nse" / "fo_list.csv").exists() else set()) if x in aset),
             "filters": {"min_price": S["min_price"], "min_median_turnover_cr": S["min_median_turnover_cr"],
                         "min_market_cap_cr": S["min_market_cap_cr"] if mcap is not None else None},
-            "min_group_size": S["min_group_size"], "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta}
+            "min_group_size": S["min_group_size"], "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "mtc": mtc_meta}
 
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
