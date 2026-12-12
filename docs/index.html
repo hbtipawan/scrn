@@ -152,6 +152,7 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:108%;margin:0;line-height:1.
 .mftag.new{background:color-mix(in srgb,var(--up) 20%,transparent);color:var(--up-t)}
 .mftag.exit{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down-t)}
 .mftag.ipo{background:color-mix(in srgb,var(--mf-ipo) 22%,transparent);color:var(--muted)}
+.mfmode{margin:2px 0 8px}.mfmode button{font-size:16px}
 .mfmini{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;align-items:end;margin:4px 0 10px}
 .mfmini .c{display:grid;grid-template-rows:84px auto;justify-items:center;gap:2px}
 .mfmini .c span{font-size:13px;color:var(--muted);font-weight:600}
@@ -2986,7 +2987,7 @@ function renderScanners(){
   const S=D.scans;if(!S?.meta){$("#view").innerHTML=`<div class="err">Scanner data is in an older format. Run “Daily update” once.</div>`;return}
   if(!D.scanMeta[st.scan])st.scan=S.meta[0].id;
   if(st.scanQ==null)st.scanQ="";
-  emxLoad();
+  emxLoad();if(st.scan==="mentor_tc"&&!MTC)mtcLoad();
   if(st.scan==="eye_gap"&&(!VPX||(D.meta.grp&&!GXD))&&!renderScanners.el){renderScanners.el=1;Promise.all([vpxLoad(),D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{eyeGapRun();if(st.tab==="scanners"&&st.scanView==="lib")renderScanners()})}
   {const nd=scfNeed();if(nd.length&&!renderScanners.fl){renderScanners.fl=1;Promise.all(nd).catch(()=>{}).then(()=>{renderScanners.fl=0;if(st.tab==="scanners"&&st.scanView==="lib")renderScanners()})}}
   const m=D.scanMeta[st.scan],hits=S.hits[m.id]||[],g=gcol(m.cat);
@@ -3006,6 +3007,16 @@ function renderScanners(){
   const cols=[C.stock,C.px,C.mc,C.ret("1D")];
   const DUP={"Day %":"r.1D","Vol ×":"vr","From 52wH %":"h52","Close range %":"dcr","ADR %":"adr","Profit YoY %":"pat_yoy","P/E":"pe","Net bought ₹Cr":"mfn","Net sold ₹Cr":"mfn","Months in a row":"mfst"},dup=DUP[m.metric];
   if(m.metric&&!dup)cols.push({k:"metric",label:m.metric,fmt:r=>`<span class="num">${fmtMetric(m,metric[r.s])}</span>`,sort:r=>metric[r.s]});
+  if(m.id==="mentor_tc"){const g=s=>MTC?.s?.[s];
+    cols.splice(cols.findIndex(c=>c.k==="metric"),1);
+    cols.push({k:"_mst",label:"Status",fmt:r=>{const x=g(r.s);if(!x)return "–";return `<span class="pill ${x.st===0?"p-up":x.st===1?"p-acc":"p-mut"}">${MTC_ST[x.st]}</span>`},sort:r=>g(r.s)?.st??9,csv:r=>MTC_ST[g(r.s)?.st]??""},
+      {k:"_mty",label:"Setup",fmt:r=>esc((g(r.s)?.t||[]).map(t=>MTC_T[t]||t).join(" + ")||"–"),sort:r=>(g(r.s)?.t||[]).join(","),csv:r=>(g(r.s)?.t||[]).map(t=>MTC_T[t]||t).join(" + ")},
+      {k:"_mtc",label:"TC",fmt:r=>{const x=g(r.s);return x?`<span class="num${x.tc<=6?" up":""}">${x.tc}%</span> <span class="nm">${x.k}d</span>`:"–"},sort:r=>g(r.s)?.tc,csv:r=>g(r.s)?.tc},
+      {k:"_mln",label:"Line (TBP)",fmt:r=>{const x=g(r.s);return x?`<span class="num">₹${inr(x.ln)}</span>`:"–"},sort:r=>g(r.s)?.ln,csv:r=>g(r.s)?.ln},
+      {k:"_mds",label:"To line %",fmt:r=>{const x=g(r.s);return x?`<span class="num ${cls(x.d)}">${sgn(x.d,1)}</span>`:"–"},sort:r=>g(r.s)?.d,csv:r=>g(r.s)?.d},
+      {k:"_msl",label:"Stop (TC low)",fmt:r=>{const x=g(r.s);return x?`<span class="num">₹${inr(x.sl)}</span>`:"–"},sort:r=>g(r.s)?.sl,csv:r=>g(r.s)?.sl},
+      {k:"_mrk",label:"Risk %",fmt:r=>{const x=g(r.s);return x?`<span class="num${x.rk>8?" down":""}">${x.rk}%</span>`:"–"},sort:r=>g(r.s)?.rk,csv:r=>g(r.s)?.rk},
+      {k:"_mdu",label:"Results",fmt:r=>{const x=g(r.s);return x&&x.due!=null?`<span class="pill p-acc" title="He does not build a position just before results">in ${x.due}d</span>`:""},sort:r=>g(r.s)?.due??99,csv:r=>g(r.s)?.due??""})}
   if(m.id==="eye_gap")cols.push({k:"_eyes",label:"PKC Eye",fmt:r=>{const E=eyeSum(r);return E.n?`<button type="button" class="wlchk ${E.cls} eyebtn" data-eye-open="${esc(r.s)}" title="Open the PKC Eye card"><b>${E.p}</b>/${E.n}</button>`:"–"},sort:r=>eyeSum(r).p,csv:r=>{const E=eyeSum(r);return E.n?`${E.p}/${E.n}`:""}});
   if(m.id==="ema_x"){const o=emxOpt(),pc=(a,b)=>isNum(a)&&isNum(b)&&b>0?(a/b-1)*100:null;
     cols.push({k:"_emf",label:`EMA ${o.f}`,fmt:r=>`<span class="num">${isNum(emxEma(r.s,o.f))?inr(emxEma(r.s,o.f)):"–"}</span>`,sort:r=>emxEma(r.s,o.f)},
@@ -3019,7 +3030,7 @@ function renderScanners(){
   /* a column for each screener filter that is on (after the scanner's own columns) */
   {const on=[...new Set(scfList().filter(scfOn).map(f=>f.id))].filter(id=>SXB[id]);if(on.length)cols.splice(cols.findIndex(c=>c===C.sec)>=0?cols.indexOf(C.sec):cols.length,0,...on.map(id=>sxCol(SXB[id])))}
   const tid="scan_"+m.id,mk=dup||"metric";
-  if(!st.tbl[tid])st.tbl[tid]={key:m.sort==="metric"||m.sort==="metric_asc"?mk:"rs",dir:m.sort==="metric_asc"?1:-1,show:100};
+  if(!st.tbl[tid])st.tbl[tid]=m.id==="mentor_tc"?{key:"_mst",dir:1,show:100}:{key:m.sort==="metric"||m.sort==="metric_asc"?mk:"rs",dir:m.sort==="metric_asc"?1:-1,show:100};
   const nL=S.meta.filter(x=>x.cat==="Ready-made lists").length,nT=S.meta.filter(x=>TECH_CATS.includes(x.cat)).length,nF=S.meta.filter(x=>FCATS.includes(x.cat)).length,nP=S.meta.filter(x=>x.cat==="Fund flows").length,nM=S.meta.length-nT-nF-nP-nL;
   $("#view").innerHTML=scanViewSeg()+`<div class="sec-head"><div><h2>Scanner library</h2><p>${S.meta.length} scanners in ${S.cats.length} colour-coded groups run on every stock after the close: ${nL?`${nL} ready-made lists, `:""}${nT} technical, ${nF} from NSE filings${nP?`, ${nP} from mutual-fund portfolios`:""}${nM?` and ${nM} from the long-base, Stage 2 and results models`:""}. Each one opens with its exact rules. Tap any stock for its detail card, including every other scan it appears in.</p></div></div>
   <div class="scan-layout"><aside class="card rail-wrap" id="scanWrap"><div class="rail-search"><input class="search" type="search" id="scanQ" placeholder="Find a scanner: EMA, volume…" value="${esc(st.scanQ)}" aria-label="Find a scanner" autocomplete="off"><span id="scanQn" class="note"></span></div>
@@ -3061,6 +3072,12 @@ function renderScanners(){
    smallest gap first. EMA cross: the last cross of two EMAs you pick (21 / 50 by default), from emax.json (ema_cross.py),
    sorted by the days since it happened. Both sit in "Ready-made lists"; neither is added to a stock's list of scans. */
 const LSC={emx:null,busy:false};
+/* Mentors TC setup (update 35): details for the scanner table and the chart (data/mtc.json, scripts/mentor_tc.py) */
+let MTC=null,MTCP=null;const MTC_ST=["Trigger today","Near the line","Above the line","Setting up"];
+const MTC_T={long:"Long base",flag:"Flag",ftb:"Follow-through",ipo:"IPO base",gap:"Gap-up",shake:"21-EMA shakeout"};
+function mtcLoad(){if(MTC)return Promise.resolve(MTC);if(!D.meta.mtc)return Promise.resolve(null);
+  return MTCP||(MTCP=fetch(`data/mtc.json?v=${gv()}`).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{MTC=j;MTCP=null;
+    if(j&&st.tab==="scanners"&&st.scanView==="lib"&&st.scan==="mentor_tc")renderScanners();return j}))}
 const EMX_DEF={f:21,s:50,dir:"up",win:"20"},EMX_WIN=["1","3","5","10","20","50","100","all"];
 const emxOpt=()=>{const o={...EMX_DEF,...store.get("emx",{})};o.f=+o.f;o.s=+o.s;if(!(o.f<o.s)){o.f=EMX_DEF.f;o.s=EMX_DEF.s}if(!EMX_WIN.includes(String(o.win)))o.win=EMX_DEF.win;return o};
 const eyeGapMax=()=>{const v=String(store.get("eyeGap","all"));return ["all","0","1","2","3","5"].includes(v)?v:"all"};
@@ -4418,7 +4435,7 @@ async function vpTab(){
    Per stock: net/gb/gs = ₹ Cr net / gross bought / gross sold per month, bpm = net shares bought as % of the company,
    nb/ns schemes buying/selling, ab/as fund houses, nn/nx new/exited schemes, h/ha schemes/fund houses holding,
    v ₹ held by active funds, va ₹ held by all schemes, pct % of the company held by all schemes, st buying streak,
-   sz L/M/S (AMFI method), pas/hyb index-fund and hybrid/arbitrage net buying, ipo = listed this month. */
+   sz L/M/S (AMFI method), pas/hyb index-fund and hybrid+arbitrage net buying, arb arbitrage alone, allm all scheme types each month (absent = same as net), ipo = listed this month. */
 let MFD=null,MFX=null;
 async function mfLoad(){
   if(!MFD){if(window.EMBED?.mf)MFD=window.EMBED.mf;
@@ -4539,23 +4556,40 @@ function drawMF(){
   $("#mfT").innerHTML=(rows.length?`<div class="bxhead"><span><b class="num">${rows.length.toLocaleString("en-IN")}</b> stocks</span><button type="button" class="ghost" data-wl-addall="${esc(JSON.stringify(rows.slice(0,200).map(r=>r.s)))}" data-label="Fund flows">☆ Add ${Math.min(200,rows.length)} to a watchlist</button></div>`:"")+
     dtable("mf",rows,mfCols(f.per,M.meta.months),{empty:"No stock matches. Clear the search or pick another size."});
   wireTables($("#mfT"),drawMF)}
+/* Update 36: the bars can show every scheme type together (z.allm: active + index/ETF + hybrid + arbitrage), which is
+   what most fund-flow sites show. Active funds stay the default; arbitrage buying is hedged and says nothing about the stock. */
+function mfMini(z,months,all){
+  const a=all&&z.allm?z.allm:z.net,mx=Math.max(...a.map(Math.abs),1e-9);
+  return `<div class="mfmini" role="img" aria-label="${all?"All funds'":"Active funds'"} net buying each month">${a.map((v,i)=>{const h=Math.abs(v)/mx*40;
+    return `<div class="c${i===a.length-1?" last":""}" title="${esc(ymL(months[i],true))}: ${mfCr(v)} Cr${!all&&z.bpm?` (${sgn(z.bpm[i],2)} of the company)`:""}"><svg width="100%" height="84" viewBox="0 0 20 84" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="20" y1="42" y2="42" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>${v?`<rect x="3" y="${v>0?42-h:42}" width="14" height="${Math.max(1.2,h)}" rx="2" fill="${v>0?"var(--up)":"var(--down)"}"/>`:""}</svg><span>${MON3[+months[i].slice(5)-1].slice(0,1)}</span></div>`}).join("")}</div>`}
+function mfSubL(months,all){const L=months[months.length-1];
+  return all?`All mutual fund schemes' net buying each month — active, index funds &amp; ETFs, hybrids <b>and arbitrage funds</b> — ${esc(ymL(months[0]))} to ${esc(ymL(L))} (tap a bar for the amount). Arbitrage funds buy the share and sell its future at the same time, so their buying is not a view on the stock.`
+    :`Active funds' net buying each month, ${esc(ymL(months[0]))} to ${esc(ymL(L))} (tap a bar for the amount)`}
+function mfModeSet(all){
+  const sec=$("#mfsec"),z=MFD?.by?.[sec?.dataset.sym];if(!z)return;
+  store.set("mfAll",all);const months=MFD.meta.months;
+  sec.querySelectorAll("[data-mfmode]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.mfmode==="all")===all)));
+  $("#mfmsub").innerHTML=mfSubL(months,all);$("#mfminiw").innerHTML=mfMini(z,months,all)}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-mfmode]");if(b)mfModeSet(b.dataset.mfmode==="all")});
 function mfSection(sym){
   const M=MFD,z=M?.by?.[sym];if(!z)return "";
-  const months=M.meta.months,L=months[months.length-1],a=z.net,mx=Math.max(...a.map(Math.abs),1e-9);
+  const months=M.meta.months,L=months[months.length-1],a=z.net,hasAll=Array.isArray(z.allm),all=hasAll&&store.get("mfAll",false)===true;
   const kv=(k,v)=>`<div><dt>${k}</dt><dd class="num">${v}</dd></div>`;
-  const mini=`<div class="mfmini" role="img" aria-label="Active funds' net buying each month">${a.map((v,i)=>{const h=Math.abs(v)/mx*40;
-    return `<div class="c${i===a.length-1?" last":""}" title="${esc(ymL(months[i],true))}: ${mfCr(v)} Cr${z.bpm?` (${sgn(z.bpm[i],2)} of the company)`:""}"><svg width="100%" height="84" viewBox="0 0 20 84" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="20" y1="42" y2="42" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>${v?`<rect x="3" y="${v>0?42-h:42}" width="14" height="${Math.max(1.2,h)}" rx="2" fill="${v>0?"var(--up)":"var(--down)"}"/>`:""}</svg><span>${MON3[+months[i].slice(5)-1].slice(0,1)}</span></div>`}).join("")}</div>`;
-  return `<div class="dsec" id="mfsec"><h4>Mutual funds · ${esc(ymL(L,true))} portfolios</h4>
-    <p class="dsub" style="margin-top:0">Active funds' net buying each month, ${esc(ymL(months[0]))} to ${esc(ymL(L))} (tap a bar for the amount)</p>${mini}
+  const allL=hasAll?z.allm.at(-1):a.at(-1);
+  const sw=`<div class="seg mfmode" role="group" aria-label="Which funds the bars count"><button type="button" data-mfmode="act" aria-pressed="${!all}">Active funds</button><button type="button" data-mfmode="all" aria-pressed="${all}">All funds incl. arbitrage</button></div>`;
+  return `<div class="dsec" id="mfsec" data-sym="${esc(sym)}"><h4>Mutual funds · ${esc(ymL(L,true))} portfolios</h4>
+    ${sw}<p class="dsub" style="margin-top:0" id="mfmsub">${mfSubL(months,all)}</p><div id="mfminiw">${mfMini(z,months,all)}</div>
     ${z.ipo?`<p class="note" style="margin:0 0 8px">Listed in ${esc(ymL(L,true))}: holdings are shown, IPO allotments are not counted as buying.</p>`:""}
     <dl class="dgrid">${kv(`Net bought, ${esc(ymL(L))}`,`<span class="${cls(a.at(-1))}">${mfCr(a.at(-1))} Cr</span>`)}${kv("Share of the company",isNum(z.bp)?`<span class="${cls(z.bp)}">${sgn(z.bp,2)}</span>`:"–")}
       ${kv("Schemes buying / selling",`<span class="up">${z.nb}</span> / <span class="down">${z.ns}</span>`)}${kv("Fund houses + / −",`<span class="up">${z.ab}</span> / <span class="down">${z.as}</span>`)}
       ${kv("New / exited schemes",`${z.nn} / ${z.nx}`)}${kv("Fund houses new to it",isNum(z.an)?z.an:"–")}${kv("Buying streak",z.st?`${z.st} month${z.st>1?"s":""}`:"–")}
       ${kv("Held by",`${z.h} schemes · ${z.ha} houses`)}${kv("₹ held, active",`₹${fmtCr(z.v)} Cr`)}
       ${kv("All MF schemes own",isNum(z.pct)?z.pct.toFixed(2)+"%":"–")}${kv("Index funds & ETFs",`<span class="${cls(z.pas)}">${mfCr(z.pas)} Cr</span>`)}
-      ${kv("Hybrid & arbitrage",`<span class="${cls(z.hyb)}">${mfCr(z.hyb)} Cr</span>`)}${kv("Size (AMFI method)",`<span class="szc sz-${z.sz}">${SZL[z.sz]||"–"}</span>`)}</dl>
+      ${isNum(z.arb)?kv("Hedged hybrids",`<span class="${cls(z.hyb-z.arb)}">${mfCr(z.hyb-z.arb)} Cr</span>`)+kv("Arbitrage funds",`<span class="${cls(z.arb)}">${mfCr(z.arb)} Cr</span>`)
+        :kv("Hybrid & arbitrage",`<span class="${cls(z.hyb)}">${mfCr(z.hyb)} Cr</span>`)}
+      ${kv(`All funds incl. arbitrage, ${esc(ymL(L))}`,`<span class="${cls(allL)}">${mfCr(allL)} Cr</span>`)}${kv("Size (AMFI method)",`<span class="szc sz-${z.sz}">${SZL[z.sz]||"–"}</span>`)}</dl>
     <div id="mfxSlot"></div>
-    <p class="note" style="margin:10px 0 0">From each scheme's month-end portfolio (published by the 10th). ₹ = change in shares × the month's average price. Index funds, ETFs, arbitrage and hedged hybrid funds are counted separately.</p></div>`}
+    <p class="note" style="margin:10px 0 0">From each scheme's month-end portfolio (published by the 10th). ₹ = change in shares × the month's average price. Index funds, ETFs, arbitrage and hedged hybrid funds are counted separately; "All funds incl. arbitrage" adds them together, as most fund-flow sites do.</p></div>`}
 async function mfxFill(sym){
   const X=await mfxLoad(),slot=$("#mfxSlot");if(!slot||$("#dTitle")?.textContent!==sym)return;
   const R=X.rows?.[sym]||[];if(!R.length){slot.innerHTML="";return}
@@ -5731,6 +5765,7 @@ async function scOverlays(s){const o={};
   try{const B=await basesLoad();if(B?.by?.[s])o.base=B.by[s]}catch(e){}
   try{const T=await patLoad();if(T?.by?.[s]?.length)o.pats=T.by[s]}catch(e){}
   try{const V=await vr2Load();if(V?.by?.[s])o.vcp=V.by[s]}catch(e){}
+  try{const M=await mtcLoad();if(M?.s?.[s])o.mtc=M.s[s]}catch(e){}
   try{const m=wlGet().meta[s]||{},items=wlListsOf(s).map(l=>l.items.find(i=>i.s===s)).filter(Boolean);
     if(isNum(m.pivot)||isNum(m.stop)||isNum(m.target)||items.length)o.my={m,items}}catch(e){}
   return o}
@@ -6049,7 +6084,7 @@ function scRows(C,F,iv){if(iv===true)iv="W";else if(!iv)iv="D";
     for(let i=0;i<S.t.length;i++){const o=S.o[i],h=S.h[i],l=S.l[i],c=S.c[i];if([o,h,l,c].every(isNum))out.push({t:S.t[i],o,h,l,c,v:S.v[i]||0,b:bm[S.t[i].slice(0,7)],x:S.x?.[i]})}return out}
   const S=iv==="W"?F.w:F.d,out=[];if(!S)return out;
   for(let i=0;i<S.t.length;i++){const o=S.o[i],h=S.h[i],l=S.l[i],c=S.c[i];if([o,h,l,c].every(isNum))out.push({t:C.d[S.t[i]],o,h,l,c,v:S.v[i]||0,b:C.b[S.t[i]],x:S.x?.[i]})}return out}
-const SC_LV={base:"Long base",vcp:"VCP base",pat:"Chart pattern",hi:"52-week high",my:"My levels"};
+const SC_LV={mtc:"Mentors TC setup",base:"Long base",vcp:"VCP base",pat:"Chart pattern",hi:"52-week high",my:"My levels"};
 /* indicators */
 function rsiArr(c,n=14){const o=new Array(c.length).fill(null);let g=0,l=0;for(let i=1;i<c.length;i++){const d=c[i]-c[i-1],up=Math.max(d,0),dn=Math.max(-d,0);
   if(i<=n){g+=up;l+=dn;if(i===n){g/=n;l/=n;o[i]=l===0?100:100-100/(1+g/l)}}else{g=(g*(n-1)+up)/n;l=(l*(n-1)+dn)/n;o[i]=l===0?100:100-100/(1+g/l)}}return o}
@@ -6247,10 +6282,10 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   /* levels */
   const segs=[],rings=[],boxes=[],mk=[],tags=[],lv=k=>SST.lv[k]!==false,ix=dt=>sIdx(T,dt);
   const lastI=N-1,dayAt=ago=>C.d[Math.max(0,C.d.length-1-ago)],hi=Math.max(...rows.slice(-(iv==="D"?252:iv==="W"?52:12)).map(q=>q.h));
-  const has={base:!!ov.base,vcp:!!ov.vcp,pat:!!ov.pats,hi:true,my:!!ov.my};
-  const lvLab={base:ov.base?`Long base · pivot ₹${inr(ov.base.piv)}`:"",vcp:ov.vcp?`VCP ${ov.vcp.st==="bo"?"breakout":"setting up"} · ${vrFoot(ov.vcp)} · pivot ₹${inr(ov.vcp.piv)}`:"",
+  const has={mtc:!!ov.mtc&&iv==="D",base:!!ov.base,vcp:!!ov.vcp,pat:!!ov.pats,hi:true,my:!!ov.my};
+  const lvLab={mtc:ov.mtc?`Mentors TC · ${MTC_ST[ov.mtc.st]} · line ₹${inr(ov.mtc.ln)} · stop ₹${inr(ov.mtc.sl)}`:"",base:ov.base?`Long base · pivot ₹${inr(ov.base.piv)}`:"",vcp:ov.vcp?`VCP ${ov.vcp.st==="bo"?"breakout":"setting up"} · ${vrFoot(ov.vcp)} · pivot ₹${inr(ov.vcp.piv)}`:"",
     pat:ov.pats?"Pattern · "+ov.pats.map(r=>(pdef(r.id).name||r.id)+(r.st==="fm"?" (forming)":r.st==="bd"?" (breakdown)":" (breakout)")).join(", "):"",hi:`52-week high ₹${inr(hi)}`,my:"My pivot / stop / target"};
-  const lvCol={base:P.s4,vcp:cssv("--vb-cup")||P.s3,pat:P.ink,hi:P.muted,my:P.up};
+  const lvCol={mtc:"#d97706",base:P.s4,vcp:cssv("--vb-cup")||P.s3,pat:P.ink,hi:P.muted,my:P.up};
   if(iv!=="M"){
   if(ov.base&&lv("base")){const r=ov.base,c=P.s4,i0=ix(r.start)??0,bo=["bo","bo0","ext"].includes(r.st),i1=bo&&isNum(r.ago)?(ix(dayAt(r.ago))??lastI):lastI;
     if(isNum(r.piv)&&isNum(r.fl)){boxes.push({i0,i1:Math.max(i0,i1-(bo?1:0)),p0:r.fl,p1:r.piv,fill:rgba(c,.035),stroke:rgba(c,.55),dash:true,label:`Long base · ${r.len} days · ${r.depth}% deep`,lc:c});
@@ -6264,6 +6299,12 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
       const s8=vrStop8(r);segs.push({i0:Math.max(pi,lastI-10),p0:s8,i1:lastI,p1:s8,color:P.down,w:1.5,dash:[6,4],edge:true});
       tags.push([r.piv,c,r.st==="bo"?"VCP pivot":"VCP buy above"],[r.low,P.down,"Last contraction low"],[s8,P.down,"8% stop"]);
       if(r.st==="bo")mk.push({time:T[lastI],position:"belowBar",shape:"arrowUp",color:c,text:"VCP breakout",size:1.1})}}
+  /* Mentors TC setup (update 35): the buy line (TBP) across the base, the TC window boxed, the stop at its low */
+  if(ov.mtc&&lv("mtc")&&iv==="D"){const r=ov.mtc,c="#d97706",i0=Math.max(0,lastI-(r.k||5)+1),a=Math.max(0,lastI-60);
+    segs.push({i0:a,p0:r.ln,i1:lastI,p1:r.ln,color:c,w:2,edge:true});tags.push([r.ln,c,"TC line (TBP)"]);
+    const tch=Math.max(...rows.slice(i0).map(q=>q.h));
+    boxes.push({i0,i1:lastI,p0:r.sl,p1:tch,fill:rgba(c,.08),stroke:rgba(c,.8),dash:false,label:`TC ${r.tc}%`,lc:c});
+    segs.push({i0,p0:r.sl,i1:lastI,p1:r.sl,color:P.down,w:1.5});tags.push([r.sl,P.down,"TC stop"])}
   if(ov.pats&&lv("pat")){const c=P.ink;
     for(const r of ov.pats){const fm=r.st==="fm",sell=pSell(r);
       for(const [[d0,p0],[d1,p1]] of r.lines||[]){const i0=ix(d0),i1=ix(d1);if(i0==null||i1==null||!isNum(p0)||!isNum(p1))continue;let j1=i1,q1=p1;
