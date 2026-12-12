@@ -1,19 +1,24 @@
 {
- "run": "2026-12-11 17:36",
+ "run": "2026-12-12 12:34",
  "delivery": {
-  "added": [],
+  "added": [
+   "2026-12-11"
+  ],
   "not_published": [],
-  "last": "2026-12-10"
+  "last": "2026-12-11"
  },
  "indices": {
-  "added": [],
+  "added": [
+   "2026-12-11"
+  ],
   "not_published": [],
-  "last": "2026-12-10"
+  "last": "2026-12-11"
  },
+ "corp_actions_error": "NSE corporate actions (sme) not reachable",
  "fo_list": 218,
  "close_check": {
   "date": "2026-12-11",
-  "checked": 2600,
+  "checked": 2605,
   "disagree": 0,
   "corrected": 0,
   "skipped": 0,
