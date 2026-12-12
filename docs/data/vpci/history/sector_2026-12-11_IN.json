@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-12-11",
- "scan_timestamp": "2026-12-12T12:55:33+05:30",
+ "scan_timestamp": "2026-12-12T15:06:35+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -2456,16 +2456,16 @@
    "hit_rate_%": 75.3
   },
   {
+   "sector": "Finance",
+   "stocks_passing": 67,
+   "total_in_universe": 123,
+   "hit_rate_%": 54.5
+  },
+  {
    "sector": "Chemicals",
    "stocks_passing": 66,
    "total_in_universe": 95,
    "hit_rate_%": 69.5
-  },
-  {
-   "sector": "Finance",
-   "stocks_passing": 66,
-   "total_in_universe": 123,
-   "hit_rate_%": 53.7
   },
   {
    "sector": "Auto Ancillaries",
@@ -3028,6 +3028,12 @@
    "hit_rate_%": 76.5
   },
   {
+   "industry": "Finance Holding Company",
+   "stocks_passing": 13,
+   "total_in_universe": 20,
+   "hit_rate_%": 65.0
+  },
+  {
    "industry": "Diamond Gems and Jewellery",
    "stocks_passing": 13,
    "total_in_universe": 21,
@@ -3038,12 +3044,6 @@
    "stocks_passing": 12,
    "total_in_universe": 17,
    "hit_rate_%": 70.6
-  },
-  {
-   "industry": "Finance Holding Company",
-   "stocks_passing": 12,
-   "total_in_universe": 20,
-   "hit_rate_%": 60.0
   },
   {
    "industry": "Pharma CRAMS",
