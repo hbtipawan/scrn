@@ -429,7 +429,7 @@ The code is `scripts/results.py` (it reads `config/fund_results.csv` from the fu
 - Scheme by scheme against AMFI NAVs (Oct 2025 – Sep 2026, ~456 active schemes a month): buying plus the change in cash came within ±1% of the money that went into the scheme (worked out from its NAV and AUM) for 91% of schemes; correlation 0.96. The gap is mostly dividends the funds received, largest in July–September.
 - The checking tools are not part of the daily run; they were run once on the full year.
 
-**Coverage.** 34 fund houses — every large one; together they hold about 95% of the stocks owned by active equity funds (₹35 lakh Cr in September 2026, against AMFI's industry totals). Not read yet (their sites block automated reading or encrypt the list): Edelweiss, Mahindra Manulife, JM Financial, ITI, Union, Navi, Jio BlackRock, Quantum and a few very small ones. Bandhan takes ~5 minutes in a browser each month.
+**Coverage.** 34 fund houses — every large one; together they hold about 95% of the stocks owned by active equity funds (₹35 lakh Cr in September 2026, against AMFI's industry totals). Not read yet (their sites block automated reading or encrypt the list): Edelweiss, Mahindra Manulife, JM Financial, ITI, Union, Navi, Jio BlackRock and a few very small ones. Quantum was added in update 36. Bandhan takes ~5 minutes in a browser each month.
 
 **Does it work as a signal?** The panel *Does following fund buying pay?* measures it point-in-time (returns from the 11th of the next month, when the files are public) and updates itself every month. With the first year of data there is **no reliable edge** from fund buying on its own — use it as context with price, RS and results.
 
@@ -526,6 +526,25 @@ written method letter of 11 Apr 2025. Code: `scripts/mentor_tc.py`; detail file 
   55% vs 52%; median 60-day drawdown −7.7% vs −9.1% and −8.1% vs −9.7%. IPO bases vs other young stocks: median
   +4.5% vs −0.9%. TC 6% or less: smaller median drawdown (−5.1% to −6.8% vs −7.2% to −8.8% for wider TCs). The edge is modest and mostly in smaller
   drawdowns; it is a shortlist to study, not a buy signal.
+
+## Update 36 — mutual funds: "All funds incl. arbitrage" view, Quantum added
+
+Why other sites show different fund buying (checked on DIVISLAB, Nov 2026): most fund-flow sites add every scheme type
+together. This site's headline counts **active funds only**, because arbitrage funds buy the share and sell its future at
+the same moment (no view on the stock) and index funds buy whatever money comes in. For DIVISLAB in November active funds
+sold ₹173 Cr while arbitrage funds bought ₹1,226 Cr, so an all-schemes figure showed "+₹1,027 Cr of buying".
+
+- **Stock window → Mutual funds:** a switch above the monthly bars, *Active funds* (default) / *All funds incl. arbitrage*.
+  The choice is remembered. New rows: *Hedged hybrids*, *Arbitrage funds* (was one row, *Hybrid & arbitrage*) and
+  *All funds incl. arbitrage* for the latest month. Tables and scanners still count active funds only.
+- **Data:** `mf_flows.py` adds `arb` (arbitrage net, latest month) and `allm` (all scheme types, each month; left out when
+  it equals active) to `mf.json`. Fund-of-funds stay out of every total (they would count the same shares twice).
+- **Quantum Mutual Fund** is read now (`mf_sources.quantum`, one "All Funds" workbook a month from its portfolio page);
+  15 months of its portfolios (Sep 2025 – Nov 2026) are included so its flows count from the first rebuild.
+- WhiteOak, Bajaj Finserv and Angel One publish late (their October files arrived on 18 Nov); their November files are
+  picked up automatically by the daily run until the 20th.
+- Still not read: Edelweiss, Mahindra Manulife, JM Financial, Union, ITI, Navi, Jio BlackRock, Zerodha, Shriram, Abakkus —
+  their sites block automated reading or need a private interface.
 ## Update 33 — earnings table under the stock chart
 
 - **Earnings** strip below the chart in the chart workspace (stocks only; Indicators → *Earnings table* to turn it
