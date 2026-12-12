@@ -4,6 +4,8 @@ Input  config/mf/YYYY-MM/<fund house>.csv.gz  (from fetch_mf.py: every scheme's 
        of the month) + cache/prices.csv.gz + config/mcap_nse.csv + AMFI scheme list (categories).
 Output config/mf/site/mf.json         per stock: 12 months of net buying, buyers / sellers, holders, streak, size
        config/mf/site/mf_detail.json  per stock: which schemes bought or sold it in the latest month
+       (mf.json also carries pas / hyb / arb: index-fund, hybrid+arbitrage and arbitrage net buying in the latest month,
+        and allm: all scheme types together each month — what most fund-flow sites show; update 36)
 
 How a flow is measured (the rules that keep it honest):
   * Shares, not rupees. A holding's value moves with the price; the share count moves only when the fund trades.
@@ -700,6 +702,10 @@ def main():
     act = A[A.cls == "active"].set_index(["sym", "ym"])
     pas = A[A.cls == "passive"].groupby(["sym", "ym"]).net.sum()
     hyb = A[A.cls.isin(["hybrid", "arbitrage"])].groupby(["sym", "ym"]).net.sum()
+    arb = A[A.cls == "arbitrage"].groupby(["sym", "ym"]).net.sum()
+    # every scheme type together (active + index/ETF + hybrid + arbitrage; fund-of-funds left out): what most fund-flow
+    # sites show. Arbitrage funds buy the share and sell the future at once, so this is not a view on the stock.
+    allf = A[A.cls.isin(["active", "passive", "hybrid", "arbitrage"])].groupby(["sym", "ym"]).net.sum()
     syms = sorted(set(act.index.get_level_values(0)) | set(tot_q.index))
     stocks = []
     for s in syms:
@@ -723,6 +729,10 @@ def main():
                "pas": round(float(pas.get((s, latest), 0.0)), 2), "hyb": round(float(hyb.get((s, latest), 0.0)), 2),
                "va": round(float(tot_v.get(s, 0.0)), 1), "pct": float(pct_mf.get(s)) if pd.notna(pct_mf.get(s)) else None,
                "st": streak, "sz": size.get(s, "S"), "ipo": bool(last.listing) if last is not None else False}
+        rec["arb"] = round(float(arb.get((s, latest), 0.0)), 2)
+        am = [round(float(allf.get((s, t), 0.0)), 2) for t in shown]
+        if any(abs(x - y) > 0.005 for x, y in zip(am, net)):     # left out when it equals active (saves space)
+            rec["allm"] = am
         sh = shares.get(s)
         if sh and np.isfinite(sh) and sh > 0:            # net shares bought each month, % of the company
             rec["bpm"] = [round(float(act["dq"].get((s, t), 0.0)) / sh * 100, 3) if (s, t) in act.index else 0.0 for t in shown]

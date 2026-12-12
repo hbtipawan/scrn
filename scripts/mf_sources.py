@@ -35,7 +35,7 @@ def session():
     return _S
 
 
-PLAIN_HOSTS = {"www.assetmanagement.hsbc.co.in", "abcscprod.azureedge.net"}   # break with the browser fingerprint, fine with plain requests
+PLAIN_HOSTS = {"www.assetmanagement.hsbc.co.in", "abcscprod.azureedge.net", "www.quantumamc.com"}   # break with the browser fingerprint, fine with plain requests
 _P = None
 
 
@@ -642,6 +642,17 @@ def one360(y, m):
     return [{"url": u, "name": u.rsplit("/", 1)[-1]} for u in _360 if month_of(u.rsplit("/", 1)[-1]) == (y, m)][-1:]
 
 
+def quantum(y, m):
+    """One 'All Funds' workbook a month, linked from the portfolio page as
+    onclick(... 'https://www.quantumamc.com/FileCDN/FactSheet/<id>.xlsx', '<page>', 'November 2026 - All Funds', ...)."""
+    t = http_get("https://www.quantumamc.com/portfolio/combined/-1/1/0/0", timeout=90).text
+    out = []
+    for u, mon in re.findall(r"'(https://www\.quantumamc\.com/FileCDN/[^']+\.xlsx)'\s*,\s*'[^']*'\s*,\s*'([A-Za-z]+ \d{4}) - All Funds'", t):
+        if month_of(mon) == (y, m) and u not in [f["url"] for f in out]:
+            out.append({"url": u, "name": f"Quantum {mon} - All Funds"})
+    return out[:1]
+
+
 def _browser(name):
     """Lister that needs a real browser (mf_browser.py, Playwright). Imported only when used."""
     def lister(y, m):
@@ -688,6 +699,7 @@ SOURCES = {
                     static_lister("https://capitalmindmf.com/statutory-disclosures.html", r"_monthly_portfolio_disclosure_")),
     "oldbridge": ("Old Bridge Mutual Fund", static_lister("https://oldbridgemf.com/statutory-disclosures.html", r"_portfolio_|monthly_portfolio",
                                                           exclude=r"fortnight|half[\s\-_]?year|overlap|financial|risk|aaum|dashboard|voting")),
+    "quantum": ("Quantum Mutual Fund", quantum),
     "angelone": ("Angel One Mutual Fund", static_lister("https://www.angelonemf.com/downloads", r"monthly[\-_\s]*portfolio")),
     # each file is linked twice; the www.samcomf.com/amc-document-download copy answers HTTP 500 since Nov 2026
     "samco": ("Samco Mutual Fund", static_lister("https://www.samcomf.com/StatutoryDisclosure", r"in_mf_monthly_portfolio_",
