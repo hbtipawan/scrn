@@ -1,0 +1,102 @@
+{
+ "code": "quantum",
+ "amc": "Quantum Mutual Fund",
+ "month": "2026-10",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-12 08:55",
+ "files": [
+  {
+   "name": "Quantum October 2026 - All Funds",
+   "url": "https://www.quantumamc.com/FileCDN/FactSheet/6ff21268-af57-4c89-9a67-476a7db6ff50.xlsx",
+   "schemes": 14,
+   "eq_rows": 672
+  }
+ ],
+ "schemes": {
+  "Quantum Value Fund": {
+   "eq": 36,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 0.972,
+   "eq_cr": 1040.6,
+   "total_cr": 1054.26
+  },
+  "Quantum Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 0.98,
+   "eq_cr": 61.26,
+   "total_cr": 61.28
+  },
+  "Quantum ELSS Tax Saver Fund": {
+   "eq": 36,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 0.972,
+   "eq_cr": 194.64,
+   "total_cr": 197.97
+  },
+  "Quantum Diversified Equity All Cap Active FOF": {
+   "eq": 324,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 0.994,
+   "eq_cr": 120.8,
+   "total_cr": 132.9
+  },
+  "Quantum ESG Best In Class Strategy Fund": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 81.71,
+   "total_cr": 83.09
+  },
+  "Quantum Small Cap Fund": {
+   "eq": 55,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 225.67,
+   "total_cr": 246.61
+  },
+  "Quantum Multi Asset Allocation Fund": {
+   "eq": 42,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 0.976,
+   "eq_cr": 29.55,
+   "total_cr": 54.82
+  },
+  "Quantum Ethical Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 0.975,
+   "eq_cr": 115.39,
+   "total_cr": 131.4
+  },
+  "Quantum Flexi Cap Fund": {
+   "eq": 39,
+   "fut": 0,
+   "date": "2026-10-31",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 53.43,
+   "total_cr": 66.95
+  }
+ },
+ "rows": 672,
+ "eq_cr": 1923.1,
+ "warn": []
+}

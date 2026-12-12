@@ -1,0 +1,93 @@
+{
+ "code": "quantum",
+ "amc": "Quantum Mutual Fund",
+ "month": "2025-11",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-12 08:54",
+ "files": [
+  {
+   "name": "Quantum November 2025 - All Funds",
+   "url": "https://www.quantumamc.com/FileCDN/FactSheet/0ea2bc67-bfa9-4672-8acb-4a57ab794212.xlsx",
+   "schemes": 13,
+   "eq_rows": 545
+  }
+ ],
+ "schemes": {
+  "Quantum Value Fund": {
+   "eq": 31,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.933,
+   "eq_cr": 1124.92,
+   "total_cr": 1206.32
+  },
+  "Quantum Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.94,
+   "eq_cr": 78.72,
+   "total_cr": 78.75
+  },
+  "Quantum ELSS Tax Saver Fund": {
+   "eq": 31,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.933,
+   "eq_cr": 209.42,
+   "total_cr": 226.78
+  },
+  "Quantum Diversified Equity All Cap Active FOF": {
+   "eq": 235,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.966,
+   "eq_cr": 125.61,
+   "total_cr": 134.4
+  },
+  "Quantum ESG Best In Class Strategy Fund": {
+   "eq": 56,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.946,
+   "eq_cr": 101.65,
+   "total_cr": 103.11
+  },
+  "Quantum Small Cap Fund": {
+   "eq": 53,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.904,
+   "eq_cr": 151.57,
+   "total_cr": 171.55
+  },
+  "Quantum Multi Asset Allocation Fund": {
+   "eq": 40,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.949,
+   "eq_cr": 24.05,
+   "total_cr": 49.85
+  },
+  "Quantum Ethical Fund": {
+   "eq": 49,
+   "fut": 0,
+   "date": "2025-11-30",
+   "unit": "lakh",
+   "price_match": 0.939,
+   "eq_cr": 79.73,
+   "total_cr": 87.22
+  }
+ },
+ "rows": 545,
+ "eq_cr": 1895.7,
+ "warn": []
+}

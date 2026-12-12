@@ -1,0 +1,102 @@
+{
+ "code": "quantum",
+ "amc": "Quantum Mutual Fund",
+ "month": "2026-09",
+ "complete": true,
+ "failed_files": [],
+ "fetched": "2026-12-12 08:55",
+ "files": [
+  {
+   "name": "Quantum September 2026 - All Funds",
+   "url": "https://www.quantumamc.com/FileCDN/FactSheet/18650bf5-c7b8-47b1-a725-78a86416c1a5.xlsx",
+   "schemes": 14,
+   "eq_rows": 676
+  }
+ ],
+ "schemes": {
+  "Quantum Value Fund": {
+   "eq": 34,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.971,
+   "eq_cr": 1003.51,
+   "total_cr": 1048.3
+  },
+  "Quantum Nifty 50 ETF": {
+   "eq": 50,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.98,
+   "eq_cr": 60.1,
+   "total_cr": 60.11
+  },
+  "Quantum ELSS Tax Saver Fund": {
+   "eq": 34,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.971,
+   "eq_cr": 187.69,
+   "total_cr": 196.16
+  },
+  "Quantum Diversified Equity All Cap Active FOF": {
+   "eq": 327,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.991,
+   "eq_cr": 123.6,
+   "total_cr": 134.13
+  },
+  "Quantum ESG Best In Class Strategy Fund": {
+   "eq": 51,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 86.81,
+   "total_cr": 88.15
+  },
+  "Quantum Small Cap Fund": {
+   "eq": 58,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.982,
+   "eq_cr": 243.65,
+   "total_cr": 261.75
+  },
+  "Quantum Multi Asset Allocation Fund": {
+   "eq": 43,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.977,
+   "eq_cr": 29.25,
+   "total_cr": 54.33
+  },
+  "Quantum Ethical Fund": {
+   "eq": 41,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 0.976,
+   "eq_cr": 113.36,
+   "total_cr": 125.61
+  },
+  "Quantum Flexi Cap Fund": {
+   "eq": 38,
+   "fut": 0,
+   "date": "2026-09-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 47.92,
+   "total_cr": 64.74
+  }
+ },
+ "rows": 676,
+ "eq_cr": 1895.9,
+ "warn": []
+}
