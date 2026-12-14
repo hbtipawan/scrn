@@ -4,13 +4,13 @@
  "month": "2026-11",
  "complete": true,
  "failed_files": [],
- "fetched": "2026-12-12 08:55",
+ "fetched": "2026-12-14 11:13",
  "files": [
   {
    "name": "Quantum November 2026 - All Funds",
-   "url": "https://www.quantumamc.com/FileCDN/FactSheet/243b7b80-350d-4dcb-9266-dbe43a4d703a.xlsx",
+   "url": "https://www.quantumamc.com/FileCDN/FactSheet/51ba6f00-8c66-4786-b970-b33df69f383a.xlsx",
    "schemes": 14,
-   "eq_rows": 352
+   "eq_rows": 670
   }
  ],
  "schemes": {
@@ -40,6 +40,15 @@
    "price_match": 1.0,
    "eq_cr": 217.83,
    "total_cr": 219.68
+  },
+  "Quantum Diversified Equity All Cap Active FOF": {
+   "eq": 318,
+   "fut": 0,
+   "date": "2026-11-30",
+   "unit": "lakh",
+   "price_match": 1.0,
+   "eq_cr": 138.52,
+   "total_cr": 149.28
   },
   "Quantum ESG Best In Class Strategy Fund": {
    "eq": 48,
@@ -87,7 +96,7 @@
    "total_cr": 75.48
   }
  },
- "rows": 352,
- "eq_cr": 2027.2,
+ "rows": 670,
+ "eq_cr": 2165.7,
  "warn": []
 }
