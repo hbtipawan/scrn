@@ -3250,7 +3250,7 @@ const BCOL={
   depth:{k:"depth",label:"Depth %",fmt:r=>`<span class="num">${isNum(r.b.depth)?r.b.depth.toFixed(0):"–"}</span>`,sort:r=>r.b.depth},
   sc:{k:"sc",label:"Base Score",fmt:r=>scorePill(r.b.sc),sort:r=>r.b.sc},
   type:{k:"type",label:"Built after",l:1,fmt:r=>r.b.type==="C"?"an advance":`a decline`,sort:r=>r.b.type},
-  tc:{k:"tc",label:"Pivot tests",fmt:r=>`<span class="num">${r.b.tc}</span>`,sort:r=>r.b.tc},
+  tc:{k:"tc",label:"Touches",fmt:r=>`<span class="num" title="Sessions whose high came within 1.5% of the pivot (${r.b.tc} closes within 5%)">${r.b.th??r.b.tc}</span>`,sort:r=>r.b.th??r.b.tc,csv:r=>r.b.th??r.b.tc},
   tight:{k:"tight",label:"Last 15d range %",fmt:r=>`<span class="num">${isNum(r.b.tight)?r.b.tight.toFixed(1):"–"}</span>`,sort:r=>r.b.tight},
   dry:{k:"dry",label:"Vol 10d ÷ base",fmt:r=>`<span class="num">${isNum(r.b.dry)?r.b.dry.toFixed(2):"–"}</span>`,sort:r=>r.b.dry},
   tgt:{k:"tgt",label:"Measured move ₹",fmt:r=>`<span class="num">${inr(r.b.tgt)}</span> <span class="bsub" style="display:inline">${isNum(r.b.tgt)&&isNum(r.px)?sgn((r.b.tgt/r.px-1)*100,0):""}</span>`,sort:r=>isNum(r.b.tgt)&&isNum(r.px)?r.b.tgt/r.px:null,csv:r=>r.b.tgt},
@@ -3267,6 +3267,16 @@ function bFilter(rows){
     if(f.type!=="all"&&b.type!==f.type)return false;
     if(f.s2&&x.st!==2)return false;if(f.rs70&&!((x.rs??0)>=70))return false;if(f.f60&&!((x.fr??0)>=60))return false;
     return true})}
+/* update 37: touch points - does the pivot need testing, how clean is the ceiling, closing pivot vs intraday high */
+function bTouchEv(T){if(!T||!Array.isArray(T.touch))return "";
+  const row=r=>`<tr><td class="l"><b>${esc(r.label)}</b></td><td class="num">${sgn(r.avg,1)}</td><td class="num">${sgn(r.med,1)}</td><td class="num">${r.win.toFixed(0)}%</td><td class="num">${r.fail.toFixed(0)}%</td><td class="num">${r.n.toLocaleString("en-IN")}</td></tr>`;
+  const hd=k=>`<thead><tr><th class="l">${k}</th><th>Avg 1 yr vs NIFTY 500</th><th>Median</th><th>Beat the index</th><th>Failed</th><th>Breakouts</th></tr></thead>`;
+  const e=T.entry||{};
+  return `<h4>${esc(T.title)}</h4><ul class="fl">${(T.findings||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    <div class="tscroll"><table class="dt etab">${hd("Touches of the pivot before the breakout")}<tbody>${T.touch.map(row).join("")}</tbody></table></div>
+    <div class="tscroll"><table class="dt etab">${hd("Highest intraday high above the closing pivot")}<tbody>${(T.wick||[]).map(row).join("")}</tbody></table></div>
+    ${isNum(e.close_med)?`<p class="note">Entry, same ${e.n.toLocaleString("en-IN")} breakouts: first close above the closing pivot — median ${sgn(e.close_med,1)}, average ${sgn(e.close_avg,1)}; first close above the highest intraday high — median ${sgn(e.high_med,1)}, average ${sgn(e.high_avg,1)} (${e.never}% never got there within 20 sessions).</p>`:""}
+    <p class="note">${esc(T.data)}</p>`}
 function bEvidence(E){
   if(!E)return "";
   const bar=(v,mx)=>`<span class="ebar" style="width:${Math.max(2,Math.round(Math.max(0,v)/mx*110))}px"></span><span class="num" style="font-weight:700">${sgn(v,1)}</span>`;
@@ -3280,9 +3290,9 @@ function bEvidence(E){
   return `<details class="card evid"${store.get("bxEv",false)?" open":""}><summary>${esc(E.title)} <span>— does a longer base mean a bigger move?</span></summary><div class="evb">
     <ul class="fl">${E.findings.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
     <h4>Breakouts in an uptrend (above a rising 150-day and the 200-day average) with RS 70+, by base length</h4>${t1}
-    <h4>All breakouts, by Base Score at the breakout</h4>${t2}
+    <h4>All breakouts, by Base Score at the breakout</h4>${t2}${bTouchEv(E.touch)}
     <p class="note">${esc(E.data)} ${esc(E.caveats)}</p>
-    <p class="note"><b>Base Score (0–100):</b> base length 25 (most for 200–399 days, then 400–799) · RS rating 25 · uptrend 20 (above a rising 150-day and the 200-day average) · tight right side 15 (last 15 sessions within 6%) · built after an advance 10 · little overhead supply 5. <b>Rules:</b> a base is the time a stock has spent below a closing high (the pivot) without falling more than 50% below it; it starts at the left-side high after an advance, or at the bar after the last close above the pivot if the stock fell into it. Breakout = close above the pivot; buy range = up to 5% above it (O'Neil). Measured move = pivot + 85% of the base height (Bulkowski).</p></div></details>`}
+    <p class="note"><b>Base Score (0–100):</b> base length 25 (most for 200–399 days, then 400–799) · RS rating 25 · uptrend 20 (above a rising 150-day and the 200-day average) · tight right side 15 (last 15 sessions within 6%) · built after an advance 10 · little overhead supply 5. <b>Rules:</b> a base is the time a stock has spent below a closing high (the pivot) without falling more than 50% below it; it starts at the left-side high after an advance, or at the bar after the last close above the pivot if the stock fell into it — and then the pivot must be a real swing high, a close above the 3 closes on each side. Breakout = close above the pivot; buy range = up to 5% above it (O'Neil). Measured move = pivot + 85% of the base height (Bulkowski).</p></div></details>`}
 async function renderBases(){
   $("#view").innerHTML=`<div class="empty">Loading bases…</div>`;
   const B=await basesLoad();if(st.tab!=="bases")return;
@@ -3328,7 +3338,7 @@ function baseSection(sym,wpx){
     <div class="bchwrap">${bchart(sym,true,wpx?wpx-30:0)}</div>
     <div style="margin:10px 0 8px">${bStatus(b,true)}</div>
     <dl class="dgrid">${kv("Pivot (closing high)","₹"+inr(b.piv))}${kv("Base low","₹"+inr(b.fl))}${kv("Depth",isNum(b.depth)?b.depth.toFixed(1)+"%":"–")}${kv("Built after",b.type==="C"?"an advance":"a decline")}
-      ${kv("Pivot tests",b.tc)}${kv("Base-low tests",b.tf)}${kv("Last 15 days range",isNum(b.tight)?b.tight.toFixed(1)+"%":"–")}${kv("Volume 10d ÷ base avg",isNum(b.dry)?b.dry.toFixed(2)+"×":"–")}
+      ${kv("Pivot tests (close within 5%)",b.tc)}${isNum(b.th)?kv("Touches (high within 1.5%)",b.th):""}${isNum(b.hi)?kv("Highest intraday high",`₹${inr(b.hi)} <span style="font-size:13px;color:var(--muted)">(${sgn(b.wk,1)} vs pivot)</span>`):""}${kv("Base-low tests",b.tf)}${kv("Last 15 days range",isNum(b.tight)?b.tight.toFixed(1)+"%":"–")}${kv("Volume 10d ÷ base avg",isNum(b.dry)?b.dry.toFixed(2)+"×":"–")}
       ${kv("Up/down volume 50d",isNum(b.ud)?b.ud.toFixed(2):"–")}${kv("Older high above pivot",isNum(b.over)&&b.over>0?"+"+b.over.toFixed(0)+"%":"None")}${kv("Measured move","₹"+inr(b.tgt))}${b.np?kv("Next pivot above",`₹${inr(b.np)} <span style="font-size:13px;color:var(--muted)">(${sgn(b.nd,1)}, ${b.nlen}d)</span>`):kv("Next pivot above","–")}</dl>
     <div class="scorebd"><div class="sbh"><span>Base Score</span>${scorePill(b.sc)}</div>${parts.map(([k,v,mx])=>`<div class="sbr"><span>${k}</span><span class="sbt"><i style="width:${(v||0)/mx*100}%"></i></span><span class="num">${v??0}/${mx}</span></div>`).join("")}</div>
   </div>`}
@@ -6289,7 +6299,11 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   if(iv!=="M"){
   if(ov.base&&lv("base")){const r=ov.base,c=P.s4,i0=ix(r.start)??0,bo=["bo","bo0","ext"].includes(r.st),i1=bo&&isNum(r.ago)?(ix(dayAt(r.ago))??lastI):lastI;
     if(isNum(r.piv)&&isNum(r.fl)){boxes.push({i0,i1:Math.max(i0,i1-(bo?1:0)),p0:r.fl,p1:r.piv,fill:rgba(c,.035),stroke:rgba(c,.55),dash:true,label:`Long base · ${r.len} days · ${r.depth}% deep`,lc:c});
-      segs.push({i0:ix(r.pd)??i0,p0:r.piv,i1:lastI,p1:r.piv,color:c,w:2,edge:true});tags.push([r.piv,c,"Base pivot"]);
+      segs.push({i0:ix(r.pd)??i0,p0:r.piv,i1:lastI,p1:r.piv,color:c,w:2,edge:true});tags.push([r.piv,c,"Base pivot (close)"]);
+      /* update 37: the pivot is a closing high, so wicks can sit above it - show where the highs actually touched it
+         (a ring on each touch's high) and, when it is clearly higher, the base's highest intraday high */
+      for(const [dt,hp] of r.tht||[]){const k=ix(dt);if(k!=null&&isNum(hp))rings.push({i:k,p:hp,color:c,r:4})}
+      if(isNum(r.hi)&&isNum(r.wk)&&r.wk>=1){segs.push({i0:ix(r.pd)??i0,p0:r.hi,i1:i1,p1:r.hi,color:rgba(c,.6),w:1.2,dash:[4,4]});tags.push([r.hi,rgba(c,.75),`Highest intraday high +${r.wk.toFixed(1)}%`])}
       if(bo&&isNum(r.ago))mk.push({time:T[i1],position:"belowBar",shape:"arrowUp",color:c,text:"Base breakout",size:1.1})}}
   if(ov.vcp&&lv("vcp")){const r=ov.vcp,c=cssv("--vb-cup")||P.s3,Q=(r.pts||[]).map(([d,p,k])=>({i:ix(d),p,k})).filter(q=>q.i!=null);
     if(Q.length>1){for(let q=1;q<Q.length;q++)segs.push({i0:Q[q-1].i,p0:Q[q-1].p,i1:Q[q].i,p1:Q[q].p,color:c,w:2});
