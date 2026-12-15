@@ -262,5 +262,91 @@
   "Very heavy breakout volume did not help on average (Bulkowski found the same), so volume is shown but not scored.",
   "The Base Score combines these. Its bands lined up in order in 2007–16 and again in 2017–26: from about +3% a year over NIFTY 500 under 40 to about +17% at 80+, with failures falling from 39% to 32%."
  ],
- "caveats": "Only stocks still listed today (companies that were delisted are missing, which flatters all returns a little, but affects every bucket). Averages are trimmed at the 0.5% tails. Past results are evidence, not a promise."
+ "caveats": "Only stocks still listed today (companies that were delisted are missing, which flatters all returns a little, but affects every bucket). Averages are trimmed at the 0.5% tails. Past results are evidence, not a promise.",
+ "touch": {
+  "title": "Touch points: does the pivot need to be tested? (update 37)",
+  "data": "Same NSE history, 2007–2025, re-run with the update 37 rules: 89,514 first breakouts, 23,470 of them in an uptrend with RS 70+ (shown). A touch = a session whose high came within 1.5% of the pivot (Lo, Mamaysky & Wang's tolerance), counted again only after a close 5% below it. Returns: 1 year after the breakout against NIFTY 500, capped at +300%. The length and Base Score tables above were made before this fix; the fix changes only bases the stock fell into.",
+  "findings": [
+   "A base does not need its pivot tested again. Bases whose pivot was touched only once (the left-side high itself) did as well as or better than those touched 2, 3 or 4+ times, and failed less (36% against 39–40%). The textbooks agree that a cup's right side need not reach the left-side high, and Bulkowski's 'two or three touches' is for drawing a rectangle, not a condition for it to work.",
+   "Where the touches matter is how clean the ceiling is: when the highest intraday high in the base was within 2% of the closing pivot, failures were 35% against 39–41% with bigger wicks, and the median result was best. Wicks of 7%+ above the closing pivot had the weakest median.",
+   "The pivot stays a closing high. Buying the first close above it beat waiting for a close above the highest intraday high of the base (IBD's buy point): median +0.8% against −1.4%, average +14.8% against +12.1%, and 18% of breakouts never closed above that intraday high within 20 sessions.",
+   "Fix in this update: for a base the stock fell into, the pivot was sometimes a close in the middle of the fall (the first bar 5% down), so the line touched nothing and the box began with closes above its own top. The pivot must now be a real swing high (higher than the 3 closes on each side, Darvas's rule), and the base starts after the last close above it. In the test that removed about 42,000 of 116,000 breakouts and moved about 16,000 others to their proper base; the removed ones did worse than the rest (median −4.4 to −4.8% a year against NIFTY 500). Bases built after an advance are unchanged."
+  ],
+  "touch": [
+   {
+    "label": "1 (only the high that set it)",
+    "n": 5613,
+    "avg": 12.1,
+    "med": -0.4,
+    "win": 49.5,
+    "fail": 35.6
+   },
+   {
+    "label": "2",
+    "n": 8120,
+    "avg": 11.6,
+    "med": -2.1,
+    "win": 47.9,
+    "fail": 39.1
+   },
+   {
+    "label": "3",
+    "n": 5557,
+    "avg": 11.6,
+    "med": -1.4,
+    "win": 48.6,
+    "fail": 39.7
+   },
+   {
+    "label": "4 or more",
+    "n": 4034,
+    "avg": 11.2,
+    "med": -1.3,
+    "win": 48.8,
+    "fail": 40.1
+   }
+  ],
+  "wick": [
+   {
+    "label": "Up to 2%",
+    "n": 6661,
+    "avg": 10.2,
+    "med": 0.6,
+    "win": 50.6,
+    "fail": 35.2
+   },
+   {
+    "label": "2–4%",
+    "n": 9438,
+    "avg": 12.5,
+    "med": -1.4,
+    "win": 48.7,
+    "fail": 39.4
+   },
+   {
+    "label": "4–7%",
+    "n": 5594,
+    "avg": 12.4,
+    "med": -3.3,
+    "win": 47.2,
+    "fail": 41.0
+   },
+   {
+    "label": "More than 7%",
+    "n": 1777,
+    "avg": 11.2,
+    "med": -5.0,
+    "win": 45.1,
+    "fail": 39.4
+   }
+  ],
+  "entry": {
+   "n": 19302,
+   "close_med": 0.8,
+   "close_avg": 14.8,
+   "high_med": -1.4,
+   "high_avg": 12.1,
+   "never": 18.0
+  }
+ }
 }
