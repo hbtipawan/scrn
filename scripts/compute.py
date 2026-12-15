@@ -50,7 +50,7 @@ def load():
     if stray:
         p = p[~p.date.isin(stray)]
         print(f"dropped {len(stray)} non-session date(s): {', '.join(sorted(stray)[:5])}")
-    LONG = p[["symbol", "date", "close", "volume"]]
+    LONG = p[["symbol", "date", "high", "close", "volume"]]     # high: the base ceiling as candles show it (update 37)
     global PFULL
     bcal_full = set(p.loc[p.symbol == S["benchmark"], "date"])
     PFULL = p[p.date.isin(bcal_full)] if bcal_full else p             # full OHLC history for the group charts

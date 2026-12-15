@@ -17,6 +17,11 @@ length on its own does not predict bigger moves; long bases (about 200-800 days)
 ones when the breakout comes in an uptrend (above a rising 150/200-day average) with RS 70+.
 The Base Score below is built on that and was monotonic in both 2007-16 and 2017-26.
 
+Update 37 (touch-point audit): after a decline the pivot must be a real swing high (a close above the 3 closes on
+each side) and the base starts after the last close above it; each row also carries the base's highest intraday
+high (hi, wk = % above the pivot) and its touches by intraday highs within 1.5% (th, tht = dates and highs), which
+the candle chart draws. Evidence in config/base_evidence.json -> "touch".
+
 Input: cache/prices.csv.gz (base_history_calendar_days of daily candles) and, for stocks
 that moved from BSE to NSE recently, cache/bse_backfill.csv.gz (fetch_bse_backfill.py).
 """
@@ -43,6 +48,8 @@ MIN_LEN = 25     # shortest base: 5 weeks (O'Neil flat base)
 RECENT = 20      # a breakout in the last 20 sessions is shown as a breakout
 BUY_RANGE = 0.05 # up to 5% above the pivot (O'Neil/IBD)
 CHART_PTS = 130
+TOUCH = 0.015    # a touch of the ceiling: the session's high within 1.5% of the pivot
+PEAK = 3         # a ceiling after a decline is a close higher than the 3 closes either side (Darvas's 3-day rule)
 
 
 # ─────────────────────────────────────────────── core (same code as the backtest)
@@ -111,10 +118,32 @@ def base_stats(c, a, e, from_above, zone):
         lo = a
     ceil = -1.0
     ci = lo
-    for i in range(lo, e + 1):
-        if c[i] >= ceil:
-            ceil = c[i]
-            ci = i
+    if from_above:
+        # update 37: after a decline the ceiling must be a real swing high that price turned down from - a close that
+        # is the highest of the PEAK sessions either side of it (Darvas: a top holds when the next 3 days fail to beat
+        # it). Before, the highest close after the first 5% drop was taken, and that was often just a bar of the fall
+        # itself, so the pivot line touched nothing and the box began with closes above its own top.
+        for i in range(lo, e - PEAK + 1):
+            ok = True
+            for j in range(max(0, i - PEAK), i + PEAK + 1):    # the 3 closes before may lie in the fall itself
+                if c[j] > c[i]:
+                    ok = False
+                    break
+            if ok and c[i] >= ceil:
+                ceil = c[i]
+                ci = i
+        if ceil < 0:                                   # no turn yet: still falling, no ceiling to break
+            return a, -1.0, lo, 0.0, 0, 0, from_above
+        # the base starts after the last close above its ceiling (the README's definition)
+        for i in range(a, ci):
+            if c[i] > ceil:
+                start = i + 1
+        lo = start
+    else:
+        for i in range(lo, e + 1):
+            if c[i] >= ceil:
+                ceil = c[i]
+                ci = i
     if not from_above:
         start = a
         for i in range(a, e + 1):
@@ -162,7 +191,7 @@ def recent_breakouts(c, first, dmax, zone, min_len):
             continue
         fa = p >= 0 and s[e] <= p + 1   # came down from a higher close (p = -1: never above it)
         st, ce, ci, fl, tc, tf, fa = base_stats(c, a, e, fa, zone)
-        if c[t] <= ce or e - st + 1 < min_len:
+        if ce <= 0 or c[t] <= ce or e - st + 1 < min_len:
             continue
         out[k, 0] = t; out[k, 1] = st; out[k, 2] = ce; out[k, 3] = fl
         out[k, 4] = 1.0 if fa else 0.0; out[k, 5] = p; out[k, 6] = tc; out[k, 7] = tf; out[k, 8] = ci
@@ -246,7 +275,9 @@ def _series(p, U, bse):
             if len(b) > 20:
                 g = pd.concat([b, g], ignore_index=True)
                 src = len(b)
-        out[s] = (g.date.to_numpy(), g.close.to_numpy(float), g.volume.to_numpy(float), src)
+        hi = g["high"].to_numpy(float) if "high" in g else g.close.to_numpy(float)
+        hi = np.where(np.isfinite(hi) & (hi >= g.close.to_numpy(float)), hi, g.close.to_numpy(float))   # BSE rows: close only
+        out[s] = (g.date.to_numpy(), g.close.to_numpy(float), g.volume.to_numpy(float), src, hi)
     return out
 
 
@@ -271,7 +302,7 @@ def build(p_long, U, rs_now):
     for s in U:
         if s not in data:
             continue
-        d, c, v, nbse = data[s]
+        d, c, v, nbse, hh = data[s]
         n = len(c)
         if n < MIN_LEN + 2:
             continue
@@ -363,10 +394,7 @@ def build(p_long, U, rs_now):
         cb_ = c[st:endb]
         pvb = st + int(np.flatnonzero(cb_ >= piv * (1 - 1e-9))[-1]) if (cb_ >= piv * (1 - 1e-9)).any() else st + int(np.argmax(cb_))
         flb = st + int(np.argmin(cb_))
-        lo_ = st
-        if prim["fa"]:
-            below = np.flatnonzero(cb_ < c[st] * (1 - ZONE))
-            lo_ = st + int(below[0]) if len(below) else st
+        lo_ = st        # update 37: a base after a decline now starts after its last close above the ceiling
 
         def tests(i_from, at, level, up):
             out_, armed, best = [], True, None
@@ -383,6 +411,24 @@ def build(p_long, U, rs_now):
             return out_
         tcs, tfs = tests(lo_, pvb, piv, True), tests(st, flb, fl, False)
         rec["pd"], rec["fd"] = str(d[pvb]), str(d[flb])
+        # update 37 - the ceiling as a candle chart shows it. The pivot is a closing high (tested: buying the close above
+        # it beat waiting for a close above the highest intraday high), so wicks can poke above the line. hi = highest
+        # intraday high in the base; th = touches: sessions whose HIGH came within TOUCH of the pivot (or above it while
+        # the close stayed under), a new touch only after a close 5% below the pivot (Lo-Mamaysky-Wang: 1.5%).
+        hb_ = hh[st:endb]
+        rec["hi"] = _px(hb_.max()) if hb_.size else None
+        rec["wk"] = _r((hb_.max() / piv - 1) * 100, 1) if hb_.size else None
+        tdt, armed, best = [], True, -1
+        for i in range(lo_, endb):
+            if hh[i] >= piv * (1 - TOUCH):
+                if armed:
+                    tdt.append(i); armed = False
+                elif hh[i] > hh[tdt[-1]]:
+                    tdt[-1] = i
+            elif c[i] < piv * (1 - ZONE):
+                armed = True
+        rec["th"] = len(tdt)
+        rec["tht"] = [[str(d[i]), _px(hh[i])] for i in tdt[-12:]]
         # one in `step` bars is drawn, but never without the bars that matter: every bucket keeps its highest and lowest
         # close, so the line reaches the pivot, the base low and every test
         keep = {len(seg) - 1, 0, pvb - a0, flb - a0, st - a0, lo_ - a0} | {i - a0 for i in tcs + tfs}

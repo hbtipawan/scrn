@@ -110,7 +110,7 @@ def build(p_long, stage2_syms, rs_now, adv=None):
     for s in stage2_syms:
         if s not in data:
             continue
-        d, c, v, nbse = data[s]
+        d, c, v, nbse = data[s][:4]
         n = len(c)
         if n < 171:                                    # needs a 150-day SMA and its 20-day slope
             continue
