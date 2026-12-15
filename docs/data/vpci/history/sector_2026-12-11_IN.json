@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-12-11",
- "scan_timestamp": "2026-12-15T16:51:23+05:30",
+ "scan_timestamp": "2026-12-15T17:16:26+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -2457,9 +2457,9 @@
   },
   {
    "sector": "Finance",
-   "stocks_passing": 73,
+   "stocks_passing": 74,
    "total_in_universe": 123,
-   "hit_rate_%": 59.3
+   "hit_rate_%": 60.2
   },
   {
    "sector": "IT Software",
@@ -4132,6 +4132,12 @@
    "hit_rate_%": 28.6
   },
   {
+   "industry": "Finance and Investments Microfinance",
+   "stocks_passing": 2,
+   "total_in_universe": 7,
+   "hit_rate_%": 28.6
+  },
+  {
    "industry": "Hospitals and Medical Services",
    "stocks_passing": 2,
    "total_in_universe": 7,
@@ -4694,12 +4700,6 @@
    "stocks_passing": 1,
    "total_in_universe": 6,
    "hit_rate_%": 16.7
-  },
-  {
-   "industry": "Finance and Investments Microfinance",
-   "stocks_passing": 1,
-   "total_in_universe": 7,
-   "hit_rate_%": 14.3
   },
   {
    "industry": "Airport Restaurants and Lounges",
