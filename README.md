@@ -545,6 +545,27 @@ sold ₹173 Cr while arbitrage funds bought ₹1,226 Cr, so an all-schemes figur
   picked up automatically by the daily run until the 20th.
 - Still not read: Edelweiss, Mahindra Manulife, JM Financial, Union, ITI, Navi, Jio BlackRock, Zerodha, Shriram, Abakkus —
   their sites block automated reading or need a private interface.
+
+## Update 37 — Bases: touch-point audit and fix
+
+Checked the long-base identifier against the books (O'Neil/IBD, Minervini, Bulkowski, Darvas, Weinstein, Lo-Mamaysky-Wang)
+and 20 years of NSE breakouts (89,514 first breakouts 2007–2025, 23,470 in an uptrend with RS 70+).
+
+- **Bug fixed — bases the stock fell into.** The pivot was the highest close after the first 5% drop, which was often
+  just a bar of the fall itself: the line touched nothing and the box began with closes above its own top. Now the
+  pivot must be a real swing high (a close above the 3 closes on each side — Darvas's 3-day rule) and the base starts
+  after the last close above it (what this README always said). Removed ≈42,000 of 116,000 test breakouts and moved
+  ≈16,000 to their proper base; the removed ones did worse (median −4.4 to −4.8% a year vs NIFTY 500). Bases built after
+  an advance are unchanged. `stage2.py` counts bases with the same code.
+- **Touch points are not required.** Bases whose pivot was touched once (the left-side high) did as well or better than
+  those touched 2–4+ times and failed less (36% vs 39–40%).
+- **The pivot stays a closing high.** First close above it beat waiting for a close above the base's highest intraday
+  high (median +0.8% vs −1.4% a year; 18% never got there). So wicks may poke above the line — the candle chart now shows
+  them: a ring on every touch (a session whose high came within 1.5% of the pivot) and a dashed "Highest intraday high"
+  line when it is 1%+ above. Clean ceilings (intraday high within 2% of the pivot) failed least (35%).
+- **Site:** Bases table column *Touches* (highs within 1.5%); stock window adds *Touches* and *Highest intraday high*;
+  the evidence card has a new touch-point section. New fields in bases.json: `hi`, `wk`, `th`, `tht`. `compute.py` now
+  passes highs to `bases.py`.
 ## Update 33 — earnings table under the stock chart
 
 - **Earnings** strip below the chart in the chart workspace (stocks only; Indicators → *Earnings table* to turn it
