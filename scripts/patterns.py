@@ -1,26 +1,25 @@
-"""Chart patterns for the Patterns tab: strict, rule-based detectors, run every evening on the liquid universe.
+"""Chart patterns for the Patterns tab: rule-based detectors, run every evening on the liquid universe (update 38).
 
-What it finds (in the order the site lists them - by how each did on NSE 2005-26, config/pattern_evidence.json):
-  vcp     VCP (Minervini): Stage 2 stock, base of 6+ weeks starting at a peak, 2-6 pullbacks each shallower than the
-          last and a week or longer, higher lows, last pullback under 10%, volume drying up; breakout = close above the
-          last pullback's high
-  scallop inverted descending scallop  ihs  inverse head and shoulders   bigw  Big W     tb  triple bottom
-  rectb   rectangle bottom             chs  complex H&S bottom           3rv   three rising valleys
-  rectt   rectangle top                rb   rounding bottom              barr  bump-and-run reversal bottom
-  ee      Eve & Eve double bottom      cwh  cup with handle              (too few cases on NSE to judge)
-  hst     head-and-shoulders top: a sell warning (close below the neckline)
+Every point of a pattern is a significant swing. Swing points come from a threshold zig-zag whose reversal size is a
+multiple of the stock's own ATR (1.5, 2.5, 4 and 6 times ATR(20), never under 3%), so a valley or a peak counts only if
+price turned by at least that much on both sides of it. A zig-zag pivot is fixed on the day its reversal completes and
+never moves afterwards; a pattern breaking out on day t uses only pivots completed by t (no look-ahead). Each pattern
+then checks the proportions and the trend into it that its source asks for, and the lines are drawn through those
+same swing points - so what is drawn is exactly what was tested.
 
-Each detector is the exact code used in the 2005-26 study (Bulkowski's identification guidelines, Minervini for VCP,
-O'Neil for cup with handle), on daily bars, using only data up to the breakout day: earlier swing points come from a
-fractal zig-zag and must be confirmed before the breakout; the last swing point is taken in real time. Checked by
-cutting each stock's history at the signal day and re-running (identical signals).
+Patterns (config/pattern_evidence.json lists them in the order they did on NSE 2006-26):
+  O'Neil / Minervini bases in uptrends: vcp (VCP), htf (high tight flag / power play), flag (bull flag), flat (flat base),
+      abase (ascending base), dbb (double-bottom base), cwh (cup with handle)
+  Bulkowski: atri (ascending triangle), ihs (inverse H&S), chs (complex H&S bottom), bigw (Big W), ee (Eve & Eve double
+      bottom), tb (triple bottom), 3rv (three rising valleys), rectb/rectt (rectangle bottom/top), rb (rounding bottom),
+      scallop (inverted descending scallop), barr (bump-and-run reversal bottom)
+  hst: head-and-shoulders top, a sell warning (close below the neckline)
 
 Two lists:
   broke out  the first close through the pattern's confirmation level in the last WINDOW sessions
-  forming    the pattern is complete except for that close, and the close it needs is at most NEAR above today's.
-             Found by adding one hypothetical session (today's close moved up, or down for the H&S top) and asking
-             the same detectors whether that close would confirm a pattern that passes every rule; the lowest such
-             close is the trigger shown on the site.
+  forming    the pattern is complete except for that close, and the close it needs is at most NEAR away. Found by adding
+             one hypothetical session and asking the same detectors whether that close would confirm a pattern that
+             passes every rule; the lowest such close is the trigger shown on the site.
 
 Input: PFULL (symbol, date, open, high, low, close, volume; about 6 years), the liquid universe, RS ratings for the last
 sessions. Output: docs/data/patterns.json and docs/data/pat/<n>.json (candles for each listed stock's chart).
@@ -33,42 +32,60 @@ import numpy as np
 import pandas as pd
 
 LN = np.log
-SCALES = (4, 6, 9, 13)
+M = (1.5, 2.5, 4.0, 6.0)          # zig-zag reversal sizes, in multiples of ATR(20) %
+FLOOR = LN(1.03)                  # never smaller than a 3% turn
+MARGIN = 60
+
 WINDOW = 10            # "broke out" = in the last 10 sessions
 NEAR = 0.05            # "forming" = needs a close at most 5% away
-HIST = 900             # daily bars used per stock (patterns span at most ~330 sessions plus the 252-day averages)
-MARGIN = 60            # extra sessions evaluated before the window so spacing rules (one signal per 10 days) match a full run
+HIST = 900             # daily bars used per stock
+NO_TARGET = {"vcp", "htf", "flat", "abase", "dbb"}     # O'Neil / Minervini: no measured target, trail the stop
 
 
-# ═════════════════════════════════ shared helpers ═════════════════════════════════
-def zigzag(lo, hi, k):
-    """fractal swing points at scale k (k bars each side; the last k bars use what exists), alternating low/high."""
-    n = len(lo)
-    s = pd.Series(lo); h = pd.Series(hi)
-    mn = s.rolling(2 * k + 1, center=True, min_periods=k + 1).min().to_numpy()
-    mx = h.rolling(2 * k + 1, center=True, min_periods=k + 1).max().to_numpy()
+# ═════════════════════════════════ swings ═════════════════════════════════
+def zz_thr(hi, lo, thr):
+    """threshold zig-zag on log highs/lows. thr[i]: reversal needed, judged on bar i.
+    Returns pivots [(i, type, value, conf)] alternating (-1 low, +1 high); conf = bar on which the turn was confirmed."""
+    n = len(hi)
     piv = []
-    for i in range(k, n):
-        isl, ish = lo[i] <= mn[i], hi[i] >= mx[i]
-        if isl and ish:
-            continue
-        if isl:
-            piv.append((i, -1, lo[i]))
-        elif ish:
-            piv.append((i, 1, hi[i]))
-    out = []
-    for p in piv:                                   # alternate, keeping the more extreme of same-type neighbours
-        if out and out[-1][1] == p[1]:
-            if (p[1] == -1 and p[2] < out[-1][2]) or (p[1] == 1 and p[2] > out[-1][2]):
-                out[-1] = p
+    if n < 3:
+        return piv
+    mode = 0
+    imax = imin = 0
+    for i in range(1, n):
+        th = thr[i]
+        if mode == 0:
+            if hi[i] > hi[imax]:
+                imax = i
+            if lo[i] < lo[imin]:
+                imin = i
+            if hi[i] - lo[imin] >= th and imin < i:
+                piv.append((imin, -1, lo[imin], i))
+                mode = 1
+                cur = imin + 1 + int(np.argmax(hi[imin + 1:i + 1]))
+            elif hi[imax] - lo[i] >= th and imax < i:
+                piv.append((imax, 1, hi[imax], i))
+                mode = -1
+                cur = imax + 1 + int(np.argmin(lo[imax + 1:i + 1]))
+        elif mode == 1:
+            if hi[i] > hi[cur]:
+                cur = i
+            elif hi[cur] - lo[i] >= th:
+                piv.append((cur, 1, hi[cur], i))
+                mode = -1
+                cur = cur + 1 + int(np.argmin(lo[cur + 1:i + 1]))
         else:
-            out.append(p)
-    return out
+            if lo[i] < lo[cur]:
+                cur = i
+            elif hi[i] - lo[cur] >= th:
+                piv.append((cur, -1, lo[cur], i))
+                mode = 1
+                cur = cur + 1 + int(np.argmax(hi[cur + 1:i + 1]))
+    return piv
 
 
 def template_fit(C, iL, iR, PB, top):
-    """Best fit of closes iL..iR to an ideal U: y = |(x - xb)/side|^k, bottom xb in [0.25, 0.75], k in [1, 4].
-    Returns (rmse, k, xb). y = 0 at the low PB, 1 at the rim level `top`; x = 0 at iL, 1 at iR."""
+    """Best fit of closes iL..iR to an ideal U: y = |(x - xb)/side|^k, bottom xb in [0.25, 0.75], k in [1, 4]."""
     c = C[iL:iR + 1]
     with np.errstate(divide="ignore", invalid="ignore"):
         y = np.clip((c - PB) / (top - PB), -0.2, 1.3)
@@ -84,28 +101,43 @@ def template_fit(C, iL, iR, PB, top):
     return best
 
 
-def lip_support(H, iL, PL, lo=10, hi=3, lvl=0.97):
-    return int((H[max(0, iL - lo):iL + hi + 1] >= lvl * PL).sum())
-
-
 class Bars:
-    def __init__(self, d):
-        self.H, self.L, self.C, self.O = (d[c].to_numpy(float) for c in ("high", "low", "close", "open"))
+    def __init__(self, d, mirror=False):
+        H, L, C, O = (d[c].to_numpy(float) for c in ("high", "low", "close", "open"))
+        self.H, self.L, self.C, self.O = H, L, C, O
         self.V = d["volume"].to_numpy(float)
         with np.errstate(divide="ignore", invalid="ignore"):
-            self.hi, self.lo, self.cl = LN(self.H), LN(self.L), LN(self.C)
-        self.n = len(self.C)
+            self.hi, self.lo, self.cl = LN(H), LN(L), LN(C)
+        self.n = n = len(C)
+        pc = np.r_[self.cl[0], self.cl[:-1]]
+        tr = np.maximum(self.hi, pc) - np.minimum(self.lo, pc)
+        self.atr = pd.Series(tr).rolling(20, min_periods=5).mean().bfill().to_numpy()
         r = np.abs(np.diff(self.cl))
         self.big = np.r_[0, (r > LN(1.35)).astype(int)].cumsum()          # one-day moves over 35%: data error / corporate action
-        self.zz = {k: zigzag(self.lo, self.hi, k) for k in SCALES}
         self.v50 = pd.Series(self.V).rolling(50, min_periods=30).mean().shift(1).to_numpy()
+        self.hh20 = pd.Series(self.hi).rolling(20).max().shift(1).to_numpy()
+        self.thr = {m: np.maximum(FLOOR, m * self.atr) for m in M}
+        self.pv = {m: zz_thr(self.hi, self.lo, self.thr[m]) for m in M}
+        self._mir = None
+
+    def mirror(self):
+        """the same bars upside down (for tops): highs become lows"""
+        if self._mir is None:
+            b = object.__new__(Bars)
+            b.n, b.atr, b.big, b.V, b.v50, b.thr = self.n, self.atr, self.big, self.V, self.v50, self.thr
+            b.hi, b.lo, b.cl = -self.lo, -self.hi, -self.cl
+            b.hh20 = pd.Series(b.hi).rolling(20).max().shift(1).to_numpy()
+            b.pv = {m: zz_thr(b.hi, b.lo, self.thr[m]) for m in M}
+            self._mir = b
+        return self._mir
 
     def clean(self, a, b):
         return bool(self.big[b] - self.big[max(0, a - 1)] == 0)
 
-    def width(self, i, Hgt, side=10, frac=0.2, low=True):
-        """bars within `side` sessions of a swing whose low (high) is within frac*Hgt of it - Eve (wide) vs Adam (spike)."""
-        a, b = max(0, i - side), min(self.n, i + side + 1)
+    def width(self, i, Hgt, side=10, frac=0.2, low=True, end=None):
+        """bars within `side` sessions of a swing whose low (high) is within frac*Hgt of it - Eve (wide) vs Adam (spike).
+        `end`: the breakout bar - nothing after it is looked at"""
+        a, b = max(0, i - side), min(self.n, i + side + 1, self.n if end is None else end + 1)
         if low:
             return int((self.lo[a:b] <= self.lo[i] + frac * Hgt).sum())
         return int((self.hi[a:b] >= self.hi[i] - frac * Hgt).sum())
@@ -119,9 +151,44 @@ class Bars:
         return self.lo[a:i + 1].min() if i - a >= 20 else np.nan
 
 
-def dedupe(found, recs, key="t", win=5, better=lambda a, b: a["Hgt"] > b["Hgt"]):
-    """keep one pattern per breakout window."""
-    for r in recs:
+def windows(piv, types):
+    """consecutive pivot windows whose types match `types`; yields (index of first, list)"""
+    k = len(types)
+    for j in range(len(piv) - k + 1):
+        w = piv[j:j + k]
+        if all(w[x][1] == types[x] for x in range(k)):
+            yield j, w
+
+
+def search_end(piv, j_last, n, cap):
+    """last bar a breakout may come on: before the next low after the last pivot is confirmed, and within `cap`"""
+    e = min(n, cap)
+    if j_last + 2 < len(piv):
+        e = min(e, piv[j_last + 2][3])
+    return e
+
+
+def first_close_above(B, a, b, level, floor):
+    """first bar in [a, b) whose close is above level(i); None if a low breaks `floor` first"""
+    for i in range(a, b):
+        if B.lo[i] < floor:
+            return None
+        if B.cl[i] > level(i):
+            return i
+    return None
+
+
+def closes_above(B, a, b, level):
+    """any close in [a, b) above level(i)"""
+    if b <= a:
+        return False
+    ii = np.arange(a, b)
+    return bool((B.cl[a:b] > np.array([level(i) for i in ii]) + 1e-12).any())
+
+
+def dedupe(recs, key="t", win=5, better=lambda a, b: a["Hgt"] > b["Hgt"]):
+    found = []
+    for r in sorted(recs, key=lambda r: r[key]):
         near = [x for x in found if abs(x[key] - r[key]) <= win]
         if not near:
             found.append(r)
@@ -132,144 +199,88 @@ def dedupe(found, recs, key="t", win=5, better=lambda a, b: a["Hgt"] > b["Hgt"])
     return found
 
 
-# ═════════════════════════════════ detectors (2005-26 study code) ═════════════════════════════════
-# t_from: only patterns whose breakout can fall on or after t_from - MARGIN are worked out (a speed-up for the daily run;
-# the caller keeps t >= t_from). Upper bounds on the breakout day are exact, so nothing near the window is skipped.
-def double_bottoms(B, t_from=0):
-    lo, hi, cl = B.lo, B.hi, B.cl
-    out = []
-    for k in SCALES:
-        for (b1, typ, b1l) in B.zz[k]:
-            if typ != -1 or b1 + 130 < t_from - MARGIN:
-                continue
-            start = b1 + k + 1
-            P, Ph = None, -np.inf
-            res = None
-            for i in range(b1 + 1, min(B.n, b1 + 131)):
-                if lo[i] < b1l - LN(1.06):
-                    break
-                if P is not None and i >= start and i - P >= 2:
-                    if cl[i] > Ph:
-                        b2 = P + 1 + int(np.argmin(lo[P + 1:i]))
-                        res = (i, P, b2)
-                        break
-                elif P is not None and cl[i] > Ph:
-                    break                                   # rallied straight through: no second bottom
-                if hi[i] > Ph:
-                    P, Ph = i, hi[i]
-            if res is None:
-                continue
-            i, P, b2 = res
-            b2l = lo[b2]
-            low = min(b1l, b2l)
-            Hgt = Ph - low
-            rec = dict(t=i, B1=b1, P=P, B2=b2, k=k, Hgt=Hgt, level=Ph, RSl=low,
-                       diff=abs(b1l - b2l), gap=b2 - b1, rise=Ph - b1l, wait=i - b2,
-                       prior=(B.prior_high(b1) - Ph) / Hgt if Hgt > 0 else np.nan,
-                       prior30=(hi[max(0, b1 - 30):b1 + 1].max() - Ph) / Hgt if Hgt > 0 else np.nan,
-                       w1=B.width(b1, Hgt), w2=B.width(b2, Hgt), clean=B.clean(b1, i),
-                       pts=[(b1, b1l, "B1"), (P, Ph, ""), (b2, b2l, "B2")], lines=[((P, Ph), (i, Ph))])
-            a = max(0, b1 - 126)                            # Big W: tall, straight left side
-            A = a + int(np.argmax(hi[a:b1 + 1]))
-            rec["A"] = A; rec["left"] = (hi[A] - b1l) / (Ph - b1l) if Ph > b1l else np.nan
-            if b1 - A >= 10:
-                x = np.arange(A, b1 + 1); y = cl[A:b1 + 1]
-                rec["straight"] = float(np.corrcoef(x, y)[0, 1] ** 2)
-            else:
-                rec["straight"] = np.nan
-            rec["left_len"] = b1 - A
-            rec["b1_lowest"] = bool(lo[A:b1 + 1].min() >= b1l - 1e-12)
-            out.append(rec)
-    return dedupe([], out, better=lambda a, b: a["k"] > b["k"])
+def prior_rise(B, i, back=250):
+    """how far the high at i is above the lowest low of the `back` sessions before it (log)"""
+    a = max(0, i - back)
+    return B.hi[i] - B.lo[a:i + 1].min() if i - a >= 40 else np.nan
 
 
-def three_valleys(B, t_from=0):
-    lo, hi, cl = B.lo, B.hi, B.cl
+# ═════════════════════════════════ head and shoulders ═════════════════════════════════
+def _hs(B, t_from):
+    """inverse H&S on B (for a top, B is the mirror). Pivots LS-A1-HD-A2-RS, consecutive at one swing size."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
     out = []
-    for k in SCALES:
-        z = B.zz[k]
-        for j in range(len(z) - 2):
-            (v1, t1, v1l), (p1, t2, p1h), (v2, t3, v2l) = z[j], z[j + 1], z[j + 2]
-            if not (t1 == -1 and t2 == 1 and t3 == -1) or v2 + 130 < t_from - MARGIN:
+    for m in M:
+        piv = B.pv[m]
+        for j, (LS, A1, HD, A2, RS) in windows(piv, (-1, 1, -1, 1, -1)):
+            if not (HD[2] < LS[2] and HD[2] < RS[2]):
                 continue
-            start = v2 + k + 1
-            P2, P2h = None, -np.inf
-            res = None
-            floor = min(v1l, v2l) - LN(1.06)
-            for i in range(v2 + 1, min(B.n, v2 + 131)):
-                if lo[i] < floor:
-                    break
-                top = max(p1h, P2h)
-                if P2 is not None and i >= start and i - P2 >= 2 and cl[i] > top:
-                    v3 = P2 + 1 + int(np.argmin(lo[P2 + 1:i]))
-                    res = (i, P2, v3)
-                    break
-                if cl[i] > p1h and (P2 is None or i - P2 < 2):
-                    break
-                if hi[i] > P2h:
-                    P2, P2h = i, hi[i]
-            if res is None:
+            d1, d2 = HD[0] - LS[0], RS[0] - HD[0]
+            e = search_end(piv, j + 4, n, RS[0] + max(10, d2) + 1)
+            if e < t_from - MARGIN:
                 continue
-            i, P2, v3 = res
-            v3l = lo[v3]
-            top = max(p1h, P2h)
-            vals = np.array([v1l, v2l, v3l])
-            Hgt = top - vals.min()
-            rec = dict(t=i, V1=v1, P1=p1, V2=v2, P2=P2, V3=v3, k=k, Hgt=Hgt, level=top, RSl=vals.min(),
-                       spread=vals.max() - vals.min(), d12=v2 - v1, d23=v3 - v2, wait=i - v3,
-                       r1=(p1h - max(v1l, v2l)) / Hgt, r2=(P2h - max(v2l, v3l)) / Hgt,
-                       up12=v2l - v1l, up23=v3l - v2l,
-                       prior=(B.prior_high(v1) - top) / Hgt if Hgt > 0 else np.nan,
-                       w1=B.width(v1, Hgt), w2=B.width(v2, Hgt), w3=B.width(v3, Hgt), clean=B.clean(v1, i),
-                       pts=[(v1, v1l, "V1"), (p1, p1h, ""), (v2, v2l, "V2"), (P2, P2h, ""), (v3, v3l, "V3")],
-                       lines=[((p1 if p1h >= P2h else P2, top), (i, top))])
-            out.append(rec)
-    return dedupe([], out, better=lambda a, b: a["k"] > b["k"])
+            s = (A2[2] - A1[2]) / (A2[0] - A1[0])
+            neck = lambda x: A1[2] + s * (x - A1[0])
+            level = (lambda x: neck(x)) if s <= 0 else (lambda x: A2[2])
+            Hgt = neck(HD[0]) - HD[2]
+            if Hgt < LN(1.06):
+                continue
+            if closes_above(B, A1[0] + 1, RS[3], level):
+                continue                              # price closed through the neckline before the right shoulder was done
+            i = first_close_above(B, RS[3], e, level, RS[2])
+            if i is None:
+                continue
+            W = RS[0] - LS[0]
+            p0 = max(0, LS[0] - 63)
+            out.append(dict(t=i, m=m, LS=LS[0], A1=A1[0], HD=HD[0], A2=A2[0], RS=RS[0], Hgt=Hgt, level=level(i), RSl=RS[2],
+                            head=(min(LS[2], RS[2]) - HD[2]) / Hgt, symm=abs(LS[2] - RS[2]) / Hgt,
+                            sdL=(neck(LS[0]) - LS[2]) / Hgt, sdR=(neck(RS[0]) - RS[2]) / Hgt,
+                            tratio=d2 / d1 if d1 > 0 else np.nan, slope=abs(A2[2] - A1[2]) / Hgt, W=W,
+                            prior=(hi[p0:LS[0] + 1].max() - neck(LS[0])) / Hgt if LS[0] - p0 >= 20 else np.nan,
+                            wait=i - RS[0], clean=B.clean(LS[0], i),
+                            pts=[(LS[0], LS[2], "S"), (A1[0], A1[2], ""), (HD[0], HD[2], "H"), (A2[0], A2[2], ""), (RS[0], RS[2], "S")],
+                            lines=[((A1[0], A1[2]), (i, neck(i)))] if s <= 0 else [((A1[0], A1[2]), (A2[0], A2[2])), ((A2[0], A2[2]), (i, A2[2]))]))
+    return dedupe(out, better=lambda a, b: a["m"] > b["m"])
+
+
+def ihs(B, t_from=0):
+    return _hs(B, t_from)
+
+
+def hst(B, t_from=0):
+    out = _hs(B.mirror(), t_from)
+    for p in out:
+        p["mirror"] = True
+    return out
 
 
 def complex_hs(B, t_from=0):
-    lo, hi, cl = B.lo, B.hi, B.cl
+    """complex inverse H&S: 4 or 5 valleys; one or two heads (valleys within 12% of the height of the lowest) in the middle,
+    the others shoulders. All valleys are confirmed swings."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
     out = []
-    for k in SCALES:
-        z = B.zz[k]
-        for m in (3, 4):                                  # confirmed valleys; one more valley is taken in real time
-            for j in range(len(z) - 2 * (m - 1)):
-                seq = z[j:j + 2 * (m - 1) + 1]
-                if [x[1] for x in seq] != [-1, 1] * (m - 1) + [-1]:
+    for m in M:
+        piv = B.pv[m]
+        for nv in (4, 5):
+            for j, w in windows(piv, [-1, 1] * (nv - 1) + [-1]):
+                V = w[0::2]; PK = w[1::2]
+                last = w[-1]
+                e = search_end(piv, j + len(w) - 1, n, last[0] + 21)
+                if e < t_from - MARGIN:
                     continue
-                vals = [x for x in seq if x[1] == -1]; pks = [x for x in seq if x[1] == 1]
-                lastv = vals[-1][0]; start = lastv + k + 1
-                if lastv + 130 < t_from - MARGIN:
+                mn = min(v[2] for v in V); top = max(p[2] for p in PK)
+                hb = [x for x, v in enumerate(V) if v[2] <= mn + 0.12 * (top - mn)]
+                if not (hb[0] > 0 and hb[-1] < len(V) - 1 and hb == list(range(hb[0], hb[-1] + 1)) and len(hb) <= 2):
                     continue
-                floor = min(v[2] for v in vals)
-                Pn, Pnh = None, -np.inf
-                res = None
-                for i in range(lastv + 1, min(B.n, lastv + 131)):
-                    if lo[i] < floor:
-                        break
-                    if Pn is not None and i >= start and i - Pn >= 2:
-                        vr = Pn + 1 + int(np.argmin(lo[Pn + 1:i]))
-                        V = vals + [(vr, -1, lo[vr])]; PK = pks + [(Pn, 1, Pnh)]
-                        mn = min(v[2] for v in V); top = max(p[2] for p in PK)
-                        hb = [x for x, v in enumerate(V) if v[2] <= mn + 0.12 * (top - mn)]
-                        ok = hb[0] > 0 and hb[-1] < len(V) - 1 and hb == list(range(hb[0], hb[-1] + 1)) and len(hb) <= 2
-                        if ok:
-                            L_arm = max(PK[:hb[0]], key=lambda p: p[2]); R_arm = max(PK[hb[-1]:], key=lambda p: p[2])
-                            s_ = (R_arm[2] - L_arm[2]) / (R_arm[0] - L_arm[0])
-                            lvl = (L_arm[2] + s_ * (i - L_arm[0])) if s_ <= 0 else R_arm[2]
-                            if cl[i] > lvl:
-                                res = (i, V, PK, hb, L_arm, R_arm, s_, lvl)
-                                break
-                        elif cl[i] > top:
-                            break
-                    elif Pn is not None and cl[i] > max(p[2] for p in pks + [(Pn, 1, Pnh)]):
-                        break
-                    if hi[i] > Pnh:
-                        Pn, Pnh = i, hi[i]
-                if res is None:
-                    continue
-                i, V, PK, hb, L_arm, R_arm, s_, lvl = res
+                L_arm = max(PK[:hb[0]], key=lambda p: p[2]); R_arm = max(PK[hb[-1]:], key=lambda p: p[2])
+                s_ = (R_arm[2] - L_arm[2]) / (R_arm[0] - L_arm[0])
                 neck = lambda x: L_arm[2] + s_ * (x - L_arm[0])
+                level = (lambda x: neck(x)) if s_ <= 0 else (lambda x: R_arm[2])
+                if closes_above(B, L_arm[0] + 1, last[3], level):
+                    continue
+                i = first_close_above(B, last[3], e, level, mn)
+                if i is None:
+                    continue
                 headlow = min(V[x][2] for x in hb); hc = float(np.mean([V[x][0] for x in hb]))
                 Hgt = neck(hc) - headlow
                 if Hgt <= 0:
@@ -277,97 +288,247 @@ def complex_hs(B, t_from=0):
                 sh = [x for x in range(len(V)) if x not in hb]
                 nleft, nright = hb[0], len(V) - 1 - hb[-1]
                 sds = [(neck(V[x][0]) - V[x][2]) / Hgt for x in sh]
-                prom = (min(V[x][2] for x in sh) - headlow) / Hgt
                 tl = hc - V[0][0]; trr = V[-1][0] - hc
-                prev = np.arange(R_arm[0] + 1, i)
-                first = not (len(prev) and (cl[R_arm[0] + 1:i] > (neck(prev) if s_ <= 0 else R_arm[2])).any())
                 mid_ok = True
-                if len(hb) == 2:                          # two heads: the peak between them is a real rally, below the neckline
+                if len(hb) == 2:
                     pm = PK[hb[0]]
                     mid_ok = (pm[2] - headlow) >= 0.25 * Hgt and pm[2] <= neck(pm[0])
-                out.append(dict(t=i, k=k, m=len(V), nheads=len(hb), nleft=nleft, nright=nright,
-                                complex=(len(hb) >= 2) or (nleft + nright >= 3), Hgt=Hgt, level=lvl, RSl=headlow,
-                                sd_min=min(sds), sd_max=max(sds), head=prom, osym=abs(V[0][2] - V[-1][2]) / Hgt,
-                                tratio=trr / tl if tl > 0 else np.nan, W=V[-1][0] - V[0][0], first=first, mid_ok=mid_ok,
-                                wait=i - V[-1][0], prior=(B.prior_high(V[0][0]) - neck(V[0][0])) / Hgt,
+                out.append(dict(t=i, m=m, nheads=len(hb), complex=(len(hb) >= 2) or (nleft + nright >= 3), Hgt=Hgt, level=level(i),
+                                RSl=V[-1][2], sd_min=min(sds), sd_max=max(sds), head=(min(V[x][2] for x in sh) - headlow) / Hgt,
+                                osym=abs(V[0][2] - V[-1][2]) / Hgt, tratio=trr / tl if tl > 0 else np.nan, W=V[-1][0] - V[0][0],
+                                mid_ok=mid_ok, wait=i - V[-1][0], prior=(B.prior_high(V[0][0]) - neck(V[0][0])) / Hgt,
                                 slope=(R_arm[2] - L_arm[2]) / Hgt, clean=B.clean(V[0][0], i),
                                 pts=[(v[0], v[2], "H" if x in hb else "S") for x, v in enumerate(V)] + [(p[0], p[2], "") for p in PK],
-                                lines=[((L_arm[0], L_arm[2]), (i, neck(i)))]))
-    return dedupe([], out, better=lambda a, b: a["k"] > b["k"])
+                                lines=[((L_arm[0], L_arm[2]), (i, neck(i)))] if s_ <= 0 else [((L_arm[0], L_arm[2]), (R_arm[0], R_arm[2])), ((R_arm[0], R_arm[2]), (i, R_arm[2]))]))
+    return dedupe(out, better=lambda a, b: a["m"] > b["m"])
 
 
+# ═════════════════════════════════ double / triple bottoms ═════════════════════════════════
+def double_bottoms(B, t_from=0):
+    """B1-P-B2 consecutive swing pivots; confirmation = first close above P"""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    for m in M:
+        piv = B.pv[m]
+        for j, (B1, P, B2) in windows(piv, (-1, 1, -1)):
+            gap = B2[0] - B1[0]
+            e = search_end(piv, j + 2, n, B2[0] + max(15, gap) + 1)
+            if e < t_from - MARGIN:
+                continue
+            low = min(B1[2], B2[2])
+            i = first_close_above(B, B2[3], e, lambda x: P[2], low - LN(1.06))
+            if i is None:
+                continue
+            Hgt = P[2] - low
+            rec = dict(t=i, m=m, B1=B1[0], P=P[0], B2=B2[0], Hgt=Hgt, level=P[2], RSl=low, diff=abs(B1[2] - B2[2]), gap=gap,
+                       rise=P[2] - B1[2], wait=i - B2[0],
+                       prior=(B.prior_high(B1[0]) - P[2]) / Hgt if Hgt > 0 else np.nan,
+                       prior30=(hi[max(0, B1[0] - 30):B1[0] + 1].max() - P[2]) / Hgt if Hgt > 0 else np.nan,
+                       w1=B.width(B1[0], Hgt, end=i), w2=B.width(B2[0], Hgt, end=i), clean=B.clean(B1[0], i),
+                       pts=[(B1[0], B1[2], "B1"), (P[0], P[2], ""), (B2[0], B2[2], "B2")], lines=[((P[0], P[2]), (i, P[2]))])
+            a = max(0, B1[0] - 126)                       # Big W: tall, straight left side
+            A = a + int(np.argmax(hi[a:B1[0] + 1]))
+            rec["A"] = A
+            rec["left"] = (hi[A] - B1[2]) / (P[2] - B1[2]) if P[2] > B1[2] else np.nan
+            if B1[0] - A >= 10:
+                x = np.arange(A, B1[0] + 1); y = cl[A:B1[0] + 1]
+                rec["straight"] = float(np.corrcoef(x, y)[0, 1] ** 2)
+            else:
+                rec["straight"] = np.nan
+            rec["left_len"] = B1[0] - A
+            rec["b1_lowest"] = bool(lo[A:B1[0] + 1].min() >= B1[2] - 1e-12)
+            rec["Ah"] = hi[A]
+            out.append(rec)
+    return dedupe(out, better=lambda a, b: a["m"] > b["m"])
+
+
+def dbb(B, t_from=0):
+    """O'Neil / IBD double-bottom base: H0 (left-side high after an advance) - B1 - P - B2 (undercuts B1) ; buy above P"""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    for m in M[1:]:
+        piv = B.pv[m]
+        for j, (H0, B1, P, B2) in windows(piv, (1, -1, 1, -1)):
+            e = search_end(piv, j + 3, n, B2[0] + 31)
+            if e < t_from - MARGIN:
+                continue
+            i = first_close_above(B, B2[3], e, lambda x: P[2], B2[2] - 1e-9)
+            if i is None:
+                continue
+            depth = H0[2] - B2[2]
+            out.append(dict(t=i, m=m, H0=H0[0], Hgt=depth, level=P[2], RSl=B2[2], depth=depth, under=B1[2] - B2[2],
+                            mid=(P[2] - B2[2]) / depth if depth > 0 else np.nan, below=H0[2] - P[2], L=i - H0[0],
+                            lefthi=bool(hi[max(0, H0[0] - 40):H0[0] + 1].max() <= H0[2] + 1e-12), prior=prior_rise(B, H0[0]),
+                            wait=i - B2[0], clean=B.clean(H0[0], i),
+                            pts=[(H0[0], H0[2], ""), (B1[0], B1[2], "B1"), (P[0], P[2], "pivot"), (B2[0], B2[2], "B2")],
+                            lines=[((P[0], P[2]), (i, P[2]))]))
+    return dedupe(out, better=lambda a, b: a["m"] > b["m"])
+
+
+def three_valleys(B, t_from=0):
+    """V1-P1-V2-P2-V3 consecutive swing pivots; confirmation = first close above the higher peak"""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    for m in M:
+        piv = B.pv[m]
+        for j, (V1, P1, V2, P2, V3) in windows(piv, (-1, 1, -1, 1, -1)):
+            d23 = V3[0] - V2[0]
+            e = search_end(piv, j + 4, n, V3[0] + max(15, d23) + 1)
+            if e < t_from - MARGIN:
+                continue
+            top = max(P1[2], P2[2])
+            vals = np.array([V1[2], V2[2], V3[2]])
+            if closes_above(B, P1[0] + 1, V3[3], lambda x: top):
+                continue
+            i = first_close_above(B, V3[3], e, lambda x: top, vals.min() - LN(1.06))
+            if i is None:
+                continue
+            Hgt = top - vals.min()
+            legs = np.array([P1[2] - V1[2], P1[2] - V2[2], P2[2] - V2[2], P2[2] - V3[2]])
+            out.append(dict(t=i, m=m, Hgt=Hgt, level=top, RSl=vals.min(), spread=vals.max() - vals.min(),
+                            d12=V2[0] - V1[0], d23=d23, wait=i - V3[0],
+                            r1=(P1[2] - max(V1[2], V2[2])) / Hgt, r2=(P2[2] - max(V2[2], V3[2])) / Hgt,
+                            up12=V2[2] - V1[2], up23=V3[2] - V2[2], legs=legs.max() / max(1e-9, legs.min()), pk=abs(P1[2] - P2[2]) / Hgt,
+                            prior=(B.prior_high(V1[0]) - top) / Hgt if Hgt > 0 else np.nan,
+                            w1=B.width(V1[0], Hgt, end=i), w2=B.width(V2[0], Hgt, end=i), w3=B.width(V3[0], Hgt, end=i), clean=B.clean(V1[0], i),
+                            pts=[(V1[0], V1[2], "V1"), (P1[0], P1[2], ""), (V2[0], V2[2], "V2"), (P2[0], P2[2], ""), (V3[0], V3[2], "V3")],
+                            lines=[((P1[0] if P1[2] >= P2[2] else P2[0], top), (i, top))]))
+    return dedupe(out, better=lambda a, b: a["m"] > b["m"])
+
+
+# ═════════════════════════════════ boxes, triangles ═════════════════════════════════
 RECT_LENS = (20, 25, 30, 40, 50, 60, 80, 100, 130, 160, 200, 250)
 
 
-def _distinct(a):
+def _touch(piv, a, b, typ, test):
+    """pivots of type `typ` in [a, b] passing `test`, at least 3 sessions apart"""
     r = []
-    for x in a:
-        if not r or x - r[-1] >= 3:
-            r.append(x)
+    for p in piv:
+        if a <= p[0] <= b and p[1] == typ and test(p[2]):
+            if not r or p[0] - r[-1][0] >= 3:
+                r.append(p)
     return r
 
 
-def rectangles(B, ks=3, t_from=0):
+def rectangles(B, t_from=0):
+    """first close above a horizontal box: 2+ swing highs near its top and 2+ swing lows near its bottom (5+ in all),
+    both lines touched in each half, no bar poking far outside, closes not drifting."""
     lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
-    mx = pd.Series(hi).rolling(2 * ks + 1, center=True, min_periods=ks + 1).max().to_numpy()
-    mn = pd.Series(lo).rolling(2 * ks + 1, center=True, min_periods=ks + 1).min().to_numpy()
-    sh = (hi >= mx); sl = (lo <= mn)
-    hh20 = pd.Series(hi).rolling(20).max().shift(1).to_numpy()
+    piv = [p for p in B.pv[M[0]]]
     out = []
     last = -99
-    for t in range(max(260, t_from - MARGIN), n):
-        if not (cl[t] > hh20[t] and cl[t - 1] <= hh20[t - 1]) or t - last < 10:
+    for t in range(max(70, t_from - MARGIN), n):
+        if not (cl[t] > B.hh20[t] and cl[t - 1] <= B.hh20[t - 1]) or t - last < 10:
             continue
         best = None
         for Ln in RECT_LENS:
-            s, e = t - Ln, t - 1                          # window [s, e]
-            if s < 70:
+            s, e = t - Ln, t - 1
+            if s < 60:
                 break
             top, bot = hi[s:e + 1].max(), lo[s:e + 1].min()
             h = top - bot
-            if not (LN(1.04) <= h <= LN(1.30)):
+            if not (LN(1.04) <= h <= LN(1.30)) or not cl[t] > top:
                 continue
-            if not cl[t] > top:
+            tol = max(LN(1.015), 0.12 * h)
+            pv = [p for p in piv if p[3] <= t]
+            th = _touch(pv, s, e, 1, lambda v: v >= top - tol)
+            tb = _touch(pv, s, e, -1, lambda v: v <= bot + tol)
+            if not (len(th) >= 2 and len(tb) >= 2 and len(th) + len(tb) >= 5):
                 continue
-            idx = np.arange(s, e + 1 - ks)                # swing touches, confirmed by e
-            th = idx[sh[s:e + 1 - ks] & (hi[s:e + 1 - ks] >= top - 0.20 * h)]
-            tb = idx[sl[s:e + 1 - ks] & (lo[s:e + 1 - ks] <= bot + 0.20 * h)]
-            th, tb = _distinct(th), _distinct(tb)        # distinct touches: at least 3 sessions apart
-            if not ((len(th) >= 3 and len(tb) >= 2) or (len(th) >= 2 and len(tb) >= 3)):
-                continue
-            mid = s + Ln / 2                              # side to side: both lines touched in each half
-            halves = (any(x < mid for x in th) and any(x >= mid for x in th) and any(x < mid for x in tb) and any(x >= mid for x in tb))
-            allt = sorted(th + tb)
+            mid = s + Ln / 2
+            halves = (any(x[0] < mid for x in th) and any(x[0] >= mid for x in th) and any(x[0] < mid for x in tb) and any(x[0] >= mid for x in tb))
+            allt = sorted([x[0] for x in th + tb])
             if allt[0] - s > 0.25 * Ln or e - allt[-1] > 0.25 * Ln:
                 continue
-            x = np.arange(Ln); sl_ = np.polyfit(x, cl[s:e + 1], 1)[0] * Ln     # flat: no drift of the closes across the box
-            if abs(sl_) > 0.35 * h:
-                continue
-            pre_lo, pre_hi = lo[max(0, s - 63):s].min(), hi[max(0, s - 63):s].max()   # trend into the box (63 sessions before)
+            x = np.arange(Ln); sl_ = np.polyfit(x, cl[s:e + 1], 1)[0] * Ln
+            pre_lo, pre_hi = lo[max(0, s - 63):s].min(), hi[max(0, s - 63):s].max()
             into = "up" if (bot - pre_lo) >= 0.5 * h and (bot - pre_lo) > (pre_hi - top) else ("down" if (pre_hi - top) >= 0.5 * h else "none")
             best = dict(t=t, s=s, Ln=Ln, Hgt=h, level=top, RSl=bot, ntop=len(th), nbot=len(tb), drift=sl_ / h, into=into, halves=halves,
-                        clean=B.clean(s, t), pts=[(x_, hi[x_], "") for x_ in th] + [(x_, lo[x_], "") for x_ in tb],
+                        tol=tol, clean=B.clean(s, t), pts=[(p[0], p[2], "") for p in th] + [(p[0], p[2], "") for p in tb],
                         lines=[((s, top), (t, top)), ((s, bot), (t, bot))])
         if best is not None:
             out.append(best); last = t
     return out
 
 
+def asc_triangles(B, t_from=0):
+    """ascending triangle (Bulkowski): 3+ swing highs at a flat top (within 2%), 2+ rising swing lows on a support line
+    that no low breaks, first close above the top before the lines meet."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    last = -99
+    for t in range(max(70, t_from - MARGIN), n):
+        if not (cl[t] > B.hh20[t] and cl[t - 1] <= B.hh20[t - 1]) or t - last < 10:
+            continue
+        best = None
+        for m in M[:2]:
+            pv = [p for p in B.pv[m] if p[3] <= t and t - 130 <= p[0] < t]
+            highs = [p for p in pv if p[1] == 1]
+            if len(highs) < 3:
+                continue
+            top = hi[max(0, t - 130):t].max()
+            # the flat top: the recent swing highs within 2% of the highest one, counted back until one is far below
+            tops = []
+            for p in reversed(highs):
+                if p[2] >= top - LN(1.02):
+                    tops.append(p)
+                elif tops:
+                    break
+            tops = tops[::-1]
+            if len(tops) < 3 or tops[-1][0] - tops[0][0] < 15:
+                continue
+            s = tops[0][0]
+            topv = max(p[2] for p in tops)
+            if hi[s:t].max() > topv + 1e-12 or cl[t] <= topv:
+                continue
+            lows = [p for p in pv if p[1] == -1 and p[0] > s]
+            if len(lows) < 2:
+                continue
+            # support: line through the first low and the later low that keeps every low on or above it
+            L0 = lows[0]
+            best_l = None
+            for L1 in lows[1:]:
+                sl = (L1[2] - L0[2]) / (L1[0] - L0[0])
+                if sl <= 0:
+                    continue
+                line = lambda x, sl=sl: L0[2] + sl * (x - L0[0])
+                ii = np.arange(L0[0], t)
+                if (lo[L0[0]:t] < line(ii) - LN(1.005)).any():
+                    continue
+                best_l = (L1, sl)
+            if best_l is None:
+                continue
+            L1, sl = best_l
+            line = lambda x: L0[2] + sl * (x - L0[0])
+            Hgt = topv - L0[2]
+            if Hgt < LN(1.05) or line(t) >= topv:
+                continue
+            rows = [p for p in lows if abs(p[2] - line(p[0])) <= max(LN(1.01), 0.15 * Hgt)]
+            best = dict(t=t, m=m, s=s, Ln=t - s, Hgt=Hgt, level=topv, RSl=lows[-1][2], ntop=len(tops), nbot=len(rows),
+                        rise=(line(t) - L0[2]) / Hgt, apex=(t - s) / max(1, (topv - L0[2]) / sl + L0[0] - s), clean=B.clean(s, t),
+                        pts=[(p[0], p[2], "") for p in tops] + [(p[0], p[2], "") for p in rows],
+                        lines=[((s, topv), (t, topv)), ((L0[0], L0[2]), (t, line(t)))])
+            break
+        if best is not None:
+            out.append(best); last = t
+    return out
+
+
+# ═════════════════════════════════ round turns ═════════════════════════════════
 def rounding_bottoms(B, t_from=0):
     lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
     out = []
-    hh20 = pd.Series(hi).rolling(20).max().shift(1).to_numpy()
     C = np.exp(cl)
     last = -99
     for t in range(max(330, t_from - MARGIN), n):
-        if not (cl[t] > hh20[t]) or t - last < 10:
+        if not (cl[t] > B.hh20[t]) or t - last < 10:
             continue
-        seg = hi[t - 326:t][::-1]                         # t-1 back
+        seg = hi[t - 326:t][::-1]
         rec_ = np.flatnonzero(seg >= np.maximum.accumulate(seg) - 1e-12)
         cand = [t - 1 - r for r in rec_ if hi[t - 1 - r] < cl[t]]
         if not cand:
             continue
-        L = min(cand)                                     # the farthest high that the close clears (the left rim)
+        L = min(cand)
         if not (cl[t - 1] <= hi[L]):
             continue
         Ln = t - L
@@ -380,8 +541,9 @@ def rounding_bottoms(B, t_from=0):
         rm, kk, xb = template_fit(C, L, t, np.exp(PB), np.exp(hi[L]))
         bpos = (b - L) / Ln
         lpeak = bool(hi[L] >= hi[max(0, L - 15):L + 1].max() - 1e-12)
+        zone = PB + 0.25 * depth                       # time spent near the bottom: a round turn, not a V
         out.append(dict(t=t, L=L, b=b, Ln=Ln, Hgt=depth, level=hi[L], RSl=PB, rmse=rm, kexp=kk, bpos=bpos, lpeak=lpeak,
-                        wB=B.width(b, depth, side=20), clean=B.clean(L, t),
+                        wB=B.width(b, depth, side=20, end=t), low_share=float((cl[L:t] <= zone).mean()), clean=B.clean(L, t),
                         pts=[(L, hi[L], "rim"), (b, PB, "low")], lines=[((L, hi[L]), (t, hi[L]))]))
         last = t
     return out
@@ -391,93 +553,80 @@ def inv_desc_scallops(B, t_from=0):
     lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
     out = []
     Cm = np.exp(-cl)
-    for k in (6, 9, 13):
-        z = B.zz[k]
-        for j in range(len(z) - 2):
-            (a, t1, al), (b, t2, bh), (c, t3, cl_) = z[j], z[j + 1], z[j + 2]
-            if not (t1 == -1 and t2 == 1 and t3 == -1):
+    for m in M[1:]:
+        piv = B.pv[m]
+        for j, (a, b, c) in windows(piv, (-1, 1, -1)):
+            al, bh, cl_ = a[2], b[2], c[2]
+            if not cl_ < al:
                 continue
-            if not cl_ < al:                                # descending: ends below where it started
+            W = c[0] - a[0]
+            e = search_end(piv, j + 2, n, c[0] + W + 1)
+            if e < t_from - MARGIN:
                 continue
-            if c + 2 * (c - a) + 59 < t_from - MARGIN:
+            i = first_close_above(B, c[3], e, lambda x: bh, cl_)
+            if i is None:
                 continue
-            start = c + k + 1
-            res = None
-            for i in range(c + 1, min(n, c + 2 * (c - a) + 60)):
-                if lo[i] < cl_:
-                    break
-                if cl[i] > bh:
-                    if i >= start:
-                        res = i
-                    break
-            if res is None:
-                continue
-            i = res
             up, dn = bh - al, bh - cl_
-            W = c - a
-            back = np.flatnonzero(lo[b:c + 1] <= al)
-            c1 = b + int(back[0]) if len(back) else c
-            rm, kk, xb = template_fit(Cm, a, c1, np.exp(-bh), np.exp(-al)) if c1 - a >= 8 else (9, None, None)
-            topw = float((hi[a:c1 + 1] >= bh - 0.2 * up).mean()) if c1 > a else 0.0
-            out.append(dict(t=i, A=a, Bp=b, Cv=c, k=k, W=W, Hgt=dn, level=bh, RSl=cl_, ratio=up / dn, rmse=rm, kexp=kk, topw=topw,
-                            wait=i - c, clean=B.clean(a, i), pts=[(a, al, "A"), (b, bh, "B"), (c, cl_, "C")], lines=[((b, bh), (i, bh))]))
-    return dedupe([], out, better=lambda a, b: a["rmse"] < b["rmse"])
+            back = np.flatnonzero(lo[b[0]:c[0] + 1] <= al)
+            c1 = b[0] + int(back[0]) if len(back) else c[0]
+            rm, kk, xb = template_fit(Cm, a[0], c1, np.exp(-bh), np.exp(-al)) if c1 - a[0] >= 8 else (9, None, None)
+            topw = float((hi[a[0]:c1 + 1] >= bh - 0.2 * up).mean()) if c1 > a[0] else 0.0
+            out.append(dict(t=i, m=m, W=W, Hgt=dn, level=bh, RSl=cl_, ratio=up / dn, rmse=rm, kexp=kk, topw=topw,
+                            wait=i - c[0], clean=B.clean(a[0], i), pts=[(a[0], al, "A"), (b[0], bh, "B"), (c[0], cl_, "C")],
+                            lines=[((b[0], bh), (i, bh))]))
+    return dedupe(out, better=lambda a, b: a["rmse"] < b["rmse"])
 
 
 def barr_bottoms(B, t_from=0):
+    """bump-and-run reversal bottom (Bulkowski): a gentle down trendline through 2+ swing highs of the lead-in (a month or
+    more), then the bump - price falls away fast to at least twice the lead-in's distance below the line - then the run:
+    first close above the line."""
     lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
     out = []
-    for k in (6, 9, 13):
-        z = B.zz[k]
-        highs = [p for p in z if p[1] == 1]
-        for x, (A, _, Ah) in enumerate(highs):
-            if A + 299 < t_from - MARGIN:
+    for m in M[1:]:
+        highs = [p for p in B.pv[m] if p[1] == 1]
+        for x, A in enumerate(highs):
+            if A[0] + 300 < t_from - MARGIN:
                 continue
-            for (T2, _, T2h) in highs[x + 1:x + 6]:      # second touch of the down-sloping line: a later swing high
-                if T2 - A < 15 or T2h >= Ah:
+            for T2 in highs[x + 1:x + 5]:
+                if T2[0] - A[0] < 20 or T2[2] >= A[2]:
                     continue
-                s = (T2h - Ah) / (T2 - A)
-                line = lambda i: Ah + s * (i - A)
-                seg = np.arange(A, T2 + 1)
-                if (hi[A:T2 + 1] > line(seg) + 1e-9).any():
+                s = (T2[2] - A[2]) / (T2[0] - A[0])
+                line = lambda i, s=s: A[2] + s * (i - A[0])
+                seg = np.arange(A[0], T2[0] + 1)
+                if (hi[A[0]:T2[0] + 1] > line(seg) + LN(1.01)).any():
                     continue
-                res = None
-                for i in range(T2 + 1, min(n, A + 300)):
-                    if cl[i] > line(i):
-                        res = i
+                lead_h = (line(seg) - lo[A[0]:T2[0] + 1]).max()
+                # the bump: the lowest point (furthest below the line) after T2, before price gets back to the line
+                i = None
+                deep, bot = 0.0, None
+                for k in range(T2[0] + 1, min(n, A[0] + 300)):
+                    dd = line(k) - lo[k]
+                    if dd > deep:
+                        deep, bot = dd, k
+                    if cl[k] > line(k):
+                        i = k
                         break
-                if res is None:
-                    continue
-                t = res
-                if (hi[T2 + 1:t] > line(np.arange(T2 + 1, t)) + LN(1.01)).any():
-                    continue
-                Ln = t - A
-                if Ln < 40:
-                    continue
-                dist = line(np.arange(A, t)) - lo[A:t]
-                q = max(5, Ln // 4)
-                lead_h = dist[:q].max()
-                bidx = int(np.argmax(dist)); bump_h = dist[bidx]; bot = A + bidx
-                outside = np.flatnonzero(dist[:bidx + 1] <= lead_h)      # the bump starts where price leaves the lead-in channel
-                bstart = A + (outside[-1] if len(outside) else 0)
-                lead_len = bstart - A
-                if bot - bstart < 3:
-                    continue
+                    if hi[k] > line(k) + LN(1.01):
+                        break
+                if i is None or bot is None or i < t_from - MARGIN:
+                    break
+                if T2[3] > i:
+                    break
+                bump_drop = (lo[T2[0]] - lo[bot]) / max(1, bot - T2[0])          # speed of the fall into the bump
                 lead_slope = -s
-                bump_slope = (lo[bstart] - lo[bot]) / (bot - bstart)
-                out.append(dict(t=t, A=A, T2=T2, k=k, Ln=Ln, Hgt=bump_h, level=line(t), RSl=lo[bot], lead_h=lead_h, bump_h=bump_h,
-                                ratio=bump_h / lead_h if lead_h > 0 else np.nan, lead_len=lead_len, bot=bot, bstart=bstart,
-                                steep=bump_slope / lead_slope if lead_slope > 0 else np.nan,
-                                run=t - bot, clean=B.clean(A, t),
-                                pts=[(A, Ah, "A"), (T2, T2h, ""), (bstart, lo[bstart], "bump"), (bot, lo[bot], "low")],
-                                lines=[((A, Ah), (t, line(t)))]))
+                out.append(dict(t=i, m=m, A=A[0], T2=T2[0], Ln=i - A[0], lead_len=T2[0] - A[0], Hgt=deep, level=line(i), RSl=lo[bot],
+                                lead_h=lead_h, ratio=deep / lead_h if lead_h > 0 else np.nan,
+                                steep=bump_drop / lead_slope if lead_slope > 0 else np.nan, run=i - bot, bot=bot, clean=B.clean(A[0], i),
+                                pts=[(A[0], A[2], "A"), (T2[0], T2[2], ""), (bot, lo[bot], "bump")],
+                                lines=[((A[0], A[2]), (i, line(i)))]))
                 break
-    return dedupe([], out, better=lambda a, b: a["ratio"] > b["ratio"])
+    return dedupe(out, better=lambda a, b: a["ratio"] > b["ratio"])
 
 
+# ═════════════════════════════════ uptrend bases (O'Neil, Minervini) ═════════════════════════════════
 def pct_zigzag(hi, lo, a, b, thr):
-    """percentage zig-zag on [a, b): alternating swing highs/lows with reversals of at least thr (log)."""
-    piv = [(a, 1, hi[a])]; mode = -1                     # start at the base high, look for a low
+    piv = [(a, 1, hi[a])]; mode = -1
     cur_i, cur_v = a, lo[a]
     for i in range(a + 1, b):
         if mode == -1:
@@ -495,9 +644,7 @@ def pct_zigzag(hi, lo, a, b, thr):
 
 
 def vcps(B, rs=None, t_from=0):
-    """VCP (Minervini): the base starts at a peak (no higher high in the 10 sessions before it); every contraction lasts at
-    least a week (5 sessions high to next high, 3+ high to low); all base highs up to 325 sessions back are tried, nearest
-    first, at four swing sizes."""
+    """VCP (Minervini) - unchanged from update 29 (it already measured each contraction with a percentage zig-zag)."""
     lo, hi, cl, n, V = B.lo, B.hi, B.cl, B.n, B.V
     C = B.C
     s50 = pd.Series(C).rolling(50).mean().to_numpy(); s150 = pd.Series(C).rolling(150).mean().to_numpy()
@@ -516,8 +663,8 @@ def vcps(B, rs=None, t_from=0):
         found = None
         for H0 in H0s:
             if H0 >= 10 and hi[H0] < hi[H0 - 10:H0].max() - 1e-12:
-                continue                                  # the left side of a base is a peak: no higher high in the 10 sessions before
-            for thr in (1.03, 1.045, 1.06, 1.08):        # coarser swing filters merge the small wiggles inside a long base
+                continue
+            for thr in (1.03, 1.045, 1.06, 1.08):
                 piv = pct_zigzag(hi, lo, H0, t, LN(thr))
                 pairs = [(piv[x], piv[x + 1]) for x in range(len(piv) - 1) if piv[x][1] == 1 and piv[x + 1][1] == -1]
                 if not (2 <= len(pairs) <= 6):
@@ -558,151 +705,45 @@ def vcps(B, rs=None, t_from=0):
     return out
 
 
-# ── head and shoulders (bottom = inverse H&S; top = the same detector on the mirror image) ──
-HSP = dict(scales=(4, 6, 9, 13, 19), head_min=0.20, sh_sym=0.25, t_lo=0.5, t_hi=2.0, sd_lo=0.30, sd_hi=0.85,
-           neck_slope=0.40, w_min=15, w_max=250, h_min=np.log(1.06), prior=0.5, guard=0.35, rs_wait=10)
-
-
-def hs_detect(lo, hi, cl, V, t_from=0, P=HSP):
-    """lo/hi/cl: log prices (or mirrored for tops). One pattern per breakout (cleanest across scales)."""
-    n = len(cl)
-    r = np.abs(np.diff(cl)); big = np.r_[0, (r > np.log(1 + P["guard"])).astype(int)].cumsum()
-    found = {}
-    for k in P["scales"]:
-        zz = zigzag(lo, hi, k)
-        for j in range(len(zz) - 2):
-            (LS, tL, LSl), (A1, tA, A1h), (HD, tH, HDl) = zz[j], zz[j + 1], zz[j + 2]
-            if not (tL == -1 and tA == 1 and tH == -1):
-                continue
-            if not (HDl < LSl):
-                continue
-            if lo[LS:A1 + 1].min() < LSl - 1e-12 or hi[LS:HD + 1].max() > A1h + 1e-12:
-                continue
-            start = HD + k + 1                       # head confirmed
-            if start >= n:
-                continue
-            d1 = HD - LS
-            imax = min(n - 1, HD + int(P["t_hi"] * d1) + max(P["rs_wait"], d1) + 1)
-            if imax < t_from - MARGIN:
-                continue
-            A2 = None; A2h = -np.inf
-            res = None
-            for i in range(HD + 1, imax + 1):
-                if lo[i] < HDl:                       # undercut the head: no pattern
-                    break
-                if i >= start and A2 is not None:
-                    RSi = A2 + 1 + int(np.argmin(lo[A2 + 1:i])) if i - A2 >= 2 else None
-                    if RSi is not None:
-                        s = (A2h - A1h) / (A2 - A1)
-                        level = A1h + s * (i - A1) if s <= 0 else A2h
-                        if cl[i] > level:
-                            res = (i, A2, A2h, RSi, s, level)
-                            break
-                if hi[i] > A2h:
-                    A2, A2h = i, hi[i]
-            if res is None:
-                continue
-            i, A2, A2h, RS, s, level = res
-            RSl = lo[RS]
-            if RSl <= HDl:
-                continue
-            neck = lambda x: A1h + s * (x - A1)
-            prev = np.arange(A2 + 1, i)              # the first close above the confirmation level after the right armpit
-            if len(prev) and (cl[A2 + 1:i] > (neck(prev) if s <= 0 else A2h)).any():
-                continue
-            Hgt = neck(HD) - HDl
-            if Hgt < P["h_min"]:
-                continue
-            hp = (min(LSl, RSl) - HDl) / Hgt
-            sdL, sdR = (neck(LS) - LSl) / Hgt, (neck(RS) - RSl) / Hgt
-            sym = abs(LSl - RSl) / Hgt
-            d2 = RS - HD
-            tr = d2 / d1 if d1 > 0 else np.inf
-            slope = abs(A2h - A1h) / Hgt
-            W = RS - LS
-            p0 = max(0, LS - 63)
-            prior = (hi[p0:LS + 1].max() - neck(LS)) / Hgt if LS - p0 >= 20 else np.nan
-            wait = i - RS
-            ok = dict(head=hp >= P["head_min"], sym=sym <= P["sh_sym"], time=P["t_lo"] <= tr <= P["t_hi"],
-                      sd=(P["sd_lo"] <= sdL <= P["sd_hi"]) and (P["sd_lo"] <= sdR <= P["sd_hi"]),
-                      slope=slope <= P["neck_slope"], width=P["w_min"] <= W <= P["w_max"],
-                      prior=bool(prior >= P["prior"]), wait=wait <= max(P["rs_wait"], d2),
-                      guard=big[i] - big[max(0, LS - 1)] == 0)
-            if not all(ok.values()):
-                continue
-            xs = [LS, A1, HD, A2, RS, i]; ys = [LSl, A1h, HDl, A2h, RSl, cl[i]]     # cleanliness vs the ideal zig-zag
-            ideal = np.interp(np.arange(LS, i + 1), xs, ys)
-            rmse = float(np.sqrt(np.mean((cl[LS:i + 1] - ideal) ** 2)) / Hgt)
-            rec = dict(t=i, LS=LS, A1=A1, HD=HD, A2=A2, RS=RS, k=k, Hgt=Hgt, symm=sym, W=W, rmse=rmse, level=level,
-                       LSl=LSl, A1h=A1h, HDl=HDl, A2h=A2h, RSl=RSl, s=s, clean=True,
-                       pts=[(LS, LSl, "S"), (A1, A1h, ""), (HD, HDl, "H"), (A2, A2h, ""), (RS, RSl, "S")],
-                       lines=[((A1, A1h), (i, neck(i)))])
-            near = [kk for kk in found if abs(kk - i) <= 5]     # one pattern per breakout day: keep the cleanest across scales
-            if near:
-                best = min(near, key=lambda kk: found[kk]["rmse"])
-                if rec["rmse"] < found[best]["rmse"]:
-                    for kk in near:
-                        del found[kk]
-                    found[i] = rec
-            else:
-                found[i] = rec
-    return [found[k] for k in sorted(found)]
-
-
-def ihs(B, t_from=0):
-    return hs_detect(B.lo, B.hi, B.cl, B.V, t_from)
-
-
-def hst(B, t_from=0):
-    """head-and-shoulders top: the bottom detector on the mirror image; prices are flipped back for display."""
-    out = hs_detect(-B.hi, -B.lo, -B.cl, B.V, t_from)
-    for p in out:
-        p["mirror"] = True
-    return out
-
-
-# ── cup with handle (O'Neil / Bulkowski), on raw prices ──
-CWP = dict(h_min=5, h_max=60, h_depth_min=0.02, h_depth_max=0.12, cup_min=35, cup_max=325, depth_min=0.12, depth_max=0.35,
-           lip_lo=0.93, lip_hi=1.03, bpos_lo=0.15, bpos_hi=0.85, u_zone=0.40, u_share=0.30, guard=0.35, wedge=0.0005,
-           spike=1.04, rmse=0.16, lipsup=3)
+CWP = dict(h_min=5, h_max=60, h_depth_max=0.15, cup_min=35, cup_max=325, depth_min=0.12, depth_max=0.35,
+           lip_lo=0.90, lip_hi=1.03, bpos_lo=0.2, bpos_hi=0.8, u_zone=0.33, u_share=0.30, guard=0.35, wedge=0.0005, rmse=0.16)
 
 
 def cups(B, t_from=0, P=CWP):
-    """shape rules here; the O'Neil quality rules (prior uptrend, lip near the 6-month high, breakout and handle volume)
-    are applied as rules, exactly as in the study."""
+    """cup with handle (O'Neil, Bulkowski): left lip = the high the cup starts from (nothing higher in the 6 weeks before
+    it or inside the cup), U-shaped, 12-35% deep, 7+ weeks; handle a week or more, in the upper half, drifting down or
+    sideways, no deeper than 15%; buy on the first close above the right lip (the handle's high)."""
     O, H, L, C, V = B.O, B.H, B.L, B.C, B.V
     n = len(C)
     if n < 120:
         return []
     r = np.abs(np.diff(C) / C[:-1])
     big = np.r_[0, (r > P["guard"]).astype(int)].cumsum()
-    v50 = pd.Series(V).rolling(50, min_periods=30).mean().shift(1).to_numpy()
+    v50 = B.v50
     hh5 = pd.Series(H).rolling(5).max().shift(1).to_numpy()
     out = []
     last_t = -999
     for t in range(max(60, t_from - MARGIN), n):
-        if not (C[t] > hh5[t]):                        # must clear at least a 5-day high (the handle)
-            continue
-        if t - last_t < 10:
+        if not (C[t] > hh5[t]) or t - last_t < 10:
             continue
         lo_ = max(0, t - 1 - P["h_max"])
-        seg = H[lo_:t][::-1]                             # t-1 back
+        seg = H[lo_:t][::-1]
         sufmax = np.maximum.accumulate(seg)
-        recs = np.flatnonzero(seg >= sufmax - 1e-12)     # backward records = candidate right lips
+        recs = np.flatnonzero(seg >= sufmax - 1e-12)
         found = None
         for k in recs:
             iR = t - 1 - k
-            hl = t - 1 - iR                              # handle length (sessions R+1..t-1)
+            hl = t - 1 - iR
             if hl < P["h_min"]:
                 continue
             PR = H[iR]
             if not (C[t] > PR and C[t - 1] <= PR):
                 continue
-            PH = L[iR + 1:t].min(); iH = iR + 1 + int(np.argmin(L[iR + 1:t]))
+            iH = iR + 1 + int(np.argmin(L[iR + 1:t])); PH = L[iH]
             hd = 1 - PH / PR
-            if not (P["h_depth_min"] <= hd <= P["h_depth_max"]):
+            if not (0.015 <= hd <= P["h_depth_max"]):
                 continue
-            a = max(0, iR - P["cup_max"])                # left lip: past a dip of depth_min, then the nearest high at lip level
+            a = max(0, iR - P["cup_max"])
             lows_b = L[a:iR][::-1]
             runmin = np.minimum.accumulate(lows_b)
             dip = np.flatnonzero(runmin <= PR * (1 - P["depth_min"]))
@@ -714,62 +755,47 @@ def cups(B, t_from=0, P=CWP):
             if not len(lipk):
                 continue
             j0 = iR - 1 - (jd + lipk[0])
-            w0 = max(0, j0 - 20)
-            iL = w0 + int(np.argmax(H[w0:j0 + 1]))
+            w0 = max(0, j0 - 30)
+            iL = w0 + int(np.argmax(H[w0:j0 + 1]))          # the left lip: the highest high just before the cup
             PL = H[iL]
-            cl = iR - iL
-            if not (P["cup_min"] <= cl <= P["cup_max"]):
+            cl_ = iR - iL
+            if not (P["cup_min"] <= cl_ <= P["cup_max"]):
                 continue
             if not (P["lip_lo"] <= PR / PL <= P["lip_hi"]):
                 continue
-            if hl > max(P["h_min"], 0.5 * cl):
+            if H[iL + 1:iR].max() > max(PL, PR) or (iL > 0 and H[max(0, iL - 30):iL].max() > PL):
+                continue
+            if hl > max(P["h_min"], 0.5 * cl_):
                 continue
             iB = iL + int(np.argmin(L[iL:iR + 1])); PB = L[iB]
-            if H[iB:iR + 1].max() > PR:                  # R must be the highest point of the right side
-                continue
             depth = 1 - PB / PL
             if not (P["depth_min"] <= depth <= P["depth_max"]):
                 continue
-            bpos = (iB - iL) / cl
+            bpos = (iB - iL) / cl_
             if not (P["bpos_lo"] <= bpos <= P["bpos_hi"]):
                 continue
             top = min(PL, PR)
-            zone = PB + P["u_zone"] * (top - PB)
-            ushare = float((C[iL:iR + 1] <= zone).mean())
+            ushare = float((C[iL:iR + 1] <= PB + P["u_zone"] * (top - PB)).mean())
             if ushare < P["u_share"]:
                 continue
-            if PH < PB + 0.5 * (PR - PB):              # handle in the upper half
+            if PH < PB + 0.5 * (PR - PB):
                 continue
             x = np.arange(hl)
             slope = np.polyfit(x, L[iR + 1:t] / PR, 1)[0] if hl >= 3 else 0.0
-            if slope > P["wedge"]:                       # rising-low (wedging) handle
+            if slope > P["wedge"]:
                 continue
-            sixm = H[max(0, iL - 126):iL + 1].max() / PL if iL >= 60 else np.nan
-            if not (sixm <= 10):
-                continue
-            nb = np.r_[H[max(0, iL - 10):max(0, iL - 1)], H[iL + 2:iL + 11]]
-            if len(nb) and PL > P["spike"] * nb.max():
-                continue
-            rm, kk, xb = template_fit(C, iL, iR, PB, min(PL, PR))
+            rm, kk, xb = template_fit(C, iL, iR, PB, top)
             if rm > P["rmse"]:
-                continue
-            ls = lip_support(H, iL, PL)
-            if ls < P["lipsup"]:
-                continue
-            p0 = max(0, iL - 250)
-            prior = PL / L[p0:iL + 1].min() - 1 if iL - p0 >= 60 else np.nan
-            if not (prior >= -1):                        # the study's shape run skipped these (no year of history before the cup)
-                continue
-            vx = V[t] / v50[t] if v50[t] > 0 else np.nan
-            if not (vx >= 0):
                 continue
             if big[t] - big[max(0, iL - 1)] > 0:
                 continue
+            p0 = max(0, iL - 250)
+            prior = PL / L[p0:iL + 1].min() - 1 if iL - p0 >= 60 else np.nan
+            sixm = H[max(0, iL - 126):iL + 1].max() / PL if iL >= 60 else np.nan
+            vx = V[t] / v50[t] if v50[t] > 0 else np.nan
             hv = V[iR + 1:t].mean() / v50[iR] if v50[iR] > 0 else np.nan
-            if not (hv <= 1e9):
-                continue
             found = dict(t=t, iL=iL, iB=iB, iR=iR, iH=iH, PL=PL, PB=PB, PR=PR, PH=PH, depth=depth, prior=prior, vx=vx, hvol=hv,
-                         sixm=sixm, clean=True, Hgt=math.log(PR / PB), level=math.log(PR), RSl=math.log(PH),
+                         sixm=sixm, ushare=ushare, rmse=rm, clean=True, Hgt=math.log(PR / PB), level=math.log(PR), RSl=math.log(PH),
                          pts=[(iL, math.log(PL), "lip"), (iB, math.log(PB), "low"), (iR, math.log(PR), "lip"), (iH, math.log(PH), "handle")],
                          lines=[((iR, math.log(PR)), (t, math.log(PR)))])
             break
@@ -779,7 +805,168 @@ def cups(B, t_from=0, P=CWP):
     return out
 
 
-# ═════════════════════════════════ rules (as numbers; identical to the study) ═════════════════════════════════
+def flat_bases(B, t_from=0):
+    """flat base (O'Neil): after an advance of 20%+, price moves sideways 5+ weeks within 15% of its high; buy on the first
+    close above the high of the range."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    last = -99
+    for t in range(max(150, t_from - MARGIN), n):
+        if not (cl[t] > B.hh20[t]) or t - last < 10:
+            continue
+        best = None
+        for L_ in (25, 30, 35, 40, 50, 60, 75):
+            s = t - L_
+            seg = hi[s:t]
+            H0 = s + int(np.argmax(seg))
+            top = hi[H0]
+            if H0 > s + 0.25 * L_ or not (cl[t] > top and cl[t - 1] <= top):
+                continue
+            if hi[max(0, s - 20):s].max() > top:                 # the base starts at the high: nothing higher just before it
+                continue
+            bl = H0 + int(np.argmin(lo[H0:t]))               # the base's low: after its high
+            depth = top - lo[bl]
+            if depth > LN(1 / 0.85) or depth < LN(1.04):
+                continue
+            pr = prior_rise(B, H0, 130)
+            best = dict(t=t, s=H0, H0=H0, Ln=t - H0, Hgt=depth, level=top, RSl=lo[bl], depth=depth, prior=pr,
+                        clean=B.clean(H0, t), pts=[(H0, top, "high"), (bl, lo[bl], "low")],
+                        lines=[((H0, top), (t, top)), ((H0, lo[bl]), (t, lo[bl]))])
+        if best is not None:
+            out.append(best); last = t
+    return out
+
+
+def asc_bases(B, t_from=0):
+    """ascending base (O'Neil): three pullbacks of 8-25%, each low above the one before and each rally to a higher high,
+    8-20 weeks in all; buy on the first close above the third pullback's high."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    for m in M[1:]:
+        piv = B.pv[m]
+        for j, w in windows(piv, (1, -1, 1, -1, 1, -1)):
+            H0, L1, H1, L2, H2, L3 = w
+            e = search_end(piv, j + 5, n, L3[0] + 31)
+            if e < t_from - MARGIN:
+                continue
+            i = first_close_above(B, L3[3], e, lambda x: H2[2], L3[2] - 1e-9)
+            if i is None:
+                continue
+            pulls = [H0[2] - L1[2], H1[2] - L2[2], H2[2] - L3[2]]
+            out.append(dict(t=i, m=m, Hgt=H2[2] - L1[2], level=H2[2], RSl=L3[2], pulls=pulls, L=i - H0[0],
+                            steps=[H1[2] - H0[2], H2[2] - H1[2]], lefthi=bool(hi[max(0, H0[0] - 40):H0[0] + 1].max() <= H0[2] + 1e-12),
+                            hh=bool(H1[2] > H0[2] and H2[2] > H1[2]), hl=bool(L2[2] > L1[2] and L3[2] > L2[2]),
+                            prior=prior_rise(B, H0[0], 130), clean=B.clean(H0[0], i),
+                            pts=[(H0[0], H0[2], ""), (L1[0], L1[2], "1"), (H1[0], H1[2], ""), (L2[0], L2[2], "2"), (H2[0], H2[2], ""), (L3[0], L3[2], "3")],
+                            lines=[((H2[0], H2[2]), (i, H2[2]))]))
+    return dedupe(out, better=lambda a, b: a["m"] > b["m"])
+
+
+def high_tight_flags(B, t_from=0):
+    """high tight flag / power play (O'Neil, Minervini, Bulkowski): a 90%+ rise in at most 8 weeks, then a flag that gives
+    back no more than 25% over 1-6 weeks; buy on the first close above the flag's high (the top of the pole)."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    last = -99
+    for t in range(max(60, t_from - MARGIN), n):
+        if not (cl[t] > B.hh20[t]) or t - last < 10:
+            continue
+        best = None
+        for fl in range(5, 31):
+            T = t - 1 - fl                      # pole top: the highest high of the flag area
+            if T < 45:
+                break
+            if hi[T] < hi[T:t].max() - 1e-12:
+                continue
+            if not (cl[t] > hi[T] and cl[t - 1] <= hi[T]):
+                continue
+            a = max(0, T - 40)
+            L0 = a + int(np.argmin(lo[a:T + 1]))
+            rise = hi[T] - lo[L0]
+            if rise < LN(1.9):
+                continue
+            fdrop = hi[T] - lo[T + 1:t].min()
+            if fdrop > LN(1 / 0.75):
+                continue
+            best = dict(t=t, T=T, L0=L0, pole=T - L0, rise=rise, fl=t - T, fdrop=fdrop, Hgt=rise, level=hi[T], RSl=lo[T + 1:t].min(),
+                        clean=B.clean(L0, t), pts=[(L0, lo[L0], "pole"), (T, hi[T], "top"), (T + 1 + int(np.argmin(lo[T + 1:t])), lo[T + 1:t].min(), "flag")],
+                        lines=[((T, hi[T]), (t, hi[T]))])
+            break
+        if best is not None:
+            out.append(best); last = t
+    return out
+
+
+def flags(B, t_from=0):
+    """bull flag (Edwards & Magee, Bulkowski): a steep pole of 20%+ in at most 4 weeks, then a short flag (1-4 weeks) that
+    drifts down or sideways between parallel lines and gives back at most half the pole; buy on the first close above the
+    flag's upper line."""
+    lo, hi, cl, n = B.lo, B.hi, B.cl, B.n
+    out = []
+    pv = B.pv[M[0]]
+    for j in range(len(pv) - 1):
+        L0, T = pv[j], pv[j + 1]
+        if not (L0[1] == -1 and T[1] == 1):
+            continue
+        pole = T[2] - L0[2]
+        if pole < LN(1.20) or T[0] - L0[0] > 20 or pole / max(1, T[0] - L0[0]) < LN(1.012):
+            continue
+        if T[0] + 25 < t_from - MARGIN:
+            continue
+        floor = T[2] - 0.5 * pole
+        # upper line: from the pole top through the highest later swing high (flat if none); breakout = first close above it
+        res = None
+        for i in range(T[0] + 4, min(n, T[0] + 21)):
+            if lo[i] < floor:
+                break
+            hs = [p for p in pv if T[0] < p[0] < i and p[1] == 1 and p[3] <= i]
+            if hs:
+                P2 = max(hs, key=lambda p: p[2])
+                sl = min(0.0, (P2[2] - T[2]) / (P2[0] - T[0]))
+            else:
+                sl = 0.0
+            line = lambda x, sl=sl: T[2] + sl * (x - T[0])
+            ii = np.arange(T[0] + 1, i)
+            if (hi[T[0] + 1:i] > line(ii) + LN(1.005)).any():
+                continue
+            if cl[i] > line(i):
+                if cl[T[0] + 1:i].size and (cl[T[0] + 1:i] > line(ii)).any():
+                    break
+                res = (i, sl)
+                break
+        if res is None:
+            continue
+        i, sl = res
+        fl = lo[T[0] + 1:i]
+        if not len(fl):
+            continue
+        fb = T[0] + 1 + int(np.argmin(fl))
+        drop = T[2] - lo[fb]
+        if drop < LN(1.03):
+            continue
+        line = lambda x: T[2] + sl * (x - T[0])
+        xs = np.arange(T[0] + 1, i)
+        c0 = float((lo[T[0] + 1:i] - sl * (xs - T[0])).min())       # lower line: parallel, through the lowest point of the flag
+        low_line = lambda x: c0 + sl * (x - T[0])
+        out.append(dict(t=i, L0=L0[0], T=T[0], pole=pole, pole_len=T[0] - L0[0], fl=i - T[0], drop=drop, retr=drop / pole, slope=sl,
+                        Hgt=pole, level=line(i), RSl=lo[fb], clean=B.clean(L0[0], i), conf_ok=bool(T[3] <= i),
+                        pts=[(L0[0], L0[2], "pole"), (T[0], T[2], ""), (fb, lo[fb], "")],
+                        lines=[((T[0], T[2]), (i, line(i))), ((T[0], low_line(T[0])), (i, low_line(i)))]))
+    return dedupe(out, better=lambda a, b: a["pole"] > b["pole"])
+
+
+# ═════════════════════════════════ rules ═════════════════════════════════
+def _hs_rule(p):
+    return (p["Hgt"] >= LN(1.10) and p["head"] >= 0.20 and p["symm"] <= 0.20 and 0.30 <= p["sdL"] <= 0.85 and 0.30 <= p["sdR"] <= 0.85
+            and 0.5 <= p["tratio"] <= 2.0 and p["slope"] <= 0.40 and 20 <= p["W"] <= 250 and p["prior"] >= 0.5)
+
+
+def _complex_hs(p):
+    return (p["complex"] and p["mid_ok"] and p["sd_min"] >= 0.25 and p["sd_max"] <= 0.85 and p["head"] >= 0.2
+            and p["osym"] <= 0.25 and 0.5 <= p["tratio"] <= 2.0 and 25 <= p["W"] <= 250 and p["Hgt"] >= LN(1.10) and p["prior"] >= 0.5
+            and abs(p["slope"]) <= 0.4 and p["wait"] <= 20)
+
+
 def _eve_eve(p):
     return (p["diff"] <= LN(1.06) and 10 <= p["gap"] <= 60 and p["rise"] >= LN(1.10) and p["wait"] <= max(15, p["gap"])
             and p["prior"] >= 1.0 and p["prior30"] >= 0.75 and p["Hgt"] >= LN(1.12) and p["w1"] >= 8 and p["w2"] >= 8)
@@ -792,29 +979,28 @@ def _big_w(p):
 
 def _triple_bottom(p):
     return (p["spread"] <= min(LN(1.05), 0.25 * p["Hgt"]) and p["r1"] >= 0.4 and p["r2"] >= 0.4 and p["d12"] >= 8 and p["d23"] >= 8
-            and p["d12"] + p["d23"] <= 250 and p["prior"] >= 0.5 and p["up12"] >= -LN(1.02) and p["up12"] + p["up23"] >= -LN(1.02)
-            and p["Hgt"] >= LN(1.10) and p["wait"] <= max(15, p["d23"]))
+            and p["d12"] + p["d23"] <= 250 and p["prior"] >= 0.5 and p["Hgt"] >= LN(1.10) and p["wait"] <= max(15, p["d23"]))
 
 
 def _three_rising(p):
     w = (p["w1"], p["w2"], p["w3"])
-    return (p["up12"] >= LN(1.02) and p["up23"] >= LN(1.02) and max(w) <= 2.5 * min(w) and p["r1"] >= 0.3 and p["r2"] >= 0.3
-            and p["d12"] >= 6 and p["d23"] >= 6 and p["d12"] + p["d23"] <= 200 and p["Hgt"] >= LN(1.08) and p["wait"] <= max(15, p["d23"]))
-
-
-def _complex_hs(p):
-    return (p["complex"] and p["first"] and p["mid_ok"] and p["sd_min"] >= 0.25 and p["sd_max"] <= 0.85 and p["head"] >= 0.2
-            and p["osym"] <= 0.25 and 0.5 <= p["tratio"] <= 2.0 and 25 <= p["W"] <= 250 and p["Hgt"] >= LN(1.10) and p["prior"] >= 0.5
-            and abs(p["slope"]) <= 0.4 and p["wait"] <= 20)
+    return (p["up12"] >= LN(1.02) and p["up23"] >= LN(1.02) and max(w) <= 2.5 * min(w) and p["legs"] <= 2.5 and p["pk"] <= 0.25
+            and p["Hgt"] <= LN(1.60) and p["r1"] >= 0.3
+            and p["r2"] >= 0.3 and p["d12"] >= 6 and p["d23"] >= 6 and p["d12"] + p["d23"] <= 200 and p["Hgt"] >= LN(1.08)
+            and p["wait"] <= max(15, p["d23"]))
 
 
 def _rect_ok(p):
     return p["halves"] and LN(1.05) <= p["Hgt"] <= LN(1.20) and abs(p["drift"]) <= 0.25
 
 
+def _atri(p):
+    return p["ntop"] >= 3 and p["nbot"] >= 2 and 15 <= p["Ln"] <= 130 and p["rise"] >= 0.30 and p["Hgt"] >= LN(1.06)
+
+
 def _rounding_bottom(p):
     return (p["rmse"] <= 0.16 and 0.2 <= p["bpos"] <= 0.8 and p["kexp"] is not None and p["kexp"] >= 1.25 and 40 <= p["Ln"] <= 325
-            and p["wB"] >= 8 and p["lpeak"])
+            and p["wB"] >= 8 and p["lpeak"] and p["low_share"] >= 0.20)
 
 
 def _scallop(p):
@@ -823,8 +1009,8 @@ def _scallop(p):
 
 
 def _barr(p):
-    return (p["ratio"] >= 2.5 and p["lead_len"] >= max(20, 0.25 * p["Ln"]) and p["steep"] >= 2.5 and 40 <= p["Ln"] <= 300
-            and p["run"] >= 5 and p["Hgt"] >= LN(1.15))
+    return (p["ratio"] >= 2.0 and p["lead_len"] >= 20 and p["steep"] >= 2.5 and 40 <= p["Ln"] <= 300 and p["run"] >= 5
+            and p["Hgt"] >= LN(1.15))
 
 
 def _vcp(p):
@@ -832,12 +1018,31 @@ def _vcp(p):
             and p["vol_rel50"] < 1 and p["trend_template"] and p["rs"] >= 70 and p["h0sup"] >= 2 and p["higher_lows"])
 
 
-def _hs_final(p):
-    return p["Hgt"] >= LN(1.10) and p["W"] >= 20 and p["symm"] <= 0.20 and p["rmse"] <= 0.22
-
-
 def _cwh(p):
     return p["prior"] >= 0.30 and p["sixm"] <= 1.05 and p["vx"] >= 1.4 and p["hvol"] <= 1.10
+
+
+def _dbb(p):
+    return (p["prior"] >= LN(1.30) and p["lefthi"] and 0 < p["under"] <= LN(1.08) and p["mid"] >= 0.5 and p["below"] > 0
+            and LN(1.12) <= p["depth"] <= LN(1.40) and 35 <= p["L"] <= 325)
+
+
+def _flat(p):
+    return p["prior"] >= LN(1.20) and p["Ln"] >= 25
+
+
+def _abase(p):
+    return (p["hh"] and p["hl"] and all(LN(1.08) <= x <= LN(1.25) for x in p["pulls"]) and 40 <= p["L"] <= 100
+            and max(p["steps"]) <= LN(1.20) and p["Hgt"] <= LN(1.45) and p["lefthi"]
+            and p["prior"] >= LN(1.20))
+
+
+def _htf(p):
+    return True
+
+
+def _flag(p):
+    return p["retr"] <= 0.5 and 4 <= p["fl"] <= 20 and p["conf_ok"]
 
 
 def _safe(rule):
@@ -849,30 +1054,36 @@ def _safe(rule):
     return f
 
 
-# (id, detector, rule, kind)  - the order here is only for running; the site orders by config/pattern_evidence.json
+# (id, detector, rule, kind)
 PATTERNS = [
     ("vcp", "vcp", _safe(_vcp), "buy"),
-    ("scallop", "scallop", _safe(_scallop), "buy"),
-    ("ihs", "ihs", _safe(_hs_final), "buy"),
-    ("bigw", "double", _safe(_big_w), "buy"),
-    ("tb", "valleys", _safe(_triple_bottom), "buy"),
-    ("rectb", "rect", _safe(lambda p: p["into"] == "down" and _rect_ok(p)), "buy"),
+    ("htf", "htf", _safe(_htf), "buy"),
+    ("flag", "flag", _safe(_flag), "buy"),
+    ("flat", "flat", _safe(_flat), "buy"),
+    ("abase", "abase", _safe(_abase), "buy"),
+    ("dbb", "dbb", _safe(_dbb), "buy"),
+    ("cwh", "cup", _safe(_cwh), "buy"),
+    ("atri", "atri", _safe(_atri), "buy"),
+    ("ihs", "ihs", _safe(_hs_rule), "buy"),
     ("chs", "chs", _safe(_complex_hs), "buy"),
+    ("bigw", "double", _safe(_big_w), "buy"),
+    ("ee", "double", _safe(_eve_eve), "buy"),
+    ("tb", "valleys", _safe(_triple_bottom), "buy"),
     ("3rv", "valleys", _safe(_three_rising), "buy"),
+    ("rectb", "rect", _safe(lambda p: p["into"] == "down" and _rect_ok(p)), "buy"),
     ("rectt", "rect", _safe(lambda p: p["into"] == "up" and _rect_ok(p)), "buy"),
     ("rb", "rbottom", _safe(_rounding_bottom), "buy"),
+    ("scallop", "scallop", _safe(_scallop), "buy"),
     ("barr", "barr", _safe(_barr), "buy"),
-    ("ee", "double", _safe(_eve_eve), "buy"),
-    ("cwh", "cup", _safe(_cwh), "buy"),
-    ("hst", "hst", _safe(_hs_final), "sell"),
+    ("hst", "hst", _safe(_hs_rule), "sell"),
 ]
-DETECT = {"vcp": vcps, "scallop": inv_desc_scallops, "ihs": ihs, "double": double_bottoms, "valleys": three_valleys,
-          "rect": rectangles, "chs": complex_hs, "rbottom": rounding_bottoms, "barr": barr_bottoms, "cup": cups, "hst": hst}
+DETECT = {"vcp": vcps, "htf": high_tight_flags, "flag": flags, "flat": flat_bases, "abase": asc_bases, "dbb": dbb, "cup": cups,
+          "atri": asc_triangles, "ihs": ihs, "chs": complex_hs, "double": double_bottoms, "valleys": three_valleys,
+          "rect": rectangles, "rbottom": rounding_bottoms, "scallop": inv_desc_scallops, "barr": barr_bottoms, "hst": hst}
 BUY_DET = [k for k in DETECT if k != "hst"]
 
 
 def run(B, dets, rs, t_from):
-    """{detector: [records with t >= t_from]}"""
     res = {}
     for k in dets:
         f = DETECT[k]
@@ -882,7 +1093,6 @@ def run(B, dets, rs, t_from):
 
 
 def hits(B, dets, rs, t_from):
-    """[(pattern id, record)] that pass every rule (and the one-day-move data guard)"""
     found = run(B, dets, rs, t_from)
     out = []
     for pid, det, rule, kind in PATTERNS:
@@ -978,6 +1188,8 @@ def card(pid, p, d, gap, kind):
     mir = p.get("mirror", False)
     px = (lambda y: math.exp(-y)) if mir else (lambda y: math.exp(y))
     dates = d["date"].tolist()
+    if pid == "bigw" and "A" in p:                  # show the tall left side the Big W needs
+        p = dict(p, pts=[(p["A"], p["Ah"], "top")] + p["pts"])
     t = p["t"]
     fm = gap is not None
     last_real = n - 1
@@ -987,8 +1199,11 @@ def card(pid, p, d, gap, kind):
     if pid == "cwh":
         target = p["PR"] + (p["PR"] - p["PB"])
         ht = p["PR"] / p["PB"] - 1
-    elif pid == "vcp":
+    elif pid in NO_TARGET:                          # O'Neil / Minervini bases: no measured target - trail the stop
         target = None
+        ht = math.exp(p["Hgt"]) - 1
+    elif pid == "flag":                             # Bulkowski: the pole's height added to the flag's low
+        target = math.exp(p["RSl"] + p["Hgt"])
         ht = math.exp(p["Hgt"]) - 1
     else:
         target = level * math.exp(-p["Hgt"]) if mir else level * math.exp(p["Hgt"])
@@ -1041,10 +1256,10 @@ def card(pid, p, d, gap, kind):
     row["tch"] = [[[dt(i), rd(v)] for i, v in L_] for L_ in tch]
     row["nt"] = int(sum(len(L_) for L_ in tch))
     if pid.startswith("rect") and len(p["lines"]) == 2:
-        # a rectangle's rule: a touch is a swing high in the top fifth of the box (a swing low in the bottom fifth).
+        # a rectangle's rule: a touch is a swing high near the top (a swing low near the bottom), within the box's tolerance.
         # zn = [lower edge of the ceiling zone, upper edge of the floor zone], drawn as bands so every counted swing sits inside one
         top_, bot_ = p["lines"][0][0][1], p["lines"][1][0][1]
-        row["zn"] = [rd(px(top_ - 0.20 * (top_ - bot_))), rd(px(bot_ + 0.20 * (top_ - bot_)))]
+        row["zn"] = [rd(px(top_ - p["tol"])), rd(px(bot_ + p["tol"]))]
     if pid == "vcp":
         row["nT"] = p["nT"]
         row["dep"] = [round((math.exp(x) - 1) * 100, 1) for x in p["depths"]]
