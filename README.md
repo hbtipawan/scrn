@@ -170,7 +170,7 @@ The **Long bases** tab lists every stock that is in a base on the daily chart, s
 
 ## Chart patterns (Patterns tab)
 
-The **Patterns** tab lists every liquid stock showing one of 13 classic chart patterns, plus head-and-shoulders tops as sell warnings. The patterns are listed in the order they did on NSE from 2005 to 2026, best first.
+The **Patterns** tab lists every liquid stock showing one of 19 chart patterns (classic Bulkowski patterns and O'Neil/Minervini bases; update 38), plus head-and-shoulders tops as sell warnings. The patterns are listed in the order they did on NSE from 2006 to 2026, best first.
 
 - **Broke out:** the first close through the pattern's level in the last 10 sessions.
 - **Forming:** everything is in place except that close, and the close it needs is at most 5% above today's. Set an alert at the level.
@@ -178,14 +178,15 @@ The **Patterns** tab lists every liquid stock showing one of 13 classic chart pa
 
 **The patterns, in the site's order.** The rules for each are written out in the tab and in `config/pattern_evidence.json`.
 
-| Pattern | Source | On NSE, 2005–26 |
+| Pattern | Source | On NSE, 2006–26 (update 38) |
 |---|---|---|
-| VCP (volatility contraction) | Minervini | **beat plain breakouts by 5.0 points over 3 months** (likely +2.0 to +8.2), 118 cases |
-| Inverted descending scallop, inverse head and shoulders, Big W, triple bottom, rectangle bottom, complex head and shoulders bottom, three rising valleys, rectangle top, rounding bottom, bump-and-run reversal bottom | Bulkowski | no better than a plain breakout from the same depth (−1.5 to +1.5 points) |
-| Eve & Eve double bottom, cup with handle | Bulkowski, O'Neil | too few cases to judge (30 and 57) |
-| Head and shoulders top (sell warning) | Bulkowski | stocks lagged the average stock 56% of the time afterwards, against 55% on any random day |
+| VCP (volatility contraction) | Minervini | **beat plain breakouts by 7.6 points over 3 months** (likely +2.0 to +16.4), 127 cases |
+| High tight flag, ascending base, bull flag, ascending triangle, complex H&S bottom, inverted descending scallop, Big W, triple bottom, rectangle top, inverse H&S, three rising valleys, rectangle bottom, rounding bottom, Eve & Eve double bottom | O'Neil, Minervini, Edwards & Magee, Bulkowski | no better than a plain breakout from the same depth (−3.1 to +2.4 points; none proven) |
+| Cup with handle | O'Neil, Bulkowski | too few cases to judge (16) |
+| Flat base, double-bottom base, bump-and-run reversal bottom | O'Neil, Bulkowski | worse than a plain breakout (−1.1 to −2.5 points) |
+| Head and shoulders top (sell warning) | Bulkowski | stocks lagged the average stock 57% of the time afterwards, the same as on any random day |
 
-- **How each one was tested.** Every liquid NSE stock, 2005–2026, buying at the next day's open. Each pattern was compared with **plain breakouts**: a close at a 60-day high, from the same distance below the 6-month high, in the same years.
+- **How each one was tested.** Every liquid NSE stock, 2006–2026, buying at the next day's open. Each pattern was compared with **plain breakouts**: a close at a 60-day high, from the same distance below the 6-month high, in the same years.
 - **What the tab shows.**
   - A table of results for every pattern: cases, gain over a plain breakout, how often it beat the average stock, Bulkowski's "fails to move 5%" and "average move" next to his US figures, and how many of 12 random signals looked right on the chart.
   - The same numbers are in `config/pattern_evidence.json`.
@@ -198,12 +199,11 @@ The **Patterns** tab lists every liquid stock showing one of 13 classic chart pa
 - **Stock card.** Any stock that has a pattern shows a "Chart pattern" section, whether you open it from search or from anywhere else. The section has the chart, the levels, what the pattern is, and how it did.
 - **How the forming list works.** The code adds one hypothetical session (today's close moved up, or down for the head-and-shoulders top) and asks the same detectors whether that close would confirm a pattern that passes every rule. The lowest such close is the trigger shown.
 - **The VCP's base must start at a peak.** There can be no higher high in the 10 sessions before it, as in Minervini's charts. Without that rule, most "bases" began at a lower high after an earlier, bigger top.
-- **Checks.**
-  - The site's code (`scripts/patterns.py`) reproduces the study's signals exactly: 1,077 of 1,077 on 220 stocks over 2005–26.
-  - Cutting the history at random dates and running only the last 10 sessions gives the same list as a full run, at all 1,014 test dates.
-  - Each signal was also re-checked with the history cut at its own day, to rule out look-ahead.
-- **Run time.** About 2–3 minutes in the evening run, for about 1,500 stocks.
-- **Caveat.** Stocks delisted more than a year ago are missing from the test data. Patterns can overlap: one stock can show two of them at once.
+- **Checks (update 38).**
+  - Every point is a zig-zag swing fixed on the day its turn completed; 491 random signals were re-found identically with the history cut at the signal day (no look-ahead).
+  - 12 random cases of each pattern were drawn and compared with the book definition: 8–11 of 12 matched.
+- **Run time.** About a minute in the evening run, for about 1,300 stocks.
+- **Caveat.** Some delisted stocks are missing from the test data. Patterns can overlap: one stock can show two of them at once.
 
 ## Stage (Weinstein, weekly) and RS → Stage 2 stocks
 
@@ -546,6 +546,30 @@ sold ₹173 Cr while arbitrage funds bought ₹1,226 Cr, so an all-schemes figur
 - Still not read: Edelweiss, Mahindra Manulife, JM Financial, Union, ITI, Navi, Jio BlackRock, Zerodha, Shriram, Abakkus —
   their sites block automated reading or need a private interface.
 
+## Update 38 — Patterns: every point is a real swing; 6 more patterns
+
+Audit of the Patterns tab against Bulkowski (*Encyclopedia of Chart Patterns*), O'Neil/IBD, Minervini, Edwards & Magee
+and Lo-Mamaysky-Wang, with 20 years of NSE data (2006–2026, liquid stocks) and an eye check of 12 random charts per pattern.
+
+- **Why patterns looked drawn at random.** Swing points came from a small fractal window, and the last valley was taken
+  "in real time" as the lowest bar since the last peak — often a 1-day dip right after a peak. Three rising valleys and
+  BARR bottoms were hit worst (old code: 6 and 5 of 12 random cases matched the book; BARR's second trendline touch could
+  sit after the bump). Now `scripts/patterns.py` takes every point from a threshold zig-zag sized to the stock's own ATR
+  (1.5 / 2.5 / 4 / 6 × ATR(20), at least 3%): a valley or peak counts only if price turned that much on both sides, the
+  turn complete by the breakout day. Lines are drawn through those same points. Checked: 491 random signals re-found
+  identically with the history cut at the signal day (no look-ahead).
+- **Rules tightened from the sources:** 3 rising valleys must be proportional (legs within 2.5×, peaks within a quarter
+  of the height, height 8–60%); BARR lead-in = two swing highs before the bump, bump ≥ 2× the lead-in; H&S and complex
+  H&S need no close through the neckline before the right shoulder, and a rising neckline is drawn flat from the right
+  armpit (the real breakout level); cup with handle: the left lip is the cup's high, U-shape stricter, handle ≤ 15%;
+  rectangles: touches within 1.5% or an eighth of the box; rounding bottoms must spend time near the low.
+- **New patterns:** high tight flag / power play, bull flag, flat base, ascending base, double-bottom base (O'Neil W) and
+  ascending triangle. O'Neil/Minervini bases show "None (trail)" for target.
+- **NSE results (config/pattern_evidence.json, new tier "Worse than a plain breakout"):** only the VCP beat plain
+  breakouts (+7.6 points over 3 months, 127 cases). High tight flag (+2.4) and ascending base (+1.1) leaned positive but
+  are not proven; flat base, double-bottom base and BARR did worse than a plain breakout. H&S tops: no better than a
+  random day. The daily run takes about a minute for the patterns.
+- **Also in this zip:** the update-38 workflow fix (publishing retried when GitHub cannot find the site files).
 ## Update 37 — Bases: touch-point audit and fix
 
 Checked the long-base identifier against the books (O'Neil/IBD, Minervini, Bulkowski, Darvas, Weinstein, Lo-Mamaysky-Wang)
