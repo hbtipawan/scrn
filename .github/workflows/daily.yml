@@ -209,5 +209,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+      # GitHub sometimes answers "No artifacts named github-pages were found" although the upload
+      # just succeeded (a GitHub-side timing fault, seen on 11, 14 and 15 Dec). One failed try must not
+      # waste the 25-minute run, so wait and try again (up to 3 tries in all).
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Publish again (try 2, after a short wait)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 40
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Publish again (try 3, after a longer wait)
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
+        run: sleep 90
+      - id: deployment3
+        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v5
