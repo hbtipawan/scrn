@@ -1,18 +1,23 @@
 {
- "run": "2026-12-16 16:36",
+ "run": "2026-12-17 16:42",
  "delivery": {
   "added": [],
-  "not_published": [],
+  "not_published": [
+   "2026-12-16"
+  ],
   "last": "2026-12-15"
  },
  "indices": {
   "added": [],
-  "not_published": [],
+  "not_published": [
+   "2026-12-16"
+  ],
   "last": "2026-12-15"
  },
- "fo_list": 218,
+ "corp_actions_error": "NSE corporate actions (sme) not reachable",
+ "fo_list": "not refreshed",
  "close_check": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "checked": 0,
   "note": "NSE file not available"
  }
