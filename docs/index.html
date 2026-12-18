@@ -1795,6 +1795,104 @@ details.exp,.drawer header{background:var(--card)}
   .sws.hasgrp .sw-panel{grid-column:1}.sws.hasgrp .sw-main{grid-column:2}.sws.hasgrp .sw-grp{grid-column:3}.sws.hasgrp .sw-list{grid-column:4}
 }
 @media (hover:none) and (pointer:coarse) and (min-width:1101px) and (max-width:1366px){.sws{--lw:212px;--pw:292px;--gw:200px}}
+
+/* ── update 40: performance strip, list close button ── */
+.swright{display:inline-flex;align-items:center;gap:14px;margin-left:auto;flex:none}
+.swperf{display:inline-flex;gap:2px}.swperf[hidden]{display:none}
+.swpf{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;padding:1px 6px;border-radius:9px;line-height:1.18}
+.swpf i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted)}
+.swpf b{font-size:15.5px;font-weight:700}
+.sw-bot .swasof{margin-left:0}
+@media (max-width:1700px) and (min-width:761px){.sw-bot .swasof{display:none}}
+@media (max-width:760px){.swperf{display:none}}
+.swcs{display:none}
+@media (max-width:1280px){.swcl{display:none}.swcs{display:inline}}
+.swpf{padding:0 6px}
+@media (hover:none) and (pointer:coarse) and (min-width:761px){.swdock .swib{height:46px}.swdock .swstep{width:56px}.sw-bot{padding-block:4px;row-gap:4px}.sw-top{column-gap:4px}.swsym input{width:96px}}
+@media (hover:none) and (pointer:coarse) and (min-width:761px) and (max-width:1100px){.sw-top [data-swt="full"]{display:none}}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px){.sws{--lw:200px;--pw:268px;--gw:190px}.swpf{min-width:48px;padding:0 4px}.swperf{gap:0}.swright{gap:10px}.sw-bot{gap:8px}.sw-bot .swseg.sm button{padding-inline:9px}}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px){.swpf{min-width:44px;padding:0 3px}.swpf b{font-size:14.5px}.swpf i{font-size:12px}.swdock .swdl span{display:none}.swdock .swdl{padding:0 12px;min-width:50px}.swzoom{margin-left:2px}.swzoom button{min-width:36px}.sw-bot .swseg.sm button{padding-inline:8px}}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px){.swpf{padding:0 2px}.swpf b{font-size:14px}.swdock .swstep{width:50px;min-width:50px}.swdock .swpos{min-width:58px}.swright{gap:6px}.sw-bot{gap:6px}.swdock{gap:2px;padding:4px}}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px){.swpf{padding:0 1px;min-width:42px}.sw-bot{padding-inline:6px}.sw-bot .swseg.sm button{padding-inline:6px}}
+.swpf+.swpf{border-left:1px solid var(--line);border-radius:0}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px){.swpf{padding:0 3px;min-width:40px}.swpf b{font-size:13.5px}.swpf i{font-size:11.5px}.swdock .swdl{min-width:46px;padding:0 10px}}
+.swlclose{display:none}
+@media (max-width:1100px),(hover:none) and (pointer:coarse){.swlclose{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin:-6px -6px -6px auto;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:18px;font-weight:700;padding:0}}
+@media (hover:none) and (pointer:coarse) and (min-width:761px){.swdock{margin-left:0}}
+
+/* ══ update 40: modern layer (soft surfaces, pill navigation, rounded bars). It only restyles; no content moves. ══ */
+:root{--r:16px;--hair:rgba(16,35,61,.10);--shadow:0 1px 2px rgba(16,35,61,.05),0 12px 32px -16px rgba(16,35,61,.20);--desk:#F0F3F8;--lift:0 1px 2px rgba(16,35,61,.10),0 8px 20px -10px rgba(16,35,61,.28)}
+:root[data-theme="dark"]{--hair:rgba(255,255,255,.09);--shadow:inset 0 1px 0 rgba(255,255,255,.04),0 16px 36px -20px rgba(0,0,0,.75);--desk:#080D16;--lift:0 1px 2px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.8)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hair:rgba(255,255,255,.09);--shadow:inset 0 1px 0 rgba(255,255,255,.04),0 16px 36px -20px rgba(0,0,0,.75);--desk:#080D16;--lift:0 1px 2px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.8)}}
+body{background:radial-gradient(1000px 480px at 10% -6%,color-mix(in srgb,var(--s1) 8%,transparent),transparent 64%),radial-gradient(900px 420px at 100% 0,color-mix(in srgb,var(--s3) 6%,transparent),transparent 60%),var(--desk);background-attachment:fixed}
+h1,h2,h3,h4{font-stretch:100%;letter-spacing:-.015em}
+/* header */
+.band{background:radial-gradient(760px 240px at 90% -60%,rgba(76,139,216,.34),transparent 70%),radial-gradient(620px 220px at 4% 140%,rgba(31,161,132,.20),transparent 70%),linear-gradient(180deg,#0A1628,#0E2038);border-bottom:1px solid rgba(255,255,255,.06)}
+.band::before,.band::after{display:none}
+.topbar{padding-block:16px 8px}
+.brand b.wm{font-stretch:100%;font-size:26px;letter-spacing:.045em}
+.hero-idx,.health{border-radius:18px;border-color:rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:none}
+.msbtn{border-radius:999px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+/* navigation: pills on a frosted bar */
+.tabbar{background:color-mix(in srgb,var(--desk) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);border-bottom:1px solid var(--hair);box-shadow:none;padding-block:7px}
+.tabbar .wrap{gap:4px}
+.tab{padding:8px 14px 8px 10px;border-radius:13px;border-bottom:0!important;font-size:16.5px;font-weight:600;transition:background .15s,color .15s,box-shadow .15s}
+.tab:hover{background:color-mix(in srgb,var(--tv,var(--ink)) 9%,transparent);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair),var(--lift)}
+.tab svg{border-radius:10px}
+/* page titles */
+.sec-head h2{font-size:31px;font-weight:800;letter-spacing:-.028em}
+.sec-head h2::before{display:none}
+.sec-head p{font-size:16.5px;line-height:1.55;max-width:78ch}
+/* surfaces */
+.card,.dcol .dsec{border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow)}
+.toolbar{padding:16px 20px;gap:14px 30px}
+.ctl>span{font-size:13.5px;font-weight:650;letter-spacing:.01em}
+.seg{background:color-mix(in srgb,var(--ink) 5.5%,var(--card));border:0;border-radius:13px;padding:4px;gap:2px;box-shadow:none}
+.seg button{padding:8px 15px;border-radius:10px;transition:background .14s,color .14s}
+.seg button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair),var(--lift)}
+.btn,.btn.alt{border-radius:12px}
+.btn.alt,.ghost,.chipbtn,.wlchip{border:1px solid var(--hair);background:var(--card);box-shadow:none}
+.chipbtn,.wlchip{border-radius:999px}
+.chipbtn:hover,.wlchip:hover{background:var(--soft);border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+/* KPI tiles: colour dot instead of a coloured top bar */
+.tile{padding:16px 18px}
+.tile::before{display:none}
+.tile .k{display:flex;align-items:center;gap:8px;font-size:15px}
+.tile .k::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--tc,var(--s1));box-shadow:0 0 0 4px color-mix(in srgb,var(--tc,var(--s1)) 16%,transparent)}
+.tile .v{font-stretch:100%;font-size:36px;letter-spacing:-.025em}
+.tile .bar{height:8px;border-radius:99px;box-shadow:none;background:color-mix(in srgb,var(--ink) 8%,var(--card))}
+.tile .bar i{border-radius:99px}
+/* Rotation bars */
+.rows{padding:6px}
+.brow{border-top:0;border-radius:13px;padding:12px 16px;margin:1px 0;transition:background .14s}
+.brow:hover,.brow.open{background:color-mix(in srgb,var(--ink) 4.5%,transparent)}
+.btrack{height:30px}
+.btrack::before{content:"";position:absolute;left:0;right:0;top:10px;height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.btrack .zero{top:3px;bottom:3px;width:2px;border-radius:2px;opacity:.28}
+.btrack .fill{top:8px;bottom:8px;border-radius:99px!important}
+.fill.pos{background:linear-gradient(90deg,color-mix(in srgb,var(--up) 45%,#fff),var(--up))}
+.fill.neg{background:linear-gradient(270deg,color-mix(in srgb,var(--down) 45%,#fff),var(--down))}
+.bval{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.rkl{border-radius:99px;padding:3px 11px}
+/* tables */
+.dt th{background:color-mix(in srgb,var(--ink) 3.5%,var(--card));font-size:13.5px;font-weight:650;letter-spacing:.01em;border-bottom:1px solid var(--hair)}
+.dt th:first-child,.dt td:first-child{background:var(--card)}
+.dt td{border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}
+.dt tbody tr:hover td{background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+.tscroll{border-radius:var(--r)}
+/* chart window and drawer */
+.sws{background:var(--card)}
+.sw-top,.sw-bot{border-color:var(--hair)}
+.swseg{background:color-mix(in srgb,var(--ink) 5.5%,var(--card));border-radius:11px}
+.swseg button[aria-pressed="true"]{background:var(--card);box-shadow:0 0 0 1px var(--hair),var(--lift)}
+.swib{border-radius:11px}.swib:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.swbtn{border-radius:11px;border-color:var(--hair)}
+.sw-list,.sw-grp,.sw-panel{border-color:var(--hair)}
+.swi{border-bottom-color:color-mix(in srgb,var(--ink) 6%,transparent)}
+.swi.on{box-shadow:inset 3px 0 0 var(--s1);background:color-mix(in srgb,var(--s1) 11%,transparent)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -5862,7 +5960,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNa
     <button type="button" class="swib" data-swt="draw" aria-pressed="${SST.draw!==false}" title="Drawing tools">${SW_ICO.draw}</button>
     <button type="button" class="swib" data-swt="shot" title="Save a picture of the chart" aria-label="Save a picture of the chart">${SW_ICO.shot}</button>
     <span class="swgap"></span>
-    <button type="button" class="swbtn" data-swcard title="Open the stock card">Stock card</button>
+    <button type="button" class="swbtn" data-swcard title="Open the stock card"><span class="swcl">Stock card</span><span class="swcs">Card</span></button>
     <a class="swbtn" id="swtv" target="_blank" rel="noopener" title="Open on TradingView"><span class="swtvl">TradingView</span><span class="swtvs">TV</span> ↗</a>
     <button type="button" class="swib wide" data-swt="full" title="Full chart: hide the list and the data panel (press again to bring them back)" aria-label="Full chart">${SW_ICO.full}<span>Full chart</span></button>
     <button type="button" class="swib wide" data-swt="panel" title="Show or hide the data panel" aria-label="Show or hide the data panel">${SW_ICO.panel}<span>Data</span></button>
@@ -5871,7 +5969,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNa
   <aside class="sw-list" id="swlist" aria-label="Stocks"></aside>
   <div class="sw-main"><div class="sw-plot" id="swplot"><div class="gchart" id="schartbox"><div class="swleg" id="swleg"></div></div></div>
     <div class="swearn" id="swearn" hidden></div>
-    <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swzoom" role="group" aria-label="Zoom"><button type="button" data-swzoom="out" title="Zoom out: more bars" aria-label="Zoom out">−</button><button type="button" data-swzoom="in" title="Zoom in: fewer bars" aria-label="Zoom in">+</button></span><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel <span class="swarr" aria-hidden="true">›</span></button><span class="swdock" role="group" aria-label="Change chart"><button type="button" class="swib swdl" data-swt="list" aria-pressed="true" title="Show or hide the stock list (L)" aria-label="Show or hide the stock list">${SW_ICO.list}<span>List</span></button><button type="button" class="swib swstep" data-swstep="-1" title="Previous in the list" aria-label="Previous">‹</button><span class="swpos num"></span><button type="button" class="swib swstep" data-swstep="1" title="Next in the list" aria-label="Next">›</button></span></div></div>
+    <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swzoom" role="group" aria-label="Zoom"><button type="button" data-swzoom="out" title="Zoom out: more bars" aria-label="Zoom out">−</button><button type="button" data-swzoom="in" title="Zoom in: fewer bars" aria-label="Zoom in">+</button></span><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel <span class="swarr" aria-hidden="true">›</span></button><span class="swright"><span class="swperf" id="swperf" role="list" aria-label="Price change over time" hidden></span><span class="swdock" role="group" aria-label="Change chart"><button type="button" class="swib swdl" data-swt="list" aria-pressed="true" title="Show or hide the stock list (L)" aria-label="Show or hide the stock list">${SW_ICO.list}<span>List</span></button><button type="button" class="swib swstep" data-swstep="-1" title="Previous in the list" aria-label="Previous">‹</button><span class="swpos num"></span><button type="button" class="swib swstep" data-swstep="1" title="Next in the list" aria-label="Next">›</button></span></span></div></div>
   <aside class="sw-panel" id="swpanel" aria-label="Data panel"></aside>`;
   swSwipe(m.querySelector(".sw-bot"));
   document.addEventListener("click",swOutside,true)}
@@ -5882,7 +5980,7 @@ async function swGo(sym){const m=$("#smodal");if(!m)return;const tok=++SW.tok;SW
   const x=D.by[sym]||{};const q=$("#swq");if(q&&document.activeElement!==q)q.value=sym;
   $("#swname").innerHTML=`<b>${esc(x.n||sym)}</b>${x.ind?`<span>${esc(x.ind)}</span>`:""}`;$("#swtv").href=tv(sym);
   const ws=$("#swstar");if(ws)ws.outerHTML=wlStar(sym).replace('class="wlbtn','id="swstar" class="wlbtn swstar');
-  swList();swGrp();swPanel(sym);swNavUpd();
+  swList();swGrp();swPanel(sym);swPerf(D.by[sym]?.r);swNavUpd();
   const box=$("#schartbox");if(!SCH&&box)box.insertAdjacentHTML("beforeend",`<div class="swload">Loading ${esc(sym)}…</div>`);
   try{const [C,F]=await Promise.all([scComLoad(),scFileLoad(sym),lwcLoad(),viLoad().catch(()=>null)]);const ov=await scOverlays(sym);if(tok!==SW.tok||!swOpen())return;
     SCX={sym,C,F,ov};sRender();box?.querySelector(".swload")?.remove();swPanel(sym,F,C);swFnoMark(sym);
@@ -5893,7 +5991,7 @@ function swList(){const el=$("#swlist");if(!el)return;const gc=SW.grp?.mode==="c
   const pk=SW.grp?SW.grp.per:"1D";
   const row=s=>{const x=D.by[s]||{},c=x.r?.[pk];return `<button type="button" class="swi${s===SW.sym?" on":""}" data-swgo="${esc(s)}"${s===SW.sym?' aria-current="true"':""}><span class="swis">${esc(s)}${isFno(s)?'<i class="swfo" title="F&amp;O stock">F&amp;O</i>':""}</span><span class="num ${cls(c)}">${isNum(c)?sgn(c,2):""}</span><span class="swin">${esc((x.n||"").slice(0,26))}</span><span class="num swip">${isNum(x.px)?inr(x.px):""}</span></button>`};
   const back=gc?`<button type="button" class="swi swback${SW.gm?" on":""}" data-swgback${SW.gm?' aria-current="true"':""}><span class="swis">◂ ${esc(SW.grp.rows[SW.grp.i]?.name||"Group")} chart</span><span class="num ${cls(SW.grp.rows[SW.grp.i]?.v)}">${sgn(SW.grp.rows[SW.grp.i]?.v,2)}</span></button>`:"";
-  el.innerHTML=`<div class="swlh"><b>${esc(gc?`Constituents · ${pk==="1D"?"today":PL[pk]||pk}`:own?(SW.src||"From the table"):"Recently viewed")}</b><span class="num">${L.length}</span>${gc?`<button type="button" class="swlx" data-swcons aria-label="Hide the constituents" title="Hide the constituents">✕</button>`:""}</div><div class="swlb">${back}${L.map(row).join("")||`<p class="note" style="padding:10px 14px">Open a chart from any table to list its stocks here.</p>`}</div>
+  el.innerHTML=`<div class="swlh"><b>${esc(gc?`Constituents · ${pk==="1D"?"today":PL[pk]||pk}`:own?(SW.src||"From the table"):"Recently viewed")}</b><span class="num">${L.length}</span>${gc?`<button type="button" class="swlx" data-swcons aria-label="Hide the constituents" title="Hide the constituents">✕</button>`:`<button type="button" class="swlx swlclose" data-swt="list" aria-label="Close the stock list" title="Close the list">✕</button>`}</div><div class="swlb">${back}${L.map(row).join("")||`<p class="note" style="padding:10px 14px">Open a chart from any table to list its stocks here.</p>`}</div>
     <p class="swlk">↑ ↓ move through the list · type to search</p>`;
   el.querySelector(".swi.on")?.scrollIntoView({block:"nearest"})}
 function swGrp(){const el=$("#swgrp"),G=SW.grp;if(!el||!G)return;const P=G.per,pl=P==="1D"?"today":PL[P];
@@ -5922,6 +6020,8 @@ matchMedia("(max-width:1100px)").addEventListener?.("change",()=>{const m=$("#sm
   m.classList.toggle("nolist",nar||phone||(SW.grp?.mode==="chart"?!SW.cons:SST.list===false));m.classList.toggle("nopanel",nar||phone||SST.panel===false);
   swTogState?.()});
 function swNavStep(d){const G=SW.grp;if(G?.mode==="chart"&&SW.gm&&!SW.sym){swGroupGo(G.i+d);return}swStep(d)}
+function swPerf(R){const el=$("#swperf");if(!el)return;if(!R){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;el.innerHTML=["1D","1W","1M","3M","6M","1Y"].map(k=>`<span class="swpf" role="listitem" title="${k==="1D"?"Today":k} change"><i>${k}</i><b class="num ${isNum(R[k])?cls(R[k]):""}">${isNum(R[k])?sgn(R[k],1):"–"}</b></span>`).join("")}
 function swNavUpd(){const els=document.querySelectorAll("#smodal .swpos");if(!els.length)return;const G=SW.grp;let i,n;
   if(G?.mode==="chart"&&SW.gm&&!SW.sym){i=G.i;n=G.rows.length}else{const L=SW.list.length>1?SW.list:SW.hist;i=L.indexOf(SW.sym);n=L.length}
   const t=n>1&&i>=0?`${i+1} / ${n}`:"";els.forEach(el=>el.textContent=t);
@@ -5974,7 +6074,7 @@ async function openGroupWS(kind,name,el){
   else swShell(m);
   swGoG(SW.grp.i)}
 function swConsSet(on){const m=$("#smodal");if(!m)return;SW.cons=on;m.classList.toggle("nolist",!on);if(on&&swNarrow())m.classList.add("nopanel");swTogState()}
-function swSubj(g){const m=$("#smodal");if(!m)return;m.classList.toggle("gsubj",!!g);const cb=m.querySelector(".sw-top [data-swcard]");if(cb){cb.textContent=g?"Group card":"Stock card";cb.title=g?"Open the group card: signal history and test results":"Open the stock card"}
+function swSubj(g){const m=$("#smodal");if(!m)return;m.classList.toggle("gsubj",!!g);const cb=m.querySelector(".sw-top [data-swcard]");if(cb){cb.innerHTML=g?'<span class="swcl">Group card</span><span class="swcs">Card</span>':'<span class="swcl">Stock card</span><span class="swcs">Card</span>';cb.title=g?"Open the group card: signal history and test results":"Open the stock card"}
   const tvl=$("#swtv");if(tvl)tvl.hidden=!!g}
 async function swGoG(i){const G=SW.grp,m=$("#smodal");if(!G||!m)return;i=Math.max(0,Math.min(G.rows.length-1,i));G.i=i;const g=G.rows[i],r=g.r,tok=++SW.tok;
   SW.gm={kind:G.kind,name:g.name,id:r.id};SW.sym=null;m.dataset.s="";
@@ -5992,7 +6092,7 @@ async function swGoG(i){const G=SW.grp,m=$("#smodal");if(!G||!m)return;i=Math.ma
 /* the F&O mark on a stock's chart */
 function swFnoMark(sym){$("#swfno")?.remove();if(!sym||!isFno(sym))return;$("#swplot")?.insertAdjacentHTML("beforeend",`<span class="swfno" id="swfno" title="Has futures and options on NSE">FNO</span>`)}
 /* data panel of a group */
-function swPanelG(){const el=$("#swpanel"),G=SW.grp;if(!el||!G)return;const g=G.rows[G.i],r=g.r,u=gU(r),x=r[u]||{},R=x.r||{};
+function swPanelG(){const el=$("#swpanel"),G=SW.grp;if(!el||!G)return;const g=G.rows[G.i],r=g.r,u=gU(r),x=r[u]||{},R=x.r||{};swPerf(R);
   const kv=(k,v,c)=>v==null||v===""?"":`<div class="swkv"><dt>${k}</dt><dd class="num ${c||""}">${v}</dd></div>`,pc=v=>isNum(v)?sgn(v,1):null;
   const stx=({1:"Stage 1",2:"Stage 2",3:"Stage 3",4:"Stage 4"}[x.st]||"–")+(x.st&&isNum(x.std)?` · ${x.stc?"≥ ":""}${x.std}d`:"");
   const src=r.src==="nse"?`NSE's official index; breadth and turnover from its ${u==="l"?r.ml+" liquid":r.m} member stocks`:`Equal-weight index of ${u==="l"?r.ml+" liquid":r.m} member stocks, built by the site (base 100)`;
@@ -6485,7 +6585,7 @@ function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.row
   const nar=(el.clientWidth||SCH.chart.timeScale().width())<760;let psw=60;try{psw=SCH.chart.priceScale("right").width()||60}catch(e){}
   el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}${o.k==="vpro"&&VTB&&nar?`<div class="vptbl nar">${VTB}</div>`:""}</div>${o.k==="vpro"&&VTB&&!nar?`<div class="vptbl" style="top:${top+6}px;right:${psw+8}px">${VTB}</div>`:""}`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");viPaint(t)}
 function swTogState(){const m=$("#smodal");if(!m)return;const hl=m.classList.contains("nolist"),hp=m.classList.contains("nopanel");
-  m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('[data-swt="list"]').forEach(b=>b.setAttribute("aria-pressed",!hl));
+  m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('[data-swt="list"]:not(.swlclose)').forEach(b=>b.setAttribute("aria-pressed",!hl));
   m.querySelectorAll('[data-swt="full"]').forEach(b=>b.setAttribute("aria-pressed",hl&&hp));const r=$("#swreopen");if(r)r.hidden=!hp}
 function sModalClick(e){
   if(e.target.closest("[data-sclose]")){closeStockChart();return}
