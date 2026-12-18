@@ -546,6 +546,28 @@ sold ₹173 Cr while arbitrage funds bought ₹1,226 Cr, so an all-schemes figur
 - Still not read: Edelweiss, Mahindra Manulife, JM Financial, Union, ITI, Navi, Jio BlackRock, Zerodha, Shriram, Abakkus —
   their sites block automated reading or need a private interface.
 
+## Update 39 — iPad right-hand controls, slimmer top, speed and accessibility
+
+- **iPad chart window:** on touch tablets the controls that change the chart are now under the right hand: a large
+  pill at the bottom-right holds List, Previous and Next. The stock list opens from the right edge and the data
+  panel from the left. Swiping the chart left or right still changes the stock. Desktop and phone are unchanged.
+- **Market summary:** Rotation now starts with the same one-line market summary as the other tabs, so the group
+  bars are higher on the screen. "Market detail" opens the full panel and the choice is remembered.
+- **Tab counts** (Scanners, Results, Watchlists) show again on laptops and iPads.
+- **Faster loading:** `meta.json` is always checked with the server; every other data file is requested by the
+  update time in `meta.json`, so the browser keeps them until the next daily update.
+- **Rotation:** the long RS note sits behind "What RS and the red tag mean"; the unused previous-week ranking
+  calculation was removed.
+- **Tables:** a text column (Stock) sorts A to Z on the first click, number columns high to low.
+- **Heat maps:** the white text on mid-tint cells (about 2 to 1 contrast on the light theme) is gone; the normal text
+  colour is used (at least 6 to 1 on light, 4.7 to 1 on dark).
+- **Fonts:** the unused Archivo and IBM Plex fonts are no longer downloaded; chart text uses Inter.
+- **Accessibility:** a "Skip to main content" link; each Rotation row has a real button (the chart button is no longer
+  inside another button); the Multi sub-tabs use `aria-selected`; skeleton blocks instead of the word "Loading…".
+- Smaller fixes: CSV downloads free their temporary link; "Today in brief" says when it counts all NSE stocks
+  while a filter is set; the valuation charts are drawn at the real width so their labels stay readable on a phone.
+- No new tab and no change to any data, rule or scan.
+
 ## Update 38 — Patterns: every point is a real swing; 6 more patterns
 
 Audit of the Patterns tab against Bulkowski (*Encyclopedia of Chart Patterns*), O'Neil/IBD, Minervini, Edwards & Magee
