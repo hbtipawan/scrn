@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#10233D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: navy market band (brand + pulse hero) on top, sticky tab bar (bottom bar on phones),
    white working cards on a cool-grey desk. One accent (marigold) marks the active place. */
@@ -19,7 +19,7 @@
   --up:#0E8A6E; --down:#D4462C; --up-t:#0B6E58; --down-t:#B33A22;
   --s1:#1F5FAE; --s2:#C77D0A; --warn:#8A5A00; --warn-bg:#FFF6E3; --bdot:#1D63ED; --s3:#7C3AED; --s4:#0891B2;
   --shadow:0 1px 2px rgba(15,26,42,.06),0 4px 14px rgba(15,26,42,.05);
-  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --fs:17px; --r:10px;
   --f-b:#2a78d6; --f-o:#eb6834; --f-t:#1baf7a; --f-y:#eda100; --f-p:#e87ba4; --f-g:#008300;
 }
@@ -522,7 +522,7 @@ main.wrap{padding-block:22px 40px;min-height:60vh}
 .brow{display:grid;grid-template-columns:minmax(170px,1.25fr) minmax(0,2.3fr) 92px 82px;align-items:center;gap:6px 14px;padding:10px 18px;cursor:pointer;border-top:1px solid var(--track)}
 .brow:first-child{border-top:0}
 .brow:hover{background:var(--soft)}
-.brow[aria-expanded="true"]{background:var(--soft)}
+.brow[aria-expanded="true"],.brow.open{background:var(--soft)}
 .bname{font-weight:600;font-size:17px;line-height:1.25;min-width:0}
 .bname .cnt{color:var(--muted);font-weight:500;font-size:14px;margin-left:6px}
 .bname .lead{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -691,8 +691,8 @@ svg text{fill:var(--muted);font:500 13px var(--body)}
 .scfbox>summary span{color:var(--muted);font-size:15px}.scfin{padding:0 14px 12px}.scfacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
 .subtabs button{flex:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:16px;white-space:nowrap}
 .subtabs button .c{font-size:13px;color:var(--muted);margin-left:6px;font-weight:700}
-.subtabs button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
-.subtabs button[aria-pressed="true"] .c{color:inherit;opacity:.8}
+.subtabs button[aria-pressed="true"],.subtabs button[aria-selected="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.subtabs button[aria-pressed="true"] .c,.subtabs button[aria-selected="true"] .c{color:inherit;opacity:.8}
 .gates{display:inline-flex;gap:3px;vertical-align:middle}
 .gates i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);display:inline-block}
 .gates i.on{background:var(--up);border-color:var(--up)}
@@ -1005,7 +1005,7 @@ body{background:var(--wash),var(--desk);background-attachment:scroll;min-height:
 .seg button:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
 .seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--key-top),var(--key-bot));color:var(--sel-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 var(--key-edge),0 4px 8px -2px rgba(15,26,42,.45)}
 .subtabs button{background:linear-gradient(180deg,var(--card),var(--soft));box-shadow:0 2px 0 var(--line),0 4px 10px -6px rgba(15,26,42,.25)}
-.subtabs button[aria-pressed="true"]{background:linear-gradient(180deg,var(--key-top),var(--key-bot));border-color:var(--key-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 var(--key-edge),0 6px 12px -6px rgba(15,26,42,.5)}
+.subtabs button[aria-pressed="true"],.subtabs button[aria-selected="true"]{background:linear-gradient(180deg,var(--key-top),var(--key-bot));border-color:var(--key-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 var(--key-edge),0 6px 12px -6px rgba(15,26,42,.5)}
 .btn{background:linear-gradient(180deg,var(--key-top),var(--key-bot));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 var(--key-edge),0 8px 16px -8px rgba(15,26,42,.55)}
 .btn.alt,.ghost,.chipbtn,.wlchip,.rowact button,.dnav button{background:linear-gradient(180deg,var(--card),var(--soft));box-shadow:0 2px 0 var(--line),0 3px 8px -4px rgba(15,26,42,.18)}
 .btn:active,.ghost:active,.chipbtn:active,.wlchip:active,.rowact button:active,.dnav button:active,.subtabs button:active,.seg button:active{transform:translateY(2px);box-shadow:inset 0 1px 3px rgba(15,26,42,.3)}
@@ -1279,7 +1279,7 @@ body.ssopen{overflow:hidden}
 @media (max-width:1000px){.ms.opt{display:none}}
 @media (max-width:720px){.mstrip{flex-wrap:wrap;overflow:visible}}
 @media (max-width:720px){.ms.opt{display:none}.mstrip{gap:4px 14px;font-size:14.5px}.msbtn{padding:5px 11px}}
-@media (min-width:721px) and (max-width:1699px){.tab .cnt{display:none}}
+@media (min-width:721px) and (max-width:979px){.tab .cnt{display:none}}
 @media (min-width:1360px) and (max-width:1499px){.tab{padding-inline:8px;gap:6px;font-size:16px}}
 @media (min-width:1100px) and (max-width:1359px){.tab{padding-inline:6px;gap:5px;font-size:15.5px}.tab svg{width:19px;height:19px}}
 .dt thead th{background:var(--soft);border-bottom:1.5px solid var(--line);font-weight:700;color:color-mix(in srgb,var(--ink) 72%,var(--muted))}
@@ -1735,7 +1735,7 @@ details.exp,.drawer header{background:var(--card)}
 .seg button{border-radius:8px}.seg button:hover{background:transparent;color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,26,42,.14),0 0 0 1px var(--line)}
 .subtabs button{background:var(--card);box-shadow:none}
-.subtabs button[aria-pressed="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel);box-shadow:none}
+.subtabs button[aria-pressed="true"],.subtabs button[aria-selected="true"]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel);box-shadow:none}
 .btn{background:var(--sel);color:var(--sel-ink);box-shadow:none;border-radius:10px}.btn:hover{filter:brightness(1.12)}
 .btn.alt,.ghost,.chipbtn,.wlchip,.rowact button,.dnav button{background:var(--card);box-shadow:none}
 .ghost:hover,.chipbtn:hover,.btn.alt:hover,.dnav button:hover{border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}
@@ -1750,9 +1750,55 @@ details.exp,.drawer header{background:var(--card)}
 .rcard{background:var(--rc);box-shadow:var(--shadow)}
 .dt th{font-weight:650;color:var(--muted)}.dt tbody tr:hover td{background:var(--soft)}
 @media (hover:hover){button.btile:hover,.scard:hover,.rcard:hover{transform:none}}
+
+/* ── update 39: touch tablets (iPad) keep every "change the chart" control under the right hand ── */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:16px;text-decoration:none}
+.skip-link:focus{top:10px;outline:3px solid var(--accent)}
+.skel{display:grid;gap:14px;padding:10px 0}
+.skel i{display:block;height:84px;border-radius:14px;background:linear-gradient(90deg,var(--track) 25%,var(--soft) 50%,var(--track) 75%);background-size:200% 100%;animation:skel 1.3s linear infinite}
+.skel i:first-child{height:36px;width:44%}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel i{animation:none}}
+.bnbtn{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+.bnbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.brow .bname{position:relative}
+.how{margin-top:4px;max-width:760px}.how summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:8px 0;list-style-position:inside}.how p{margin:2px 0 6px}
+.swdock{display:none}.swarr{display:inline-block}
+@media (hover:none) and (pointer:coarse) and (min-width:761px){
+  .swdock{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:4px 6px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 3px 12px -5px rgba(15,26,42,.4);flex:none}
+  .swdock .swib{height:50px;min-width:58px;border-radius:12px}
+  .swdock .swstep{font-size:34px;width:60px}
+  .swdock .swdl{padding:0 14px;font-size:16px;gap:8px;border-right:1.5px solid var(--line);border-radius:12px 4px 4px 12px;margin-right:4px}
+  .swdock .swdl[aria-pressed="true"]{background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--s1)}
+  .swdock .swpos{min-width:70px;font-size:17px;color:var(--ink)}
+  .sw-top .swnav,.sw-top>[data-swt="list"]{display:none}
+  .sw-top>[data-swt="panel"]{order:-1}
+  .swasof{margin-left:0}.sw-bot{flex-wrap:wrap;row-gap:6px}
+  .swarr{transform:scaleX(-1)}
+  /* the stock list opens on the right edge and the data panel on the left */
+  .sw-list{border-right:0;border-left:1px solid var(--line)}.sw-grp{border-right:0;border-left:1px solid var(--line)}
+  .sw-panel{border-left:0;border-right:1px solid var(--line)}
+}
+@media (hover:none) and (pointer:coarse) and (min-width:761px) and (max-width:1100px){
+  .sw-list{justify-self:end}.sw-panel{justify-self:start}
+}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px){
+  .sws{--lw:248px;--pw:320px;--gw:236px;grid-template-columns:var(--pw) minmax(0,1fr) var(--lw)}
+  .sws.nolist{grid-template-columns:var(--pw) minmax(0,1fr) 0}
+  .sws.nopanel{grid-template-columns:0 minmax(0,1fr) var(--lw)}
+  .sws.nolist.nopanel{grid-template-columns:0 minmax(0,1fr) 0}
+  .sws.hasgrp{grid-template-columns:var(--pw) minmax(0,1fr) var(--gw) var(--lw)}
+  .sws.hasgrp.nopanel{grid-template-columns:0 minmax(0,1fr) var(--gw) var(--lw)}
+  .sws.hasgrp.nolist{grid-template-columns:var(--pw) minmax(0,1fr) 0 0}
+  .sws.hasgrp.nolist.nopanel{grid-template-columns:0 minmax(0,1fr) 0 0}
+  .sw-panel{grid-column:1}.sw-main{grid-column:2}.sw-list{grid-column:3}
+  .sws.hasgrp .sw-panel{grid-column:1}.sws.hasgrp .sw-main{grid-column:2}.sws.hasgrp .sw-grp{grid-column:3}.sws.hasgrp .sw-list{grid-column:4}
+}
+@media (hover:none) and (pointer:coarse) and (min-width:1101px) and (max-width:1366px){.sws{--lw:212px;--pw:292px;--gw:200px}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#view">Skip to main content</a>
 <header class="band">
   <div class="wrap topbar">
     <a class="brand" href="#rotation" aria-label="PKCSCREEN home">
@@ -1788,8 +1834,8 @@ details.exp,.drawer header{background:var(--card)}
 </nav>
 
 <div class="wrap mxnav" id="mxnav" hidden><div class="subtabs" role="tablist" aria-label="Multi">
-  <button type="button" role="tab" data-mx="rs" aria-pressed="false">RS</button><button type="button" role="tab" data-mx="multi" aria-pressed="false">Multibagger</button><button type="button" role="tab" data-mx="upside" aria-pressed="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-pressed="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-pressed="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
-<main class="wrap" id="view"><div class="empty">Loading…</div></main>
+  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
+<main class="wrap" id="view" tabindex="-1"><div class="skel" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></div></main>
 
 <footer class="wrap foot" id="foot"></footer>
 
@@ -1831,8 +1877,12 @@ function fmtDate(d){if(!d)return"";const t=new Date(String(d).slice(0,10)+"T00:0
 /* ════════════════════ data ════════════════════ */
 async function load(){
   if(window.EMBED){D=window.EMBED;return}
-  const get=n=>fetch(`data/${n}.json?v=${Date.now()}`).then(r=>{if(!r.ok)throw new Error(`${n}.json (${r.status})`);return r.json()});
-  const [meta,stocks,groups,breadth,scans]=await Promise.all(["meta","stocks","groups","breadth","scans"].map(get));
+  /* meta.json is always checked with the server; every other file is asked for by the meta's timestamp, so the browser
+     keeps them until the next daily update instead of downloading all of them again on every visit */
+  const meta=await fetch("data/meta.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(`meta.json (${r.status})`);return r.json()});
+  const dv=encodeURIComponent(meta.generated||Date.now());
+  const get=n=>fetch(`data/${n}.json?v=${dv}`).then(r=>{if(!r.ok)throw new Error(`${n}.json (${r.status})`);return r.json()});
+  const [stocks,groups,breadth,scans]=await Promise.all(["stocks","groups","breadth","scans"].map(get));
   D={meta,stocks,groups,breadth,scans};
 }
 function index(){
@@ -1890,9 +1940,9 @@ function renderPulse(){
     <div class="hm"><div class="k"><span>Up 4%+ / down 4%+</span><b class="num"><span class="up">${u4}</span> / <span class="down">${d4}</span></b></div>${split(u4,d4)}</div>
     <div class="hm"><div class="k"><span>Pass Minervini trend template</span><b class="num">${tt} <span style="color:var(--band-muted);font-weight:500;font-size:15px">(${(tt/m.universe*100).toFixed(1)}%)</span></b></div><div class="meter"><i style="width:${Math.min(100,tt/m.universe*100)}%"></i></div></div>
   </div>`;
-  /* On every tab but Rotation the market panel folds into one line, so the work area starts higher; "Market detail" opens it */
-  const compact=st.tab!=="rotation"&&!st.pulseOpen,nm=k=>k.replace("NIFTY ","").replace("SMLCAP","Smallcap").replace("MIDCAP","Midcap").replace("MICROCAP","Microcap ").replace(/^(\d)/,"Nifty $1");
-  $("#pulse").hidden=compact;$("#mstrip").hidden=!compact&&st.tab==="rotation";
+  /* The market panel folds into one line on every tab (Rotation included), so the work area starts higher; "Market detail" opens it and the choice is remembered */
+  const compact=!st.pulseOpen,nm=k=>k.replace("NIFTY ","").replace("SMLCAP","Smallcap").replace("MIDCAP","Midcap").replace("MICROCAP","Microcap ").replace(/^(\d)/,"Nifty $1");
+  $("#pulse").hidden=compact;$("#mstrip").hidden=false;
   $("#mstrip").classList.toggle("open",!compact);
   $("#mstrip").innerHTML=compact?`<span class="ms"><span>${esc(nm(bn))}</span><b class="num">${main?inr(main.px):"–"}</b><b class="num ${cls(main?.r?.["1D"])}">${sgn(main?.r?.["1D"])}</b><span>today</span></span>
     ${others.map(([k,v])=>`<span class="ms opt"><span>${esc(nm(k))}</span><b class="num ${cls(v.r["1D"])}">${sgn(v.r["1D"])}</b></span>`).join("")}
@@ -1937,7 +1987,7 @@ function dtable(id,rows,cols,{limit=100,empty="Nothing to show.",csv=true}={}){
 function wireTables(root,rerender){
   ssButtons(root);
   root.querySelectorAll("table.dt").forEach(t=>{const id=t.dataset.tid;
-    t.querySelectorAll("th[data-k]").forEach(th=>{const go=()=>{const T=st.tbl[id];const k=th.dataset.k;T.dir=T.key===k?-T.dir:-1;T.key=k;rerender()};th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter")go()})})});
+    t.querySelectorAll("th[data-k]").forEach(th=>{const go=()=>{const T=st.tbl[id];const k=th.dataset.k;const col=(TBL[id]?.cols||[]).find(c=>c.k===k);T.dir=T.key===k?-T.dir:(col&&col.l?1:-1);T.key=k;rerender()};th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter")go()})})});
   root.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>{st.tbl[b.dataset.more].show+=100;rerender()}));
   root.querySelectorAll("[data-csv]").forEach(b=>b.addEventListener("click",()=>downloadCsv(b.dataset.csv)));
 }
@@ -1946,7 +1996,7 @@ function downloadCsv(id){
   const q=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
   const val=(c,r)=>c.csv?c.csv(r):c.sort?c.sort(r):r[c.k]!==undefined?r[c.k]:c.fmt?strip(c.fmt(r)):"";
   const lines=[cols.map(c=>q(c.label)).join(",")].concat(rows.map(r=>cols.map(c=>q(val(c,r))).join(",")));
-  const blob=new Blob([lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`${id}_${D.meta.asof}.csv`;document.body.appendChild(a);a.click();a.remove();
+  const blob=new Blob([lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`${id}_${D.meta.asof}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 const gcap=v=>isNum(v)&&v>=999?"≥999%":sgn(v,0);
 const C={
@@ -2059,13 +2109,12 @@ function renderRotation(){
   if(st.view==="track"&&!D.meta.grp)st.view="bars";
   if(st.view==="gsig"){renderGroupSignals();return}
   if(D.meta.grp&&!GXD){grpLoad().then(()=>{if(st.tab==="rotation")renderRotation()})}
-  const now=groupStats(false).filter(g=>!gMixed(st.group,g.name)),prev=groupStats(true).filter(g=>!gMixed(st.group,g.name));
-  const prank={};[...prev].sort((a,b)=>b.v-a.v).forEach((g,i)=>prank[g.name]=i+1);
+  const now=groupStats(false).filter(g=>!gMixed(st.group,g.name));
   const ranked=[...now].sort((a,b)=>b.v-a.v);ranked.forEach((g,i)=>g.rank=i+1);
   let rows=ranked;if(st.sort==="name")rows=[...now].sort((a,b)=>a.name.localeCompare(b.name));if(st.sort==="br")rows=[...now].sort((a,b)=>(b.br??-1)-(a.br??-1));
   if((st.sort==="rs"||st.sort==="rsd")&&D.meta.grp){const v=g=>{const r=gRow(st.group,g.name),x=r&&r[gU(r)];if(!x||!isNum(x.rk))return -999;const pv=gPrev(x);return st.sort==="rs"?x.rk:isNum(pv)?x.rk-pv:-998};rows=[...now].sort((a,b)=>v(b)-v(a)||b.v-a.v)}
   const what=st.group==="Themes"?"theme":st.group==="NSE Index"?"NSE index":st.group.toLowerCase();
-  let h=`<div class="sec-head"><div><h2>Where the money is rotating</h2><p>Average return of the stocks in each ${what}, ranked. The rank on the right is what counts: in 20 years of NSE data, top-third groups by 1-month to 1-year return (green) beat the average stock over the next 1–6 months and bottom-third groups (red) lagged; how the rank moved week to week added nothing. <b>RS</b> is the group's RS rating (3–12 months) with its change over the period you pick — grey unless it matters: on 1M, <span class="gmv fade">red</span> when a group rated 70+ has lost 10+ points. Tap a row for its stocks.</p></div></div>
+  let h=`<div class="sec-head"><div><h2>Where the money is rotating</h2><p>Average return of the stocks in each ${what}, ranked. The rank on the right is what counts: in 20 years of NSE data, top-third groups by 1-month to 1-year return (green) beat the average stock over the next 1–6 months and bottom-third groups (red) lagged; how the rank moved week to week added nothing. Tap a row for its stocks.</p><details class="how"><summary>What RS and the red tag mean</summary><p><b>RS</b> is the group's RS rating (3–12 months) with its change over the period you pick — grey unless it matters: on 1M, <span class="gmv fade">red</span> when a group rated 70+ has lost 10+ points.</p></details></div></div>
   <div class="card toolbar">
     <div class="ctl"><span>Period</span>${seg("period",PERIODS,st.period,PL)}</div>
     <div class="ctl"><span>Group by</span>${seg("group",Object.keys(D.groups),st.group)}</div>
@@ -2077,15 +2126,15 @@ function renderRotation(){
   if(!rows.length){$("#view").innerHTML=h+`<div class="card empty">No group has ${D.meta.min_group_size}+ stocks with data for this period.</div>`;return}
   if(st.view==="track"){renderTracker(h);return}
   if(st.view==="heat"){$("#view").innerHTML=h+heatmap(rows);wireTables($("#view"),renderRotation);if(D.meta.grp)gMountMini();return}
-  const mx=Math.max(1,...now.map(g=>Math.abs(g.v))),showRank=st.period!=="1D";void prank;
+  const mx=Math.max(1,...now.map(g=>Math.abs(g.v))),showRank=st.period!=="1D";
   h+=`<div class="card rows">`;
   for(const g of rows){
-    const w=Math.abs(g.v)/mx*50,left=g.v>=0?50:50-w,pr=prank[g.name],dr=pr?pr-g.rank:0;
+    const w=Math.abs(g.v)/mx*50,left=g.v>=0?50:50-w;
     const N=ranked.length,third=Math.ceil(N/3),band=!showRank||st.period==="1W"?"t0":g.rank<=third?"t1":g.rank>N-third?"t3":"t2";
     const rk=`<span class="rkl ${band}" title="Rank ${g.rank} of ${N} by ${st.period==="1D"?"today's":PL[st.period]} return${band==="t0"?" — ranks over a day or a week carried no signal in testing":band==="t1"?" — top third":band==="t3"?" — bottom third":" — middle third"}">#${g.rank}<small>/${N}</small></span>`;
     const open=st.open===g.name;
-    h+=`<div class="brow" tabindex="0" role="button" aria-expanded="${open}" data-g="${esc(g.name)}">
-      <div class="bname">${esc(g.name)}<span class="cnt">${g.n}</span>${D.meta.grp?`${gBadges(st.group,g.name)}<button type="button" class="gbtn" data-gopen="${esc(st.group+"|"+g.name)}" aria-label="Chart of ${esc(g.name)}" title="Chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 19h18v2H3zm2-3 4-5 3 3 5-7 2 1.4-6.6 9.3-3-3L6.6 17z"/></svg></button>`:""}<span class="lead">Top: ${g.top.map(([s,v])=>`${esc(s)} ${sgn(v,1)}`).join(" · ")}</span></div>
+    h+=`<div class="brow${open?" open":""}" data-g="${esc(g.name)}">
+      <div class="bname"><button type="button" class="bnbtn" aria-expanded="${open}">${esc(g.name)}<span class="cnt">${g.n}</span></button>${D.meta.grp?`${gBadges(st.group,g.name)}<button type="button" class="gbtn" data-gopen="${esc(st.group+"|"+g.name)}" aria-label="Chart of ${esc(g.name)}" title="Chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 19h18v2H3zm2-3 4-5 3 3 5-7 2 1.4-6.6 9.3-3-3L6.6 17z"/></svg></button>`:""}<span class="lead">Top: ${g.top.map(([s,v])=>`${esc(s)} ${sgn(v,1)}`).join(" · ")}</span></div>
       <div class="btrack" aria-hidden="true"><div class="zero"></div><div class="fill ${g.v>=0?"pos":"neg"}" style="left:${left}%;width:${w}%"></div></div>
       <div class="bval num ${cls(g.v)}">${sgn(g.v)}</div>${rk}
       ${open?members(g):""}</div>`;
@@ -2161,7 +2210,7 @@ function heatmap(rows){
   const stats=Object.fromEntries(PERIODS.map(p=>[p,Object.fromEntries(groupStats(false,p).filter(g=>!gMixed(st.group,g.name)).map(g=>[g.name,g.v]))]));
   const mx=Object.fromEntries(PERIODS.map(p=>[p,Math.max(1,...Object.values(stats[p]).map(Math.abs))]));
   const sorted=st.sort==="ret"?[...rows].sort((a,b)=>(stats[st.period][b.name]??-999)-(stats[st.period][a.name]??-999)):rows;
-  const cell=(v,m)=>{if(!isNum(v))return `<div class="cell">–</div>`;const f=Math.min(1,Math.abs(v)/m),c=v>=0?"var(--up)":"var(--down)";return `<div class="cell num" style="background:color-mix(in srgb,${c} ${Math.round(8+f*62)}%,transparent);${f>.55?"color:#fff":""}">${sgn(v,1)}</div>`};
+  const cell=(v,m)=>{if(!isNum(v))return `<div class="cell">–</div>`;const f=Math.min(1,Math.abs(v)/m),c=v>=0?"var(--up)":"var(--down)";return `<div class="cell num" style="background:color-mix(in srgb,${c} ${Math.round(8+f*62)}%,transparent);">${sgn(v,1)}</div>`};
   let h=`<div class="card"><div class="tscroll"><table class="heat"><thead><tr><th>Group</th>${D.meta.grp?"<th>RS · 4 wk</th>":""}${PERIODS.map(p=>`<th data-hp="${p}" class="${p===st.period?"on":""}" tabindex="0">${p}</th>`).join("")}</tr></thead><tbody>`;
   for(const g of sorted){h+=`<tr class="hr" data-g="${esc(g.name)}" tabindex="0"><td>${esc(g.name)} <span style="color:var(--muted);font-weight:400;font-size:14px">${g.n}</span></td>${D.meta.grp?`<td class="hrs">${(()=>{const r=gRow(st.group,g.name),x=r&&r[gU(r)];return x&&isNum(x.rk)?`${rsPill(x.rk)} ${gMove(x.rk,gPrev(x),st.period)}`:"–"})()}</td>`:""}${PERIODS.map(p=>`<td>${cell(stats[p][g.name],mx[p])}</td>`).join("")}</tr>`;
     if(st.open===g.name)h+=`<tr><td colspan="${PERIODS.length+1+(D.meta.grp?1:0)}" style="padding:0 8px 10px;position:static">${members(g)}</td></tr>`}
@@ -2212,7 +2261,7 @@ function todayBrief(){const b=D.breadth,L=b.dates.length-1,adv=b.adv[L],dec=b.de
   const v2=D.liq.filter(x=>isNum(x.vr)&&x.vr>=2&&isNum(x.r?.["1D"]));if(v2.length){const up=v2.filter(x=>x.r["1D"]>0).length;out.push(["n",`${f(v2.length)} liquid stocks traded at twice their usual volume or more — ${up} closed up, ${v2.length-up} down.`])}
   const a50=b.a50[L],a50w=b.a50[Math.max(0,L-5)];if(isNum(a50)&&isNum(a50w)){const d=a50-a50w;out.push([d>=2?"u":d<=-2?"d":"n",`${a50.toFixed(1)}% of stocks are above their 50-day average, ${Math.abs(d)<0.05?"unchanged":`${d>0?"up":"down"} ${Math.abs(d).toFixed(1)} points`} in a week.`])}
   const dd=b.dd;if(dd)out.push([dd.n>=5?"d":dd.n>=3?"w":"u",`${dd.n} distribution day${dd.n===1?"":"s"} on the Nifty 500 in the last 25 sessions${dd.n>=5?" — the uptrend is under pressure":dd.n>=3?" — worth watching":""}.`]);
-  return `<div class="card brief"><h3>Today in brief <small>${fmtDate(b.dates[L])}</small></h3><ul>${out.map(([c,t])=>`<li>${brDot(c)}<span>${t}</span></li>`).join("")}</ul></div>`}
+  return `<div class="card brief"><h3>Today in brief <small>${fmtDate(b.dates[L])}${st.bix||st.uni==="lq"?" · all NSE stocks, not the filter above":""}</small></h3><ul>${out.map(([c,t])=>`<li>${brDot(c)}<span>${t}</span></li>`).join("")}</ul></div>`}
 function capBreadth(){const base=st.uni==="lq"?D.liq:D.stocks,grp={};for(const x of base){const v=x.r?.["1D"];if(!isNum(v))continue;const k=ssCap(x);if(k===SSCAP[4])continue;(grp[k]=grp[k]||[]).push(v)}
   const rng={[SSCAP[0]]:"#1–100",[SSCAP[1]]:"#101–250",[SSCAP[2]]:"#251–500",[SSCAP[3]]:"#501 and smaller"};
   const rows=SSCAP.slice(0,4).filter(k=>grp[k]?.length).map(k=>{const a=grp[k],up=a.filter(v=>v>0).length,dn=a.filter(v=>v<0).length,n=a.length,m=median(a);
@@ -2338,12 +2387,12 @@ function ixfCard(){const F=IXD?.fund,nm=ixfName();if(!nm)return "";const x=F.dat
       <li><b>P/S</b> = members' market cap ÷ their last 4 quarters of sales. <b>Median member P/E</b> = middle value of market cap ÷ last-4-quarter profit, profitable members only (${x.loss} loss-making, ${x.nodata} without 4 quarters of results). <b>EV/EBITDA</b>: EV = market cap + debt − cash (latest balance sheet); EBITDA = last 4 quarters of operating profit before depreciation (other income and exceptional items left out); lenders excluded.</li>
       <li>Data: company results filed with NSE (to ${esc(G.length?G[G.length-1][1]:"–")}), NSE index files (to ${fmtDate(x.asof)}).</li></ul></details></div>`}
 function ixfWire(){const el=$("#ixf");if(!el)return;el.addEventListener("click",e=>{const b=e.target.closest('[data-seg="ixf"]');if(!b)return;e.stopPropagation();store.set("ixf",b.dataset.val);el.outerHTML=ixfCard();ixfWire()})}
-function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map(r=>[r.n,r])),v=X.vix,ph=X.pe_hist||{weeks:[],series:{}};
+function valSection(){const VW=Math.max(440,Math.min(1000,Math.round((document.getElementById("view")?.clientWidth||1000)-36))),VPR=VW<700?112:150;const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map(r=>[r.n,r])),v=X.vix,ph=X.pe_hist||{weeks:[],series:{}};
   const tile=(n)=>{const r=by[n];if(!r||!isNum(r.pe))return "";return `<div class="card tile"><div class="k">${esc(n)} P/E</div><div class="v num">${r.pe.toFixed(1)}</div><div class="d" style="color:var(--muted)">${isNum(r.pe_p)?`${ordp(r.pe_p)} since ${new Date(X.basis+"T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"numeric"})} · median ${r.pe_m}`:""}</div><div class="bar"><i style="width:${r.pe_p??0}%;background:${r.pe_p>=80?"var(--down)":r.pe_p<=20?"var(--up)":"var(--s1)"}"></i></div></div>`};
   let h=`<div class="sec-head" style="margin-top:22px"><div><h2>Valuation and volatility</h2><p>NSE's own P/E, P/B and dividend yield for each index, compared with every reading since ${fmtDate(X.basis)} — the day NSE moved to consolidated earnings, so older figures are not comparable. India VIX is the market's expected volatility for the next 30 days.</p></div></div>
   <div class="tiles">${["Nifty 50","Nifty 500","Nifty Midcap 150","Nifty Smallcap 250"].map(tile).join("")}${v?`<div class="card tile"><div class="k">India VIX</div><div class="v num">${v.v.toFixed(2)} <span class="num ${cls(-v.d1)}" style="font-size:17px">${v.d1>0?"+":""}${v.d1}%</span></div><div class="d" style="color:var(--muted)">${ordp(v.p1y)} of the last year · range ${v.lo}–${v.hi}</div><div class="bar"><i style="width:${v.p1y}%;background:${v.p1y>=80?"var(--down)":"var(--s1)"}"></i></div></div>`:""}</div>`;
   const names=Object.keys(ph.series),n=ph.weeks.length;
-  if(n>10&&names.length){const W=1000,Hh=320,pl=46,pr=150,pt=12,pb=28,all=names.flatMap(k=>ph.series[k]).filter(isNum),lo=Math.floor(Math.min(...all)-1),hi=Math.ceil(Math.max(...all)+1);
+  if(n>10&&names.length){const W=VW,Hh=320,pl=46,pr=VPR,pt=12,pb=28,all=names.flatMap(k=>ph.series[k]).filter(isNum),lo=Math.floor(Math.min(...all)-1),hi=Math.ceil(Math.max(...all)+1);
     const x=i=>pl+i*(W-pl-pr)/(n-1),y=t=>pt+(1-(t-lo)/(hi-lo))*(Hh-pt-pb);let g="";
     for(const t of nticks(lo,hi,5))g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--track)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
     const st_=Math.ceil(n/6);for(let i=0;i<n;i+=st_)g+=`<text x="${x(i)}" y="${Hh-7}" text-anchor="middle">${new Date(ph.weeks[i]+"T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"2-digit"})}</text>`;
@@ -2353,9 +2402,9 @@ function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map
     for(const e of ends)g+=`<text x="${W-pr+8}" y="${e.yy+5}" style="fill:${PEC[e.k]};font-weight:700">${esc(e.k.replace("Nifty ",""))} ${e.v.toFixed(1)}</text>`;
     g+=`<line class="xh" x1="0" x2="0" y1="${pt}" y2="${Hh-pb}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`;
     h+=`<div class="card chart" id="chpe"><h3>Index P/E, weekly</h3><div class="legend">${names.map(k=>`<span><i style="--c:${PEC[k]}"></i>${esc(k)}</span>`).join("")}</div>
-      <svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Weekly P/E of Nifty indices since ${esc(X.basis)}" style="touch-action:pan-y;display:block">${g}<rect x="${pl}" y="0" width="${W-pl-pr}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div></div>`}
+      <svg viewBox="0 0 ${W} ${Hh}" data-w="${W}" data-pr="${pr}" width="100%" role="img" aria-label="Weekly P/E of Nifty indices since ${esc(X.basis)}" style="touch-action:pan-y;display:block">${g}<rect x="${pl}" y="0" width="${W-pl-pr}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div></div>`}
   h+=ixfCard();
-  if(v&&v.hist?.length>20){const a=v.hist,n2=a.length,W=1000,Hh=220,pl=46,pr=14,pt=12,pb=28,vals=a.filter(isNum),lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
+  if(v&&v.hist?.length>20){const a=v.hist,n2=a.length,W=VW,Hh=220,pl=46,pr=14,pt=12,pb=28,vals=a.filter(isNum),lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
     const x=i=>pl+i*(W-pl-pr)/(n2-1),y=t=>pt+(1-(t-lo)/(hi-lo))*(Hh-pt-pb);let g="";
     for(const t of nticks(lo,hi,4))g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--track)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
     const st_=Math.ceil(n2/6);for(let i=0;i<n2;i+=st_)g+=`<text x="${x(i)}" y="${Hh-7}" text-anchor="middle">${new Date(v.dates[i]+"T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"2-digit"})}</text>`;
@@ -2363,7 +2412,7 @@ function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map
     g+=`<polyline points="${a.map((t,i)=>isNum(t)?`${x(i).toFixed(1)},${y(t).toFixed(1)}`:null).filter(Boolean).join(" ")}" fill="none" stroke="var(--s1)" stroke-width="2.2" stroke-linejoin="round"/>`;
     g+=`<line class="xh" x1="0" x2="0" y1="${pt}" y2="${Hh-pb}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`;
     h+=`<div class="card chart" id="chvix"><h3>India VIX</h3><p class="cnote">High readings come with sharp falls and often near lows; very low readings mean the market expects calm.</p>
-      <svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="India VIX over the last year" style="touch-action:pan-y;display:block">${g}<rect x="${pl}" y="0" width="${W-pl-pr}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div></div>`}
+      <svg viewBox="0 0 ${W} ${Hh}" data-w="${W}" data-pr="${pr}" width="100%" role="img" aria-label="India VIX over the last year" style="touch-action:pan-y;display:block">${g}<rect x="${pl}" y="0" width="${W-pl-pr}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div></div>`}
   const grpO={"Broad market":0,"Sector":1,"Theme":2};
   h+=`<div class="card">${dtable("ixval",rows,[{k:"n",label:"Index",l:1,fmt:r=>esc(r.n),sort:r=>r.n},{k:"g",label:"Group",l:1,fmt:r=>esc(r.g),sort:r=>-grpO[r.g]},{k:"px",label:"Close",fmt:r=>`<span class="num">${inr(r.px)}</span>`},
     ...["1D","1M","3M","1Y"].map(p=>({k:"r"+p,label:p,fmt:r=>`<span class="num ${cls(r.r[p])}">${sgn(r.r[p],1)}</span>`,sort:r=>r.r[p]})),
@@ -2372,12 +2421,12 @@ function valSection(){const X=IXD,rows=X.rows||[],by=Object.fromEntries(rows.map
   <p class="note">Percentile: share of daily readings since ${fmtDate(X.basis)} below today's (green 20 or less: cheap against its own history; red 80+: expensive). Indices launched later are compared with what exists, from 250 readings up. Source: NSE's daily index closing file, ${fmtDate(X.asof)}.</p>`;
   return `<div id="valsec">${h}</div>`}
 function wireVal(){ixfWire();const box=$("#chpe");const ph=IXD.pe_hist;
-  if(box){const svg=box.querySelector("svg"),tip=box.querySelector(".tip"),xh=svg.querySelector(".xh"),n=ph.weeks.length,W=1000,pl=46,pr=150,names=Object.keys(ph.series);
+  if(box){const svg=box.querySelector("svg"),tip=box.querySelector(".tip"),xh=svg.querySelector(".xh"),n=ph.weeks.length,W=+svg.dataset.w||1000,pl=46,pr=+svg.dataset.pr||150,names=Object.keys(ph.series);
     const mv=e=>{const r=svg.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left,i=Math.max(0,Math.min(n-1,Math.round((cx/r.width*W-pl)/((W-pl-pr)/(n-1))))),sx=pl+i*(W-pl-pr)/(n-1);
       xh.setAttribute("x1",sx);xh.setAttribute("x2",sx);xh.setAttribute("opacity",".7");tip.hidden=false;tip.innerHTML=`<b>Week of ${fmtDate(ph.weeks[i])}</b>`+names.map(k=>`<br>${esc(k)}: <b>${isNum(ph.series[k][i])?ph.series[k][i].toFixed(1):"–"}</b>`).join("");
       const bx=box.getBoundingClientRect();let left=sx/W*r.width+(r.left-bx.left)+12;if(left+tip.offsetWidth>bx.width-8)left-=tip.offsetWidth+24;tip.style.left=Math.max(4,left)+"px";tip.style.top="48px"};
     svg.addEventListener("mousemove",mv);svg.addEventListener("touchmove",mv,{passive:true});svg.addEventListener("touchstart",mv,{passive:true});svg.addEventListener("mouseleave",()=>{tip.hidden=true;xh.setAttribute("opacity","0")})}
-  const vb=$("#chvix");if(vb){const v=IXD.vix,svg=vb.querySelector("svg"),tip=vb.querySelector(".tip"),xh=svg.querySelector(".xh"),n=v.hist.length,W=1000,pl=46,pr=14;
+  const vb=$("#chvix");if(vb){const v=IXD.vix,svg=vb.querySelector("svg"),tip=vb.querySelector(".tip"),xh=svg.querySelector(".xh"),n=v.hist.length,W=+svg.dataset.w||1000,pl=46,pr=14;
     const mv=e=>{const r=svg.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left,i=Math.max(0,Math.min(n-1,Math.round((cx/r.width*W-pl)/((W-pl-pr)/(n-1))))),sx=pl+i*(W-pl-pr)/(n-1);
       xh.setAttribute("x1",sx);xh.setAttribute("x2",sx);xh.setAttribute("opacity",".7");tip.hidden=false;tip.innerHTML=`<b>${fmtDate(v.dates[i])}</b><br>India VIX <b>${v.hist[i]}</b>`;
       const bx=vb.getBoundingClientRect();let left=sx/W*r.width+(r.left-bx.left)+12;if(left+tip.offsetWidth>bx.width-8)left-=tip.offsetWidth+24;tip.style.left=Math.max(4,left)+"px";tip.style.top="48px"};
@@ -2395,7 +2444,7 @@ const GCODE={g_rank:"RS↑",g_stage2:"S2",g_stage2m:"S2₹",g_money:"₹",g_high
 const GTESTED=["g_rank","g_stage2m","g_stage2","g_money"];            // a tested edge, 2021–26
 const GBREAK=["g_high","g_base","g_coil","g_nhx","g_thrust","g_rsfirst"];
 const GWEAK=["g_rslow","g_low","g_bcollapse"];
-const gv=()=>encodeURIComponent(D.meta.generated||"");
+const gv=()=>encodeURIComponent((D&&D.meta&&D.meta.generated)||"");
 async function grpLoad(){if(GXD)return GXD;let j=window.EMBED?.grp||null;
   if(!j){try{const r=await fetch(`data/grp.json?v=${gv()}`);j=r.ok?await r.json():null}catch(e){}}
   j=j||{rows:[],sig:{},kinds:{}};j.by={};j.id={};for(const r of j.rows){j.by[r.k+"|"+r.n]=r;j.id[r.id]=r}return GXD=j}
@@ -2520,7 +2569,7 @@ async function gRenderChart(){
   const rows=gRows(F,u,W);if(rows.length<5){box.innerHTML=`<div class="empty">Not enough history yet.</div>`;return}
   let cmpRows=null;if(GST.cmp&&GST.cmp!=="__bench"){try{const CF=await gfileLoad(GST.cmp);const cr=gRows(CF,gU(GXD.id[GST.cmp]),W);cmpRows=new Map(cr.map(q=>[q.t,q.c]))}catch(e){}}
   const phone=matchMedia("(max-width:700px)").matches;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"IBM Plex Sans, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?52:64},
     timeScale:{borderColor:P.line,rightOffset:3,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const T=rows.map(q=>q.t),C=rows.map(q=>q.c),line=(o)=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -2599,7 +2648,7 @@ async function gMountMini(){const el=document.querySelector(".gmini[data-gopen]"
   try{await Promise.all([grpLoad(),gcomLoad(),lwcLoad()]);const r=gRow(k,n);if(!r){el.innerHTML=`<p class="note" style="margin:8px">No chart for this group (it needs 3 or more stocks with prices).</p>`;return}
     const F=await gfileLoad(r.id);if(!document.body.contains(el))return;const u=gU(r),all=gRows(F,u,false),rows=all.slice(-260),L=window.LightweightCharts,P=gpal();
     el.querySelector(".gmc").innerHTML="";
-    const ch=L.createChart(el.querySelector(".gmc"),{autoSize:true,layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"IBM Plex Sans, system-ui, sans-serif",fontSize:12,attributionLogo:true},
+    const ch=L.createChart(el.querySelector(".gmc"),{autoSize:true,layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:12,attributionLogo:true},
       grid:{vertLines:{visible:false},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line},timeScale:{borderColor:P.line},handleScroll:false,handleScale:false,crosshair:{mode:L.CrosshairMode.Magnet},localization:{locale:"en-IN"}});
     const a=ch.addSeries(L.AreaSeries,{lineColor:P.s1,topColor:rgba(P.s1,.22),bottomColor:rgba(P.s1,.02),lineWidth:2,priceLineVisible:false});
     a.setData(rows.map(q=>({time:q.t,value:q.c})));
@@ -3196,7 +3245,7 @@ async function cgDraw(cell){const s=cell.dataset.cg,box=cell.querySelector(".cgc
 let BASES=null;
 async function basesLoad(){
   if(!BASES){if(window.EMBED?.bases)BASES=window.EMBED.bases;
-    else{if(!D.meta.bases)return null;try{const r=await fetch(`data/bases.json?v=${Date.now()}`);BASES=r.ok?await r.json():null}catch(e){BASES=null}}
+    else{if(!D.meta.bases)return null;try{const r=await fetch(`data/bases.json?v=${gv()}`);BASES=r.ok?await r.json():null}catch(e){BASES=null}}
     if(BASES)BASES.by=Object.fromEntries(BASES.rows.map(x=>[x.s,x]))}
   return BASES}
 const bdur=n=>n>=250?`${(n/250).toFixed(1)} yrs`:n>=42?`${Math.round(n/21)} months`:`${Math.round(n/5)} weeks`;
@@ -3564,7 +3613,7 @@ function pRenderChart(r,F){const box=$("#pchartbox"),L=window.LightweightCharts,
   const rows=[];for(let i=0;i<(F.d||[]).length;i++){const o=F.o[i],h=F.h[i],l=F.l[i],c=F.c[i];if([o,h,l,c].every(isNum))rows.push({t:F.d[i],o,h,l,c,v:F.v?.[i]||0})}
   if(rows.length<5){box.innerHTML=`<div class="empty">Not enough history.</div>`;return}
   const phone=matchMedia("(max-width:700px)").matches;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"IBM Plex Sans, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?52:64},
     timeScale:{borderColor:P.line,rightOffset:r.st==="fm"?8:4,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const T=rows.map(q=>q.t),C=rows.map(q=>q.c),idx=new Map(T.map((t,i)=>[t,i])),line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -4059,7 +4108,7 @@ class ChartMarks{constructor(segs,rings){this.s=segs;this.r=rings;this.ch=null;t
       c.setLineDash([]);
       for(const q of me.r){const x=X(q.i),y=Y(q.p);if(x==null||y==null)continue;const rr=(q.r||5)*hr;
         c.beginPath();c.arc(x*hr,y*vr,rr,0,Math.PI*2);c.fillStyle=q.solid?q.color:me.bg||"#fff";c.fill();c.lineWidth=Math.max(1,Math.round(2*hr));c.strokeStyle=q.solid?(me.bg||"#fff"):q.color;c.stroke();
-        if(q.label&&!me.noLabels){c.font=`700 ${Math.round(13*vr)}px IBM Plex Sans, system-ui, sans-serif`;c.textAlign="center";c.textBaseline=q.below?"top":"bottom";
+        if(q.label&&!me.noLabels){c.font=`700 ${Math.round(13*vr)}px Inter, system-ui, sans-serif`;c.textAlign="center";c.textBaseline=q.below?"top":"bottom";
           const ty=q.below?y*vr+rr+4*vr:y*vr-rr-4*vr;c.lineWidth=4*hr;c.strokeStyle=me.bg||"#fff";c.strokeText(q.label,x*hr,ty);c.fillStyle=q.color;c.fillText(q.label,x*hr,ty)}}
       c.restore()})}})}]}}
 const axisTag=(cs,price,color,title)=>cs.createPriceLine({price,color,lineVisible:false,axisLabelVisible:true,title});
@@ -4070,14 +4119,14 @@ class VbBoxes{constructor(boxes){this.b=boxes;this.ch=null;this.se=null}
       for(const b of me.b){const x0=ts.logicalToCoordinate(b.i0),x1=ts.logicalToCoordinate(b.i1),y0=me.se.priceToCoordinate(b.p1),y1=me.se.priceToCoordinate(b.p0);
         if(x0==null||x1==null||y0==null||y1==null)continue;const L=Math.round((x0-half)*hr),R=Math.round((x1+half)*hr),Tp=Math.round(y0*vr),Bt=Math.round(y1*vr);
         c.fillStyle=b.fill;c.fillRect(L,Tp,R-L,Bt-Tp);if(b.stroke){c.strokeStyle=b.stroke;c.lineWidth=Math.max(1,Math.round(1.5*hr));c.setLineDash(b.dash?[4*hr,3*hr]:[]);c.strokeRect(L+.5,Tp+.5,R-L-1,Bt-Tp-1)}
-        if(b.label&&!me.noLabels){c.setLineDash([]);c.font=`600 ${Math.round(12*vr)}px IBM Plex Sans, system-ui, sans-serif`;c.fillStyle=b.lc||b.stroke;
+        if(b.label&&!me.noLabels){c.setLineDash([]);c.font=`600 ${Math.round(12*vr)}px Inter, system-ui, sans-serif`;c.fillStyle=b.lc||b.stroke;
           if(b.under){c.textBaseline="top";c.fillText(b.label,L+3*hr,Bt+3*vr)}
           else{c.textBaseline="bottom";if(b.al==="r"){c.textAlign="right";c.fillText(b.label,R-2*hr,Tp-3*vr);c.textAlign="left"}else c.fillText(b.label,L+3*hr,Tp-3*vr)}}}})}})}]}}
 function vbRenderChart(r,A,R){const box=$("#vchartbox"),L=window.LightweightCharts,P=gpal(),g=r.g,wk=R.tf==="Weekly";if(!box||!L)return;
   if(VBCH){VBCH.ro?.disconnect();VBCH.dk?.destroy();VBCH.chart.remove();VBCH=null}
   const n=A.n,rows=[];for(let i=0;i<n;i++)rows.push({t:A.d[i],o:A.o[i],h:A.h[i],l:A.l[i],c:A.c[i],v:A.v[i]});
   const phone=matchMedia("(max-width:700px)").matches,tcol=cssv(vbType(r.base_type).c)||P.s3;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"IBM Plex Sans, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?52:64},
     timeScale:{borderColor:P.line,rightOffset:r.status==="Coiling"?10:6,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const T=rows.map(q=>q.t),C=rows.map(q=>q.c),line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -4138,7 +4187,7 @@ function vbRenderChart(r,A,R){const box=$("#vchartbox"),L=window.LightweightChar
 let S2D=null;
 async function s2Load(){
   if(!S2D){if(window.EMBED?.stage2)S2D=window.EMBED.stage2;
-    else{if(!D.meta.stage2)return null;try{const r=await fetch(`data/stage2.json?v=${Date.now()}`);S2D=r.ok?await r.json():null}catch(e){S2D=null}}
+    else{if(!D.meta.stage2)return null;try{const r=await fetch(`data/stage2.json?v=${gv()}`);S2D=r.ok?await r.json():null}catch(e){S2D=null}}
     if(S2D)S2D.by=Object.fromEntries(S2D.rows.map(x=>[x.s,x]))}
   return S2D}
 const PHL={E:["Early","ph-e"],M:["Mid","ph-m"],L:["Late","ph-l"]},PHO={E:0,M:1,L:2};
@@ -4238,8 +4287,8 @@ const VP={mode:"completed",prorate:true,tab:"fresh",cache:{},rot:null,q:"",sec:"
 const GATES=[["g1","G1","EMA 13 above EMA 26"],["g2","G2","Close above EMA 13"],["g3","G3","EMA 13 rising over 3 weeks"],["g4","G4","Close above prior 13-week high"],["g5","G5","VPCI > 0, above signal, rising"],["g6","G6","13-week return positive"],["g7","G7","Close and EMA 13 above 40-week SMA"]];
 const VTABS=[["fresh","🔥 Fresh signals"],["buy","★ Buyable (7/7)"],["watch","◉ Watchlist (6/7)"],["all","All results"],["rank","🏆 Ranked"],["g4","🎯 G4 pending"],["young","🌱 New listings"],["sect","🏭 Sector leadership"],["rotn","📈 Sector rotation"]];
 const vfile=()=>VP.mode==="running"&&!VP.prorate?"running_raw":VP.mode;
-async function vpLoad(f){if(window.EMBED_VP)return window.EMBED_VP[f];if(!VP.cache[f]){const r=await fetch(`data/vpci/${f}.json?v=${Date.now()}`);if(!r.ok)throw new Error(`vpci/${f}.json (${r.status})`);VP.cache[f]=await r.json()}return VP.cache[f]}
-async function vpRot(){if(window.EMBED_VP)return window.EMBED_VP.rotation;if(!VP.rot){const r=await fetch(`data/vpci/rotation.json?v=${Date.now()}`);VP.rot=r.ok?await r.json():{weeks:0,table:{columns:[],rows:[]}}}return VP.rot}
+async function vpLoad(f){if(window.EMBED_VP)return window.EMBED_VP[f];if(!VP.cache[f]){const r=await fetch(`data/vpci/${f}.json?v=${gv()}`);if(!r.ok)throw new Error(`vpci/${f}.json (${r.status})`);VP.cache[f]=await r.json()}return VP.cache[f]}
+async function vpRot(){if(window.EMBED_VP)return window.EMBED_VP.rotation;if(!VP.rot){const r=await fetch(`data/vpci/rotation.json?v=${gv()}`);VP.rot=r.ok?await r.json():{weeks:0,table:{columns:[],rows:[]}}}return VP.rot}
 const objs=t=>(t?.rows||[]).map(r=>Object.fromEntries(t.columns.map((c,i)=>[c,r[i]])));
 const gateDots=r=>`<span class="gates" role="img" aria-label="${GATES.filter(g=>r[g[0]]).length} of 7 gates passed">${GATES.map(g=>`<i class="${r[g[0]]?"on":""}" title="${g[1]}: ${g[2]} — ${r[g[0]]?"pass":"fail"}"></i>`).join("")}</span>`;
 const statusPill=s=>{if(!s||s==="Other")return `<span class="pill p-mut">${esc(s||"–")}</span>`;const c=/FRESH|BUYABLE|CONTINUING/.test(s)?"p-up":/EXTENDED|WATCHLIST|RELAXED/.test(s)?"p-acc":"p-mut";return `<span class="pill ${c}">${esc(s)}</span>`};
@@ -4292,7 +4341,7 @@ const VS2_CORE=["symbol","Market Cap","close","status","a_grade","days_since_buy
 const VS2_FRESH=["symbol","Market Cap","close","a_grade","signal_date","days_since_buy","weeks_since_buy","signal_today","status","gates","position_state","vpci","rs_return","pct_from_52w","trail_stop","init_sl","risk_pct","vol_ratio","scenario","Sector"];
 const VS2_PRE=[["Today",0,0],["Last 3",0,2],["Last 5",0,4],["Last 10",0,9],["Last 20",0,19],["Last 65",0,64]];
 const vs2Switch=()=>`<div class="vs2sw" role="group" aria-label="Which VPCI screener"><span class="vs2k">Screener</span><span class="seg"><button type="button" data-vs2on="0" aria-pressed="${!VS2.on}">VPCI v1 — weekly close (app)</button><button type="button" data-vs2on="1" aria-pressed="${VS2.on}">VPCI v2 — v3.1, any day</button></span></div>`;
-async function vs2Load(){if(VS2.d)return VS2.d;const r=await fetch(`data/vpci2.json?v=${Date.now()}`);if(!r.ok)throw new Error(`vpci2.json (${r.status})`);
+async function vs2Load(){if(VS2.d)return VS2.d;const r=await fetch(`data/vpci2.json?v=${gv()}`);if(!r.ok)throw new Error(`vpci2.json (${r.status})`);
   const d=await r.json();VS2.d=d;VS2.rows=objs(d.results);return d}
 const vs2Yes=v=>v===true?`<span class="pill vs2-a">A</span>`:v===false?`<span class="pill p-mut">Normal</span>`:"–";
 function vs2Cols(rows,keys){const base=vcols(rows,keys.filter(k=>!["a_grade","days_since_buy","weeks_since_buy","signal_date","signal_today"].includes(k)));const by=Object.fromEntries(base.map(c=>[c.k,c]));
@@ -4435,7 +4484,7 @@ async function vpTab(){
     h+=`<p class="note" style="margin:0 0 12px">Stocks passing G5 ∧ G6 ∧ G7 per sector, one snapshot per week. A sector climbing 2 → 5 → 9 leaders is rotating in; a fading one is rotating out.</p>`;
     if(!rows.length)h+=`<div class="card empty">No history yet. Each week adds a column.</div>`;
     else{const weeks=R.table.columns.slice(1),mx=Math.max(1,...rows.flatMap(r=>weeks.map(w=>r[w]||0)));
-      h+=`<div class="card"><div class="tscroll"><table class="heat"><thead><tr><th>Sector</th>${weeks.map(w=>`<th>Week to ${esc(fmtDate(w))}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.sector)}</td>${weeks.map(w=>{const v=r[w]||0,fr=v/mx;return `<td><div class="cell num" style="${v?`background:color-mix(in srgb,var(--up) ${Math.round(12+60*fr)}%,transparent);${fr>.55?"color:#fff":""}`:""}">${v}</div></td>`}).join("")}</tr>`).join("")}</tbody></table></div></div>
+      h+=`<div class="card"><div class="tscroll"><table class="heat"><thead><tr><th>Sector</th>${weeks.map(w=>`<th>Week to ${esc(fmtDate(w))}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.sector)}</td>${weeks.map(w=>{const v=r[w]||0,fr=v/mx;return `<td><div class="cell num" style="${v?`background:color-mix(in srgb,var(--up) ${Math.round(12+60*fr)}%,transparent);`:""}">${v}</div></td>`}).join("")}</tr>`).join("")}</tbody></table></div></div>
       <p class="note">${R.weeks} weekly snapshot(s) so far.</p>`;
       if(R.rot_in||R.rot_out)h+=`<div class="cols2"><div class="card pad"><h3 style="font-size:19px">🚀 Rotating in</h3>${(R.rot_in||[]).map(([s,v])=>`<div class="hbar"><span>${esc(s)}</span><span></span><b class="up num" style="text-align:right">+${v}</b></div>`).join("")||"–"}</div><div class="card pad"><h3 style="font-size:19px">🪂 Rotating out</h3>${(R.rot_out||[]).map(([s,v])=>`<div class="hbar"><span>${esc(s)}</span><span></span><b class="down num" style="text-align:right">${v}</b></div>`).join("")||"–"}</div></div>`}
   }
@@ -4452,11 +4501,11 @@ async function vpTab(){
 let MFD=null,MFX=null;
 async function mfLoad(){
   if(!MFD){if(window.EMBED?.mf)MFD=window.EMBED.mf;
-    else{if(!D.meta.mf)return null;try{const r=await fetch(`data/mf.json?v=${Date.now()}`);MFD=r.ok?await r.json():null}catch(e){MFD=null}}
+    else{if(!D.meta.mf)return null;try{const r=await fetch(`data/mf.json?v=${gv()}`);MFD=r.ok?await r.json():null}catch(e){MFD=null}}
     if(MFD)MFD.by=Object.fromEntries(MFD.stocks.map(x=>[x.s,x]))}
   return MFD}
 async function mfxLoad(){if(MFX)return MFX;if(window.EMBED?.mf_detail)return MFX=window.EMBED.mf_detail;
-  try{const r=await fetch(`data/mf_detail.json?v=${Date.now()}`);MFX=r.ok?await r.json():{rows:{},names:{}}}catch(e){MFX={rows:{},names:{}}}return MFX}
+  try{const r=await fetch(`data/mf_detail.json?v=${gv()}`);MFX=r.ok?await r.json():{rows:{},names:{}}}catch(e){MFX={rows:{},names:{}}}return MFX}
 const MON3=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const ymL=(ym,long)=>{const [y,m]=String(ym).split("-");return long?`${["January","February","March","April","May","June","July","August","September","October","November","December"][+m-1]} ${y}`:`${MON3[+m-1]} ’${y.slice(2)}`};
 const SZL={L:"Large",M:"Mid",S:"Small"};
@@ -5567,7 +5616,7 @@ function drawKit(chart,series,box,scope,rows,o={}){
     return null}
   /* painting, in CSS pixels */
   const dash=(s,w)=>s===1?[6*Math.max(1,w/2),4*Math.max(1,w/2)]:s===2?[1.5,3*Math.max(1,w/1.5)]:[];
-  function label(c,x,y,lines,bg,anchor){c.font=`600 13px "IBM Plex Sans", system-ui, sans-serif`;const lh=17,pw=8,w=Math.max(...lines.map(t=>c.measureText(t).width))+pw*2,h=lines.length*lh+8,W=PW(),H=PH();
+  function label(c,x,y,lines,bg,anchor){c.font=`600 13px "Inter", system-ui, sans-serif`;const lh=17,pw=8,w=Math.max(...lines.map(t=>c.measureText(t).width))+pw*2,h=lines.length*lh+8,W=PW(),H=PH();
     let bx=anchor==="c"?x-w/2:anchor==="r"?x-w:x,by=y;bx=Math.max(2,Math.min(W-w-2,bx));by=Math.max(2,Math.min(H-h-2,by));
     c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(bx,by,w,h,5):c.rect(bx,by,w,h);c.fill();c.fillStyle=fg(bg);c.textBaseline="top";c.textAlign="left";
     lines.forEach((t,i)=>c.fillText(t,bx+pw,by+5+i*lh))}
@@ -5591,7 +5640,7 @@ function drawKit(chart,series,box,scope,rows,o={}){
     else if(d.ty==="chan"&&s.poly){c.save();c.fillStyle=rgba(C.startsWith("#")?C:"#2962FF",.09);c.beginPath();s.poly.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();c.restore();
       if(s.mid){c.save();c.setLineDash([5,5]);c.lineWidth=1;c.beginPath();c.moveTo(...s.mid[0]);c.lineTo(...s.mid[1]);c.stroke();c.restore()}}
     else if(d.ty==="fib"&&s.lv){const [x0,,x1]=s.box;for(let i=0;i<s.lv.length-1;i++){const y0=s.lv[i][1],y1=s.lv[i+1][1];c.fillStyle=rgba(C.startsWith("#")?C:"#2962FF",i%2?.05:.10);c.fillRect(x0,Math.min(y0,y1),x1-x0,Math.abs(y1-y0))}
-      c.font=`600 12.5px "IBM Plex Sans", system-ui, sans-serif`;c.textBaseline="bottom";c.textAlign="left";c.fillStyle=C;
+      c.font=`600 12.5px "Inter", system-ui, sans-serif`;c.textBaseline="bottom";c.textAlign="left";c.fillStyle=C;
       c.lineJoin="round";c.lineWidth=3.5;c.strokeStyle=P().card;for(const [f,y,p] of s.lv){const t=`${f} (${fmtP(p)})`;c.strokeText(t,x0+4,y-2);c.fillText(t,x0+4,y-2)}c.strokeStyle=C;
       c.save();c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(...s.h[0]);c.lineTo(...s.h[1]);c.stroke();c.restore()}
     if(!meas){c.strokeStyle=C;c.lineWidth=w+(selected?0.5:0);c.setLineDash(dash(d.s,w));
@@ -5803,7 +5852,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNa
   m.innerHTML=`<div class="sw-top">
     <button type="button" class="swib" data-swt="list" title="Stock list (L)" aria-label="Show or hide the stock list">${SW_ICO.list}</button>
     <div class="swsym"><span class="swsico">${SW_ICO.search}</span><input id="swq" type="text" autocomplete="off" spellcheck="false" aria-label="Type a symbol or company name" placeholder="Symbol"><div class="swres" id="swres" hidden role="listbox"></div></div>
-    <div class="swnav" role="group" aria-label="Previous or next in the list"><button type="button" class="swib swstep" data-swstep="-1" title="Previous in the list (↑)" aria-label="Previous">‹</button><span class="swpos num" id="swpos"></span><button type="button" class="swib swstep" data-swstep="1" title="Next in the list (↓)" aria-label="Next">›</button></div>
+    <div class="swnav" role="group" aria-label="Previous or next in the list"><button type="button" class="swib swstep" data-swstep="-1" title="Previous in the list (↑)" aria-label="Previous">‹</button><span class="swpos num"></span><button type="button" class="swib swstep" data-swstep="1" title="Next in the list (↓)" aria-label="Next">›</button></div>
     <div class="swname" id="swname"></div><span id="swstar"></span>
     <div class="swseg" role="group" aria-label="Bars">${["D","W","M"].map(k=>`<button type="button" data-swint="${k}" aria-pressed="${SST.int===k}" title="${{D:"Daily",W:"Weekly",M:"Monthly"}[k]} bars">${k}</button>`).join("")}</div>
     <details class="swmenu" id="swind"><summary class="swib wide">${SW_ICO.ind}<span>Indicators</span></summary><div class="swdrop" id="swinddrop"></div></details>
@@ -5822,7 +5871,7 @@ function swShell(m){const phone=matchMedia("(max-width:760px)").matches,nar=swNa
   <aside class="sw-list" id="swlist" aria-label="Stocks"></aside>
   <div class="sw-main"><div class="sw-plot" id="swplot"><div class="gchart" id="schartbox"><div class="swleg" id="swleg"></div></div></div>
     <div class="swearn" id="swearn" hidden></div>
-    <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swzoom" role="group" aria-label="Zoom"><button type="button" data-swzoom="out" title="Zoom out: more bars" aria-label="Zoom out">−</button><button type="button" data-swzoom="in" title="Zoom in: fewer bars" aria-label="Zoom in">+</button></span><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel ›</button></div></div>
+    <div class="sw-bot"><div class="swseg sm" id="swrng" role="group" aria-label="Range"></div><span class="swzoom" role="group" aria-label="Zoom"><button type="button" data-swzoom="out" title="Zoom out: more bars" aria-label="Zoom out">−</button><button type="button" data-swzoom="in" title="Zoom in: fewer bars" aria-label="Zoom in">+</button></span><span class="swasof" id="swasof"></span><button type="button" class="sw-reopen" id="swreopen" data-swt="panel" title="Show the data panel again" hidden>Show data panel <span class="swarr" aria-hidden="true">›</span></button><span class="swdock" role="group" aria-label="Change chart"><button type="button" class="swib swdl" data-swt="list" aria-pressed="true" title="Show or hide the stock list (L)" aria-label="Show or hide the stock list">${SW_ICO.list}<span>List</span></button><button type="button" class="swib swstep" data-swstep="-1" title="Previous in the list" aria-label="Previous">‹</button><span class="swpos num"></span><button type="button" class="swib swstep" data-swstep="1" title="Next in the list" aria-label="Next">›</button></span></div></div>
   <aside class="sw-panel" id="swpanel" aria-label="Data panel"></aside>`;
   swSwipe(m.querySelector(".sw-bot"));
   document.addEventListener("click",swOutside,true)}
@@ -5873,10 +5922,10 @@ matchMedia("(max-width:1100px)").addEventListener?.("change",()=>{const m=$("#sm
   m.classList.toggle("nolist",nar||phone||(SW.grp?.mode==="chart"?!SW.cons:SST.list===false));m.classList.toggle("nopanel",nar||phone||SST.panel===false);
   swTogState?.()});
 function swNavStep(d){const G=SW.grp;if(G?.mode==="chart"&&SW.gm&&!SW.sym){swGroupGo(G.i+d);return}swStep(d)}
-function swNavUpd(){const el=$("#swpos");if(!el)return;const G=SW.grp;let i,n;
+function swNavUpd(){const els=document.querySelectorAll("#smodal .swpos");if(!els.length)return;const G=SW.grp;let i,n;
   if(G?.mode==="chart"&&SW.gm&&!SW.sym){i=G.i;n=G.rows.length}else{const L=SW.list.length>1?SW.list:SW.hist;i=L.indexOf(SW.sym);n=L.length}
-  el.textContent=n>1&&i>=0?`${i+1} / ${n}`:"";
-  const [pv,nx]=document.querySelectorAll("#smodal .swstep");if(pv)pv.disabled=!(n>1&&i>0);if(nx)nx.disabled=!(n>1&&i>=0&&i<n-1)}
+  const t=n>1&&i>=0?`${i+1} / ${n}`:"";els.forEach(el=>el.textContent=t);
+  document.querySelectorAll('#smodal [data-swstep="-1"]').forEach(b=>b.disabled=!(n>1&&i>0));document.querySelectorAll('#smodal [data-swstep="1"]').forEach(b=>b.disabled=!(n>1&&i>=0&&i<n-1))}
 function swSwipe(el){if(!el||el.dataset.sw)return;el.dataset.sw=1;let x0=null,y0=0,t0=0;
   el.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest("input,select,details")){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   el.addEventListener("touchend",e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
@@ -6158,16 +6207,16 @@ class VpMarks{constructor(items,o){this.it=items;this.o=o;this.ch=null;this.se=n
         if(q.k==="buy"){const w=q.a?(ph?13:16):(ph?11:13),h=q.a?(ph?11:14):(ph?9:11),gy=y+4;
           c.beginPath();c.moveTo(x,gy);c.lineTo(x-w/2,gy+h);c.lineTo(x-w/5,gy+h);c.lineTo(x-w/5,gy+h+5);c.lineTo(x+w/5,gy+h+5);c.lineTo(x+w/5,gy+h);c.lineTo(x+w/2,gy+h);c.closePath();
           c.fillStyle=q.c;c.fill();
-          if(q.a){c.font=`800 ${ph?10:11}px IBM Plex Sans, system-ui, sans-serif`;c.textBaseline="top";c.fillText("A",x,gy+h+7)}}
+          if(q.a){c.font=`800 ${ph?10:11}px Inter, system-ui, sans-serif`;c.textBaseline="top";c.fillText("A",x,gy+h+7)}}
         else if(q.k==="ext"){const r=ph?3.5:4.5,gy=y+4+r;c.beginPath();c.moveTo(x,gy-r);c.lineTo(x+r,gy);c.lineTo(x,gy+r);c.lineTo(x-r,gy);c.closePath();c.fillStyle=q.c;c.fill()}
-        else{c.font=`700 ${fs}px IBM Plex Sans, system-ui, sans-serif`;const L=q.lines,bw=Math.max(...L.map(s=>c.measureText(s).width))+pad*2,bh=L.length*lh+pad*2-2,tip=y-4;let by=tip-5-bh;
+        else{c.font=`700 ${fs}px Inter, system-ui, sans-serif`;const L=q.lines,bw=Math.max(...L.map(s=>c.measureText(s).width))+pad*2,bh=L.length*lh+pad*2-2,tip=y-4;let by=tip-5-bh;
           /* two exits close together: lift the later tag above the earlier one */
           for(let n=0;n<8&&placed.some(r=>x-bw/2<r.x1+2&&x+bw/2>r.x0-2&&by<r.y1+2&&by+bh>r.y0-2);n++)by=Math.min(...placed.filter(r=>x-bw/2<r.x1+2&&x+bw/2>r.x0-2).map(r=>r.y0))-bh-7;
           placed.push({x0:x-bw/2,x1:x+bw/2,y0:by,y1:by+bh});
           c.fillStyle=q.c;c.beginPath();if(c.roundRect)c.roundRect(x-bw/2,by,bw,bh,4);else c.rect(x-bw/2,by,bw,bh);c.fill();
           if(by+bh<tip-6){c.strokeStyle=q.c;c.lineWidth=1.5;c.beginPath();c.moveTo(x,by+bh);c.lineTo(x,tip-5);c.stroke()}
           c.beginPath();c.moveTo(x-5,tip-5.5);c.lineTo(x+5,tip-5.5);c.lineTo(x,tip);c.closePath();c.fill();
-          c.fillStyle="#fff";c.textBaseline="top";L.forEach((s,k)=>{c.font=`${k?600:800} ${fs}px IBM Plex Sans, system-ui, sans-serif`;c.fillText(s,x,by+pad+k*lh)})}}
+          c.fillStyle="#fff";c.textBaseline="top";L.forEach((s,k)=>{c.font=`${k?600:800} ${fs}px Inter, system-ui, sans-serif`;c.fillText(s,x,by+pad+k*lh)})}}
       c.restore()})}})}]}}
 function viChart(chart,cs,rows,T,iv,P,phone,mk){const L=window.LightweightCharts,vp=viRun();if(!vp||vp.none)return vp;const {W,res}=vp,B=res.bars,{ui}=viOpt();
   const ix={};T.forEach((t,i)=>ix[t]=i);const atr=window.VPCI31._.rma(rows.map((q,i)=>i?Math.max(q.h-q.l,Math.abs(q.h-rows[i-1].c),Math.abs(q.l-rows[i-1].c)):q.h-q.l),14);
@@ -6251,7 +6300,7 @@ function swShot(){if(!SCH||!SCX)return;const P=gpal(),src=SCH.chart.takeScreensh
   const head=Math.round(54*k),cv=document.createElement("canvas");cv.width=src.width;cv.height=src.height+head;const c=cv.getContext("2d");
   c.fillStyle=P.card;c.fillRect(0,0,cv.width,cv.height);c.drawImage(src,0,head);
   const rows=SCH.rows,q=rows[rows.length-1],p=rows[rows.length-2],x=D.by[SCX.sym]||{},iv={D:"1D",W:"1W",M:"1M"}[SCH.iv],ch=p?(q.c/p.c-1)*100:null,F=v=>inr(Math.round(v*100)/100);
-  const font=(w,s)=>`${w} ${Math.round(s*k)}px IBM Plex Sans, system-ui, sans-serif`;c.textBaseline="top";
+  const font=(w,s)=>`${w} ${Math.round(s*k)}px Inter, system-ui, sans-serif`;c.textBaseline="top";
   const TT=SCX.grp?SCX.grp.name:SCX.sym;c.font=font(800,18);c.fillStyle=P.ink;c.fillText(TT,12*k,8*k);let xx=12*k+c.measureText(TT).width+10*k;
   c.font=font(500,14);c.fillStyle=P.muted;const nm=`${SCX.grp?(GKIND[SCX.grp.kind]||SCX.grp.kind):x.n||""} · ${iv}`;c.fillText(nm,xx,11*k);
   c.font=font(600,13);c.fillStyle=P.ink;c.fillText(`${fmtDate(q.t)}   O ${F(q.o)}  H ${F(q.h)}  L ${F(q.l)}  C ${F(q.c)}`,12*k,32*k);
@@ -6277,14 +6326,14 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   const phone=matchMedia("(max-width:760px)").matches,N=rows.length,T=rows.map(q=>q.t),Cl=rows.map(q=>q.c),last=rows[N-1].c;
   const prec=last>=1000?1:2,dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
   const grid=dark?"rgba(255,255,255,.045)":"rgba(15,26,42,.055)";
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, IBM Plex Sans, system-ui, sans-serif",fontSize:phone?11:12,attributionLogo:false,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, Inter, system-ui, sans-serif",fontSize:phone?11:12,attributionLogo:false,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:grid},horzLines:{color:grid}},rightPriceScale:{borderVisible:false,minimumWidth:phone?50:62,scaleMargins:{top:.1,bottom:.08}},
     timeScale:{borderVisible:false,rightOffset:iv==="D"?6:3,minBarSpacing:0.5,barSpacing:iv==="D"?7:iv==="W"?9:12},crosshair:{mode:L.CrosshairMode.Normal,vertLine:{labelBackgroundColor:P.ink},horzLine:{labelBackgroundColor:P.ink}},
     localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:true},pinch:false}});
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
   const cs=chart.addSeries(L.CandlestickSeries,{upColor:P.up,downColor:P.down,borderUpColor:P.up,borderDownColor:P.down,wickUpColor:P.up,wickDownColor:P.down,priceLineVisible:true,priceLineStyle:2,priceLineColor:rgba(P.muted,.7),priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},0);
   cs.setData(rows.map(q=>({time:q.t,open:q.o,high:q.h,low:q.l,close:q.c})));
-  try{L.createTextWatermark(chart.panes()[0],{horzAlign:"left",vertAlign:"bottom",lines:[{text:"PKCSCREEN",color:rgba(P.ink,.16),fontSize:phone?18:26,fontFamily:"Archivo, Arial Narrow, Arial, sans-serif",fontStyle:"800"}]})}catch(e){}
+  try{L.createTextWatermark(chart.panes()[0],{horzAlign:"left",vertAlign:"bottom",lines:[{text:"PKCSCREEN",color:rgba(P.ink,.16),fontSize:phone?18:26,fontFamily:"Inter, system-ui, sans-serif",fontStyle:"800"}]})}catch(e){}
   /* moving averages: EMAs continue the state shipped with the file (exact); SMAs and the monthly EMAs from the bars shown */
   const ec=emaCol(P),es={},ev={},seed=iv==="D"?F.sd:iv==="W"?F.sw:null;
   for(const n of EMA_N){ev[n]=emaRun(Cl,n,seed?.[n]);es[n]=chart.addSeries(L.LineSeries,line({color:ec[n],lineWidth:n===200?2:1.6,visible:swInd("ema"+n)}),0);
@@ -6436,7 +6485,7 @@ function sReadout(t){const el=$("#swleg");if(!el||!SCH)return;const rows=SCH.row
   const nar=(el.clientWidth||SCH.chart.timeScale().width())<760;let psw=60;try{psw=SCH.chart.priceScale("right").width()||60}catch(e){}
   el.innerHTML=SCH.lab.map((o,j)=>{const h=`<div class="swlp${j?" sub":""}" style="top:${top+6}px">${L[o.k]||""}${o.k==="vpro"&&VTB&&nar?`<div class="vptbl nar">${VTB}</div>`:""}</div>${o.k==="vpro"&&VTB&&!nar?`<div class="vptbl" style="top:${top+6}px;right:${psw+8}px">${VTB}</div>`:""}`;top+=(ps[j]?.getHeight()||0)+1;return h}).join("");viPaint(t)}
 function swTogState(){const m=$("#smodal");if(!m)return;const hl=m.classList.contains("nolist"),hp=m.classList.contains("nopanel");
-  m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('.sw-top [data-swt="list"]').forEach(b=>b.setAttribute("aria-pressed",!hl));
+  m.querySelectorAll('.sw-top [data-swt="panel"]').forEach(b=>b.setAttribute("aria-pressed",!hp));m.querySelectorAll('[data-swt="list"]').forEach(b=>b.setAttribute("aria-pressed",!hl));
   m.querySelectorAll('[data-swt="full"]').forEach(b=>b.setAttribute("aria-pressed",hl&&hp));const r=$("#swreopen");if(r)r.hidden=!hp}
 function sModalClick(e){
   if(e.target.closest("[data-sclose]")){closeStockChart();return}
@@ -6624,7 +6673,7 @@ function mRender(keep){const box=$("#mchartbox"),L=window.LightweightCharts,P=gp
   let lr=null;if(MCH){if(keep)lr=MCH.chart.timeScale().getVisibleLogicalRange();MCH.ro?.disconnect();MCH.dk?.destroy();MCH.chart.remove();MCH=null}
   const rows=mRows(F,W);if(rows.length<2){box.innerHTML=`<div class="empty">Not enough history yet.</div>`;return}
   const phone=matchMedia("(max-width:700px)").matches,N=rows.length,T=rows.map(q=>q.t),Cl=rows.map(q=>q.c),last=rows[N-1].c,prec=last>=1000?1:2;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"IBM Plex Sans, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?58:72},
     timeScale:{borderColor:P.line,rightOffset:5,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -6916,7 +6965,7 @@ wlGet();
 
 /* ════════════════════ QUARTERLY RESULTS ════════════════════ */
 let RES=null;
-async function resLoad(){if(window.EMBED?.results)return RES=RES||resIndex(window.EMBED.results);if(!D.meta.results)return null;if(!RES){const r=await fetch(`data/results.json?v=${Date.now()}`);if(!r.ok)return null;RES=resIndex(await r.json())}return RES}
+async function resLoad(){if(window.EMBED?.results)return RES=RES||resIndex(window.EMBED.results);if(!D.meta.results)return null;if(!RES){const r=await fetch(`data/results.json?v=${gv()}`);if(!r.ok)return null;RES=resIndex(await r.json())}return RES}
 function resIndex(R){R.by={};for(const r of R.rows){(R.by[r.s]=R.by[r.s]||[]).push(r)}for(const k in R.by)R.by[k].sort((a,b)=>b.d.localeCompare(a.d));return R}
 const GRADE={ex:["EXCELLENT","g-ex","gp-ex"],vg:["VERY GOOD","g-vg","gp-vg"],gd:["GOOD","g-gd","gp-gd"],wk:["WEAK","g-wk","gp-wk"],vw:["VERY WEAK","g-vw","gp-vw"]};
 const gradeOf=q=>!isNum(q)?null:q>=85?"ex":q>=70?"vg":q>=55?"gd":q>=40?"wk":"vw";
@@ -7924,7 +7973,7 @@ function sxClick(e){
 function render(){
   cgClear();renderPulse();$("#view").dataset.v=st.tab;
   document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===st.tab||(b.dataset.v==="mx"&&MXG.includes(st.tab))));
-  {const mn=$("#mxnav"),on=MXG.includes(st.tab);mn.hidden=!on;if(on){store.set("mxLast",st.tab);mn.querySelectorAll("[data-mx]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mx===st.tab))}}
+  {const mn=$("#mxnav"),on=MXG.includes(st.tab);mn.hidden=!on;if(on){store.set("mxLast",st.tab);mn.querySelectorAll("[data-mx]").forEach(b=>b.setAttribute("aria-selected",b.dataset.mx===st.tab))}}
   const tw=$("#tabs"),ta=tw.querySelector('.tab[aria-selected="true"]');tw.classList.toggle("ovf",tw.scrollWidth>tw.clientWidth+1);if(ta&&tw.scrollWidth>tw.clientWidth+1){const l=ta.offsetLeft-tw.offsetLeft,r=l+ta.offsetWidth;if(l<tw.scrollLeft||r>tw.scrollLeft+tw.clientWidth)tw.scrollLeft=Math.max(0,l-24)}
   ({rotation:renderRotation,breadth:renderBreadth,rs:renderRS,upside:renderUpside,multi:renderMulti,screener:renderScreener,scanners:renderScanners,bases:renderBases,patterns:renderPatterns,results:renderResults,watch:renderWatch,vpci:renderVpci})[st.tab]();
 }
@@ -7938,7 +7987,7 @@ function go(tab){
 }
 /* ════════════════════ fundamentals (stock card) ════════════════════ */
 let FUND=null;
-async function fundLoad(){if(window.EMBED?.fund)return window.EMBED.fund;if(!D.meta.fund)return null;if(!FUND){const r=await fetch(`data/fund.json?v=${Date.now()}`);FUND=r.ok?await r.json():{}}return FUND}
+async function fundLoad(){if(window.EMBED?.fund)return window.EMBED.fund;if(!D.meta.fund)return null;if(!FUND){const r=await fetch(`data/fund.json?v=${gv()}`);FUND=r.ok?await r.json():{}}return FUND}
 const fmtCr=v=>!isNum(v)?"–":Math.abs(v)>=100?Math.round(v).toLocaleString("en-IN"):v.toFixed(1);
 const qLabel=d=>{if(!d)return"";const t=new Date(d+"T00:00:00");return t.toLocaleDateString("en-IN",{month:"short",year:"2-digit"})};
 function fundSection(x,fd){
@@ -8061,7 +8110,7 @@ document.addEventListener("click",e=>{
     if(phone)$(".scan-main")?.scrollIntoView({block:"start",behavior:"smooth"});return}
   const hp=e.target.closest("[data-hp]");if(hp){st.period=hp.dataset.hp;st.sort="ret";renderPulse();renderRotation();return}
   if(e.target.closest(".members")||e.target.closest("details")||e.target.closest("#drawer"))return;
-  const r=e.target.closest(".brow,.heat tr.hr");if(r){st.open=st.open===r.dataset.g?null:r.dataset.g;renderRotation();return}
+  const r=e.target.closest(".brow,.heat tr.hr");if(r){const kb=e.target.closest(".bnbtn");st.open=st.open===r.dataset.g?null:r.dataset.g;renderRotation();if(kb)document.querySelector(`.brow[data-g="${CSS.escape(r.dataset.g||"")}"] .bnbtn`)?.focus();return}
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){closeDrawer();return}
