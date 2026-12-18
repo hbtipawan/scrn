@@ -1068,3 +1068,8 @@ Upstox's historical-candle endpoint is meant for its API users, and it currently
 | Sales | last financial year's sales growth ≥ 10 points above the year before | NSE filings (three March year-ends) |
 
 A check with no data counts as not passed. The **Bought** list is stored with the watchlists (`mb.open` / `mb.closed` in the same object), so it follows the same device sync. Limits: the test covers only companies still listed today (failed companies are missing, so real odds are lower), the fundamentals part covers 2016–23 only, and in 2016–19 the typical high scorer lost money — the tab says so and shows the market state first.
+
+## Update 40
+- ✕ close button in the stock-list header (iPad / narrow screens).
+- Price-change strip (1D 1W 1M 3M 6M 1Y) in the chart bottom bar, on PC and iPad; chart height unchanged on PC.
+- Modern visual layer: pill tabs on a frosted bar, softer rounded cards, segmented controls, dot-style KPI tiles, rounded Rotation bars, calmer tables. Light and dark. No content or tab changes.
