@@ -1073,3 +1073,8 @@ A check with no data counts as not passed. The **Bought** list is stored with th
 - ✕ close button in the stock-list header (iPad / narrow screens).
 - Price-change strip (1D 1W 1M 3M 6M 1Y) in the chart bottom bar, on PC and iPad; chart height unchanged on PC.
 - Modern visual layer: pill tabs on a frosted bar, softer rounded cards, segmented controls, dot-style KPI tiles, rounded Rotation bars, calmer tables. Light and dark. No content or tab changes.
+
+## Update 41 - Nova theme
+Aurora background, glass cards, floating pill navigation, gradient page titles, RS rings, gradient Rotation bars, new brand mark. Light and dark. 
+
+- Rotation page: new headline hero (top and bottom group of the chosen period, index level and chart, breadth ring), rotation map (bubbles: return over the period vs return over the last week; tap a bubble to open its row) and top-3 cards. Breadth page: headline hero and gauge. All from numbers the page already computes; nothing new is calculated or stored.
