@@ -1078,3 +1078,6 @@ A check with no data counts as not passed. The **Bought** list is stored with th
 Aurora background, glass cards, floating pill navigation, gradient page titles, RS rings, gradient Rotation bars, new brand mark. Light and dark. 
 
 - Rotation page: new headline hero (top and bottom group of the chosen period, index level and chart, breadth ring), rotation map (bubbles: return over the period vs return over the last week; tap a bubble to open its row) and top-3 cards. Breadth page: headline hero and gauge. All from numbers the page already computes; nothing new is calculated or stored.
+
+## Update 42 - Momentum sub-tab (Multi)
+Multi > Momentum: Pradeep Bonde's (Stockbee) momentum ranking in the Deepvue preset layout for NSE stocks: 3/5/10/25/63-day momentum (close / close N sessions ago), TI65 (7-day avg / 65-day avg), MDT (close / 126-day avg), MDT25 and MDT50 (MDT 25 and 50 sessions ago), plus NSE-style momentum score (6M and 12M return / 1-year volatility, z-scored, 1-99), 12M return and Clenow 90 (annualised 90-day exponential slope x R2). Presets: TI65 bullish, Young TI65, MDT bullish, New MDT, TI65 + MDT, Top 50 NSE score, Bearish. Every column sorts; CSV download. Worked out in the browser from data/closes.json, so no change to the daily run. Backtest on NSE (58 month-ends, Nov 2021 - Sep 2026) shown in the tab.
