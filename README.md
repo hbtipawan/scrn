@@ -1084,3 +1084,16 @@ Multi > Momentum: Pradeep Bonde's (Stockbee) momentum ranking in the Deepvue pre
 
 ## Update 43 - Momentum portfolio
 Multi > Momentum > Portfolio: the tested rules as a tracker. Enter capital and number of stocks (default 20); each month-end it lists the holdings to sell (rank worse than 2.5x the stock count, i.e. 50) and the top-ranked stocks to buy, with quantities from equal sizing, at the latest close. "Record" logs the trades; holdings, cash, return vs Nifty 500 and closed trades are kept with the watchlists (same storage and gist sync). Edit a holding for your real fill price; add, sell or remove by hand. Ranking universe: liquid list, price Rs 20+, median turnover Rs 1 Cr+. No orders are placed.
+
+## Update 44 - RS corrections (industry and sector)
+Checked every RS on the site against independent recalculations and StockScans' industry strength list:
+- Stock RS rating: correct (all 2,181 rated stocks match an independent calculation within 1 point).
+- Fixed: the Screener / watchlist / stock-card "Industry RS" and "Sector RS" came from the Upside model's older
+  Yahoo/NSE groups, not the industry and sector shown on the site, so a stock could carry another industry's RS
+  (114 industries had members with different values). They now use the group charts' rating of the stock's own
+  industry and sector (liquid members if 3+, else all members) - the same number as on the Rotation tab - and every
+  stock with an industry gets one (2,377 instead of 1,257). The Upside model still uses its older groups, as trained.
+- Fixed (group_index.py): a group's index only started once 3 members traded, so when a 3rd member listed recently the
+  earlier history was dropped and the RS came from a few months only (23 industries, 2 sectors). Days before 3 members
+  had listed now use every member listed by then. Independent check: industries now match within 1 point for 95%.
+Takes effect on the next daily run (scripts only; index.html unchanged).
