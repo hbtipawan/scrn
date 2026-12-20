@@ -2078,6 +2078,22 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 .momhow{margin-top:14px}.momhow summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;cursor:pointer;font-size:17px}.momhow summary span{color:var(--muted);font-size:15px}
 .momdef{padding:0 18px 14px;font-size:16px;line-height:1.55}.momdef p{margin:8px 0;max-width:95ch}.momdef .tscroll{margin:10px 0;max-height:none}
 @media (max-width:760px){.momtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* update 43: momentum portfolio */
+.mptiles{grid-template-columns:repeat(4,minmax(0,1fr))}.mptiles small{font-size:18px;color:var(--muted)}
+.mpstart{padding:24px 26px}.mpstart h3{font-size:24px;margin-bottom:8px}.mpstart p{max-width:80ch;color:var(--muted)}
+.mpform{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:14px 0 6px}.mpform label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
+.mpform input{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:9px 12px;min-height:44px;width:190px}
+.mpplan{padding:18px 22px;margin-bottom:14px}.mpplan.due{border-color:color-mix(in srgb,var(--up) 60%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--up) 30%,transparent),var(--shadow)}
+.mphd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;padding:16px 18px 8px}.mpplan .mphd{padding:0 0 10px}
+.mphd h3{font-size:22px;font-weight:800}.mphd span{color:var(--muted);font-size:15px}
+.mpcols{display:grid;grid-template-columns:1fr 1.3fr;gap:22px}.mpcols h4{font-size:18px;margin:4px 0 6px}
+.mpt{width:100%;border-collapse:collapse;font-size:16px}.mpt th{font-size:13.5px;color:var(--muted);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.mpt td{text-align:right;padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}.mpt .l{text-align:left}
+.mpnone{color:var(--muted);margin:6px 0}.mpact{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}.mpact span{color:var(--muted);font-size:15px}
+.mprk{font-weight:800;padding:2px 9px;border-radius:8px}.mprk.in{background:color-mix(in srgb,var(--up) 20%,transparent);color:var(--up-t)}
+.mprk.mid{background:color-mix(in srgb,#F5B82E 22%,transparent);color:var(--accent-ink)}.mprk.out{background:color-mix(in srgb,var(--down) 20%,transparent);color:var(--down-t)}
+@media (max-width:900px){.mpcols{grid-template-columns:1fr}.mptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -5275,6 +5291,7 @@ function wlMerge(a,b){ // first connect on a device that already has lists: keep
   for(const [k,v] of Object.entries(older.meta||{}))if(!out.meta[k])out.meta[k]=v;
   if(older.mb){out.mb=out.mb||{open:[],closed:[]};for(const key of ["open","closed"]){const have=new Set((out.mb[key]||[]).map(x=>x.s+x.d+(x.sd||"")));for(const x of older.mb[key]||[])if(!have.has(x.s+x.d+(x.sd||"")))(out.mb[key]=out.mb[key]||[]).push(x)}}
   const seen=new Set(out.log.map(e=>e.s+e.d+e.o));for(const e of older.log||[])if(!seen.has(e.s+e.d+e.o))out.log.push(e);
+  if(older.mom&&!out.mom)out.mom=older.mom;   // momentum portfolio (update 43)
   if(older.drw){out.drw=out.drw||{};for(const [k,v] of Object.entries(older.drw))if(!out.drw[k])out.drw[k]=v}   // chart drawings
   out.updated=Date.now();return out}
 async function syncConnect(tok){const w=wlGet();const mine=await gh("/gists?per_page=100",null,tok);let g=mine.find(x=>x.files&&x.files[GFILE]);
@@ -7570,7 +7587,7 @@ function ssButtons(root){root.querySelectorAll("table.dt[data-tid]").forEach(t=>
    tested record (2016-23). Two views: Candidates, and Bought - positions the user marks with a buy price, kept with the
    watchlists (WL.mb), so they sync between devices with them. */
 let MBD=null;
-st.mom=Object.assign({p:"all",q:"",lq:true},store.get("mom",{}));if(!["all","ti65","yti65","mdt","nmdt","both","nse","bear"].includes(st.mom.p))st.mom.p="all";st.mom.q="";
+st.momv=store.get("momv","rank");st.mom=Object.assign({p:"all",q:"",lq:true},store.get("mom",{}));if(!["all","ti65","yti65","mdt","nmdt","both","nse","bear"].includes(st.mom.p))st.mom.p="all";st.mom.q="";
 st.mb=Object.assign({view:"cand",band:"5+",clean:false,q:"",sec:""},store.get("mb",{}));if(!["5+","3-4","2","0-1"].includes(st.mb.band))st.mb.band="5+";
 const MBC=[["Size","Market cap ₹300–5,000 Cr"],["RS","RS rating 80 or more"],["Volume","Up-day volume at least 1.2× down-day volume, 50 sessions"],["Forgotten","No new all-time high for 2 years or more"],
   ["Cheap","Price to book under 1.5, or price to sales under 1"],["Cash","Operating cash flow at least 8% of market cap"],["Sales","Sales growth 10+ points above the year before"]];
@@ -7685,10 +7702,111 @@ function momHtml(){
     <div class="tscroll"><table class="dt"><thead><tr><th class="l">Preset</th><th>Next 3 months vs average</th><th>Months it beat the average</th></tr></thead><tbody>
     ${ev("TI65>=1.05","TI65 bullish")}${ev("Young TI65","Young TI65")}${ev("MDT>=1.19","MDT bullish")}${ev("New MDT (MDT25<1.19)","New MDT")}${ev("TI65>=1.05 & MDT>=1.19","TI65 + MDT")}${ev("TI65 bear <=0.95","TI65 bearish")}${ev("MDT bear <=0.81","MDT bearish")}</tbody></table></div>
     <p><b>What it says.</b> Ranking by 3-, 5- or 10-day momentum gave no edge on its own: the biggest short-term gainers did no better than average over the next week or 3 months. Those columns are for Stockbee's momentum-burst trades, where the setup before the move matters more than the rank. Longer momentum worked better: MDT, the NSE score and the 12-month return led, and the bearish lists lagged the average in about 3 months of 4. The edge is modest — a few percent over 3 months — and the test only covers stocks listed today, so stocks that were delisted are missing and results look better than real life.</p></div></details>`}
+
+/* ── update 43: Momentum portfolio. Rules as tested (see the Ranking view): hold the top N (20) liquid stocks by NSE
+   Mom score; at each month-end sell a holding only when it falls below rank N×2.5 (50), refill from the top.
+   Holdings live with the watchlists (same storage, same sync). Nothing is traded by the site. ── */
+const mpBook=()=>{const w=wlGet();if(!w.mom||!Array.isArray(w.mom.open))w.mom={open:[],closed:[],cap:0,cash:0,N:20,buf:2.5,last:null,b0:null,d0:null};
+  const m=w.mom;m.closed=m.closed||[];m.N=m.N||20;m.buf=m.buf||2.5;return m};
+const mpYM=d=>d?String(d).slice(0,7):"";
+function mpRank(){/* the tested universe: liquid list, price ₹20+, median turnover ₹1 Cr+; ranked by NSE Mom score */
+  const M=momCalc(),rows=[];
+  for(const [s,m] of Object.entries(M.by)){const x=D.by[s];if(!x||x.lq===0||!(x.px>=20)||!(isNum(x.to)?x.to>=1:true))continue;rows.push({...m,s})}
+  momScore(rows);const ok=rows.filter(r=>isNum(r._z)).sort((a,b)=>b._z-a._z);ok.forEach((r,i)=>r.rk=i+1);
+  return {list:ok,by:Object.fromEntries(ok.map(r=>[r.s,r]))}}
+function mpPlan(B,R){
+  const lim=Math.round(B.N*B.buf),held=new Set(B.open.map(o=>o.s));
+  const sells=B.open.filter(o=>{const r=R.by[o.s];return !r||r.rk>lim||!isNum(pxOf(o.s))});
+  const keeps=B.open.filter(o=>!sells.includes(o));
+  const nb=Math.max(0,B.N-keeps.length),buys=R.list.filter(r=>!held.has(r.s)&&isNum(pxOf(r.s))).slice(0,nb);
+  const sellCash=sells.reduce((t,o)=>t+(isNum(pxOf(o.s))?o.q*pxOf(o.s):0),0);
+  const keepVal=keeps.reduce((t,o)=>t+o.q*pxOf(o.s),0),cash=(B.cash||0)+sellCash,total=keepVal+cash;
+  const per=buys.length?Math.min(total/B.N,cash/buys.length):0;
+  const bq=buys.map(r=>{const px=pxOf(r.s),q=Math.floor(per/px);return {s:r.s,rk:r.rk,px,q,amt:q*px}});
+  return {lim,sells,keeps,buys:bq,cashAfter:cash-bq.reduce((t,b)=>t+b.amt,0)}}
+function mpValue(B){return (B.cash||0)+B.open.reduce((t,o)=>t+(isNum(pxOf(o.s))?o.q*pxOf(o.s):o.q*o.p),0)}
+function mpHtml(){
+  const B=mpBook(),R=mpRank(),asof=D.meta.asof,rs=v=>`₹${Math.round(v).toLocaleString("en-IN")}`;
+  if(!B.open.length&&!B.cap)return `<div class="card mpstart"><h3>Start a momentum portfolio</h3>
+    <p>The site will pick the ${B.N} highest-ranked liquid stocks by NSE Mom score, size each at an equal share of your capital, and from then on tell you at each month-end what to sell and what to buy. It only plans and records; you place the orders with your broker.</p>
+    <form id="mpnew" class="mpform"><label>Capital ₹<input name="cap" type="number" min="10000" step="1000" inputmode="decimal" required placeholder="e.g. 1000000"></label>
+      <label>Number of stocks<input name="n" type="number" min="5" max="40" step="1" value="${B.N}"></label>
+      <button class="btn" type="submit">Show the starting trades</button></form>
+    <p class="note">Tested rules: 20 stocks, sell below rank 50, checked monthly — about 28–33% a year in 2021–26 before tax, with falls of 25–40% from peaks along the way. See "How these did" in the Ranking view.</p></div>`;
+  const P=mpPlan(B,R),val=mpValue(B),ret=B.cap>0?(val/B.cap-1)*100:null,bp=benchPx(),bret=isNum(bp)&&B.b0>0?(bp/B.b0-1)*100:null;
+  const due=!B.last||mpYM(asof)>mpYM(B.last),nTr=P.sells.length+P.buys.filter(b=>b.q>0).length;
+  const card=(k,v,d,c="")=>`<div class="card tile"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="d">${d}</div></div>`;
+  let h=`<div class="tiles mptiles">${card("Portfolio value",rs(val),`started with ${rs(B.cap)}${B.d0?" on "+fmtDate(B.d0):""}`)}
+    ${card("Return",sgn(ret,1),isNum(bret)?`Nifty 500 ${sgn(bret,1)} over the same time`:"",cls(ret))}
+    ${card("Holdings",`${B.open.length} <small>/ ${B.N}</small>`,`cash ${rs(B.cash||0)}`)}
+    ${card("Next rebalance",due?"Due now":"Month-end",B.last?`last done ${fmtDate(B.last)}`:"not done yet",due?"up":"")}</div>`;
+  h+=`<div class="card mpplan ${due?"due":""}"><div class="mphd"><h3>${due?"Trades to place now":"Trades if you rebalanced today"}</h3><span>Prices: close of ${fmtDate(asof)} · sell when rank is worse than ${P.lim}</span></div>`;
+  if(!nTr)h+=`<p class="mpnone">No trades: every holding is still in the top ${P.lim}${P.buys.length?"":" and the portfolio is full"}.</p>`;
+  else{
+    h+=`<div class="mpcols"><div><h4 class="down">Sell ${P.sells.length}</h4>${P.sells.length?`<table class="mpt"><tr><th class="l">Stock</th><th>Rank now</th><th>Qty</th><th>P&amp;L</th></tr>${P.sells.map(o=>{const px=pxOf(o.s),r=R.by[o.s],pl=isNum(px)?(px/o.p-1)*100:null;
+      return `<tr><td class="l">${symBtn(o.s)}</td><td class="num">${r?r.rk:"out"}</td><td class="num">${o.q.toLocaleString("en-IN")}</td><td class="num ${cls(pl)}">${sgn(pl,1)}</td></tr>`}).join("")}</table>`:`<p class="mpnone">Nothing to sell.</p>`}</div>
+      <div><h4 class="up">Buy ${P.buys.filter(b=>b.q>0).length}</h4>${P.buys.length?`<table class="mpt"><tr><th class="l">Stock</th><th>Rank</th><th>Price</th><th>Qty</th><th>Amount</th></tr>${P.buys.map(b=>`<tr><td class="l">${symBtn(b.s)}</td><td class="num">${b.rk}</td><td class="num">${inr(b.px)}</td><td class="num">${b.q?b.q.toLocaleString("en-IN"):"–"}</td><td class="num">${b.q?rs(b.amt):"too little cash"}</td></tr>`).join("")}</table>`:`<p class="mpnone">Portfolio is full.</p>`}</div></div>
+      <div class="mpact"><button type="button" class="btn" id="mprec">I placed these trades — record them</button><span>Records at the close prices shown. Edit a holding afterwards if your fill price was different.</span></div>`}
+  h+=`</div>`;
+  const lim=P.lim,hold=B.open.map(o=>{const px=pxOf(o.s),r=R.by[o.s];return {...o,n:D.by[o.s]?.n,px,val:isNum(px)?px*o.q:null,ret:isNum(px)?(px/o.p-1)*100:null,rk:r?r.rk:null,st:D.by[o.s]?.st,std:D.by[o.s]?.std}});
+  if(!st.tbl.mph)st.tbl.mph={key:"rk",dir:1,show:100};
+  h+=`<div class="card"><div class="mphd"><h3>Holdings</h3><span><button type="button" class="ghost" id="mpadd">＋ Add a holding</button></span></div>${dtable("mph",hold,[
+    {k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s,r.n),sort:r=>r.s},
+    {k:"rk",label:"Rank now",fmt:r=>`<span class="mprk ${r.rk==null?"out":r.rk<=B.N?"in":r.rk<=lim?"mid":"out"}">${r.rk??"out"}</span>`,sort:r=>r.rk??9999},
+    {k:"d",label:"Bought",fmt:r=>`<span class="num">${fmtDate(r.d)}</span>`,sort:r=>r.d},
+    {k:"p",label:"Buy ₹",fmt:r=>`<span class="num">${inr(r.p)}</span>`},{k:"q",label:"Qty",fmt:r=>`<span class="num">${r.q.toLocaleString("en-IN")}</span>`},
+    {k:"px",label:"Now ₹",fmt:r=>`<span class="num">${inr(r.px)}</span>`},{k:"val",label:"Value ₹",fmt:r=>`<span class="num">${isNum(r.val)?Math.round(r.val).toLocaleString("en-IN"):"–"}</span>`},
+    {k:"ret",label:"Return",fmt:r=>`<span class="num ${cls(r.ret)}">${sgn(r.ret,1)}</span>`},C.st,
+    {k:"_e",label:"",fmt:r=>`<button type="button" class="ghost" data-mped="${esc(r.s)}">Edit</button>`,sort:()=>0,csv:()=>""}],{empty:"No holdings yet.",csv:true})}</div>`;
+  if(B.closed.length){const cl=B.closed.map((c,i)=>({...c,i,pl:(c.op/c.p-1)*100,amt:(c.op-c.p)*c.q}));if(!st.tbl.mpc)st.tbl.mpc={key:"od",dir:-1,show:50};
+    const won=cl.filter(c=>c.pl>0).length;
+    h+=`<div class="card"><div class="mphd"><h3>Closed trades</h3><span>${cl.length} trades · ${Math.round(won/cl.length*100)}% winners · net ${rs(cl.reduce((t,c)=>t+c.amt,0))}</span></div>${dtable("mpc",cl,[
+      {k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s),sort:r=>r.s},{k:"d",label:"Bought",fmt:r=>`<span class="num">${fmtDate(r.d)}</span>`},{k:"od",label:"Sold",fmt:r=>`<span class="num">${fmtDate(r.od)}</span>`},
+      {k:"p",label:"Buy ₹",fmt:r=>`<span class="num">${inr(r.p)}</span>`},{k:"op",label:"Sell ₹",fmt:r=>`<span class="num">${inr(r.op)}</span>`},{k:"q",label:"Qty",fmt:r=>`<span class="num">${r.q}</span>`},
+      {k:"pl",label:"Return",fmt:r=>`<span class="num ${cls(r.pl)}">${sgn(r.pl,1)}</span>`},{k:"amt",label:"P&L ₹",fmt:r=>`<span class="num ${cls(r.amt)}">${Math.round(r.amt).toLocaleString("en-IN")}</span>`}],{csv:true})}</div>`}
+  h+=`<details class="card how momhow"><summary><b>The rules and settings</b></summary><div class="momdef">
+    <p><b>Once a month, on the last trading day:</b> open this view after the evening update. Sell every holding whose rank has fallen below ${lim}. Buy the highest-ranked stocks you don't own until you hold ${B.N}. Do nothing between month-ends.</p>
+    <p><b>Ranking:</b> NSE Mom score among liquid stocks priced ₹20+ with median turnover of ₹1 Cr+ a day. <b>Size:</b> each new buy gets an equal share (portfolio value ÷ ${B.N}), limited by the cash you have. Holdings that grew are not trimmed.</p>
+    <p><b>Expect:</b> falls of 25–40% from a peak at some point; short-term gains are taxed at 20%. The site records what you tell it; it places no orders.</p>
+    <form id="mpset" class="mpform"><label>Number of stocks<input name="n" type="number" min="5" max="40" step="1" value="${B.N}"></label>
+      <label>Sell below rank (× stocks)<input name="b" type="number" min="1.5" max="4" step="0.5" value="${B.buf}"></label>
+      <label>Cash ₹<input name="c" type="number" min="0" step="1" value="${Math.round(B.cash||0)}"></label>
+      <button class="btn" type="submit">Save settings</button><button type="button" class="ghost danger" id="mpreset">Delete the portfolio</button></form></div></details>`;
+  return h}
+function mpRecord(){const B=mpBook(),R=mpRank(),P=mpPlan(B,R),d=D.meta.asof;
+  for(const o of P.sells){const px=pxOf(o.s);B.cash=(B.cash||0)+o.q*px;B.closed.unshift({s:o.s,d:o.d,p:o.p,q:o.q,od:d,op:px});B.open=B.open.filter(x=>x!==o)}
+  for(const b of P.buys){if(!b.q)continue;B.cash-=b.amt;B.open.push({s:b.s,d,p:b.px,q:b.q})}
+  B.cash=Math.round(B.cash*100)/100;B.last=d;if(!B.d0){B.d0=d;B.b0=benchPx()}wlSave();toast("Trades recorded");renderMomentum()}
+function mpEdit(sym){const B=mpBook(),it=sym?B.open.find(o=>o.s===sym):null;
+  modal(`<form class="mbdlg"><h3>${it?`Edit ${esc(sym)}`:"Add a holding"}</h3>${it?"":`<label>Symbol<input name="s" autocomplete="off" spellcheck="false" style="text-transform:uppercase" required></label>`}
+    <div class="mbform"><label>Buy price ₹<input name="p" type="number" step="any" min="0.01" value="${it?it.p:""}" required></label><label>Quantity<input name="q" type="number" step="1" min="1" value="${it?it.q:""}" required></label>
+    <label>Buy date<input name="d" type="date" max="${D.meta.asof}" value="${it?it.d:D.meta.asof}" required></label></div>
+    ${it?"":`<label class="check"><input type="checkbox" name="pay" checked> Pay for it from the portfolio cash</label>`}
+    <p class="err" id="mperr" hidden></p>
+    <div class="acts">${it?`<button type="button" class="ghost danger" id="mpsell">Sold it</button><button type="button" class="ghost danger" id="mprm">Remove (not a sale)</button>`:""}<button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Save</button></div></form>`,
+  fd=>{const s=it?sym:String(fd.get("s")||"").trim().toUpperCase(),p=+fd.get("p"),q=Math.round(+fd.get("q")),d=String(fd.get("d")||D.meta.asof),er=$("#mperr");
+    const bad=m=>{er.hidden=false;er.textContent=m;return false};
+    if(!D.by[s])return bad(`“${s}” is not a stock on this site.`);if(!(p>0)||!(q>0))return bad("Enter the buy price and quantity.");
+    if(!it&&B.open.some(o=>o.s===s))return bad(`${s} is already held — edit it instead.`);
+    if(it){if(fd.get("pay")===null)B.cash=(B.cash||0)+it.p*it.q-p*q;Object.assign(it,{p,q,d})}
+    else{if(fd.get("pay"))B.cash=(B.cash||0)-p*q;B.open.push({s,d,p,q})}
+    wlSave();renderMomentum()});
+  $("#mprm")?.addEventListener("click",()=>{B.open=B.open.filter(o=>o!==it);wlSave();modalClose();renderMomentum()});
+  $("#mpsell")?.addEventListener("click",()=>{const px=pxOf(sym);if(!isNum(px))return;B.cash=(B.cash||0)+px*it.q;B.closed.unshift({s:it.s,d:it.d,p:it.p,q:it.q,od:D.meta.asof,op:px});B.open=B.open.filter(o=>o!==it);wlSave();modalClose();toast(`${sym} sold at ${inr(px)}`);renderMomentum()})}
+function mpWire(v){
+  $("#mpnew")?.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target),cap=+fd.get("cap"),n=Math.max(5,Math.min(40,Math.round(+fd.get("n")||20)));if(!(cap>=10000))return;
+    const B=mpBook();Object.assign(B,{cap,cash:cap,N:n,open:[],closed:[],last:null,d0:null,b0:null});wlSave();renderMomentum()});
+  $("#mprec")?.addEventListener("click",()=>modal(`<form><h3>Record these trades?</h3><p>Only press this after you have placed the orders with your broker. Holdings are recorded at the close prices shown; edit any holding afterwards to put in your real fill price.</p><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Record</button></div></form>`,()=>{setTimeout(mpRecord,0)}));
+  $("#mpadd")?.addEventListener("click",()=>mpEdit(null));
+  v.querySelectorAll("[data-mped]").forEach(b=>b.addEventListener("click",()=>mpEdit(b.dataset.mped)));
+  $("#mpset")?.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target),B=mpBook();B.N=Math.max(5,Math.min(40,Math.round(+fd.get("n")||20)));B.buf=Math.max(1.5,Math.min(4,+fd.get("b")||2.5));
+    const c=+fd.get("c");if(isNum(c)&&c>=0)B.cash=c;wlSave();toast("Saved");renderMomentum()});
+  $("#mpreset")?.addEventListener("click",()=>modal(`<form><h3>Delete the momentum portfolio?</h3><p>Holdings, closed trades and settings are removed. This cannot be undone.</p><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn danger" type="submit">Delete</button></div></form>`,()=>{const w=wlGet();delete w.mom;wlSave();setTimeout(renderMomentum,0)}))}
 function renderMomentum(){
   if(!CL){$("#view").innerHTML=`<div class="card empty">Loading the daily closes…</div>`;clLoad().then(()=>{if(st.tab==="mom")renderMomentum()});return}
-  $("#view").innerHTML=`<div class="sec-head"><div><h2>Momentum ranking</h2><p>Pradeep Bonde's (Stockbee) momentum ranking, laid out like the Deepvue preset with TI65 and MDT, worked out for NSE stocks. Sort by any column to find the fastest movers; the presets are Stockbee's absolute-momentum scans.</p></div></div>`+momHtml();
+  $("#view").innerHTML=`<div class="sec-head"><div><h2>${st.momv==="pf"?"Momentum portfolio":"Momentum ranking"}</h2><p>${st.momv==="pf"?"The tested rules as a portfolio: hold the top 20 liquid stocks by NSE Mom score, check once a month on the last trading day, sell a holding only when it drops below rank 50, refill from the top. The site plans and records; you place the orders.":"Pradeep Bonde's (Stockbee) momentum ranking, laid out like the Deepvue preset with TI65 and MDT, worked out for NSE stocks. Sort by any column to find the fastest movers; the presets are Stockbee's absolute-momentum scans."}</p></div></div>`+`<div class="subtabs" role="group" aria-label="Momentum views"><button type="button" data-momv="rank" aria-pressed="${st.momv!=="pf"}">Ranking</button><button type="button" data-momv="pf" aria-pressed="${st.momv==="pf"}">Portfolio<span class="c">${mpBook().open.length||""}</span></button></div>`+(st.momv==="pf"?mpHtml():momHtml());
   wireTables($("#view"),renderMomentum);const v=$("#view");
+  v.querySelectorAll("[data-momv]").forEach(b=>b.addEventListener("click",()=>{st.momv=b.dataset.momv;store.set("momv",st.momv);renderMomentum()}));mpWire(v);
   const mk=()=>store.set("mom",{p:st.mom.p,lq:st.mom.lq});
   v.querySelectorAll("[data-momp]").forEach(b=>b.addEventListener("click",()=>{st.mom.p=b.dataset.momp;st.mom.q="";if(st.tbl.mom)st.tbl.mom.show=100;
     if(st.mom.p==="nse"&&st.tbl.mom)st.tbl.mom.key="nms",st.tbl.mom.dir=-1;mk();renderMomentum()}));
