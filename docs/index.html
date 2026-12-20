@@ -2066,6 +2066,18 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 @media (max-width:1000px){.nvhb{grid-template-columns:minmax(0,1fr)}}
 .nvh+.sec-head h2,.nvmw+.sec-head h2{font-size:30px}
 @media (max-width:720px){.nvbl{font-size:25px;stroke-width:5px}.nvq,.nvax{font-size:21px}.nvbn{font-size:19px}}
+
+/* update 42: Momentum sub-tab */
+.momtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.momtile{cursor:pointer;text-align:left;font:inherit;color:inherit}.momtile.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow)}
+.momtools{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-bottom:1px solid var(--hair)}
+.momrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.momnote{color:var(--muted);font-size:15px}
+.mr{font-weight:700;padding:2px 7px;border-radius:7px}
+.mr-hi{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up-t)}.mr-up{color:var(--up-t)}
+.mr-lo{background:color-mix(in srgb,var(--down) 20%,transparent);color:var(--down-t)}.mr-dn{color:var(--down-t)}
+.momhow{margin-top:14px}.momhow summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;cursor:pointer;font-size:17px}.momhow summary span{color:var(--muted);font-size:15px}
+.momdef{padding:0 18px 14px;font-size:16px;line-height:1.55}.momdef p{margin:8px 0;max-width:95ch}.momdef .tscroll{margin:10px 0;max-height:none}
+@media (max-width:760px){.momtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2095,7 +2107,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
   <div class="wrap" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="rotation" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3H3zm0 5.5h16v3H3zM3 16h8v3H3z"/></svg>Rotation</button>
     <button class="tab" role="tab" data-v="breadth" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 13h4l2.5-6 4 11 2.5-6H21"/></svg>Breadth</button>
-    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, Upside, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
+    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, Momentum, Upside, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
     <button class="tab" role="tab" data-v="screener" aria-selected="false" title="Screener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h17l-6.5 7.6V19l-4 1.8v-8.2z"/></svg><span class="lf">Screener</span><span class="ls">Screen</span></button>
     <button class="tab" role="tab" data-v="scanners" aria-selected="false" title="Scanners"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16 16l4.5 4.5"/></svg><span class="lf">Scanners</span><span class="ls">Scans</span><span class="cnt" id="scanCnt"></span></button>
     <button class="tab" role="tab" data-v="results" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5V8"/></svg>Results<span class="cnt" id="resCnt"></span></button>
@@ -2105,7 +2117,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 </nav>
 
 <div class="wrap mxnav" id="mxnav" hidden><div class="subtabs" role="tablist" aria-label="Multi">
-  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
+  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="mom" aria-selected="false">Momentum</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
 <main class="wrap" id="view" tabindex="-1"><div class="skel" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></div></main>
 
 <footer class="wrap foot" id="foot"></footer>
@@ -2120,9 +2132,9 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 /* ════════════════════ state & helpers ════════════════════ */
 const PERIODS=["1D","1W","1M","3M","6M","YTD","1Y"];
 const PL={"1D":"Today","1W":"1W","1M":"1M","3M":"3M","6M":"6M","YTD":"YTD","1Y":"1Y"};
-const TABS=["rotation","breadth","rs","upside","multi","screener","scanners","bases","patterns","results","watch","vpci"];
+const TABS=["rotation","breadth","rs","upside","multi","mom","screener","scanners","bases","patterns","results","watch","vpci"];
 /* "Multi" in the tab bar (update 24): RS, Multibagger, Upside, Bases and Pattern as sub-tabs of one tab */
-const MXG=["rs","multi","upside","bases","patterns"];
+const MXG=["rs","multi","mom","upside","bases","patterns"];
 const st={sx:{uni:"lq",f:[],cols:[],name:""},sxq:"",up:{q:"",sec:"",min:"0",s2:false,a50:false,cap:false},brange:"6M",tab:"rotation",period:"1M",group:"Themes",agg:"mean",sort:"ret",view:"bars",open:null,scan:"combo3",scanTop:0,scanFund:0,uni:"all",
   rs:{q:"",sec:"",theme:"",min:0,fmin:0,tt:false,s2:false,a50:false,all:false},tbl:{}};
 let D={};
@@ -7558,6 +7570,7 @@ function ssButtons(root){root.querySelectorAll("table.dt[data-tid]").forEach(t=>
    tested record (2016-23). Two views: Candidates, and Bought - positions the user marks with a buy price, kept with the
    watchlists (WL.mb), so they sync between devices with them. */
 let MBD=null;
+st.mom=Object.assign({p:"all",q:"",lq:true},store.get("mom",{}));if(!["all","ti65","yti65","mdt","nmdt","both","nse","bear"].includes(st.mom.p))st.mom.p="all";st.mom.q="";
 st.mb=Object.assign({view:"cand",band:"5+",clean:false,q:"",sec:""},store.get("mb",{}));if(!["5+","3-4","2","0-1"].includes(st.mb.band))st.mb.band="5+";
 const MBC=[["Size","Market cap ₹300–5,000 Cr"],["RS","RS rating 80 or more"],["Volume","Up-day volume at least 1.2× down-day volume, 50 sessions"],["Forgotten","No new all-time high for 2 years or more"],
   ["Cheap","Price to book under 1.5, or price to sales under 1"],["Cash","Operating cash flow at least 8% of market cap"],["Sales","Sales growth 10+ points above the year before"]];
@@ -7576,6 +7589,112 @@ function mbEngine(x){if(!x)return null;const s=x.rev_ttm_g,p=x.pat_ttm_g;if(!isN
 const mbEnginePill=x=>{const e=mbEngine(x);return e?`<span class="mbe ${e.k}" title="${esc(e.tip)}">${e.label}</span>`:"–"};
 const mbDots=r=>`<span class="mbdots" role="img" aria-label="${r.k} of 7 checks passed">${MBC.map((c,i)=>`<i class="${r.c[i]?"on":""}" title="${esc(c[0]+": "+c[1]+" — "+(r.c[i]?"passed":"not passed"))}"></i>`).join("")}</span>`;
 const mbOdds=(e,k)=>e?`${e.x5.toFixed(0)}% made 5× in 3 years, ${e.x3.toFixed(0)}% made 3× in 2 years; the typical stock ended ${e.med.toFixed(2)}× and ${e.lower.toFixed(0)}% were lower after 3 years`:"";
+
+/* ════════ update 42: Momentum ranking (Stockbee / Deepvue preset, NSE version) ════════
+   Worked out in the browser from closes.json (the site's ~1 year of split- and bonus-adjusted daily closes).
+   N-day momentum = close ÷ close N sessions ago (Stockbee's "price / price N days ago"; 1.25 = up 25%).
+   TI65 = 7-day average close ÷ 65-day average close (Stockbee Trend Intensity; bullish ≥ 1.05, bearish ≤ 0.95).
+   MDT  = close ÷ 126-day average close (Stockbee Modified Double Trouble; bullish ≥ 1.19, bearish ≤ 0.81).
+   MDT25 / MDT50 = the MDT reading 25 / 50 sessions ago (is the momentum new or lasting?).
+   NSE momentum score = Nifty Momentum index style: 6- and 12-month return each ÷ 1-year volatility, z-scored across
+   the stocks shown, averaged 50/50, shown as a 1–99 percentile. Clenow 90 = annualised 90-day exponential slope × R². */
+const MOMEV={"m3":{"x":0.38,"w":53.45},"m5":{"x":0.06,"w":50.0},"m10":{"x":0.41,"w":51.72},"m25":{"x":1.12,"w":65.52},"m63":{"x":1.5,"w":63.79},"ti65":{"x":1.28,"w":58.62},"mdt":{"x":1.59,"w":67.24},"nse":{"x":2.09,"w":62.07},"clenow":{"x":1.28,"w":63.79},"m126":{"x":1.71,"w":72.41},"m250":{"x":2.89,"w":74.14},"TI65>=1.05":{"x":0.55,"w":68.97},"Young TI65":{"x":0.41,"w":62.07},"MDT>=1.19":{"x":1.59,"w":72.41},"New MDT (MDT25<1.19)":{"x":1.36,"w":70.18},"MDT>=1.19 & MDT50>=1.19":{"x":1.47,"w":71.93},"TI65>=1.05 & MDT>=1.19":{"x":1.6,"w":68.97},"TI65 bear <=0.95":{"x":-1.67,"w":29.31},"MDT bear <=0.81":{"x":-3.25,"w":25.49}};
+let MOMD=null;
+function momCalc(){
+  if(MOMD&&MOMD.cl===CL)return MOMD;
+  const out={},dts=CL?.dates||[];
+  const avg=(a,e,n)=>{if(e-n+1<0)return null;let t=0;for(let j=e-n+1;j<=e;j++){const v=a[j];if(!isNum(v)||v<=0)return null;t+=v}return t/n};
+  const at=(a,e)=>e>=0&&isNum(a[e])&&a[e]>0?a[e]:null;
+  for(const [sym,a] of Object.entries(CL?.c||{})){
+    if(!D.by[sym]||!Array.isArray(a))continue;const e=a.length-1,c=at(a,e);if(!c)continue;
+    const r={};
+    for(const n of [3,5,10,25,63]){const p=at(a,e-n);r["m"+n]=p?c/p:null}
+    const mdtAt=k=>{const p=at(a,e-k),m=avg(a,e-k,126);return p&&m?p/m:null};
+    const a7=avg(a,e,7),a65=avg(a,e,65);r.ti65=a7&&a65?a7/a65:null;
+    const b7=avg(a,e-25,7),b65=avg(a,e-25,65);r.ti65p=b7&&b65?b7/b65:null;
+    r.mdt=mdtAt(0);r.mdt25=mdtAt(25);r.mdt50=mdtAt(50);
+    const p126=at(a,e-126),p250=at(a,e-250);
+    if(p250){let sm=0,sq=0,k=0,okv=true;for(let j=e-249;j<=e;j++){const x=at(a,j),y=at(a,j-1);if(!x||!y){okv=false;break}const l=Math.log(x/y);sm+=l;sq+=l*l;k++}
+      if(okv&&k>1){const sd=Math.sqrt(Math.max(0,(sq-sm*sm/k)/(k-1)))*Math.sqrt(250);if(sd>0){r._r6=(c/p126-1)/sd;r._r12=(c/p250-1)/sd}}}
+    r.r12=p250?(c/p250-1)*100:null;
+    if(e>=89){let ok=true;const y=[];for(let j=e-89;j<=e;j++){const v=at(a,j);if(!v){ok=false;break}y.push(Math.log(v))}
+      if(ok){const n=90,mx=(n-1)/2,my=y.reduce((t,v)=>t+v,0)/n;let sxy=0,sxx=0,syy=0;y.forEach((v,i)=>{sxy+=(i-mx)*(v-my);sxx+=(i-mx)**2;syy+=(v-my)**2});
+        const b=sxy/sxx,r2=syy>0?sxy*sxy/(sxx*syy):0;r.cl90=(Math.exp(b*250)-1)*r2*100}}
+    out[sym]=r}
+  return MOMD={cl:CL,by:out,asof:dts[dts.length-1]||null}}
+function momScore(rows){/* the NSE-style score across exactly the rows being ranked */
+  const ok=rows.filter(r=>isNum(r._r6)&&isNum(r._r12));
+  const zs=k=>{const v=ok.map(r=>r[k]),m=v.reduce((t,x)=>t+x,0)/(v.length||1),sd=Math.sqrt(v.reduce((t,x)=>t+(x-m)**2,0)/(v.length||1))||1;return r=>(r[k]-m)/sd};
+  const z6=zs("_r6"),z12=zs("_r12");ok.forEach(r=>r._z=.5*z6(r)+.5*z12(r));
+  const srt=[...ok].sort((a,b)=>a._z-b._z),n=srt.length;srt.forEach((r,i)=>r.nms=n>1?Math.max(1,Math.min(99,Math.round(1+i/(n-1)*98))):50);
+  rows.forEach(r=>{if(!isNum(r._z))r.nms=null})}
+const MOMP=[["all","All stocks"],["ti65","TI65 bullish"],["yti65","Young TI65"],["mdt","MDT bullish"],["nmdt","New MDT"],["both","TI65 + MDT"],["nse","Top 50 NSE score"],["bear","Bearish — avoid"]];
+const MOMPT={all:"Every stock, sorted by the column you pick.",ti65:"TI65 ≥ 1.05: the 7-day average is at least 5% above the 65-day average.",yti65:"TI65 ≥ 1.05 today but ≤ 1.05 25 sessions ago: momentum that has just started.",
+  mdt:"MDT ≥ 1.19: the close is at least 19% above its 126-day average.",nmdt:"MDT ≥ 1.19 today but below 1.19 25 sessions ago (MDT25): a stock that has just entered long-term momentum.",
+  both:"TI65 ≥ 1.05 and MDT ≥ 1.19: short and long momentum agree.",nse:"The 50 stocks with the highest NSE-style momentum score (6- and 12-month return, each divided by volatility).",
+  bear:"TI65 ≤ 0.95 or MDT ≤ 0.81: falling momentum. In the test these stocks lagged the average — a list to avoid or exit."};
+function momFilter(r,p){switch(p){case "ti65":return r.ti65>=1.05;case "yti65":return r.ti65>=1.05&&isNum(r.ti65p)&&r.ti65p<=1.05;case "mdt":return r.mdt>=1.19;
+  case "nmdt":return r.mdt>=1.19&&isNum(r.mdt25)&&r.mdt25<1.19;case "both":return r.ti65>=1.05&&r.mdt>=1.19;case "bear":return (isNum(r.ti65)&&r.ti65<=.95)||(isNum(r.mdt)&&r.mdt<=.81);default:return true}}
+function momHtml(){
+  if(!CL||!CL.dates?.length)return `<div class="card empty">The daily closes are not in today's data, so momentum cannot be worked out.</div>`;
+  const f=st.mom,M=momCalc();
+  let all=Object.entries(M.by).map(([s,m])=>{const x=D.by[s];return {...m,s,n:x.n,px:x.px,r:x.r||{},rs:x.rs,rsp:x.rsp,st:x.st,std:x.std,stdc:x.stdc,sec:x.sec,ind:x.ind,mc:x.mc,lq:x.lq,vr:x.vr,
+    chg:isNum(x.px)&&isNum(x.r?.["1D"])?x.px-x.px/(1+x.r["1D"]/100):null}});
+  if(f.lq)all=all.filter(r=>r.lq!==0);
+  momScore(all);
+  const cnt=p=>all.filter(r=>momFilter(r,p)).length;
+  let rows=all;const q=(f.q||"").trim().toUpperCase();
+  if(q)rows=all.filter(r=>r.s.includes(q)||String(r.n||"").toUpperCase().includes(q));
+  else if(f.p==="nse")rows=all.filter(r=>isNum(r.nms)).sort((a,b)=>b._z-a._z).slice(0,50);
+  else rows=all.filter(r=>momFilter(r,f.p));
+  const rat=(v,lo,hi)=>!isNum(v)?"–":`<span class="num mr ${v>=hi?"mr-hi":v>=1?"mr-up":v<=lo?"mr-lo":"mr-dn"}">${v.toFixed(2)}</span>`;
+  const mom=n=>({k:"m"+n,label:n+"-Day Momentum",fmt:r=>rat(r["m"+n],n<=5?.95:n<=10?.9:n<=25?.85:.8,n<=5?1.08:n<=10?1.15:n<=25?1.25:1.5),csv:r=>isNum(r["m"+n])?r["m"+n].toFixed(3):""});
+  const cols=[{k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s,r.n),sort:r=>r.s},
+    {k:"px",label:"Price",fmt:r=>`<span class="num">${inr(r.px)}</span>`},
+    {k:"chg",label:"₹ Move today",fmt:r=>`<span class="num ${cls(r.chg)}">${isNum(r.chg)?(r.chg>0?"+":r.chg<0?"−":"")+Math.abs(r.chg).toFixed(2):"–"}</span>`},
+    {k:"d1",label:"% Today",fmt:r=>`<span class="num ${cls(r.r["1D"])}">${sgn(r.r["1D"],2)}</span>`,sort:r=>r.r["1D"],csv:r=>r.r["1D"]??""},
+    {k:"ytd",label:"% YTD",fmt:r=>`<span class="num ${cls(r.r.YTD)}">${sgn(r.r.YTD,2)}</span>`,sort:r=>r.r.YTD,csv:r=>r.r.YTD??""},
+    mom(3),mom(5),mom(10),mom(25),mom(63),
+    {k:"ti65",label:"TI65",fmt:r=>rat(r.ti65,.95,1.05),csv:r=>isNum(r.ti65)?r.ti65.toFixed(3):""},
+    {k:"mdt",label:"MDT",fmt:r=>rat(r.mdt,.81,1.19),csv:r=>isNum(r.mdt)?r.mdt.toFixed(3):""},
+    {k:"mdt25",label:"MDT25",fmt:r=>rat(r.mdt25,.81,1.19),csv:r=>isNum(r.mdt25)?r.mdt25.toFixed(3):""},
+    {k:"mdt50",label:"MDT50",fmt:r=>rat(r.mdt50,.81,1.19),csv:r=>isNum(r.mdt50)?r.mdt50.toFixed(3):""},
+    {k:"nms",label:"NSE Mom score",fmt:r=>rsPill(r.nms)},
+    {k:"r12",label:"12M %",fmt:r=>`<span class="num ${cls(r.r12)}">${sgn(r.r12,1)}</span>`},
+    {k:"cl90",label:"Clenow 90",fmt:r=>`<span class="num ${cls(r.cl90)}">${isNum(r.cl90)?r.cl90.toFixed(0):"–"}</span>`},
+    {k:"rs",label:"RS",fmt:r=>rsPillX(r)},C.st];
+  if(!st.tbl.mom)st.tbl.mom={key:"m25",dir:-1,show:100};
+  const E=MOMEV,ev=(k,l)=>E[k]?`<tr><td class="l">${l}</td><td><span class="num ${cls(E[k].x)}">${sgn(E[k].x,1)}</span></td><td><span class="num">${Math.round(E[k].w)}%</span></td></tr>`:"";
+  return `<div class="momtiles">${[["ti65","TI65 bullish"],["mdt","MDT bullish"],["yti65","Young TI65"],["bear","Bearish"]].map(([p,l])=>`<button type="button" class="card tile momtile ${f.p===p?"on":""}" style="--tc:${p==="bear"?"#FF5C8A":p==="mdt"?"#8B7DFF":p==="yti65"?"#38BDF8":"#2DE6B0"}" data-momp="${p}" aria-pressed="${f.p===p}"><div class="k">${l}</div><div class="v num">${cnt(p).toLocaleString("en-IN")}</div><div class="d">${p==="bear"?"stocks losing momentum":"stocks"}</div></button>`).join("")}</div>
+  <div class="card"><div class="momtools">
+    <div class="seg momseg" role="group" aria-label="Momentum preset">${MOMP.map(([p,l])=>`<button type="button" data-momp="${p}" aria-pressed="${f.p===p}">${esc(l)}</button>`).join("")}</div>
+    <div class="momrow"><input class="search" type="search" id="momq" placeholder="Find any stock — symbol or name" value="${esc(f.q||"")}" aria-label="Find a stock">
+    <label class="check"><input type="checkbox" id="momlq" ${f.lq?"checked":""}>Liquid stocks only</label>
+    <span class="momnote">${q?"Searching every stock.":esc(MOMPT[f.p]||"")} · ${rows.length.toLocaleString("en-IN")} shown · closes to ${fmtDate(M.asof)}</span></div></div>
+    ${dtable("mom",rows,cols,{empty:q?"No stock matches that search.":"No stock fits this preset today."})}</div>
+  <details class="card how momhow"><summary><b>How each column is worked out</b></summary><div class="momdef">
+    <p><b>N-Day Momentum</b> (3, 5, 10, 25, 63): today's close ÷ the close N sessions ago, as Pradeep Bonde (Stockbee) sets it up. 1.00 = flat, 1.25 = up 25%, 0.90 = down 10%. 63 sessions is about 3 months; 25 about a month.</p>
+    <p><b>TI65</b> (Trend Intensity): 7-day average close ÷ 65-day average close. Green at 1.05 or more (bullish), red at 0.95 or less (bearish). <b>Young TI65</b> = bullish now but not 25 sessions ago.</p>
+    <p><b>MDT</b> (Modified Double Trouble): close ÷ 126-day (6-month) average close. Green at 1.19 or more, red at 0.81 or less. <b>MDT25</b> and <b>MDT50</b> are the same reading 25 and 50 sessions ago: a high MDT with a low MDT50 is new momentum; high on all three is lasting momentum.</p>
+    <p><b>NSE Mom score</b>: the method behind NSE's momentum indices — 6-month and 12-month return, each divided by the stock's 1-year volatility, turned into z-scores across the stocks in the list and averaged; shown as a rank from 1 to 99. <b>Clenow 90</b>: the 90-day exponential trend as a yearly %, multiplied by R² (how straight the trend is), from Andreas Clenow's <i>Stocks on the Move</i>.</p>
+    <p>The US version uses "$ move from open"; the site has no opening prices, so <b>₹ Move today</b> is the change from yesterday's close. Prices are split- and bonus-adjusted daily closes; a stock with too short a history shows "–". Every column sorts: tap its header.</p></div></details>
+  <details class="card how momhow"><summary><b>How these did on Indian stocks</b><span>58 month-ends, Nov 2021 to Sep 2026</span></summary><div class="momdef">
+    <p>Each month the liquid stocks (price ₹20+, median turnover ₹1 Cr+) were ranked by each column; the table shows how the top 10% did over the next 3 months against the average stock, and how often they beat it.</p>
+    <div class="tscroll"><table class="dt"><thead><tr><th class="l">Top 10% by</th><th>Next 3 months vs average</th><th>Months it beat the average</th></tr></thead><tbody>
+    ${ev("m3","3-Day Momentum")}${ev("m5","5-Day Momentum")}${ev("m10","10-Day Momentum")}${ev("m25","25-Day Momentum")}${ev("m63","63-Day Momentum")}${ev("ti65","TI65")}${ev("mdt","MDT")}${ev("clenow","Clenow 90")}${ev("nse","NSE Mom score")}${ev("m250","12M return")}</tbody></table></div>
+    <div class="tscroll"><table class="dt"><thead><tr><th class="l">Preset</th><th>Next 3 months vs average</th><th>Months it beat the average</th></tr></thead><tbody>
+    ${ev("TI65>=1.05","TI65 bullish")}${ev("Young TI65","Young TI65")}${ev("MDT>=1.19","MDT bullish")}${ev("New MDT (MDT25<1.19)","New MDT")}${ev("TI65>=1.05 & MDT>=1.19","TI65 + MDT")}${ev("TI65 bear <=0.95","TI65 bearish")}${ev("MDT bear <=0.81","MDT bearish")}</tbody></table></div>
+    <p><b>What it says.</b> Ranking by 3-, 5- or 10-day momentum gave no edge on its own: the biggest short-term gainers did no better than average over the next week or 3 months. Those columns are for Stockbee's momentum-burst trades, where the setup before the move matters more than the rank. Longer momentum worked better: MDT, the NSE score and the 12-month return led, and the bearish lists lagged the average in about 3 months of 4. The edge is modest — a few percent over 3 months — and the test only covers stocks listed today, so stocks that were delisted are missing and results look better than real life.</p></div></details>`}
+function renderMomentum(){
+  if(!CL){$("#view").innerHTML=`<div class="card empty">Loading the daily closes…</div>`;clLoad().then(()=>{if(st.tab==="mom")renderMomentum()});return}
+  $("#view").innerHTML=`<div class="sec-head"><div><h2>Momentum ranking</h2><p>Pradeep Bonde's (Stockbee) momentum ranking, laid out like the Deepvue preset with TI65 and MDT, worked out for NSE stocks. Sort by any column to find the fastest movers; the presets are Stockbee's absolute-momentum scans.</p></div></div>`+momHtml();
+  wireTables($("#view"),renderMomentum);const v=$("#view");
+  const mk=()=>store.set("mom",{p:st.mom.p,lq:st.mom.lq});
+  v.querySelectorAll("[data-momp]").forEach(b=>b.addEventListener("click",()=>{st.mom.p=b.dataset.momp;st.mom.q="";if(st.tbl.mom)st.tbl.mom.show=100;
+    if(st.mom.p==="nse"&&st.tbl.mom)st.tbl.mom.key="nms",st.tbl.mom.dir=-1;mk();renderMomentum()}));
+  $("#momq")?.addEventListener("input",e=>{st.mom.q=e.target.value;renderMomentum();const n=$("#momq");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}});
+  $("#momlq")?.addEventListener("change",e=>{st.mom.lq=e.target.checked;mk();renderMomentum()});
+}
 function renderMulti(){
   if(!MBD){$("#view").innerHTML=`<div class="card empty">${D.meta.mb?"Loading the multibagger checks…":"The multibagger checks are not in today's data yet. They appear after the next daily update."}</div>`;
     if(D.meta.mb)Promise.all([mbLoad(),clLoad()]).then(()=>{if(st.tab==="multi")renderMulti()});return}
@@ -8319,7 +8438,7 @@ function render(){
   document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===st.tab||(b.dataset.v==="mx"&&MXG.includes(st.tab))));
   {const mn=$("#mxnav"),on=MXG.includes(st.tab);mn.hidden=!on;if(on){store.set("mxLast",st.tab);mn.querySelectorAll("[data-mx]").forEach(b=>b.setAttribute("aria-selected",b.dataset.mx===st.tab))}}
   const tw=$("#tabs"),ta=tw.querySelector('.tab[aria-selected="true"]');tw.classList.toggle("ovf",tw.scrollWidth>tw.clientWidth+1);if(ta&&tw.scrollWidth>tw.clientWidth+1){const l=ta.offsetLeft-tw.offsetLeft,r=l+ta.offsetWidth;if(l<tw.scrollLeft||r>tw.scrollLeft+tw.clientWidth)tw.scrollLeft=Math.max(0,l-24)}
-  ({rotation:renderRotation,breadth:renderBreadth,rs:renderRS,upside:renderUpside,multi:renderMulti,screener:renderScreener,scanners:renderScanners,bases:renderBases,patterns:renderPatterns,results:renderResults,watch:renderWatch,vpci:renderVpci})[st.tab]();
+  ({rotation:renderRotation,breadth:renderBreadth,rs:renderRS,upside:renderUpside,multi:renderMulti,mom:renderMomentum,screener:renderScreener,scanners:renderScanners,bases:renderBases,patterns:renderPatterns,results:renderResults,watch:renderWatch,vpci:renderVpci})[st.tab]();
 }
 function go(tab){
   if(HASHVIEW[tab]){st.scanView=HASHVIEW[tab];store.set("scanView",st.scanView);tab="scanners"}
