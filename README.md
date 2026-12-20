@@ -1097,3 +1097,42 @@ Checked every RS on the site against independent recalculations and StockScans' 
   earlier history was dropped and the RS came from a few months only (23 industries, 2 sectors). Days before 3 members
   had listed now use every member listed by then. Independent check: industries now match within 1 point for 95%.
 Takes effect on the next daily run (scripts only; index.html unchanged).
+
+## Update 45 - industries as on StockScans
+Of StockScans' 251 industries, 246 already existed on the site under the same names (classification_master.csv is a
+StockScans export); the site showed fewer because a group needed 3+ stocks and the Rotation tab's liquid view needs 3+
+liquid stocks. Changes:
+- Industries need 2 stocks (as on StockScans, where many industries have 2): group charts, industry RS, Rotation,
+  Compare lines (min_industry_size, default 2). Themes, sectors and NSE indices still need 3.
+- "Auto Ancillaries - Others" is no longer merged into "Auto Others" (StockScans keeps them apart).
+- class_overrides.csv: GRAPHITE and HEGAM -> "Graphite Electrode" (StockScans' current industry; the master export still
+  has "Electrodes Welding Equipment"); HEGRAPHITE (HEG Ltd, demerged, not in the export yet) -> "Electrodes Graphites".
+Test on the price history: 244 of StockScans' 251 industries now get a chart and RS rating. Not possible: the 3 REIT /
+InvIT industries (the site carries equity series EQ/BE only) and 3 industries whose other members are SME or BSE-only
+stocks (CCTV Camera, Contraceptives and Protectives, Air Transport Service). "Auto Ancillaries - Others" appears once
+its two stocks (listed Sep 2026) have 60 sessions.
+Includes update 44 (RS corrections).
+
+## Update 46 - Industry = StockScans' industry list, exactly
+config/industry_stockscans.csv holds StockScans' 251 industries with their 1,753 member companies (Market Scans
+industry pages, 18 Dec 2026), 1,617 of them matched to this site's NSE symbols. The Industry grouping everywhere
+(Rotation, group charts, industry RS, Compare lines, stock Industry RS) is now exactly these industries with these
+members: no minimum stock count, no liquidity filter, no mixed-bag exclusion (as on StockScans). Stocks StockScans
+does not rate keep their master label on their own row but are in no industry group.
+Not on the site: the 3 REIT / InvIT industries (the site carries equity series EQ/BE only) and members that are SME,
+BSE-only or outside the site's universe (136 companies). Test on the price history: 248 industries listed, 247 rated
+(Auto Ancillaries - Others once its two Sep-2026 listings have 60 sessions).
+Refresh: re-fetch the StockScans industry pages and replace config/industry_stockscans.csv.
+Supersedes update 45's 2-stock minimum for industries. Includes updates 44-45.
+
+## Update 47 - classification gaps, chart style
+- The 30 stocks missing from the classification export (new listings: ATOMBERG, ENCUBE, MAHACOAL, PRISMOYO ...) get
+  StockScans' sector and industry through class_overrides.csv; override labels in another spelling of a master label
+  now take the master's spelling. Every stock now has a sector and an industry. Sectors and themes keep the liquid /
+  all-stocks switch (only StockScans' industries ignore it, as asked in update 46).
+- Stock and market charts: Indicators menu > Chart style - Candles / Bars / Line, thickness of the site's level lines
+  (Thin / Normal / Thick), and a colour and thickness (0.75-4 px) for each EMA, SMA, Bollinger band and the price line.
+  Kept in this browser; "Reset colours and thickness" restores the defaults.
+- Drawings: thinner by default (1.5 px), thickness button cycles 0.75 / 1 / 1.5 / 2 / 3 / 4 px and shows the value,
+  plus a free colour picker next to the six colours.
+Includes updates 44-46.
