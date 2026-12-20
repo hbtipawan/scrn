@@ -2094,6 +2094,19 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 .mprk{font-weight:800;padding:2px 9px;border-radius:8px}.mprk.in{background:color-mix(in srgb,var(--up) 20%,transparent);color:var(--up-t)}
 .mprk.mid{background:color-mix(in srgb,#F5B82E 22%,transparent);color:var(--accent-ink)}.mprk.out{background:color-mix(in srgb,var(--down) 20%,transparent);color:var(--down-t)}
 @media (max-width:900px){.mpcols{grid-template-columns:1fr}.mptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* update 47: chart style controls */
+.swckr{display:flex;align-items:center;justify-content:space-between;gap:8px}.swckr .swck{flex:1;min-width:0}
+.swsty{display:inline-flex;align-items:center;gap:6px;flex:none}
+.swsty input[type=color]{width:30px;height:26px;padding:0;border:1px solid var(--line);border-radius:7px;background:none;cursor:pointer}
+.swsty select,.swlvw select{font:inherit;font-size:14px;padding:3px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.swstyrow{display:flex;gap:4px;margin:2px 8px 6px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:10px;padding:3px}
+.swstyrow button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
+.swstyrow button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.swlvw{justify-content:space-between}
+
+.dkcus{position:relative;overflow:hidden;background:var(--c)!important}.dkcus input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0;padding:0}
+.dkwn{flex-direction:column;gap:2px!important}.dkwn i{width:20px!important;border-radius:2px}.dkwn b{font-size:11px;line-height:1;font-weight:700}
 </style>
 </head>
 <body>
@@ -2335,12 +2348,13 @@ const C={
 };
 
 /* ════════════════════ ROTATION ════════════════════ */
+const gMin=g=>g==="Industry"?(D.meta.min_ind_size||D.meta.min_group_size||3):(D.meta.min_group_size||3);   /* update 46: StockScans' industries count from 1 stock */
 function groupStats(prev,period=st.period,group=st.group){
   const g=D.groups[group]||{},key=prev?"rp":"r",out=[];
   for(const [name,syms] of Object.entries(g)){
-    const live=syms.filter(s=>D.by[s]&&inUni(s));
+    const live=syms.filter(s=>D.by[s]&&(group==="Industry"&&D.meta.ind_src==="stockscans"||inUni(s)));   /* update 46: StockScans' industries, all members */
     const pairs=live.map(s=>[s,D.by[s][key]?.[period]]).filter(([,v])=>isNum(v));
-    if(pairs.length<(D.meta.min_group_size||3))continue;
+    if(pairs.length<gMin(group))continue;
     const vals=pairs.map(p=>p[1]),a50=live.filter(s=>D.by[s].a50!=null);
     out.push({name,n:vals.length,v:st.agg==="mean"?mean(vals):median(vals),adv:vals.filter(v=>v>0).length/vals.length*100,
       br:a50.length?a50.filter(s=>D.by[s].a50).length/a50.length*100:null,syms:live,top:[...pairs].sort((a,b)=>b[1]-a[1]).slice(0,2)});
@@ -2472,7 +2486,7 @@ function renderRotation(){
     <div class="ctl"><span>Sort</span>${seg("sort",["ret",...(D.meta.grp?["rs","rsd"]:[]),"br","name"],st.sort,{ret:"Return",rs:"RS rating",rsd:`RS change (${st.period==="1D"?"1D":PL[st.period]})`,br:"Breadth",name:"A–Z"})}</div>
     ${viewSeg()}
   </div>`;
-  if(!rows.length){$("#view").innerHTML=h+`<div class="card empty">No group has ${D.meta.min_group_size}+ stocks with data for this period.</div>`;return}
+  if(!rows.length){$("#view").innerHTML=h+`<div class="card empty">No group has ${gMin(st.group)}+ stocks with data for this period.</div>`;return}
   if(st.view==="track"){renderTracker(h);return}
   if(st.view==="heat"){$("#view").innerHTML=h+heatmap(rows);wireTables($("#view"),renderRotation);if(D.meta.grp)gMountMini();return}
   const mx=Math.max(1,...now.map(g=>Math.abs(g.v))),showRank=st.period!=="1D";
@@ -2490,7 +2504,7 @@ function renderRotation(){
       ${open?members(g):""}</div>`;
   }
   const sx=D.meta.sector_from_industry,cl=D.meta.classification;
-  h+=`</div><p class="note">Bars are the ${st.agg} ${st.period==="1D"?"today's":PL[st.period]} return of stocks in each group, using ${uniWord()} (groups need ${D.meta.min_group_size}+ stocks).${st.uni!=="lq"?" Small, thinly traded stocks swing more — the median is steadier than the mean.":""}${st.group==="Sector"&&sx?` NSE lists a sector only for the ~750 stocks of its broad indices; ${sx.derived.toLocaleString("en-IN")} other stocks take the sector that their industry belongs to (the two agree for ${sx.agree}% of stocks where both are known).`:""}${(st.group==="Sector"||st.group==="Industry"||st.group==="Themes")&&cl?` Sector and industry come from one master list (${cl.matched.toLocaleString("en-IN")} of ${D.meta.all_stocks.toLocaleString("en-IN")} stocks; ${cl.sectors} sectors, ${cl.industries} industries${cl.corrected?`; ${cl.corrected} sectors corrected by hand where the list was plainly wrong`:""})${st.group==="Themes"?"; each theme takes the companies whose sector or industry is its core business, plus named companies with a large business in it":""}.`:""}${mixedNote(st.group)}${D.meta.grp?" Beside each group: its RS rating at the last 6 weekly closes, this week first (bold); each arrow shows the move into the newer week on its left (green ▲ up, red ▼ down).":""}</p>`;
+  h+=`</div><p class="note">Bars are the ${st.agg} ${st.period==="1D"?"today's":PL[st.period]} return of stocks in each group, using ${st.group==="Industry"&&D.meta.ind_src==="stockscans"?"StockScans' industry list with every member stock the site carries (no size or liquidity filter)":uniWord()+" (groups need "+gMin(st.group)+"+ stocks)"}.${st.uni!=="lq"?" Small, thinly traded stocks swing more — the median is steadier than the mean.":""}${st.group==="Sector"&&sx?` NSE lists a sector only for the ~750 stocks of its broad indices; ${sx.derived.toLocaleString("en-IN")} other stocks take the sector that their industry belongs to (the two agree for ${sx.agree}% of stocks where both are known).`:""}${(st.group==="Sector"||st.group==="Industry"||st.group==="Themes")&&cl?` Sector and industry come from one master list (${cl.matched.toLocaleString("en-IN")} of ${D.meta.all_stocks.toLocaleString("en-IN")} stocks; ${cl.sectors} sectors, ${cl.industries} industries${cl.corrected?`; ${cl.corrected} sectors corrected by hand where the list was plainly wrong`:""})${st.group==="Themes"?"; each theme takes the companies whose sector or industry is its core business, plus named companies with a large business in it":""}.`:""}${mixedNote(st.group)}${D.meta.grp?" Beside each group: its RS rating at the last 6 weekly closes, this week first (bold); each arrow shows the move into the newer week on its left (green ▲ up, red ▼ down).":""}</p>`;
   $("#view").innerHTML=h;wireTables($("#view"),renderRotation);if(D.meta.grp)gMountMini();
 }
 const viewSeg=()=>`<div class="ctl"><span>View</span>${seg("view",["bars","track","heat",...(D.meta.grp?["radar","gsig"]:[]),...(D.meta.idx?["rrg"]:[])].filter(v=>v!=="track"||D.meta.grp),st.view,{bars:"Bars",track:"Tracker",heat:"Heatmap",radar:"Rotation radar",gsig:"Group signals",rrg:"NSE index map (RRG)"})}</div>${D.meta.cmp?`<div class="ctl"><span>Compare</span><button type="button" class="btn cmpbtn" data-cmp-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15l5-5 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l5-3 4 1 7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg> Compare lines</button></div>`:""}`;
@@ -4469,7 +4483,7 @@ class ChartMarks{constructor(segs,rings){this.s=segs;this.r=rings;this.ch=null;t
   paneViews(){const me=this;return [{zOrder:()=>"top",renderer:()=>({draw:tg=>{if(!me.ch||!me.se)return;const ts=me.ch.timeScale();
     tg.useBitmapCoordinateSpace(sc=>{const c=sc.context,hr=sc.horizontalPixelRatio,vr=sc.verticalPixelRatio,Wpx=sc.bitmapSize.width,X=i=>ts.logicalToCoordinate(i),Y=p=>me.se.priceToCoordinate(p);
       c.save();c.lineCap="round";c.lineJoin="round";
-      for(const g of me.s){const x0=X(g.i0),y0=Y(g.p0);if(x0==null||y0==null)continue;c.beginPath();c.strokeStyle=g.color;c.lineWidth=Math.max(1,Math.round((g.w||2)*hr));c.setLineDash((g.dash||[]).map(v=>v*hr));
+      for(const g of me.s){const x0=X(g.i0),y0=Y(g.p0);if(x0==null||y0==null)continue;c.beginPath();c.strokeStyle=g.color;c.lineWidth=Math.max(1,Math.round((g.w||2)*(SLS.lvw||1)*hr));c.setLineDash((g.dash||[]).map(v=>v*hr));
         c.moveTo(x0*hr,y0*vr);
         if(g.log&&g.i1>g.i0&&g.p1!==g.p0){for(let i=g.i0+1;i<=g.i1;i++){const x=X(i),y=Y(Math.exp(Math.log(g.p0)+(Math.log(g.p1)-Math.log(g.p0))*(i-g.i0)/(g.i1-g.i0)));if(x!=null&&y!=null)c.lineTo(x*hr,y*vr)}}
         else{const x1=X(g.i1),y1=Y(g.p1);if(x1!=null&&y1!=null)c.lineTo(x1*hr,y1*vr)}
@@ -5904,7 +5918,8 @@ const DK_ICON={cursor:`<path d="M6 3l12.5 9.2-5.6 1.1 3.1 6.3-2.6 1.3-3.1-6.4L6 
   del:`<path d="M3.5 6.5h17M9 6.5V3.8h6v2.7M5.8 6.5l1.1 14h10.2l1.1-14M10 10.5v6.5M14 10.5v6.5"/>`};
 const DK_COLS=["#2962FF","#F23645","#089981","#FF9800","#9C27B0","ink"];
 const DK_FIB=[0,0.236,0.382,0.5,0.618,0.786,1];
-const DKS=Object.assign({tool:"cursor",mag:false,hide:false,col:"#2962FF",w:2,ls:0},store.get("dk",{}),{tool:"cursor"});
+const DKS=Object.assign({tool:"cursor",mag:false,hide:false,col:"#2962FF",w:1.5,ls:0},store.get("dk",{}),{tool:"cursor"});   /* update 47: thinner by default */
+const DK_W=[0.75,1,1.5,2,3,4];
 const dkSaveS=()=>store.set("dk",{mag:DKS.mag,hide:DKS.hide,col:DKS.col,w:DKS.w,ls:DKS.ls});
 const dkIc=(k,lab)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${DK_ICON[k]}</svg>${lab?`<span>${lab}</span>`:""}`;
 /* drawings live in the watchlists file (synced): WL.drw[scope] = [drawing] */
@@ -6101,7 +6116,8 @@ function drawKit(chart,series,box,scope,rows,o={}){
       <div class="dkg">${DK_TOOLS.slice(1,10).map(x=>tb(x[0],x[1],"tool:"+x[0],(K.pend?K.pend.ty:t)===x[0])).join("")}</div>
       <div class="dkg">${DK_TOOLS.slice(10).map(x=>tb(x[0],x[1],"tool:"+x[0],(K.pend?K.pend.ty:t)===x[0])).join("")}</div>
       <div class="dkg dkstyle" aria-label="${s?"Style of the selected drawing":"Style of the next drawing"}">${DK_COLS.map(c=>`<button type="button" class="dksw" data-dk="col:${c}" title="${c==="ink"?"Black / white":"Colour"}" aria-label="Colour ${c==="ink"?"black or white":c}" aria-pressed="${cur===c}" style="--c:${c==="ink"?"var(--ink)":c}"></button>`).join("")}
-        <button type="button" class="dkb dkw" data-dk="w" title="Line width" aria-label="Line width ${cw}">${[1,2,3].map(v=>`<i style="height:${v+0.5}px;opacity:${v===cw?1:.28}"></i>`).join("")}</button>
+        <label class="dksw dkcus" title="Any colour" aria-label="Pick any colour" style="--c:${String(cur).startsWith("#")&&!DK_COLS.includes(cur)?cur:"conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"}"><input type="color" data-dkcol value="${String(cur).startsWith("#")?cur:"#2962FF"}"></label>
+        <button type="button" class="dkb dkw dkwn" data-dk="w" title="Line thickness: tap for the next (${DK_W.join(", ")} px)" aria-label="Line thickness ${cw} px"><i style="height:${Math.max(1,cw)}px;opacity:1"></i><b>${cw}</b></button>
         <button type="button" class="dkb dkw" data-dk="ls" title="Line style: solid, dashed, dotted" aria-label="Line style">${["solid","dashed","dotted"].map((v,i)=>`<i class="${v}" style="opacity:${i===cs?1:.28}"></i>`).join("")}</button></div>
       <div class="dkg">${tb("mag",DKS.mag?"Magnet on: points snap to the bar's open, high, low or close":"Magnet off: points go exactly where you click","mag",DKS.mag)}
         ${tb("eye",DKS.hide?"Drawings hidden: show them":"Hide drawings","hide",DKS.hide,false,DKS.hide?"eyeoff":"eye")}
@@ -6113,13 +6129,14 @@ function drawKit(chart,series,box,scope,rows,o={}){
     if(k!=="clear")K.clr=false;
     if(k==="tool"){K.setTool(v==="cursor"||DKS.tool!==v||K.pend?v:"cursor");return}
     if(k==="col"){K.style("col",v);return}
-    if(k==="w"){K.style("w",((K.sel?K.sel.w||2:DKS.w)%3)+1);return}
+    if(k==="w"){const c0=K.sel?K.sel.w||2:DKS.w,i=DK_W.findIndex(v=>Math.abs(v-c0)<1e-6);K.style("w",DK_W[(i+1)%DK_W.length]);return}
     if(k==="ls"){K.style("ls",((K.sel?K.sel.s||0:DKS.ls)+1)%3);return}
     if(k==="mag"){DKS.mag=!DKS.mag;dkSaveS();upd();return}
     if(k==="hide"){DKS.hide=!DKS.hide;if(DKS.hide){K.sel=null;K.pend=null}dkSaveS();upd();return}
     if(k==="undo"){K.undo();return}
     if(k==="del"){K.del();return}
     if(k==="clear"){if(!K.clr){K.clr=true;bar_();clearTimeout(K.clrT);K.clrT=setTimeout(()=>{K.clr=false;bar_()},3500);return}K.clr=false;K.clear()}});
+  bar.addEventListener("input",e=>{const t=e.target;if(t.matches?.("[data-dkcol]")){DK_LIVE=DK_LIVE.filter(x=>x!==K);DK_LIVE.push(K);K.style("col",t.value)}});
   box.parentElement.insertBefore(bar,box);bar_();
   K.destroy=()=>{if(K.dead)return;K.dead=true;box.removeEventListener("mousedown",down,opt);box.removeEventListener("touchstart",down,{capture:true});
     box.removeEventListener("mousemove",move,opt);box.removeEventListener("touchmove",move,{capture:true});window.removeEventListener("mouseup",up,true);box.removeEventListener("touchend",up,{capture:true});
@@ -6147,6 +6164,17 @@ const EMA_N=[21,50,200];
 function emaOn(){const o=store.get("emaOn",null)||{};return {21:o[21]!==false,50:o[50]!==false,200:o[200]!==false}}
 function emaSet(n,v){const o=emaOn();o[n]=v;store.set("emaOn",o)}
 const emaCol=P=>({21:P.s3,50:P.s1,200:P.s2});
+/* update 47: chart style - price as candles, bars or a line; colour and thickness of each moving-average line;
+   thickness of the site's level lines; kept in this browser */
+const SLS=Object.assign({type:"candle",w:{},c:{},lvw:1},store.get("sls",{}));SLS.w=SLS.w||{};SLS.c=SLS.c||{};
+const slSave=()=>store.set("sls",{type:SLS.type,w:SLS.w,c:SLS.c,lvw:SLS.lvw});
+const slW=(k,d)=>isNum(SLS.w[k])?SLS.w[k]:d,slC=(k,d)=>SLS.c[k]||d;
+const SL_W=[0.75,1,1.5,2,3,4];
+function priceSeries(chart,L,P,o,rows){const t=SLS.type;let s;
+  if(t==="bar")s=chart.addSeries(L.BarSeries,{upColor:P.up,downColor:P.down,openVisible:true,thinBars:false,...o},0);
+  else if(t==="line")s=chart.addSeries(L.LineSeries,{color:slC("px",P.ink),lineWidth:slW("px",2),crosshairMarkerVisible:true,...o},0);
+  else s=chart.addSeries(L.CandlestickSeries,{upColor:P.up,downColor:P.down,borderUpColor:P.up,borderDownColor:P.down,wickUpColor:P.up,wickDownColor:P.down,...o},0);
+  s.setData(t==="line"?rows.map(q=>({time:q.t,value:q.c})):rows.map(q=>({time:q.t,open:q.o,high:q.h,low:q.l,close:q.c})));return s}
 /* EMA seeded with the average of the first n closes (as TradingView starts it); st0 = [bars so far, value] continues
    a series - the value is the running sum while fewer than n bars have passed */
 function emaRun(a,n,st0){const o=new Array(a.length).fill(null),al=2/(n+1);let k=st0?st0[0]:0,e=st0?st0[1]:0;
@@ -6532,7 +6560,23 @@ function swRange(N,rows){const iv=SST.int,k=SST.rng[iv]||{D:"1Y",W:"3Y",M:"All"}
   return {from:Math.max(-1,N-bars),to:N+(iv==="D"?4:2)}}
 function swRangeBar(){const el=$("#swrng");if(!el)return;const iv=SST.int,k=SST.rng[iv]||{D:"1Y",W:"3Y",M:"All"}[iv];
   el.innerHTML=SW_R[iv].map(([n])=>`<button type="button" data-swrng="${n}" aria-pressed="${n===k}">${n}</button>`).join("")}
-function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop"),GS=!!SCX?.grp;if(id){let g="";id.innerHTML=SW_IND.filter(([k])=>GS?!SW_SONLY.has(k):!SW_GONLY.has(k)).map(([k,lab0,grp])=>{const lab=GS&&k==="vol"?"Turnover of members + average":lab0,h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return h+`<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>`+(k==="vol"?`<label class="swck swvma"><span>Average line</span><input type="number" min="2" max="250" step="1" inputmode="numeric" data-swvma value="${vmaN()}" aria-label="Volume average, bars"><span>bars</span></label>`:k==="vpro"?vproMenu():"")}).join("")}
+/* update 47: style controls in the Indicators menu */
+const SL_KEYS={ema21:1.6,ema50:1.6,ema200:2,sma50:1.4,sma150:1.4,sma200:1.4,bb:1.2};
+function slDefCol(k){const P=gpal(),e=emaCol(P);return {ema21:e[21],ema50:e[50],ema200:e[200],sma50:P.s4,sma150:P.muted,sma200:P.ink,bb:P.s1,px:P.ink}[k]}
+const hex6=c=>{c=String(c||"").trim();if(/^#[0-9a-f]{6}$/i.test(c))return c;if(/^#[0-9a-f]{3}$/i.test(c))return "#"+[...c.slice(1)].map(x=>x+x).join("");const m=c.match(/\d+(\.\d+)?/g);return m&&m.length>=3?"#"+m.slice(0,3).map(v=>(+v|0).toString(16).padStart(2,"0")).join(""):"#888888"};
+function swStyleCtl(k){const w=slW(k,SL_KEYS[k]);return `<span class="swsty"><input type="color" data-swc="${k}" value="${hex6(slC(k,slDefCol(k)))}" aria-label="Colour of ${k}" title="Colour"><select data-sww="${k}" aria-label="Thickness of ${k}" title="Thickness">${SL_W.map(v=>`<option value="${v}"${Math.abs(v-w)<1e-6?" selected":""}>${v}px</option>`).join("")}${SL_W.includes(w)?"":`<option value="${w}" selected>${w}px</option>`}</select></span>`}
+function swStyleTop(){return `<p class="swdg">Chart style</p><div class="swstyrow" role="group" aria-label="Price shown as">${[["candle","Candles"],["bar","Bars"],["line","Line"]].map(([v,l])=>`<button type="button" data-swtype="${v}" aria-pressed="${SLS.type===v}">${l}</button>`).join("")}</div>
+  <label class="swck swlvw"><span>Level lines (site's levels)</span><select data-swlvw aria-label="Thickness of the site's level lines">${[[0.6,"Thin"],[1,"Normal"],[1.4,"Thick"]].map(([v,l])=>`<option value="${v}"${Math.abs((SLS.lvw||1)-v)<1e-6?" selected":""}>${l}</option>`).join("")}</select></label>
+  ${SLS.type==="line"?`<div class="swckr"><span class="swck"><span>Price line</span></span>${(()=>{const k="px",w=slW(k,2);return `<span class="swsty"><input type="color" data-swc="${k}" value="${hex6(slC(k,slDefCol(k)))}" aria-label="Colour of the price line"><select data-sww="${k}" aria-label="Thickness of the price line">${SL_W.map(v=>`<option value="${v}"${v===w?" selected":""}>${v}px</option>`).join("")}</select></span>`})()}</div>`:""}
+  <button type="button" class="linkbtn" data-swstyreset>Reset colours and thickness</button>`}
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.matches?.("[data-swc]")){SLS.c[t.dataset.swc]=t.value;slSave();sRender(true);return}
+  if(t.matches?.("[data-sww]")){SLS.w[t.dataset.sww]=+t.value;slSave();sRender(true);return}
+  if(t.matches?.("[data-swlvw]")){SLS.lvw=+t.value;slSave();sRender(true)}});
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-swtype],[data-swstyreset]");if(!b)return;e.stopPropagation();
+  if(b.dataset.swtype){SLS.type=b.dataset.swtype}else{SLS.w={};SLS.c={};SLS.lvw=1}
+  slSave();sRender(true);if(typeof MCH!=="undefined"&&MCH&&typeof mRender==="function")try{mRender()}catch(_){}},true);
+function swMenus(ov,lvLab,has,lvCol){const id=$("#swinddrop"),GS=!!SCX?.grp;if(id){let g="";id.innerHTML=SW_IND.filter(([k])=>GS?!SW_SONLY.has(k):!SW_GONLY.has(k)).map(([k,lab0,grp])=>{const lab=GS&&k==="vol"?"Turnover of members + average":lab0,h=grp!==g?`<p class="swdg">${grp}</p>`:"";g=grp;return (k===SW_IND[0][0]?swStyleTop():"")+h+`${SL_KEYS[k]?`<div class="swckr">`:""}<label class="swck"><input type="checkbox" data-swind="${k}"${swInd(k)?" checked":""}><span>${esc(lab)}</span></label>${SL_KEYS[k]?swStyleCtl(k)+"</div>":""}`+(k==="vol"?`<label class="swck swvma"><span>Average line</span><input type="number" min="2" max="250" step="1" inputmode="numeric" data-swvma value="${vmaN()}" aria-label="Volume average, bars"><span>bars</span></label>`:k==="vpro"?vproMenu():"")}).join("")}
   const ld=$("#swlvdrop");if(ld){const ks=Object.keys(SC_LV).filter(k=>has[k]);ld.innerHTML=ks.length?`<p class="swdg">The site's levels for this stock</p>`+ks.map(k=>`<label class="swck"><input type="checkbox" data-swlv="${k}"${SST.lv[k]!==false?" checked":""}><i style="--c:${lvCol[k]}"></i><span>${esc(lvLab[k])}</span></label>`).join(""):`<p class="swdg">No levels for this chart</p>`;
     $("#swlv summary span").textContent=`Levels${ks.length?" · "+ks.filter(k=>SST.lv[k]!==false).length:""}`}}
 /* ════════════════════ VPCI v3.1 (port of the TradingView indicator "VPCI Investor v3.1 — Audited") ════════════════════
@@ -6704,16 +6748,15 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
     timeScale:{borderVisible:false,rightOffset:iv==="D"?6:3,minBarSpacing:0.5,barSpacing:iv==="D"?7:iv==="W"?9:12},crosshair:{mode:L.CrosshairMode.Normal,vertLine:{labelBackgroundColor:P.ink},horzLine:{labelBackgroundColor:P.ink}},
     localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:true},pinch:false}});
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
-  const cs=chart.addSeries(L.CandlestickSeries,{upColor:P.up,downColor:P.down,borderUpColor:P.up,borderDownColor:P.down,wickUpColor:P.up,wickDownColor:P.down,priceLineVisible:true,priceLineStyle:2,priceLineColor:rgba(P.muted,.7),priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},0);
-  cs.setData(rows.map(q=>({time:q.t,open:q.o,high:q.h,low:q.l,close:q.c})));
+  const cs=priceSeries(chart,L,P,{priceLineVisible:true,priceLineStyle:2,priceLineColor:rgba(P.muted,.7),priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},rows);
   try{L.createTextWatermark(chart.panes()[0],{horzAlign:"left",vertAlign:"bottom",lines:[{text:"PKCSCREEN",color:rgba(P.ink,.16),fontSize:phone?18:26,fontFamily:"Inter, system-ui, sans-serif",fontStyle:"800"}]})}catch(e){}
   /* moving averages: EMAs continue the state shipped with the file (exact); SMAs and the monthly EMAs from the bars shown */
   const ec=emaCol(P),es={},ev={},seed=iv==="D"?F.sd:iv==="W"?F.sw:null;
-  for(const n of EMA_N){ev[n]=emaRun(Cl,n,seed?.[n]);es[n]=chart.addSeries(L.LineSeries,line({color:ec[n],lineWidth:n===200?2:1.6,visible:swInd("ema"+n)}),0);
+  for(const n of EMA_N){ev[n]=emaRun(Cl,n,seed?.[n]);es[n]=chart.addSeries(L.LineSeries,line({color:slC("ema"+n,ec[n]),lineWidth:slW("ema"+n,n===200?2:1.6),visible:swInd("ema"+n)}),0);
     es[n].setData(ev[n].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
   const smc={50:P.s4,150:P.muted,200:P.ink},ss={},sv={};
-  for(const n of [50,150,200]){if(!swInd("sma"+n))continue;sv[n]=sma(Cl,n);ss[n]=chart.addSeries(L.LineSeries,line({color:smc[n],lineWidth:1.4,lineStyle:2}),0);ss[n].setData(sv[n].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
-  let bb=null;if(swInd("bb")){bb=bbArr(Cl);const bc=rgba(P.s1,.75);for(const [k,w] of [["u",1.2],["mid",1],["d",1.2]]){const s=chart.addSeries(L.LineSeries,line({color:k==="mid"?rgba(P.s1,.45):bc,lineWidth:w}),0);s.setData(bb[k].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}}
+  for(const n of [50,150,200]){if(!swInd("sma"+n))continue;sv[n]=sma(Cl,n);ss[n]=chart.addSeries(L.LineSeries,line({color:slC("sma"+n,smc[n]),lineWidth:slW("sma"+n,1.4),lineStyle:2}),0);ss[n].setData(sv[n].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
+  let bb=null;if(swInd("bb")){bb=bbArr(Cl);const bc=rgba(P.s1,.75);for(const [k,w] of [["u",1.2],["mid",1],["d",1.2]]){const s=chart.addSeries(L.LineSeries,line({color:k==="mid"?rgba(slC("bb",P.s1),.45):slC("bb",bc),lineWidth:w*slW("bb",1.2)/1.2}),0);s.setData(bb[k].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}}
   /* levels */
   const segs=[],rings=[],boxes=[],mk=[],tags=[],lv=k=>SST.lv[k]!==false,ix=dt=>sIdx(T,dt);
   const lastI=N-1,dayAt=ago=>C.d[Math.max(0,C.d.length-1-ago)],hi=Math.max(...rows.slice(-(iv==="D"?252:iv==="W"?52:12)).map(q=>q.h));
@@ -6798,7 +6841,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
     if(o.snBg&&B.some(b=>b.snort)){const bgv=chart.addSeries(L.HistogramSeries,{priceScaleId:"vxbg",priceLineVisible:false,lastValueVisible:false,base:0,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},0);
       chart.priceScale("vxbg",0).applyOptions({scaleMargins:{top:0,bottom:0},visible:false});bgv.setData(rows.map((q,i)=>B[i].snort?{time:q.t,value:1,color:rgba(VPRO_C.snort,.2)}:{time:q.t}));try{bgv.setSeriesOrder?.(0)}catch(e){}}
     /* paint price bars, in the source's order */
-    if(o.paint)cs.setData(rows.map((q,i)=>{const b=B[i],c0=b.lst?VPRO_C.ipo:b.pp?VPRO_C.pp:b.hv?VPRO_C.hv:b.pwr&&b.up?VPRO_C.pwrUp:b.pwr&&b.dn?VPRO_C.pwrDn:b.dry?VPRO_C.dry:b.hu?VPRO_C.up:b.hdn?VPRO_C.dn:null;
+    if(o.paint&&SLS.type!=="line")cs.setData(rows.map((q,i)=>{const b=B[i],c0=b.lst?VPRO_C.ipo:b.pp?VPRO_C.pp:b.hv?VPRO_C.hv:b.pwr&&b.up?VPRO_C.pwrUp:b.pwr&&b.dn?VPRO_C.pwrDn:b.dry?VPRO_C.dry:b.hu?VPRO_C.up:b.hdn?VPRO_C.dn:null;
       return c0?{time:q.t,open:q.o,high:q.h,low:q.l,close:q.c,color:c0,borderColor:c0,wickColor:c0}:{time:q.t,open:q.o,high:q.h,low:q.l,close:q.c}}))}
   let rsv=null;
   if(swInd("rs")){const b0=rows.find(q=>isNum(q.b)),k0=b0?b0.c/b0.b:null;rsv=rows.map(q=>isNum(q.b)&&k0?q.c/q.b/k0*100:null);
@@ -6887,6 +6930,7 @@ function sModalClick(e){
     if(k==="scale"){SST.scale=SST.scale==="log"?"lin":"log";tg.setAttribute("aria-pressed",SST.scale==="log");sSave();if(SCH)SCH.chart.priceScale("right",0).applyOptions({mode:SST.scale==="log"?1:0});return}
     if(k==="draw"){if(matchMedia("(max-width:760px)").matches){const on=m.classList.contains("nodraw");SST.drawPh=on;m.classList.toggle("nodraw",!on);tg.setAttribute("aria-pressed",on);return}SST.draw=SST.draw===false;tg.setAttribute("aria-pressed",SST.draw!==false);m.classList.toggle("nodraw",SST.draw===false);sSave();return}}
   const ci=e.target.closest("[data-swind]");if(ci){swSetInd(ci.dataset.swind,ci.checked);sRender(true);return}
+
   const cl=e.target.closest("[data-swlv]");if(cl){SST.lv[cl.dataset.swlv]=cl.checked;sSave();sRender(true);return}}
 /* Drag the price pane in any direction, as on TradingView. The chart library pans the price scale with the mouse only
    when the scale is not auto-fitting, so a press on the price pane switches auto-fit off; a press that ends without
@@ -7050,10 +7094,9 @@ function mRender(keep){const box=$("#mchartbox"),L=window.LightweightCharts,P=gp
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?58:72},
     timeScale:{borderColor:P.line,rightOffset:5,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
-  const cs=chart.addSeries(L.CandlestickSeries,{upColor:P.up,downColor:P.down,borderUpColor:P.up,borderDownColor:P.down,wickUpColor:P.up,wickDownColor:P.down,priceLineVisible:true,priceLineStyle:L.LineStyle.Dotted,priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},0);
-  cs.setData(rows.map(q=>({time:q.t,open:q.o,high:q.h,low:q.l,close:q.c})));
+  const cs=priceSeries(chart,L,P,{priceLineVisible:true,priceLineStyle:L.LineStyle.Dotted,priceFormat:{type:"price",precision:prec,minMove:Math.pow(10,-prec)}},rows);
   const on=emaOn(),ec=emaCol(P),es={},ev={},seed=inrM?(W?F.swi:F.sdi):(W?F.sw:F.sd);
-  for(const n of EMA_N){ev[n]=emaRun(Cl,n,seed?.[n]);es[n]=chart.addSeries(L.LineSeries,line({color:ec[n],lineWidth:n===200?2:1.7,visible:on[n]}),0);
+  for(const n of EMA_N){ev[n]=emaRun(Cl,n,seed?.[n]);es[n]=chart.addSeries(L.LineSeries,line({color:slC("ema"+n,ec[n]),lineWidth:slW("ema"+n,n===200?2:1.7),visible:on[n]}),0);
     es[n].setData(ev[n].map((v,i)=>isNum(v)?{time:T[i],value:v}:{time:T[i]}))}
   /* the 52-week high, for orientation */
   {const k=W?52:F.k==="btc"?365:252,a=Math.max(0,N-k);let h=-Infinity,hi=a;for(let i=a;i<N;i++)if(rows[i].h>h){h=rows[i].h;hi=i}
