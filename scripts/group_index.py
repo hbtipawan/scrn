@@ -34,6 +34,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 MIN_MEMBERS = 3
+MIN_BY_KIND = {"Industry": 1}   # update 46: industries are StockScans' list with its members - any size, as on StockScans
 CLIP = 0.40
 RS_W, RS_N = (0.4, 0.2, 0.2, 0.2), (63, 126, 189, 252)
 KIND_CODE = {"Themes": "t", "Sector": "s", "NSE Index": "x", "Industry": "i"}
@@ -80,10 +81,10 @@ class Stocks:
         self.valid = valid
 
 
-def build_series(S, members):
+def build_series(S, members, need=MIN_MEMBERS):
     """Equal-weight OHLC index and member statistics for one group. Returns a DataFrame on S.cal or None."""
     m = [s for s in members if s in S.r.columns]
-    if len(m) < MIN_MEMBERS:
+    if len(m) < need:
         return None
     r = S.r[m]
     cnt = r.notna().sum(axis=1)
@@ -91,7 +92,7 @@ def build_series(S, members):
     # (Earlier the whole history before a 3rd member listed was dropped, so a group whose 3rd stock listed
     # recently got an RS rating from a few months only, ranked against groups with a full year: update 44.)
     listed = (S.valid[m].cumsum() > 0).sum(axis=1)
-    ok = (cnt >= listed.clip(upper=MIN_MEMBERS)) & (cnt >= 1)
+    ok = (cnt >= listed.clip(upper=need)) & (cnt >= 1)
     if not ok.any():
         return None
     mean = lambda X: X[m].mean(axis=1).where(ok)
@@ -277,11 +278,13 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
     series = {}                                   # (kind, name) -> {"a": df, "l": df|None, "src": ...}
     for kind, gs in groups.items():
         for name, mem in gs.items():
-            a = build_series(S, mem)
+            need = MIN_BY_KIND.get(kind, MIN_MEMBERS)
+            a = build_series(S, mem, need)
             if a is None or a.c.notna().sum() < 60:
                 continue
             liq = [s for s in mem if s in uset]
-            l = build_series(S, liq) if len(liq) >= MIN_MEMBERS else None
+            # industries: one series from all members (no liquid version, so every number on the site is the same one)
+            l = None if kind == "Industry" else (build_series(S, liq, need) if len(liq) >= need else None)
             src = "ew"
             if kind == "NSE Index":
                 off = official_ohlc(name, cal)

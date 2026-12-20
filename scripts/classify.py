@@ -31,7 +31,6 @@ MANUAL_IND = {
     "Textiles - Spinning/Cotton/Blended Yarn - Ring Spg": "Textiles Spinning and Cotton and Blended",
     "Engineering - Light - Gears": "Engineering Light Gears",
     "Engineering Light Gears": "Engineering Light Gears",
-    "Auto Ancillaries - Others": "Auto Others",
     "Auto Ancillaries - Plastic Mouldings": "Auto Others",
 }
 # lenders, brokers, insurers ... (used where the site treats financial companies differently)
@@ -50,6 +49,20 @@ MIXED = {
                  "Platform Others", "Machine Tools Others", "Metal Others", "Capital Goods Others", "Electronics Others",
                  "Packaging Others", "Sugar Others"},
 }
+
+
+def load_stockscans(cfg: Path):
+    """config/industry_stockscans.csv: StockScans' own industry list with its member companies (symbol, industry, ...),
+    taken from its Market Scans industry pages. When present, the Industry groups are exactly these industries with
+    exactly these members (update 46). Returns (Series symbol -> industry, list of all industry names) or (None, [])."""
+    f = cfg / "industry_stockscans.csv"
+    if not f.exists():
+        return None, []
+    d = pd.read_csv(f, dtype=str, comment="#").fillna("")
+    d["symbol"], d["industry"] = d["symbol"].str.strip(), d["industry"].str.strip()
+    names = list(dict.fromkeys(d["industry"][d["industry"] != ""]))
+    d = d[(d.symbol != "") & (d.industry != "")].drop_duplicates("symbol", keep="first")
+    return d.set_index("symbol")["industry"], names
 
 
 def load_overrides(cfg: Path):
@@ -142,6 +155,14 @@ def classify(symbols, names, cfg: Path):
     # hand-reviewed corrections win over the master file
     ov = load_overrides(cfg)
     known_sec, known_ind = set(d["Sector"].dropna()), set(d["Industry"].dropna())
+    # an override typed in another spelling of a master label ("Hotels & Restaurants", "Tyres - Medium / Small")
+    # takes the master's spelling, so it joins that group instead of starting a near-duplicate (update 47)
+    spell = {"Sector": {_key(v): v for v in known_sec}, "Industry": {_key(v): v for v in known_ind}}
+    def _fix(kind, v):
+        v = MANUAL_IND.get(v, v) if kind == "Industry" else v
+        return v if v in (known_sec if kind == "Sector" else known_ind) else spell[kind].get(_key(v), v)
+    for c_, k_ in (("sector", "Sector"), ("industry", "Industry")):
+        ov[c_] = ov[c_].map(lambda v: _fix(k_, v) if v else v)
     applied, odd = [], []
     wanted = set(symbols)
     for _, o in ov.iterrows():
@@ -159,7 +180,16 @@ def classify(symbols, names, cfg: Path):
         applied.append(s)
     if odd:
         print("class_overrides.csv: label not used anywhere in the master (check the spelling): " + "; ".join(odd))
+    # StockScans' industry list wins for every stock it covers (update 46); other stocks keep the master's label
+    ss_map, ss_names = load_stockscans(cfg)
+    ss_n = 0
+    if ss_map is not None:
+        for s in symbols:
+            if s in ss_map.index:
+                ind[s] = ss_map[s]
+                ss_n += 1
     rep = {"rows": int(len(d)), "matched": matched, "via_bse": via_bse, "missing": len(missing), "refused": len(refused),
            "sectors": int(pd.Series(sec).nunique()), "industries": int(pd.Series(ind).nunique()),
-           "missing_list": missing[:50], "refused_list": refused[:50], "overrides": applied}
+           "missing_list": missing[:50], "refused_list": refused[:50], "overrides": applied,
+           "ss_industries": ss_names, "ss_stocks": ss_n}
     return pd.Series(sec, dtype=object), pd.Series(ind, dtype=object), rep

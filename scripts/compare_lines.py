@@ -83,21 +83,22 @@ def build(PFULL, rows, groups, bench, last, min_size, out_dir):
     files, sizes, worst, checked = 0, 0, 0.0, 0
     kinds = {}
     for kind, gs in groups.items():
-        for u, uset in (("a", everyone), ("l", liquid)):
+        ms = min_size.get(kind, min_size.get("*", 3)) if isinstance(min_size, dict) else min_size
+        for u, uset in (("a", everyone), ("l", everyone if kind == "Industry" else liquid)):   # industries: all members
             for agg in ("mean", "median"):
                 f_agg = np.nanmean if agg == "mean" else np.nanmedian
                 out = {"asof": last, "kind": kind, "u": u, "agg": agg, "bench_name": bench, "pers": pers, "dd": dd, "wd": wd,
                        "be": b_end, "b": b_path, "g": {}, "s": {}}
                 for name, members in gs.items():
                     idx = [col[s] for s in members if s in uset and s in col]
-                    if len(idx) < min_size:
+                    if len(idx) < ms:
                         continue
                     g, st = {}, {}
                     for per in pers:
                         r = wins[per]
                         c0, c1 = Cv[r[0], idx], Cv[r[-1], idx]
                         ok = np.isfinite(c0) & np.isfinite(c1) & (c0 > 0)
-                        if ok.sum() < min_size:
+                        if ok.sum() < ms:
                             continue
                         k = np.asarray(idx)[ok]
                         m = CFv[np.ix_(r, k)] / Cv[r[0], k] - 1.0
@@ -108,7 +109,7 @@ def build(PFULL, rows, groups, bench, last, min_size, out_dir):
                         st[per] = [int(len(k)), int((m[-1] > 0).sum()), int(round(float(v[-1]) * 10000))]
                         if per in BARS:                                      # same number as the Bars view?
                             vals = [rets[s].get(per) for s in members if s in uset and rets.get(s, {}).get(per) is not None]
-                            if len(vals) >= min_size:
+                            if len(vals) >= ms:
                                 bar = stt.mean(vals) if agg == "mean" else stt.median(vals)
                                 worst = max(worst, abs(bar - float(v[-1]) * 100))
                                 checked += 1

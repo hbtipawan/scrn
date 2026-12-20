@@ -391,12 +391,23 @@ def main():
             groups["Themes"] = {k: v for k, v in TR.build(sec_all, ind, A).items() if v}
         except Exception as e:                 # never break the daily run: keep config/themes.csv
             print(f"theme rules skipped ({e}); using config/themes.csv")
-    if len(ind):
+    SS_IND = (m_rep or {}).get("ss_industries") or []
+    if len(ind) and SS_IND:
+        # update 46: the Industry groups are StockScans' industries with StockScans' members (every one of them the
+        # site carries) - no minimum size, no liquidity filter. A stock StockScans does not rate keeps its master
+        # label on its own row but is in no industry group.
+        ss_map, _ = CL.load_stockscans(CFG)
+        sm = ss_map[ss_map.index.isin(aset)]
+        groups["Industry"] = {k: list(sm.index[sm == k]) for k in SS_IND if (sm == k).any()}
+        print(f"industries: StockScans list, {len(groups['Industry'])} of {len(SS_IND)} industries with a stock on the site, "
+              f"{len(sm)} stocks; not carried here: {[k for k in SS_IND if not (sm == k).any()]}")
+    elif len(ind):
         ia = ind[ind.index.isin(aset)]
         groups["Industry"] = {k: list(ia.index[ia == k]) for k in sorted(ia.unique())}
     # mixed-bag sectors / industries (classify.MIXED): still on every stock and in every file, but the Rotation tab
     # and the group alerts leave them out of their rankings (nothing is recalculated: other groups keep their ratings)
-    mixed_meta = {k: sorted(n for n in groups.get(k, {}) if n in CL.MIXED.get(k, ())) for k in ("Sector", "Industry")}
+    mixed_meta = {k: sorted(n for n in groups.get(k, {}) if n in CL.MIXED.get(k, ()) and not (k == "Industry" and SS_IND))
+                  for k in ("Sector", "Industry")}             # StockScans' industries are all ranked, as on StockScans
 
     # ---------------- breadth history: every stock with prices (no liquidity filter), and the liquid universe
     nb = S["breadth_history_days"]
@@ -708,7 +719,7 @@ def main():
     cmp_meta = None
     try:
         import compare_lines as CL
-        cmp_meta = CL.build(PFULL, rows, groups, bench, last, S["min_group_size"], OUT / "cmp")
+        cmp_meta = CL.build(PFULL, rows, groups, bench, last, {"*": S["min_group_size"], "Industry": 1 if SS_IND else S.get("min_industry_size", 2)}, OUT / "cmp")
     except Exception as e:  # never break the daily run
         import traceback
         traceback.print_exc()
@@ -936,7 +947,7 @@ def main():
                                       if (CFG / "nse" / "fo_list.csv").exists() else set()) if x in aset),
             "filters": {"min_price": S["min_price"], "min_median_turnover_cr": S["min_median_turnover_cr"],
                         "min_market_cap_cr": S["min_market_cap_cr"] if mcap is not None else None},
-            "min_group_size": S["min_group_size"], "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "mtc": mtc_meta}
+            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "mtc": mtc_meta}
 
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
