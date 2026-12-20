@@ -87,7 +87,11 @@ def build_series(S, members):
         return None
     r = S.r[m]
     cnt = r.notna().sum(axis=1)
-    ok = cnt >= MIN_MEMBERS
+    # A day counts when at least 3 members traded, or, before 3 members had listed, every member listed by then.
+    # (Earlier the whole history before a 3rd member listed was dropped, so a group whose 3rd stock listed
+    # recently got an RS rating from a few months only, ranked against groups with a full year: update 44.)
+    listed = (S.valid[m].cumsum() > 0).sum(axis=1)
+    ok = (cnt >= listed.clip(upper=MIN_MEMBERS)) & (cnt >= 1)
     if not ok.any():
         return None
     mean = lambda X: X[m].mean(axis=1).where(ok)

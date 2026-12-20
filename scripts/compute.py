@@ -614,6 +614,7 @@ def main():
     # ---------------- group charts and group signals (group_index.py): a price series for every theme, sector,
     # NSE index and industry, with breadth, money flow, RS line and group RS rating
     grp_meta = None
+    GRK = {}          # (kind, group name) -> group RS rating shown on the site (liquid members if 3+, else all members)
     try:
         import group_index as GI
         bench_full = PFULL.loc[PFULL.symbol == bench].set_index("date")["close"].sort_index()
@@ -624,6 +625,7 @@ def main():
         if lab_f.exists():
             GS["labels"] = json.loads(lab_f.read_text())      # the tested group labels (scripts/test_group_labels.py)
         dump_later["grp.json"] = GS
+        GRK = {(q["k"], q["n"]): (q.get("l") or q.get("a") or {}).get("rk") for q in GS["rows"]}
         grp_meta = {"groups": len(GS["rows"]), "today": {u: {k: v for k, v in t.items() if v} for u, t in gtoday.items()}}
     except Exception as e:  # never break the daily run
         import traceback
@@ -766,6 +768,14 @@ def main():
         import traceback
         traceback.print_exc()
         print(f"vcp scanner skipped: {e}")
+    # Industry / sector RS rating (Screener, watchlists, stock card): the rating of the stock's OWN industry and
+    # sector as shown on the site - the group charts' rating (liquid members if 3+, else all members), the same
+    # number as on the Rotation tab and the group chart. Update 44: these used to come from the Upside model's
+    # older Yahoo/NSE groups, so a stock could show the RS of a different industry from the one named beside it.
+    # (The Upside model itself still uses its older groups, as it was trained.)
+    gr_rk = lambda kind, name: None if (v := GRK.get((kind, name))) is None or pd.isna(v) else int(round(v))
+    for r in rows:
+        r["irs"], r["srs"] = gr_rk("Industry", r.get("ind")), gr_rk("Sector", r.get("sec"))
     # ---------------- Upside score (upside.py): odds of beating the average stock over the next 3 months, from the
     # site's own technicals, RS, sector/industry rotation and breadth (model trained offline, config/upside_model.txt)
     up_meta = None
@@ -773,11 +783,13 @@ def main():
         import upside as UP
         UPR, up_by = UP.build(PFULL, syms, bench, up_groups, CFG)
         json.dumps(UPR, separators=(",", ":"), allow_nan=False)       # must be writable before anything is attached
-        grs = {x["s"]: (x["irs"], x["srs"]) for x in UPR["rows"]}
         for r in rows:
             if r["s"] in up_by:
                 r["up"] = up_by[r["s"]]
-                r["irs"], r["srs"] = grs[r["s"]]          # industry / sector RS rating (screener)
+        byS = {r["s"]: r for r in rows}          # industry / sector RS set above, from the group charts
+        for x in UPR["rows"]:
+            y = byS.get(x["s"], {})
+            x["irs"], x["srs"] = y.get("irs"), y.get("srs")
         dump_later["upside.json"] = UPR
         up_meta = {"n": UPR["n"], "asof": UPR["asof"]}
         print(f"upside: {UPR['n']} stocks scored for {UPR['asof']}")
