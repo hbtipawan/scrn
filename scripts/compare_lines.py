@@ -84,7 +84,7 @@ def build(PFULL, rows, groups, bench, last, min_size, out_dir):
     kinds = {}
     for kind, gs in groups.items():
         ms = min_size.get(kind, min_size.get("*", 3)) if isinstance(min_size, dict) else min_size
-        for u, uset in (("a", everyone), ("l", everyone if kind == "Industry" else liquid)):   # industries: all members
+        for u, uset in (("a", everyone), ("l", liquid)):   # update 48: industries have the liquid switch again
             for agg in ("mean", "median"):
                 f_agg = np.nanmean if agg == "mean" else np.nanmedian
                 out = {"asof": last, "kind": kind, "u": u, "agg": agg, "bench_name": bench, "pers": pers, "dd": dd, "wd": wd,

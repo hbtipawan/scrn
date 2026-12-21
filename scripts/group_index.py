@@ -37,6 +37,12 @@ MIN_MEMBERS = 3
 MIN_BY_KIND = {"Industry": 1}   # update 46: industries are StockScans' list with its members - any size, as on StockScans
 CLIP = 0.40
 RS_W, RS_N = (0.4, 0.2, 0.2, 0.2), (63, 126, 189, 252)
+# update 48: the industry RS rating follows StockScans more closely: the average of the industry's percentile ranks
+# (among industries) of its 1-, 2-, 3-, 6- and 9-month returns, then ranked 1-99. On 18 Dec 2026 it put 13-14 of
+# StockScans' top 20 industries in its top 20 (the IBD formula: 9) and tracked their scores over the month before.
+# StockScans' own score cannot be rebuilt exactly (it ranks ~5,000 NSE+BSE stocks and smooths the industry score).
+IND_N = (21, 42, 63, 126, 189)
+IND_KEEP = 21                                   # daily composite scores shipped for the last 21 sessions
 KIND_CODE = {"Themes": "t", "Sector": "s", "NSE Index": "x", "Industry": "i"}
 # the site's NSE-index group names that differ from NSE's own spelling
 OFFICIAL_ALIAS = {"Nifty Fin Services": "Nifty Financial Services", "Nifty Healthcare": "Nifty Healthcare Index",
@@ -138,6 +144,17 @@ def official_ohlc(name, cal):
     for k in ("open", "high", "low"):
         d[k] = d[k].fillna(d["close"])
     return d[["open", "high", "low", "close"]].rename(columns={"open": "o", "high": "h", "low": "l", "close": "c"})
+
+
+def ind_composite(C):
+    """update 48: per session, the mean of each industry's percentile rank (among the industries with that return)
+    of its IND_N returns; a young industry uses the returns it has. C: closes, one column per industry."""
+    tot = cnt = None
+    for n in IND_N:
+        p = (C / C.shift(n)).rank(axis=1, pct=True)
+        tot = p.fillna(0) if tot is None else tot + p.fillna(0)
+        cnt = p.notna().astype(float) if cnt is None else cnt + p.notna().astype(float)
+    return (tot / cnt.replace(0, np.nan)).where(C.notna())
 
 
 def rs_score(c):
@@ -283,8 +300,8 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
             if a is None or a.c.notna().sum() < 60:
                 continue
             liq = [s for s in mem if s in uset]
-            # industries: one series from all members (no liquid version, so every number on the site is the same one)
-            l = None if kind == "Industry" else (build_series(S, liq, need) if len(liq) >= need else None)
+            # update 48: industries have a liquid version again (liquid members only, from 1 stock)
+            l = build_series(S, liq, need) if len(liq) >= need else None
             src = "ew"
             if kind == "NSE Index":
                 off = official_ohlc(name, cal)
@@ -304,10 +321,15 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
                 for k in keys:
                     series[k][u]["rk"] = np.nan
                 continue
-            sc = pd.DataFrame({k[1]: rs_score(series[k][u].c) for k in keys})
+            if kind == "Industry":
+                sc = ind_composite(pd.DataFrame({k[1]: series[k][u].c for k in keys}))
+            else:
+                sc = pd.DataFrame({k[1]: rs_score(series[k][u].c) for k in keys})
             rk = (sc.rank(axis=1, pct=True) * 98 + 1).round()
             for k in keys:
                 series[k][u]["rk"] = rk[k[1]]
+                if kind == "Industry":
+                    series[k][u]["sc"] = sc[k[1]]       # the browser re-ranks this among the industries the filter keeps
     # weekly Weinstein stage of every group index (stages.py, group setting) and its "Stage 2 start" days
     stg = {}
     try:
@@ -395,6 +417,14 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
                       "sp": [_r(x, 2) for x in wk.iloc[-26:]], "rkp": [_r(x, 0) for x in rkw.iloc[-26:]],
                       "sig": sorted(fired, key=lambda k: fired[k]), "ago": fired,
                       "sr": struct_rot(d)}
+            if "sc" in df:                              # update 48: industry composite scores for re-ranking in the browser
+                scs = df["sc"]
+                at = lambda i: _r(scs.iloc[i], 6) if 0 <= i <= L else None
+                rec[u]["sd"] = [at(i) for i in range(L - IND_KEEP + 1, L + 1)]
+                rec[u]["sx"] = {"1M": at(L - 21), "12": at(L - 60), "3M": at(L - 63), "6M": at(L - 126), "1Y": at(L - 252),
+                                "YTD": at(c.index.get_loc(y0.index[-1])) if len(y0) else None}
+                scw = pd.Series(scs.values, index=pd.to_datetime(c.index)).groupby(pd.to_datetime(c.index).to_period("W")).last()
+                rec[u]["sw"] = [_r(x, 6) for x in scw.iloc[-26:]]
             today.setdefault(u, {})[sl] = [k for k in fired if fired[k] == 0]
         rows.append(rec)
         (out_dir / f"{sl}.json").write_text(json.dumps(file, separators=(",", ":"), allow_nan=False))

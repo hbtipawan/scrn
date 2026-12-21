@@ -2348,13 +2348,46 @@ const C={
 };
 
 /* ════════════════════ ROTATION ════════════════════ */
-const gMin=g=>g==="Industry"?(D.meta.min_ind_size||D.meta.min_group_size||3):(D.meta.min_group_size||3);   /* update 46: StockScans' industries count from 1 stock */
+const gMin=g=>g==="Industry"?iMin():(D.meta.min_group_size||3);   /* update 48: industries keep the "Min stocks" filter you pick */
+/* ── update 48: industries — a "Min stocks" filter (members in the chosen universe, all or liquid) and the industry RS
+   rating re-ranked in the browser among the industries the filter keeps. The daily run ships each industry's composite
+   score (mean percentile of its 1-, 2-, 3-, 6- and 9-month returns among industries: group_index.ind_composite) for the
+   last 21 sessions, the period starts and 26 weeks; ranking it here gives the same 1-99 rating as the run when the
+   filter is 1. ── */
+const IMINS=["1","2","3","4","5","7","10"];
+function iMin(){if(st.imin==null)st.imin=String(store.get("imin","1"));return IMINS.includes(String(st.imin))?+st.imin:1}
+const iCnt=(name,u)=>(D.groups.Industry?.[name]||[]).filter(s=>D.by[s]&&(u!=="l"||D.by[s].lq!==0)).length;
+const rHE=x=>{const f=Math.floor(x),d=x-f;return d>0.5+1e-9?f+1:d<0.5-1e-9?f:(f%2===0?f:f+1)};   /* round half to even, as numpy */
+function iRanks(vals){const idx=vals.map((v,i)=>[v,i]).filter(p=>isNum(p[0])).sort((a,b)=>a[0]-b[0]),n=idx.length,out=vals.map(()=>null);
+  if(n<5)return out;
+  for(let i=0;i<n;){let j=i;while(j+1<n&&idx[j+1][0]===idx[i][0])j++;const r=rHE(((i+j)/2+1)/n*98+1);for(let k=i;k<=j;k++)out[idx[k][1]]=r;i=j+1}
+  return out}
+function gRerank(){if(!GXD?.rows||!D.groups?.Industry)return;const m=iMin();let done=false;
+  for(const u of ["a","l"]){
+    const R=GXD.rows.filter(r=>r.k==="Industry"&&r[u]&&Array.isArray(r[u].sd));if(!R.length)continue;done=true;
+    const keep=R.map(r=>iCnt(r.n,u)>=m),rk=f=>iRanks(R.map((r,i)=>keep[i]?f(r[u]):null));
+    const T=Math.max(...R.map(r=>r[u].sd.length))-1,day=[];
+    for(let j=0;j<=T;j++)day.push(rk(x=>{const k=j-(T+1-x.sd.length);return k>=0?x.sd[k]:null}));
+    const X={};for(const p of ["1M","12","3M","6M","1Y","YTD"])X[p]=rk(x=>x.sx?.[p]);
+    const nw=Math.max(0,...R.map(r=>r[u].sw?.length||0)),W=[];
+    for(let j=0;j<nw;j++)W.push(rk(x=>{const a=x.sw||[],k=j-(nw-a.length);return k>=0?a[k]:null}));
+    R.forEach((r,i)=>{const x=r[u],g=j=>j>=0?day[j][i]:null;
+      x.rk=g(T);x.rk4=g(T-20);x.rk12=X["12"][i];
+      x.rka={"1D":g(T-1),"1W":g(T-5),"1M":X["1M"][i],"3M":X["3M"][i],"6M":X["6M"][i],"1Y":X["1Y"][i],"YTD":X["YTD"][i]};
+      const a=x.sw||[];x.rkp=a.map((_,k)=>W[k+nw-a.length][i]);
+      x.ikeep=keep[i];x.icnt=iCnt(r.n,u);
+      if(x.sr){const pn=[...Array(20).keys()].map(k=>g(T-k)).filter(v=>isNum(v)&&v>=70).length,ok=isNum(x.rk)&&isNum(x.rk4);
+        Object.assign(x.sr,{rk:x.rk,rk20:x.rk4,pn,lead:ok&&x.rk>=70&&x.rk-x.rk4>=0?1:0,per:ok&&pn>=15?1:0});
+        x.sr.on=ok&&x.sr.lead&&x.sr.per&&x.sr.br&&x.sr.tr&&x.sr.hi?1:0}})}
+  if(!done)return;
+  for(const s of D.stocks){if(!s.ind)continue;const y=grpX(s,"ind");s.irs=y&&isNum(y.rk)?Math.round(y.rk):null}}
+function iMinSeg(){return st.group==="Industry"?`<div class="ctl"><span>Min stocks</span>${seg("imin",IMINS,String(iMin()),Object.fromEntries(IMINS.map(v=>[v,v+"+"])))}</div>`:""}
 function groupStats(prev,period=st.period,group=st.group){
   const g=D.groups[group]||{},key=prev?"rp":"r",out=[];
   for(const [name,syms] of Object.entries(g)){
-    const live=syms.filter(s=>D.by[s]&&(group==="Industry"&&D.meta.ind_src==="stockscans"||inUni(s)));   /* update 46: StockScans' industries, all members */
+    const live=syms.filter(s=>D.by[s]&&inUni(s));   /* update 48: industries follow the All / Liquid switch again */
     const pairs=live.map(s=>[s,D.by[s][key]?.[period]]).filter(([,v])=>isNum(v));
-    if(pairs.length<gMin(group))continue;
+    if(group==="Industry"?(live.length<iMin()||!pairs.length):pairs.length<gMin(group))continue;   /* industries: members in the universe */
     const vals=pairs.map(p=>p[1]),a50=live.filter(s=>D.by[s].a50!=null);
     out.push({name,n:vals.length,v:st.agg==="mean"?mean(vals):median(vals),adv:vals.filter(v=>v>0).length/vals.length*100,
       br:a50.length?a50.filter(s=>D.by[s].a50).length/a50.length*100:null,syms:live,top:[...pairs].sort((a,b)=>b[1]-a[1]).slice(0,2)});
@@ -2479,11 +2512,11 @@ function renderRotation(){
   let rows=ranked;if(st.sort==="name")rows=[...now].sort((a,b)=>a.name.localeCompare(b.name));if(st.sort==="br")rows=[...now].sort((a,b)=>(b.br??-1)-(a.br??-1));
   if((st.sort==="rs"||st.sort==="rsd")&&D.meta.grp){const v=g=>{const r=gRow(st.group,g.name),x=r&&r[gU(r)];if(!x||!isNum(x.rk))return -999;const pv=gPrev(x);return st.sort==="rs"?x.rk:isNum(pv)?x.rk-pv:-998};rows=[...now].sort((a,b)=>v(b)-v(a)||b.v-a.v)}
   const what=st.group==="Themes"?"theme":st.group==="NSE Index"?"NSE index":st.group.toLowerCase();
-  let h=`<div class="sec-head"><div><h2>Where the money is rotating</h2><p>Average return of the stocks in each ${what}, ranked. The rank on the right is what counts: in 20 years of NSE data, top-third groups by 1-month to 1-year return (green) beat the average stock over the next 1–6 months and bottom-third groups (red) lagged; how the rank moved week to week added nothing. Tap a row for its stocks.</p><details class="how"><summary>What RS and the red tag mean</summary><p><b>RS</b> is the group's RS rating (3–12 months) with its change over the period you pick — grey unless it matters: on 1M, <span class="gmv fade">red</span> when a group rated 70+ has lost 10+ points.</p></details></div></div>
+  let h=`<div class="sec-head"><div><h2>Where the money is rotating</h2><p>Average return of the stocks in each ${what}, ranked. The rank on the right is what counts: in 20 years of NSE data, top-third groups by 1-month to 1-year return (green) beat the average stock over the next 1–6 months and bottom-third groups (red) lagged; how the rank moved week to week added nothing. Tap a row for its stocks.</p><details class="how"><summary>What RS and the red tag mean</summary><p><b>RS</b> is the group's RS rating (3–12 months; for industries, 1–9 months ranked among the industries your Min stocks filter keeps) with its change over the period you pick — grey unless it matters: on 1M, <span class="gmv fade">red</span> when a group rated 70+ has lost 10+ points.</p></details></div></div>
   <div class="card toolbar">
     <div class="ctl"><span>Period</span>${seg("period",PERIODS,st.period,PL)}</div>
     <div class="ctl"><span>Group by</span>${seg("group",Object.keys(D.groups),st.group)}</div>
-    ${uniSeg()}
+    ${uniSeg()}${iMinSeg()}
     <div class="ctl"><span>Average</span>${seg("agg",["mean","median"],st.agg,{mean:"Mean",median:"Median"})}</div>
     <div class="ctl"><span>Sort</span>${seg("sort",["ret",...(D.meta.grp?["rs","rsd"]:[]),"br","name"],st.sort,{ret:"Return",rs:"RS rating",rsd:`RS change (${st.period==="1D"?"1D":PL[st.period]})`,br:"Breadth",name:"A–Z"})}</div>
     ${viewSeg()}
@@ -2506,7 +2539,7 @@ function renderRotation(){
       ${open?members(g):""}</div>`;
   }
   const sx=D.meta.sector_from_industry,cl=D.meta.classification;
-  h+=`</div><p class="note">Bars are the ${st.agg} ${st.period==="1D"?"today's":PL[st.period]} return of stocks in each group, using ${st.group==="Industry"&&D.meta.ind_src==="stockscans"?"StockScans' industry list with every member stock the site carries (no size or liquidity filter)":uniWord()+" (groups need "+gMin(st.group)+"+ stocks)"}.${st.uni!=="lq"?" Small, thinly traded stocks swing more — the median is steadier than the mean.":""}${st.group==="Sector"&&sx?` NSE lists a sector only for the ~750 stocks of its broad indices; ${sx.derived.toLocaleString("en-IN")} other stocks take the sector that their industry belongs to (the two agree for ${sx.agree}% of stocks where both are known).`:""}${(st.group==="Sector"||st.group==="Industry"||st.group==="Themes")&&cl?` Sector and industry come from one master list (${cl.matched.toLocaleString("en-IN")} of ${D.meta.all_stocks.toLocaleString("en-IN")} stocks; ${cl.sectors} sectors, ${cl.industries} industries${cl.corrected?`; ${cl.corrected} sectors corrected by hand where the list was plainly wrong`:""})${st.group==="Themes"?"; each theme takes the companies whose sector or industry is its core business, plus named companies with a large business in it":""}.`:""}${mixedNote(st.group)}${D.meta.grp?" Beside each group: its RS rating at the last 6 weekly closes, this week first (bold); each arrow shows the move into the newer week on its left (green ▲ up, red ▼ down).":""}</p>`;
+  h+=`</div><p class="note">Bars are the ${st.agg} ${st.period==="1D"?"today's":PL[st.period]} return of stocks in each group, using ${st.group==="Industry"&&D.meta.ind_src==="stockscans"?"StockScans' industry list, "+uniWord()+" (industries with "+iMin()+"+ of them; the industry RS rating is ranked among these industries only)":uniWord()+" (groups need "+gMin(st.group)+"+ stocks)"}.${st.uni!=="lq"?" Small, thinly traded stocks swing more — the median is steadier than the mean.":""}${st.group==="Sector"&&sx?` NSE lists a sector only for the ~750 stocks of its broad indices; ${sx.derived.toLocaleString("en-IN")} other stocks take the sector that their industry belongs to (the two agree for ${sx.agree}% of stocks where both are known).`:""}${(st.group==="Sector"||st.group==="Industry"||st.group==="Themes")&&cl?` Sector and industry come from one master list (${cl.matched.toLocaleString("en-IN")} of ${D.meta.all_stocks.toLocaleString("en-IN")} stocks; ${cl.sectors} sectors, ${cl.industries} industries${cl.corrected?`; ${cl.corrected} sectors corrected by hand where the list was plainly wrong`:""})${st.group==="Themes"?"; each theme takes the companies whose sector or industry is its core business, plus named companies with a large business in it":""}.`:""}${mixedNote(st.group)}${D.meta.grp?" Beside each group: its RS rating at the last 6 weekly closes, this week first (bold); each arrow shows the move into the newer week on its left (green ▲ up, red ▼ down).":""}</p>`;
   $("#view").innerHTML=h;wireTables($("#view"),renderRotation);if(D.meta.grp)gMountMini();
 }
 const viewSeg=()=>`<div class="ctl"><span>View</span>${seg("view",["bars","track","heat",...(D.meta.grp?["radar","gsig"]:[]),...(D.meta.idx?["rrg"]:[])].filter(v=>v!=="track"||D.meta.grp),st.view,{bars:"Bars",track:"Tracker",heat:"Heatmap",radar:"Rotation radar",gsig:"Group signals",rrg:"NSE index map (RRG)"})}</div>${D.meta.cmp?`<div class="ctl"><span>Compare</span><button type="button" class="btn cmpbtn" data-cmp-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15l5-5 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l5-3 4 1 7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg> Compare lines</button></div>`:""}`;
@@ -2833,7 +2866,7 @@ const GWEAK=["g_rslow","g_low","g_bcollapse"];
 const gv=()=>encodeURIComponent((D&&D.meta&&D.meta.generated)||"");
 async function grpLoad(){if(GXD)return GXD;let j=window.EMBED?.grp||null;
   if(!j){try{const r=await fetch(`data/grp.json?v=${gv()}`);j=r.ok?await r.json():null}catch(e){}}
-  j=j||{rows:[],sig:{},kinds:{}};j.by={};j.id={};for(const r of j.rows){j.by[r.k+"|"+r.n]=r;j.id[r.id]=r}return GXD=j}
+  j=j||{rows:[],sig:{},kinds:{}};j.by={};j.id={};for(const r of j.rows){j.by[r.k+"|"+r.n]=r;j.id[r.id]=r}GXD=j;gRerank();return GXD}
 async function gcomLoad(){if(GCOM)return GCOM;let j=window.EMBED?.grpCommon||null;
   if(!j){let r=null;try{r=await fetch(`data/grp/_common.json?v=${gv()}`)}catch(e){}
     if(!r||!r.ok)throw new Error("Could not load the group chart data. Check the connection and try again.");j=await r.json()}
@@ -3003,8 +3036,8 @@ async function gRenderChart(){
   GCH.dk=drawKit(chart,cs,box,"g:"+r.id,rows,{weekly:W});
   gSetRange();
   /* pane titles */
-  const labels=phone?["Index"+(GST.cmp?" · % from left edge":""),"Turnover (₹ Cr)","RS line vs NIFTY 500","% above 50 & 200 DMA","Group RS rating"]
-    :["Index"+(GST.cmp?" · % change from left edge":""),"Turnover of members (₹ Cr)","RS line vs NIFTY 500 (100 = left edge of the chart)","% of members above 50-day (blue) and 200-day (amber) average","Group RS rating (1–99)"];
+  const labels=phone?["Index"+(GST.cmp?" · % from left edge":""),"Turnover (₹ Cr)","RS line vs NIFTY 500","% above 50 & 200 DMA",$("#gmodal")?.dataset.k==="Industry"?"Industry RS (all industries)":"Group RS rating"]
+    :["Index"+(GST.cmp?" · % change from left edge":""),"Turnover of members (₹ Cr)","RS line vs NIFTY 500 (100 = left edge of the chart)","% of members above 50-day (blue) and 200-day (amber) average",$("#gmodal")?.dataset.k==="Industry"?"Industry RS rating (1–99, ranked among all industries; the lists use your Min stocks filter)":"Group RS rating (1–99)"];
   const placeLabels=()=>{const lab=$("#gplab");if(!lab||!GCH)return;let top=0;lab.innerHTML=GCH.chart.panes().map((p,i)=>{const h=`<span style="top:${top+4}px">${esc(labels[i]||"")}</span>`;top+=p.getHeight()+1;return h}).join("")};
   requestAnimationFrame(placeLabels);GCH.ro=new ResizeObserver(()=>requestAnimationFrame(placeLabels));GCH.ro.observe(box);
   {const gro=rafLatest(t=>gReadout(t));chart.subscribeCrosshairMove(prm=>{if(GCH){GCH.lastT=prm.time;gro(prm.time)}})}
@@ -5518,7 +5551,7 @@ function drawWatch(){
     <div id="wlT">${cgOn("wl")?cgHtml("wl",tSorted(tid,rows,views[st.wl.view]).map(r=>r.s)):dtable(tid,rows,views[st.wl.view],{empty:"No stocks with this flag."})}</div></div>
     ${st.wl.view==="decide"?`<p class="note"><b>Checks</b> (hover for the list): Upside 80+, RS 70+, Stage 2, above the 50-day, industry RS 60+, VPCI 6+ gates or in a VPCI position. <b>Trim flags</b> are the exits and weak spots from the tests: a close below the 50-day (the Upside plan's exit), Upside under 50 (fresh VPCI signals with Upside under 50 made 3.4% a year against 18.1% for Upside 80+), Stage 3 or 4, RS down 15+ points in 4 weeks, the price within 5% of or below the VPCI trailing stop, a weak industry (RS under 40) or a strong industry losing 10+ RS points in 4 weeks (these lagged in testing), and results due within 7 days.</p>`:""}
     ${st.wl.view==="eye"?`<p class="note"><b>PKC Eye</b> runs every stock in this list through the same yes/no checks as the card in its stock window — trend, strength, setup, money and the business — and counts the ones with a clear answer. <b>Against it</b> lists every failed check; hover a tag for the detail, tap the score for the full card. A summary to decide what needs a look, not a tested score.</p>`:""}
-    ${st.wl.view==="rot"?`<p class="note">Industry and sector strength use the group RS rating (3–12 months, as on the Rotation tab): Strong = 70+, Middle = 40–69, Weak = under 40, and Strong but fading = rated 70+ but down 10+ points in 4 weeks. In 2007–26 NSE tests, stocks in strong groups beat the average stock over the next 3 months, weak groups lagged, and strong-but-fading groups lagged too. Smaller moves (grey arrows) carried no signal.</p>`:""}
+    ${st.wl.view==="rot"?`<p class="note">Industry and sector strength use the group RS rating (3–12 months; industries 1–9 months, as on the Rotation tab): Strong = 70+, Middle = 40–69, Weak = under 40, and Strong but fading = rated 70+ but down 10+ points in 4 weeks. In 2007–26 NSE tests, stocks in strong groups beat the average stock over the next 3 months, weak groups lagged, and strong-but-fading groups lagged too. Smaller moves (grey arrows) carried no signal.</p>`:""}
     <p class="note">Buy zone = pivot to 5% above it (IBD). Above that is extended — chasing raises risk. “Best since” and “Worst dip” use daily closes since the day added. Rows sort by any column; ✎ sets pivot, stop, target, flag and note.</p>`;
   h+=alertsH;
   if(!L.ro)h+=historyHtml();
@@ -7173,7 +7206,7 @@ function cmpSeries(name,bars){const g=CMPD.g[name]?.[CMP.per],s0=CMPD.s[name]?.[
   return {t:cmpDates(g.length),v,last:rel?relE:e,pct:e,rel:relE,n,up}}
 function cmpBench(){const bp=CMPD.b[CMP.per],be=CMPD.be[CMP.per],v=bp.map(x=>x==null?null:x/10);v[v.length-1]=be;return {t:cmpDates(bp.length),v:CMP.mode==="rel"?v.map(x=>x==null?null:0):v,pct:be}}
 function cmpAll(kind){const bars=CMP_BARP.has(CMP.per)?Object.fromEntries(groupStats(false,CMP.per,kind).map(x=>[x.name,x])):null;
-  return Object.keys(CMPD.g).map(name=>({id:kind+"|"+name,name,row:gRow(kind,name),s:cmpSeries(name,bars)})).filter(x=>x.s&&isNum(x.s.last))}
+  return Object.keys(CMPD.g).filter(name=>kind!=="Industry"||iCnt(name,cmpU())>=iMin()).map(name=>({id:kind+"|"+name,name,row:gRow(kind,name),s:cmpSeries(name,bars)})).filter(x=>x.s&&isNum(x.s.last))}
 function cmpPicked(kind,all){const by=[...all].sort((a,b)=>b.s.last-a.s.last);
   if(CMP.pick==="mine")return (CMP.sel[kind]||[]).slice(0,CMP_MAX).map(id=>all.find(x=>x.id===id)).filter(Boolean);
   if(CMP.pick==="tb")return [...by.slice(0,5),...by.slice(5).slice(-3)];
@@ -8694,6 +8727,7 @@ document.addEventListener("click",e=>{
   const cgm=e.target.closest("[data-cgmore]");if(cgm){const ctx=cgm.dataset.cgmore;CG.lim[ctx]=(CG.lim[ctx]||24)+24;const y=window.scrollY;render();window.scrollTo(0,y);return}
   const s=e.target.closest("[data-seg]");
   if(s){const k=s.dataset.seg,v=s.dataset.val;
+    if(k==="imin"){st.imin=v;store.set("imin",v);gRerank();render();return}
     if(k==="gsig_kind"||k==="gsig_win"){st.gsig=st.gsig||{kind:"all",win:"5"};st.gsig[k.slice(5)]=v;store.set("gsig",st.gsig);renderGroupSignals();return}
     if(k==="vpmode"){VP.mode=v;renderVpci();return}
     if(k==="vpprorate"){VP.prorate=v==="on";renderVpci();return}

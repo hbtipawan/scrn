@@ -1136,3 +1136,15 @@ Supersedes update 45's 2-stock minimum for industries. Includes updates 44-45.
 - Drawings: thinner by default (1.5 px), thickness button cycles 0.75 / 1 / 1.5 / 2 / 3 / 4 px and shows the value,
   plus a free colour picker next to the six colours.
 Includes updates 44-46.
+
+## Update 48 - industry RS closer to StockScans, Min stocks filter, liquid industries
+- Industry RS rating: the average of each industry's percentile rank (among industries) of its 1-, 2-, 3-, 6- and
+  9-month index returns, ranked 1-99 (group_index.ind_composite). Themes, sectors, NSE indices and stocks keep the
+  IBD formula. On 18 Dec 2026 it put 13-14 of StockScans' top 20 industries in its top 20 (the IBD formula: 9).
+  StockScans' score itself cannot be rebuilt exactly: it ranks ~5,000 NSE and BSE stocks and smooths the industry score.
+- Rotation > Industry has a "Min stocks" filter (1+ to 10+, saved in the browser). It counts members in the chosen
+  universe (All / Liquid), and the industry RS rating is re-ranked in the browser among the industries it keeps -
+  in the list, the Tracker, the Compare view, the stock tables' Industry RS column and the strength labels. With 1+
+  it equals the daily run's rating exactly. The group chart's RS panel ranks among all industries.
+- Industries follow the All / Liquid switch again (a liquid version from 1 liquid member).
+- Rotation map: "Today" plots today's return against the week's; with 40+ groups it shows the 15 leaders and 10 laggards.
