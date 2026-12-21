@@ -1148,3 +1148,14 @@ Includes updates 44-46.
   it equals the daily run's rating exactly. The group chart's RS panel ranks among all industries.
 - Industries follow the All / Liquid switch again (a liquid version from 1 liquid member).
 - Rotation map: "Today" plots today's return against the week's; with 40+ groups it shows the 15 leaders and 10 laggards.
+
+## Update 50 - live prices for one watchlist
+- Watchlists tab: "Refresh prices" asks Upstox's public candle service, from the browser, for today's price of the
+  stocks in the open list only (up to 150). Nothing is saved and nothing is sent anywhere else; reloading the page
+  goes back to the closes, and "Back to closes" does it at once.
+- The live price drives the price column, today's change, the "Today in this list" card, the setup pill, the
+  distances to pivot / stop / target, return since added and the alerts. Everything the daily run computes - RS,
+  scans, stage, 52-week numbers, volume, groups - stays on the close, and the bar says so.
+- compute.py also writes docs/data/ukeys.json (symbol -> Upstox instrument code, the same pairs as
+  config/upstox_keys.csv) so the browser can ask for the right instrument. Instrument codes, not credentials.
+- Outside market hours Upstox returns the last session's candle; the bar says "last session (market closed)".

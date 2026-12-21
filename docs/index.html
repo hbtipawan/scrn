@@ -5182,6 +5182,52 @@ const wlAllSyms=()=>[...new Set(wlGet().lists.flatMap(l=>l.items.map(i=>i.s)))];
 const benchName=()=>D.breadth?.bench_name||"NIFTY 500";
 const benchPx=()=>D.meta.indices?.[benchName()]?.px??null;
 const pxOf=s=>D.by[s]?.px??VPX?.[s]?.close??null;
+/* ── update 50: live prices for the open watchlist. The browser asks Upstox's public candle service for just the
+   stocks in this list (nothing is sent anywhere else and nothing is saved): press "Refresh prices" while the market
+   is open and the price, today's change, the setup, the distances to pivot / stop / target and the alerts follow the
+   live price. Everything computed by the daily run - RS, scans, stages, 52-week numbers, volume - stays on the close.
+   Reloading the page goes back to the closes. ── */
+const LV={},LVURL="https://api.upstox.com/v3/historical-candle/intraday/",LVMAX=150;
+let UKEYS=null,LVBUSY=0,LVAT=0,LVERR="",LVST=null;
+const lvPx=s=>LV[s]?.p??pxOf(s);
+const lvD1=s=>LV[s]?.c??(D.by[s]?.r?.["1D"]??null);
+const lvOn=()=>LVAT>0&&Object.keys(LV).length>0;
+const lvToday=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const lvClock=t=>new Date(t).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
+async function ukLoad(){if(UKEYS)return UKEYS;
+  try{const r=await fetch("data/ukeys.json",{cache:"no-store"});UKEYS=r.ok?await r.json():{}}catch(e){UKEYS={}}
+  return UKEYS}
+async function lvGo(syms){
+  if(LVBUSY)return;
+  const list=[...new Set(syms)];
+  if(list.length>LVMAX){LVERR=`This list has ${list.length} stocks — live refresh works for up to ${LVMAX}.`;LVST=null;drawWatch();return}
+  LVBUSY=1;LVERR="";LVST=null;drawWatch();
+  const K=await ukLoad(),todo=list.filter(s=>K[s]),miss=list.length-todo.length;
+  let i=0,ok=0,fail=0,old=0;
+  const one=async()=>{while(i<todo.length){const sy=todo[i++];
+    try{
+      const r=await fetch(LVURL+encodeURIComponent(K[sy])+"/days/1",{cache:"no-store"});
+      if(!r.ok)throw 0;
+      const c=(await r.json())?.data?.candles?.[0],p=c?+c[4]:0,base=D.by[sy]?.px;
+      if(!c||!isNum(p)||p<=0){fail++;continue}
+      if(String(c[0]).slice(0,10)!==lvToday())old++;
+      LV[sy]={p,c:isNum(base)&&base>0?(p/base-1)*100:null,v:+c[5]||null,d:String(c[0]).slice(0,10)};ok++;
+    }catch(e){fail++}}};
+  await Promise.all(Array.from({length:Math.min(5,todo.length)||1},one));
+  LVBUSY=0;
+  if(ok){LVAT=Date.now();LVST={ok,fail,miss,old}}
+  else{LVERR=UKEYS&&Object.keys(UKEYS).length?"Could not get live prices — the connection was refused or the market data is not available right now.":"Live prices need data/ukeys.json, which the daily update writes. It will be there after the next run.";LVST=null}
+  drawWatch()}
+function lvBar(syms){
+  const n=syms.length,t=LVAT?lvClock(LVAT):"";
+  const S="flex:1 1 320px;max-width:none;font-size:15px;line-height:1.5";   /* .nm is capped at 220px */
+  const note=LVERR?`<span class="nm" style="${S};color:var(--down)">${esc(LVERR)}</span>`
+    :lvOn()?`<span class="nm" style="${S}"><b>Live ${esc(t)}</b> — ${LVST?LVST.ok:Object.keys(LV).length} stock${(LVST?LVST.ok:1)===1?"":"s"} from Upstox, up to 30 seconds old${LVST&&LVST.old?" · last session (market closed)":""}${LVST&&LVST.miss?` · ${LVST.miss} not found`:""}${LVST&&LVST.fail?` · ${LVST.fail} failed`:""}. Change is measured from the ${esc(fmtDate(D.meta.asof))} close; RS, scans, stage, 52-week and volume are that close too.</span>`
+    :`<span class="nm" style="${S}">Prices are the ${esc(fmtDate(D.meta.asof))} close. “Refresh prices” fetches today’s price for the ${n} stock${n===1?"":"s"} in this list (9:15 AM – 3:30 PM).</span>`;
+  return `<div class="wltools lvbar" style="margin-top:8px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="ghost" style="flex:0 0 auto" data-lv-act="go"${LVBUSY?" disabled":""}>${LVBUSY?"Refreshing…":lvOn()?"Refresh again":"Refresh prices"}</button>
+    ${lvOn()?`<button type="button" class="ghost" style="flex:0 0 auto" data-lv-act="off">Back to closes</button>`:""}
+    ${note}</div>`}
 const nameOf=s=>D.by[s]?.n||VPX?.[s]?.["Company Name"]||"";
 const exOf=s=>D.by[s]?null:VPX?.[s]?.exchange||null;
 async function vpxLoad(){if(VPX)return VPX;const m={};try{const d=await vpLoad("completed");for(const r of objs(d.results))m[r.symbol]=r}catch(e){}return VPX=m}
@@ -5200,7 +5246,7 @@ function refreshStars(){document.querySelectorAll(".wlbtn[data-wl]").forEach(b=>
 
 /* ── per-stock numbers ── */
 function itemStats(it){
-  const s=it.s,x=D.by[s],px=pxOf(s),bn=benchPx(),m=wlGet().meta[s]||{};
+  const s=it.s,x=D.by[s],px=lvPx(s),bn=benchPx(),m=wlGet().meta[s]||{};   /* update 50: live price when refreshed */
   const o={since:isNum(px)&&isNum(it.p)&&it.p>0?(px/it.p-1)*100:null};
   o.bret=isNum(bn)&&isNum(it.b)&&it.b>0?(bn/it.b-1)*100:null;
   o.alpha=isNum(o.since)&&isNum(o.bret)?o.since-o.bret:null;
@@ -5240,10 +5286,11 @@ function sma50(c,i){if(!c||i<49)return null;let t=0;for(let k=i-49;k<=i;k++){if(
 function wlAlerts(syms){
   const out=[],w=wlGet(),asof=D.meta.asof;
   for(const s of syms){
-    const x=D.by[s],px=pxOf(s),m=w.meta[s]||{},lists=wlListsOf(s).map(l=>l.name).join(", ");
+    const x=D.by[s],px=lvPx(s),m=w.meta[s]||{},lists=wlListsOf(s).map(l=>l.name).join(", ");
     const add=(lvl,txt,rank)=>out.push({s,lvl,txt,rank,lists});
-    const prev=x&&isNum(x.r?.["1D"])?px/(1+x.r["1D"]/100):null;
-    if(isNum(px)&&isNum(m.stop)){if(px<m.stop)add("crit",isNum(prev)&&prev>=m.stop?`Closed below your stop ₹${inr(m.stop)} today`:`Below your stop ₹${inr(m.stop)} (${((px/m.stop-1)*100).toFixed(1)}%)`,0);
+    /* update 50: with a live price the previous close is the day the data was built; otherwise work it back from the 1-day change */
+    const prev=LV[s]?(isNum(x?.px)?x.px:null):(x&&isNum(x.r?.["1D"])?px/(1+x.r["1D"]/100):null);
+    if(isNum(px)&&isNum(m.stop)){if(px<m.stop)add("crit",isNum(prev)&&prev>=m.stop?`${LV[s]?"Now":"Closed"} below your stop ₹${inr(m.stop)}${LV[s]?"":" today"}`:`Below your stop ₹${inr(m.stop)} (${((px/m.stop-1)*100).toFixed(1)}%)`,0);
       else if(px/m.stop-1<=.03)add("warn",`Within ${((px/m.stop-1)*100).toFixed(1)}% of your stop ₹${inr(m.stop)}`,2)}
     if(isNum(px)&&isNum(m.target)&&px>=m.target)add("good",`Reached your target ₹${inr(m.target)}`,3);
     if(isNum(px)&&isNum(m.pivot)){const fp=(px/m.pivot-1)*100;
@@ -5457,13 +5504,13 @@ function wlIxSyms(name){const b=D.meta.broad?.[name];if(b)return b.filter(s=>D.b
 function wlIxBar(){const br=Object.keys(D.meta.broad||{}),nx=Object.keys(D.groups?.["NSE Index"]||{}).sort();if(!br.length&&!nx.length)return "";const cur=st.wl.ix||"";
   return `<div class="wlbar wlix" role="group" aria-label="Ready-made lists"><span class="wlk">Ready-made</span>${br.map(n=>`<button type="button" class="wlchip ix" data-wl-ix="${esc(n)}" aria-pressed="${cur===n}">${esc(n.replace("Nifty ","Nifty "))}<span class="c">${(D.meta.broad[n]||[]).filter(s=>D.by[s]).length}</span></button>`).join("")}
     ${nx.length?`<select class="select sxsel" data-wl-ixsel aria-label="NSE sector and theme indices"><option value="">NSE sector &amp; theme indices…</option>${nx.map(n=>`<option value="${esc(n)}"${cur===n?" selected":""}>${esc(n)}</option>`).join("")}</select>`:""}</div>`}
-function wlToday(syms){const X=syms.map(s=>D.by[s]).filter(x=>x&&isNum(x.r?.["1D"]));if(!X.length)return "";
+function wlToday(syms){const X=syms.map(s=>D.by[s]).filter(x=>x&&isNum(lvD1(x.s))).map(x=>({...x,r:{...x.r,"1D":lvD1(x.s)}}));if(!X.length)return "";   /* update 50: live change when refreshed */
   const up=X.filter(x=>x.r["1D"]>0),dn=X.filter(x=>x.r["1D"]<0),avg=X.reduce((a,x)=>a+x.r["1D"],0)/X.length,srt=[...X].sort((a,b)=>b.r["1D"]-a.r["1D"]);
   const hi=X.filter(x=>isNum(x.h52)&&x.h52>=-1),v2=X.filter(x=>isNum(x.vr)&&x.vr>=2),asof=new Date(D.meta.asof+"T00:00:00");
   const res=X.filter(x=>{if(!x.next_results)return false;const d=Math.round((new Date(x.next_results+"T00:00:00")-asof)/864e5);return d>=0&&d<=7});
   const names=a=>a.slice(0,4).map(x=>`<button type="button" class="symbtn" data-sym="${esc(x.s)}">${esc(x.s)}</button>`).join(" ")+(a.length>4?` <span class="nm">+${a.length-4}</span>`:"");
   const mv=a=>a.map(x=>`<button type="button" class="symbtn" data-sym="${esc(x.s)}">${esc(x.s)}</button> <span class="num ${cls(x.r["1D"])}">${sgn(x.r["1D"],1)}</span>`).join("<br>");
-  return `<div class="card wltoday"><h3>Today in this list <small>${fmtDate(D.meta.asof)}</small></h3><div class="wltg">
+  return `<div class="card wltoday"><h3>Today in this list <small>${lvOn()?"live "+esc(lvClock(LVAT)):fmtDate(D.meta.asof)}</small></h3><div class="wltg">
     <div><div class="k">Up / down</div><div class="v num"><span class="up">${up.length}</span> <span class="nm">/</span> <span class="down">${dn.length}</span></div><div class="capbar"><i class="u" style="width:${up.length/X.length*100}%"></i><i class="d" style="width:${dn.length/X.length*100}%"></i></div><div class="d">average <span class="num ${cls(avg)}">${sgn(avg,2)}</span></div></div>
     <div><div class="k">Top gainers</div><div class="d">${mv(srt.slice(0,3).filter(x=>x.r["1D"]>0))||"–"}</div></div>
     <div><div class="k">Top losers</div><div class="d">${mv(srt.slice(-3).reverse().filter(x=>x.r["1D"]<0))||"–"}</div></div>
@@ -5472,11 +5519,11 @@ function wlToday(syms){const X=syms.map(s=>D.by[s]).filter(x=>x&&isNum(x.r?.["1D
     <div><div class="k">Results in the next 7 days</div><div class="v num">${res.length}</div><div class="d">${names(res)}</div></div></div></div>`}
 function drawWatch(){
   const w=wlGet(),IXS=st.wl.ix?wlIxSyms(st.wl.ix):null;if(st.wl.ix&&!IXS)st.wl.ix="";
-  const L=IXS?{id:"ix",name:st.wl.ix,items:IXS.map(s=>({s,d:D.meta.asof,p:pxOf(s),b:benchPx()})),ro:1}:wlList(w.active),sync=syncCfg.get();
+  const L=IXS?{id:"ix",name:st.wl.ix,items:IXS.map(s=>({s,d:D.meta.asof,p:lvPx(s),b:benchPx()})),ro:1}:wlList(w.active),sync=syncCfg.get();
   const flags=FLAGS.filter(([k])=>L.items.some(i=>w.meta[i.s]?.flag===k));
   let items=L.items;if(st.wl.flag)items=items.filter(i=>w.meta[i.s]?.flag===st.wl.flag);
   const rows=items.map(it=>{const x=D.by[it.s]||{s:it.s,n:nameOf(it.s),r:{}},m=w.meta[it.s]||{},o=itemStats(it);
-    return {...x,s:it.s,n:x.n||nameOf(it.s),ex:exOf(it.s),px:pxOf(it.s),_it:it,_m:m,...o,d:it.d,p0:it.p,flag:m.flag||"",note:m.note||"",piv:m.pivot,stp:m.stop,tgt:m.target,
+    return {...x,s:it.s,n:x.n||nameOf(it.s),ex:exOf(it.s),px:lvPx(it.s),r:LV[it.s]?{...x.r,"1D":LV[it.s].c}:x.r,_it:it,_m:m,...o,d:it.d,p0:it.p,flag:m.flag||"",note:m.note||"",piv:m.pivot,stp:m.stop,tgt:m.target,
       scansN:(D.scansOf[it.s]||[]).length,vp:VPX?.[it.s]?.status||""}});
   const vals=k=>rows.map(r=>r[k]).filter(isNum),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
   const sinceA=vals("since"),alphaA=vals("alpha"),best=[...rows].filter(r=>isNum(r.since)).sort((a,b)=>b.since-a.since);
@@ -5487,6 +5534,7 @@ function drawWatch(){
     <div class="wlbar" role="group" aria-label="Your lists">${w.lists.map(l=>`<button type="button" class="wlchip" data-wl-list="${l.id}" aria-pressed="${l.id===w.active&&!L.ro}">${esc(l.name)}<span class="c">${l.items.length}</span></button>`).join("")}
       <button type="button" class="wlchip add" data-wl-act="new">+ New list</button></div>
     ${wlIxBar()}
+    ${lvBar(L.items.map(i=>i.s))}
     ${L.ro?`<div class="wltools"><span class="nm" style="font-size:15px">“${esc(L.name)}” — NSE's list of members today (${L.items.length} stocks). Read-only.</span><span style="flex:1"></span><button type="button" class="ghost" data-wl-ixcopy>Copy into a new watchlist</button></div>`:`<div class="wltools"><button type="button" class="ghost" data-wl-act="rename">Rename</button><button type="button" class="ghost" data-wl-act="dup">Duplicate</button><button type="button" class="ghost" data-wl-act="del">Delete list</button>
       <span style="flex:1"></span><button type="button" class="ghost" data-wl-act="import">Import</button><button type="button" class="ghost" data-wl-act="tv">TradingView .txt</button>
       <button type="button" class="ghost" data-wl-act="share">Share link</button><button type="button" class="ghost" data-wl-act="backup">Backup</button><button type="button" class="ghost" data-wl-act="sync">${sync?"Sync: on":"Sync devices"}</button></div>`}
@@ -7388,6 +7436,10 @@ document.addEventListener("click",e=>{
   const mv=e.target.closest("[data-wl-mv]");if(mv){const w=wlGet(),s=mv.dataset.wlMv,others=w.lists.filter(l=>l.id!==w.active);
     if(!others.length){toast("Create another list first");return}
     wlPop(mv,`<div class="wlpop-h"><b>${esc(s)}</b> — move or copy to</div>${others.map(l=>`<div class="wlrow" style="cursor:default"><span>${esc(l.name)}</span><button type="button" class="ghost" data-wl-mvto="${l.id}">Move</button><button type="button" class="ghost" data-wl-mvto="${l.id}" data-copy="1">Copy</button></div>`).join("")}`);$("#wlpop").dataset.sym=s;return}
+  const lva=e.target.closest("[data-lv-act]");if(lva){            /* update 50 */
+    if(lva.dataset.lvAct==="off"){for(const k in LV)delete LV[k];LVAT=0;LVERR="";LVST=null;drawWatch()}
+    else{const w=wlGet(),IX=st.wl.ix?wlIxSyms(st.wl.ix):null;lvGo((IX||wlList(w.active)?.items.map(i=>i.s)||[]))}
+    return}
   const act=e.target.closest("[data-wl-act]");if(act){const w=wlGet(),L=wlList(w.active),a=act.dataset.wlAct;
     if(a==="new")askName("New list","",n=>{const id=wlNewId();w.lists.push({id,name:n,items:[]});w.active=id;wlSave();drawWatch()});
     else if(a==="rename")askName("Rename list",L.name,n=>{L.name=n;wlSave();drawWatch()});

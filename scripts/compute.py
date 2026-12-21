@@ -972,7 +972,11 @@ def main():
     dump("closes.json", closes)
     # instrument keys for the live Telegram alerts (telegram_alerts.py --live); changes rarely
     if "key" in u.columns:
-        u.loc[u.kind == "stock", ["symbol", "key"]].dropna().sort_values("symbol").to_csv(CFG / "upstox_keys.csv", index=False)
+        uk = u.loc[u.kind == "stock", ["symbol", "key"]].dropna().sort_values("symbol")
+        uk.to_csv(CFG / "upstox_keys.csv", index=False)
+        # update 50: the same keys for the browser - the Watchlists tab's "Refresh prices" button asks Upstox's
+        # public candle service for the stocks in the open list only. Instrument codes, not credentials.
+        dump("ukeys.json", dict(zip(uk["symbol"], uk["key"])))
     print("scans: " + ", ".join(f"{k}={len(v)}" for k, v in scans["hits"].items()))
     print(f"breadth today: >50DMA {breadth['a50'][-1]}%  >200DMA {breadth['a200'][-1]}%  "
           f"A/D {breadth['adv'][-1]}/{breadth['dec'][-1]}")
