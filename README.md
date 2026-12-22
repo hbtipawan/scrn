@@ -1159,3 +1159,25 @@ Includes updates 44-46.
 - compute.py also writes docs/data/ukeys.json (symbol -> Upstox instrument code, the same pairs as
   config/upstox_keys.csv) so the browser can ask for the right instrument. Instrument codes, not credentials.
 - Outside market hours Upstox returns the last session's candle; the bar says "last session (market closed)".
+
+## Update 51 - the VCP scanner rebuilt and re-tested
+Four audits (rules against Minervini's definition, code, a point-in-time backtest, and an independent attempt to
+break the result) found the old detector was not finding VCPs at all: it counted the stock's own last bar as a
+contraction, so 51% of listed bases ended in a one-bar "contraction", 44% would not have passed the rules without
+it, and the pivot it told you to buy above was often just today's intraday high. Measured against the right control
+- the stocks that passed the same trend template with the same RS rating on the same day, which it did NOT list -
+the old scanner added nothing: -0.03% a trade (t -0.15).
+- scripts/vcp_rules.py rewritten. The base starts at a high not exceeded since (the longest candidate wins, 10+
+  sessions); the final contraction must span 4+ sessions with its low behind us and be at least max(2%, half the
+  20-day ADR) deep; the pivot is its high. Contractions must shrink (each <= 1.05x the one before, one exception
+  allowed; the last <= 0.60x the first), the trend template must have held on 80%+ of the base and the 200-day
+  average must be above its value 66 sessions ago. Grades A-D add RS 80+, volume falling through every contraction
+  and higher lows; grade W (watch) is a real base whose geometry is not yet there.
+- Tested on 16 years (2010-2026) of NSE daily bars against the matched control. Grades A and B come to about 38
+  signals a year and beat the control by roughly +3 to +4% a trade once repeat signals in the same stock are
+  collapsed, with a 95% range of about 0% to +10%. The result is carried by 2017, 2021 and 2023.
+- config/vcp_rules_evidence.json rewritten: the ladder, what the independent re-test could and could not break,
+  the shape of the trades, and the limits. The panel in the tab shows all of it.
+- The detector was checked against the research engine on 120 random dates: all 327 rows identical.
+- Front end: a Grade column and filter (all / A-D / A and B), a gap-through status, the final contraction's length,
+  the share of the base the trend template held, and the volume-contraction check in place of the 5-day dry-up.

@@ -1610,6 +1610,18 @@ body.gfocus .gcand .gchart{grid-column:1/-1;grid-row:3;align-self:stretch;height
 .vr-chk{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:1px 9px;margin:1px 4px 1px 0;border:1px solid var(--line);white-space:nowrap}
 .vr-chk.on{color:var(--up-t);border-color:color-mix(in srgb,var(--up) 50%,var(--line))}.vr-chk.off{color:var(--muted);text-decoration:line-through}
 .vr-chks{display:flex;flex-wrap:wrap;gap:4px}
+/* update 51: grade badge and the two-column evidence panel */
+.vr-gr{display:inline-block;min-width:30px;text-align:center;font-size:16px;font-weight:800;border-radius:8px;padding:2px 9px;border:1px solid var(--line);white-space:nowrap}
+.vr-gr.gA{background:color-mix(in srgb,var(--up) 26%,var(--card));color:var(--up-t);border-color:color-mix(in srgb,var(--up) 60%,var(--line))}
+.vr-gr.gB{background:color-mix(in srgb,var(--up) 14%,var(--card));color:var(--up-t);border-color:color-mix(in srgb,var(--up) 38%,var(--line))}
+.vr-gr.gC{background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--accent-ink)}
+.vr-gr.gD{background:var(--card);color:var(--ink)}
+.vr-gr.gW{background:var(--card);color:var(--muted);font-weight:700;font-size:15px}
+.vr-gap{background:color-mix(in srgb,var(--warn,#d97706) 20%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--warn,#d97706) 55%,var(--line))}
+.vr-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+@media (max-width:720px){.vr-two{grid-template-columns:1fr;gap:4px}}
+.vr-h.vr-warn{color:var(--down-t)}
+.vb-find.vr-bad li::marker{color:var(--down)}
 .vr-mkt{padding:12px 16px;margin-bottom:12px;font-size:16px;box-shadow:inset 5px 0 0 var(--up),var(--shadow)}.vr-mkt.down{box-shadow:inset 5px 0 0 var(--down),var(--shadow)}
 .vr-mkt b{display:block;font-size:17px;margin-bottom:2px}
 .vr-h{margin:16px 0 6px;font-size:17px}
@@ -4320,39 +4332,48 @@ let VR2=null;
 async function vr2Load(){if(VR2)return VR2;let j=window.EMBED?.vcp2||null;
   if(!j&&D.meta?.vcp2){try{const r=await fetch(`data/vcp2.json?v=${gv()}`);j=r.ok?await r.json():null}catch(e){}}
   if(j){j.by={};for(const r of j.rows)j.by[r.s]=r}return VR2=j}
-const VR_DEF={rs:"80",hl:"req",dry:"req",adv:"30",st:"all",q:""};
+const VR_DEF={gr:"all",rs:"70",adv:"30",st:"all",q:""};   /* update 51: the grade carries RS, volume and higher lows */
+const VR_GR={A:{t:"A",d:"RS 80+, volume contracting through every pullback, higher lows"},B:{t:"B",d:"RS 80+, volume contracting through every pullback"},
+  C:{t:"C",d:"RS 80+, geometry only — the volume test did not pass"},D:{t:"D",d:"RS 70–79, geometry only"},
+  W:{t:"Watch",d:"A real base with shrinking contractions, but the last one is not yet tight against the first, or the trend template did not hold through the base"}};
+const VR_GSET={all:["A","B","C","D","W"],grade:["A","B","C","D"],ab:["A","B"]};
 function vrInit(){if(!st.vr){st.vr={...VR_DEF,...store.get("vr",{}),q:""};for(const k in VR_DEF)if(typeof st.vr[k]!==typeof VR_DEF[k])st.vr[k]=VR_DEF[k]}return st.vr}
 function vrSave(){store.set("vr",{...st.vr,q:""})}
-const vrBest=r=>r.rs>=80&&r.hl&&r.dry<=0.8;
+const vrBest=r=>r.gr==="A"||r.gr==="B";
 function vrPass(r,f){const q=(f.q||"").trim().toUpperCase();
-  return r.rs>=+f.rs&&(f.hl!=="req"||r.hl)&&(f.dry!=="req"||r.dry<=0.8)&&(f.adv!=="100"||r.adv>=100)&&(f.st==="all"||r.st===f.st)
+  return (VR_GSET[f.gr]||VR_GSET.all).includes(r.gr)&&r.rs>=+f.rs&&(f.adv!=="100"||r.adv>=100)&&(f.st==="all"||r.st===f.st)
     &&(!q||r.s.includes(q)||(D.by[r.s]?.n||"").toUpperCase().includes(q))}
 /* Minervini's footprint: weeks in the base, deepest / last contraction, number of contractions ("11W 25/4 3T") */
 const vrFoot=r=>`${Math.max(1,Math.round(r.blen/5))}W ${Math.round(r.dep[0])}/${Math.round(r.dep[r.dep.length-1])} ${r.k}T`;
 const vrChain=r=>r.dep.map(d=>d<10?d.toFixed(1):Math.round(d)).join(" → ")+"%";
-const vrStatus=r=>r.st==="bo"?`<span class="pill p-up">Breakout today</span>`:`<span class="pill vr-setup">Setting up</span>`;
-const vrEntry=r=>r.st==="bo"?r.c:r.piv;
+const vrStatus=r=>r.st==="bo"?`<span class="pill p-up">Breakout today</span>`:r.st==="gap"?`<span class="pill vr-gap">Gapped past the pivot</span>`:`<span class="pill vr-setup">Setting up</span>`;
+const vrEntry=r=>r.st==="setup"?r.piv:r.c;
 const vrStop8=r=>Math.round(vrEntry(r)*0.92*100)/100;
+const vrGrade=r=>`<span class="vr-gr g${esc(r.gr)}" title="${esc(VR_GR[r.gr]?.d||"")}">${esc(VR_GR[r.gr]?.t||r.gr)}</span>`;
 function vrChecks(r){const ok=(b,t,tip)=>`<span class="vr-chk ${b?"on":"off"}" title="${esc(tip)}">${b?"✓":"✗"} ${t}</span>`;
-  return ok(r.rs>=80,`RS ${r.rs}`,"RS rating 80+ (tested: the biggest single filter)")+ok(r.hl,"Higher lows","Every contraction's low at or above the previous one's")+ok(r.dry<=0.8,`Dry-up ${isNum(r.dry)?r.dry.toFixed(2)+"×":"–"}`,"Volume of the last 5 sessions against its 50-day average (0.8× or less passes)")}
+  return ok(r.rs>=80,`RS ${r.rs}`,"RS rating 80 or better")
+    +ok(!!r.vm&&isNum(r.vlf)&&r.vlf<=0.8&&isNum(r.dnup)&&r.dnup<1,"Volume contracting","Average volume falls through every contraction, the last one at most 0.8× the first, and down-day volume below up-day volume on the right side")
+    +ok(r.hl,"Higher lows","Every contraction's low at or above the previous one's")}
 const VR_COLS=[
   {k:"chart",label:"Chart",fmt:r=>`<button type="button" class="vb-cbtn" data-schart="${esc(r.s)}" aria-label="Open the chart of ${esc(r.s)} with its contractions"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 16V4M3 16h14M6 12l3-4 3 2 4-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`,sort:r=>r.s,csv:()=>""},
-  {k:"st",label:"Status",l:1,fmt:vrStatus,sort:r=>r.st==="bo"?0:1,csv:r=>r.st==="bo"?"Breakout":"Setting up"},
+  {k:"gr",label:"Grade",fmt:vrGrade,sort:r=>"ABCDW".indexOf(r.gr),csv:r=>r.gr},
+  {k:"st",label:"Status",l:1,fmt:vrStatus,sort:r=>r.st==="bo"?0:r.st==="gap"?1:2,csv:r=>r.st==="bo"?"Breakout":r.st==="gap"?"Gapped past":"Setting up"},
   {k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s,r.n),sort:r=>r.s},
   {k:"foot",label:"Footprint",l:1,fmt:r=>`<b class="num">${esc(vrFoot(r))}</b><span class="vb-vs"><br>${esc(vrChain(r))}</span>`,sort:r=>-r.k,csv:r=>vrFoot(r)+" "+vrChain(r)},
   {k:"piv",label:"Pivot · buy above",fmt:r=>`<span class="num">${inr(r.piv)}</span><span class="vb-vs"><br>zone to ${inr(Math.round(r.piv*1.05*100)/100)}</span>`,csv:r=>r.piv},
   {k:"dist",label:"Close vs pivot",fmt:r=>`<span class="num ${r.dist>0?"up":""}">${sgn(r.dist,1)}</span>`},
   {k:"stop8",label:"Stop 8%",fmt:r=>`<span class="num">${inr(vrStop8(r))}</span><span class="vb-vs"><br>from ${inr(vrEntry(r))}</span>`,sort:r=>vrStop8(r),csv:r=>vrStop8(r)},
-  {k:"low",label:"Last contraction low",fmt:r=>`<span class="num">${inr(r.low)}</span><span class="vb-vs"><br>${sgn((r.low/r.piv-1)*100,1)} from pivot</span>`},
+  {k:"low",label:"Last contraction",fmt:r=>`<span class="num">${inr(r.low)}</span><span class="vb-vs"><br>${sgn((r.low/r.piv-1)*100,1)} from pivot · ${r.span} sessions</span>`,sort:r=>r.low/r.piv,csv:r=>r.low},
   {k:"chk",label:"Checks",l:1,fmt:vrChecks,sort:r=>-(+(r.rs>=80)+(+r.hl)+(+(r.dry<=0.8))),csv:r=>`RS ${r.rs}; higher lows ${r.hl?"yes":"no"}; dry-up ${r.dry}`},
   {k:"rs",label:"RS",fmt:r=>rsPill(r.rs)},
   {k:"adv",label:"Prior advance",fmt:r=>`<span class="num">+${r.adv}%</span>`},
   {k:"vr",label:"Volume today",fmt:r=>vbN(r.vr,1,"×")},
-  {k:"blen",label:"Base days",fmt:r=>`<span class="num">${r.blen}</span>`}];
+  {k:"blen",label:"Base days",fmt:r=>`<span class="num">${r.blen}</span>`},
+  {k:"ttf",label:"Trend template held",fmt:r=>`<span class="num">${isNum(r.ttf)?r.ttf+"%":"–"}</span><span class="vb-vs"><br>of the base</span>`}];
 function vrCards(T,empty){const t=st.tbl.vr;if(!T.length)return `<div class="empty">${esc(empty)}</div>`;
   const vis=T.slice(0,t.show);
   return `<div class="vb-cards">${vis.map(r=>`<article class="vb-card" style="--tc:${r.st==="bo"?"var(--up)":"var(--accent)"}">
-    <div class="vb-ch">${vrStatus(r)}<b class="num">${esc(vrFoot(r))}</b></div>
+    <div class="vb-ch">${vrGrade(r)}${vrStatus(r)}<b class="num">${esc(vrFoot(r))}</b></div>
     <div class="vb-cn">${symBtn(r.s,r.n)}</div>
     <dl class="vb-kv"><div><dt>Pivot</dt><dd class="num">₹${inr(r.piv)}</dd></div><div><dt>Close vs pivot</dt><dd class="num ${r.dist>0?"up":""}">${sgn(r.dist,1)}</dd></div><div><dt>Stop 8%</dt><dd class="num">₹${inr(vrStop8(r))}</dd></div>
       <div><dt>Contractions</dt><dd class="num">${esc(vrChain(r))}</dd></div><div><dt>Last low</dt><dd class="num">₹${inr(r.low)}</dd></div><div><dt>Prior advance</dt><dd class="num">+${r.adv}%</dd></div></dl>
@@ -4366,67 +4387,61 @@ async function renderVcpRules(head){vrInit();
   const V=await vr2Load();if(st.tab!=="scanners"||st.scanView!=="vb")return;
   if(!V){$("#view").innerHTML=head+`<div class="card toolbar">${vbModeSeg("rules")}</div><div class="err">The VCP scanner's data isn't there yet. It is made by the evening “Daily update” run — run it once from the Actions tab, then reload.</div>`;wireVbMode();return}
   const E=V.evidence,mk=V.market,f=st.vr;
-  $("#view").innerHTML=head+`<div class="sec-head"><div><h2>VCP scanner</h2><p>Mark Minervini's volatility contraction pattern as exact rules: a stock in a Stage 2 uptrend with strong relative strength, resting in a base where each pullback is <b>shallower than the one before</b> (25% → 12% → 5%), lows that hold and volume drying up — <b>setting up</b> just under the pivot, or <b>breaking out</b> through it today on 1.4×+ volume. Tested on 21 years of NSE data; the defaults are the version that did best. Most bases it finds are short — 2 to 4 weeks of ever-tighter pullbacks after a strong run — because long bases rarely keep every pullback shallower than the last.</p></div></div>
+  $("#view").innerHTML=head+`<div class="sec-head"><div><h2>VCP scanner</h2><p>Mark Minervini's volatility contraction pattern as exact rules: a stock in a Stage 2 uptrend with strong relative strength, resting in a base where each pullback is <b>shallower than the one before</b> and <b>volume dries up through every one of them</b> — <b>setting up</b> under the pivot, or <b>breaking out</b> through it today on 1.4×+ volume. The pivot is the high of the <b>final</b> contraction, which must be a real one: at least four sessions, its low behind us. Rebuilt and re-tested in December 2026 on 16 years of NSE bars against a matched control; the grade says how much evidence each setup carries, and few stocks earn one on any given day.</p></div></div>
     <div class="card toolbar">${vbModeSeg("rules")}</div>
     ${mk?`<div class="card vr-mkt ${mk.up?"up":"down"}"><b>${mk.up?"Market check: supportive":"Market check: weak — be selective"}</b> The average liquid stock is ${sgn(mk.vs200,1)} ${mk.vs200>=0?"above":"below"} its 200-day average. In the test, VCPs bought in such markets made ${mk.up?sgn(E?.market?.up?.avg,1):sgn(E?.market?.down?.avg,1)} a trade, against ${mk.up?sgn(E?.market?.down?.avg,1)+" when it was below":sgn(E?.market?.up?.avg,1)+" when it was above"}.</div>`:""}
     <div class="tiles btiles" id="vrTiles"></div>
     <div class="card toolbar vr-set" id="vrSet">
-      <div class="ctl"><span>RS rating</span>${vrSeg("rs",["70","80","90"],{"70":"70+","80":"80+ (tested best)","90":"90+"})}</div>
-      <div class="ctl"><span>Contraction lows</span>${vrSeg("hl",["req","any"],{req:"Higher lows only",any:"Allow undercuts"})}</div>
-      <div class="ctl"><span>Volume dry-up</span>${vrSeg("dry",["req","any"],{req:"Required (0.8×)",any:"Not required"})}</div>
+      <div class="ctl"><span>Grade</span>${vrSeg("gr",["all","grade","ab"],{all:"All, watch included",grade:"Graded A–D",ab:"A and B only"})}</div>
+      <div class="ctl"><span>RS rating</span>${vrSeg("rs",["70","80","90"],{"70":"70+","80":"80+","90":"90+"})}</div>
       <div class="ctl"><span>Prior advance</span>${vrSeg("adv",["30","100"],{"30":"30%+","100":"100%+"})}</div>
       <div class="ctl"><span>Status</span>${vrSeg("st",["all","bo","setup"],{all:"All",bo:"Breakout today",setup:"Setting up"})}</div>
       <div class="ctl"><span>Search</span><input class="select" id="vrq" type="search" placeholder="Symbol or name" value="${esc(f.q)}" aria-label="Search the VCP list"></div>
-      <div class="ctl"><span>&nbsp;</span><div class="chips"><button type="button" class="chipbtn" data-vrpre="best">Best tested settings</button><button type="button" class="chipbtn" data-vrpre="all">Everything that passes the rules</button></div></div>
+      <div class="ctl"><span>&nbsp;</span><div class="chips"><button type="button" class="chipbtn" data-vrpre="best">Strongest evidence (A and B)</button><button type="button" class="chipbtn" data-vrpre="all">Everything the scanner found</button></div></div>
     </div>
     ${E?vrEvidence(E):""}
     <div class="card vb-res" id="vrRes"></div>
-    <p class="note">Data: NSE daily bars to ${esc(fmtDate(V.asof))}. ${V.scanned.toLocaleString("en-IN")} liquid stocks with RS 70+ checked. Rules: Trend Template (close above the 50-, 150- and 200-day averages, stacked, the 200-day rising, 30%+ above the 52-week low, within 25% of the high); a base under the highest high of the last year with a 30%+ advance into it; 2 to 6 contractions found with a 5% zigzag, each shallower than the last, the first at most 35%, the last at most 10%. Stop: 8% under the entry (the contraction low is shown, but in the test a stop there was hit by ordinary noise). No fixed target. Research tool, not investment advice.</p>`;
+    <p class="note">Data: NSE daily bars to ${esc(fmtDate(V.asof))}. ${V.scanned.toLocaleString("en-IN")} liquid stocks with RS 70+ checked. Rules: the Trend Template (close above the 50-, 150- and 200-day averages, stacked, the 200-day higher than 66 sessions ago, 30%+ above the 52-week low, within 25% of the high), which must also have held on 80%+ of the base's sessions; a base starting at a high not exceeded since, with a 30%+ advance into it; 2 to 6 contractions found with a 5% zigzag, each at most 1.05× the one before with at most one exception, the first at most 35%, the last at most 10% and at most 0.60× the first; the final contraction at least 4 sessions long with its low behind us, and the pivot its high. Grades add RS 80+, volume falling through every contraction, and higher lows. Stop: 8% under the entry; the final contraction's low is shown as the tighter alternative. No fixed target. Research tool, not investment advice.</p>`;
   wireVbMode();
   $("#view").querySelector(".vr-evid")?.addEventListener("toggle",e=>store.set("vrEv",e.target.open));
   $("#vrSet").addEventListener("click",e=>{const b=e.target.closest("[data-vrs]");if(b){f[b.dataset.vrs]=b.dataset.val;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));vrSave();if(st.tbl.vr)st.tbl.vr.show=100;vrDraw();return}
-    const p=e.target.closest("[data-vrpre]");if(p){Object.assign(f,p.dataset.vrpre==="best"?{rs:"80",hl:"req",dry:"req",adv:"30"}:{rs:"70",hl:"any",dry:"any",adv:"30"});vrSave();renderScanners()}});
+    const p=e.target.closest("[data-vrpre]");if(p){Object.assign(f,p.dataset.vrpre==="best"?{gr:"ab",rs:"70",adv:"30"}:{gr:"all",rs:"70",adv:"30"});vrSave();renderScanners()}});
   $("#vrq").addEventListener("input",e=>{f.q=e.target.value;vrDraw()});
   $("#vrTiles").addEventListener("click",e=>{const t=e.target.closest("[data-vrst]");if(t){f.st=t.dataset.vrst;vrSave();renderScanners()}});
   vrDraw()}
 function wireVbMode(){$("#view").querySelectorAll("[data-vbmode]").forEach(b=>b.addEventListener("click",()=>{store.set("vbMode",b.dataset.vbmode);renderScanners()}))}
 function vrDraw(){const V=VR2;if(!V||!$("#vrRes"))return;const f=st.vr;
   const all=V.rows.map(r=>({...r,n:D.by[r.s]?.n}));const pre=all.filter(r=>vrPass(r,{...f,st:"all"})),rows=pre.filter(r=>f.st==="all"||r.st===f.st);
-  const nBO=pre.filter(r=>r.st==="bo").length,nSU=pre.length-nBO,nBest=all.filter(vrBest).length;
+  const nBO=pre.filter(r=>r.st==="bo"||r.st==="gap").length,nSU=pre.length-nBO,nBest=all.filter(vrBest).length,nG=all.filter(r=>r.gr!=="W").length;
   const tile=(st_,k,v,d,c)=>`<button type="button" class="card tile btile ${c}" data-vrst="${st_}"><div class="k">${k}</div><div class="v num">${v}</div><div class="d">${d}</div></button>`;
   $("#vrTiles").innerHTML=tile("bo","Breakout today",nBO,"closed through the pivot on 1.4×+ volume","t-e")+tile("setup","Setting up",nSU,"inside the last, tightest contraction","t-m")
-    +`<div class="card tile btile"><div class="k">Pass every tested check</div><div class="v num">${nBest}</div><div class="d">RS 80+, higher lows, volume dry-up</div></div>`
-    +`<div class="card tile btile"><div class="k">Pass the base rules</div><div class="v num">${all.length}</div><div class="d">of ${V.scanned.toLocaleString("en-IN")} liquid stocks with RS 70+</div></div>`;
+    +`<div class="card tile btile"><div class="k">Grade A or B</div><div class="v num">${nBest}</div><div class="d">the strongest evidence: about 38 a year in the test</div></div>`
+    +`<div class="card tile btile"><div class="k">Listed today</div><div class="v num">${all.length}</div><div class="d">${nG} graded, ${all.length-nG} on watch, of ${V.scanned.toLocaleString("en-IN")} liquid stocks with RS 70+</div></div>`;
   if(!st.tbl.vr)st.tbl.vr={key:"st",dir:1,show:100};
   const phone=matchMedia("(max-width:720px)").matches;
-  const head=`<div class="bxhead"><span><b class="num">${rows.length.toLocaleString("en-IN")}</b> VCP${rows.length===1?"":"s"} · breakouts first, then by RS</span>${ssBtnFor("vcp2",rows.map(r=>r.s),"VCP scanner","sumr")}${rows.length?`<button type="button" class="ghost" data-wl-addall="${esc(JSON.stringify(rows.slice(0,200).map(r=>r.s)))}" data-label="VCP scanner">☆ Add ${Math.min(200,rows.length)} to a watchlist</button>`:""}</div>`;
-  const empty=all.length?`No stock passes these checks today (${all.length} pass the base rules). True VCPs are rare — the best-tested settings found about 2 a day on average, none on some days. Tap “Everything that passes the rules” to see the rest.`:"No stock passes the VCP rules today — common when the market is weak.";
+  const head=`<div class="bxhead"><span><b class="num">${rows.length.toLocaleString("en-IN")}</b> VCP${rows.length===1?"":"s"} · best grade first</span>${ssBtnFor("vcp2",rows.map(r=>r.s),"VCP scanner","sumr")}${rows.length?`<button type="button" class="ghost" data-wl-addall="${esc(JSON.stringify(rows.slice(0,200).map(r=>r.s)))}" data-label="VCP scanner">☆ Add ${Math.min(200,rows.length)} to a watchlist</button>`:""}</div>`;
+  const empty=all.length?`Nothing at this grade today (${all.length} listed in all). Real VCPs are rare: grades A and B came to about 38 a year in the test, and the record has a nine-month stretch with none. Tap “Everything the scanner found”.`:"No stock passes the VCP rules today. That is normal — the rebuilt scanner lists one or two stocks on a typical day, and none on many.";
   $("#vrRes").innerHTML=head+(phone?vrCards(rows,empty):dtable("vr",rows,VR_COLS,{empty,csv:true}));
   if(!phone)wireTables($("#vrRes"),vrDraw);else $("#vrRes").querySelector("[data-vrmore]")?.addEventListener("click",()=>{st.tbl.vr.show+=60;vrDraw()});
   $("#vrRes").onclick=e=>{const tr=e.target.closest("tr");if(tr&&!e.target.closest("button,a,input")){const s=tr.querySelector("[data-schart]")?.dataset.schart;if(s)openStockChart(s)}}}
-function vrEvidence(E){const open=store.get("vrEv",true);const by=Object.fromEntries((E.rows||[]).map(r=>[r.key,r]));
-  const x=(v,se)=>isNum(v)?`<b class="num ${cls(v)}">${sgn(v,1)}</b>${isNum(se)?`<span class="vb-vs"> ±${se.toFixed(1)}</span>`:""}`:"–";
-  const row=r=>`<tr${r.key==="b_co"?` class="vb-strong"`:""}><td>${esc(r.label)}</td><td class="num">${r.n.toLocaleString("en-IN")}</td><td>${x(r.x63,r.se)}</td><td class="num">${r.w20.toFixed(0)}%</td><td>${x(r.p8,r.p8se)}</td><td class="num">${r.dev?sgn(r.dev.x63,1):"–"} / ${r.hold?sgn(r.hold.x63,1):"–"}</td></tr>`;
-  const order=["plain","old_co","old_bo","old_co80","core_co","a_co","b_co","b_bo"];
-  return `<details class="card evid vr-evid"${open?" open":""}><summary>What 21 years of NSE data say <span>— ${esc(E.headline||"")}</span></summary><div class="vb-evb">
-    <p>${E.intro||""}</p>
-    <div class="tscroll"><table class="pevm vb-evt"><thead><tr><th>Signals</th><th>Trades</th><th>3-month edge vs the market</th><th>Rose 20% before falling 8%</th><th>Per trade, 8% stop, held 63 sessions</th><th>Edge 2005–15 / 2016–26</th></tr></thead><tbody>
-      ${order.map(k=>by[k]).filter(Boolean).map(row).join("")}</tbody></table></div>
-    <h4 class="vr-h">One change at a time from the default (setting up)</h4>
-    <div class="tscroll"><table class="pevm"><thead><tr><th>Change</th><th>Trades</th><th>3-month edge</th></tr></thead><tbody>
-      <tr class="vb-strong"><td>Default: RS 80+, higher lows, dry-up 0.8×</td><td class="num">${by.b_co.n}</td><td>${x(by.b_co.x63,by.b_co.se)}</td></tr>
-      ${(E.factors||[]).filter(q=>q.co).map(q=>`<tr><td>${esc(q.label)}</td><td class="num">${q.co.n.toLocaleString("en-IN")}</td><td>${x(q.co.x63,q.co.se)}</td></tr>`).join("")}</tbody></table></div>
-    ${E.robust?`<h4 class="vr-h">Does it depend on how contractions are counted? (default checks, setting up)</h4>
-    <div class="tscroll"><table class="pevm"><thead><tr><th>Contractions counted from</th><th>Trades</th><th>3-month edge</th><th>2005–15 / 2016–26</th><th>Typical base</th></tr></thead><tbody>
-      ${E.robust.map(q=>`<tr${/the scanner/.test(q.label)?` class="vb-strong"`:""}><td>${esc(q.label)}</td><td class="num">${q.n.toLocaleString("en-IN")}</td><td>${x(q.x63,q.se)}</td><td class="num">${sgn(q.dev,1)} / ${sgn(q.hold,1)}</td><td class="num">${q.blen} sessions</td></tr>`).join("")}</tbody></table></div>`:""}
-    <h4 class="vr-h">Stop and target (default setups)</h4>
-    <div class="tscroll"><table class="pevm"><thead><tr><th>Exit plan</th><th>Trades</th><th>Per trade</th><th>Winners</th></tr></thead><tbody>
-      ${(E.exits||[]).map(q=>`<tr${/site plan/.test(q.label)?` class="vb-strong"`:""}><td>${esc(q.label)}</td><td class="num">${q.n}</td><td>${x(q.avg,q.se)}</td><td class="num">${q.win.toFixed(0)}%</td></tr>`).join("")}</tbody></table></div>
-    <h4 class="vr-h">Year by year (8% stop, 63 sessions, default setups)</h4>
-    <div class="vr-years">${(E.years||[]).map(q=>`<span class="${q.avg>=0?"up":"down"}" title="${q.n} trades"><b>${q.y}</b> ${sgn(q.avg,1)}<i>${q.n}</i></span>`).join("")}</div>
-    <ul class="vb-find">${(E.findings||[]).map(t=>`<li>${t}</li>`).join("")}</ul>
-    <p class="pnote">${esc(E.method||"")} ${esc(E.limits||"")}</p>
-    <p class="pnote">Sources: ${(E.sources||[]).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p></div></details>`}
+function vrEvidence(E){const open=store.get("vrEv",true);
+  /* update 51: the panel the rebuilt scanner ships with. Every number is the difference against a matched control -
+     the stocks that passed the same trend template with the same RS rating on the same day and were NOT listed. */
+  const x=(v,t)=>isNum(v)?`<b class="num ${cls(v)}">${sgn(v,Math.abs(v)<0.1?2:1)}</b>${isNum(t)?`<span class="vb-vs"> t ${t.toFixed(1)}</span>`:""}`:"\u2013";
+  const e=v=>isNum(v)?`<span class="num ${cls(v)}">${sgn(v,1)}</span>`:"\u2013";
+  const lad=(E.ladder||[]).map(r=>`<tr${r.strong?` class="vb-strong"`:""}><td>${r.grade?`<span class="vr-gr g${esc(r.grade)}">${esc(VR_GR[r.grade]?.t||r.grade)}</span> `:""}${esc(r.label)}${r.note?`<span class="vb-vs"><br>${esc(r.note)}</span>`:""}</td><td class="num">${r.n.toLocaleString("en-IN")}</td><td>${x(r.diff,r.t)}</td><td>${e(r.e1)}</td><td>${e(r.e2)}</td></tr>`).join("");
+  const T=E.trust||{},S=E.shape||{};
+  return `<details class="card evid vr-evid"${open?" open":""}><summary>What 16 years of NSE data say <span>\u2014 ${esc(E.headline||"")}</span></summary><div class="vb-evb">
+    <p>${esc(E.intro||"")}</p>
+    <div class="tscroll"><table class="pevm vb-evt"><thead><tr>${(E.cols||[]).map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${lad}</tbody></table></div>
+    <div class="vr-two">
+      <div><h4 class="vr-h">${esc(T.headline||"The independent re-test")} \u2014 what held</h4><ul class="vb-find">${(T.held||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+      <div><h4 class="vr-h vr-warn">What it broke</h4><ul class="vb-find vr-bad">${(T.broke||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>
+    <h4 class="vr-h">What the trades actually look like</h4>
+    <p>${esc(S.note||"")}${(S.worst||[]).length?` Worst years against the control: ${S.worst.map(w=>`<b>${w.y}</b> ${sgn(w.d,1)}`).join(", ")}.`:""}</p>
+    <h4 class="vr-h">Limits to hold in mind</h4>
+    <ul class="vb-find">${(E.limits||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    <p class="pnote">${esc(E.method||"")}</p></div></details>`}
 
 /* ── the VCP chart window ── */
 function vbModalEl(){let m=$("#vmodal");if(m)return m;
@@ -6844,7 +6859,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   const segs=[],rings=[],boxes=[],mk=[],tags=[],lv=k=>SST.lv[k]!==false,ix=dt=>sIdx(T,dt);
   const lastI=N-1,dayAt=ago=>C.d[Math.max(0,C.d.length-1-ago)],hi=Math.max(...rows.slice(-(iv==="D"?252:iv==="W"?52:12)).map(q=>q.h));
   const has={mtc:!!ov.mtc&&iv==="D",base:!!ov.base,vcp:!!ov.vcp,pat:!!ov.pats,hi:true,my:!!ov.my};
-  const lvLab={mtc:ov.mtc?`Mentors TC · ${MTC_ST[ov.mtc.st]} · line ₹${inr(ov.mtc.ln)} · stop ₹${inr(ov.mtc.sl)}`:"",base:ov.base?`Long base · pivot ₹${inr(ov.base.piv)}`:"",vcp:ov.vcp?`VCP ${ov.vcp.st==="bo"?"breakout":"setting up"} · ${vrFoot(ov.vcp)} · pivot ₹${inr(ov.vcp.piv)}`:"",
+  const lvLab={mtc:ov.mtc?`Mentors TC · ${MTC_ST[ov.mtc.st]} · line ₹${inr(ov.mtc.ln)} · stop ₹${inr(ov.mtc.sl)}`:"",base:ov.base?`Long base · pivot ₹${inr(ov.base.piv)}`:"",vcp:ov.vcp?`VCP ${ov.vcp.gr?"grade "+(VR_GR[ov.vcp.gr]?.t||ov.vcp.gr)+" · ":""}${ov.vcp.st==="bo"?"breakout":ov.vcp.st==="gap"?"gapped past the pivot":"setting up"} · ${vrFoot(ov.vcp)} · pivot ₹${inr(ov.vcp.piv)}`:"",
     pat:ov.pats?"Pattern · "+ov.pats.map(r=>(pdef(r.id).name||r.id)+(r.st==="fm"?" (forming)":r.st==="bd"?" (breakdown)":" (breakout)")).join(", "):"",hi:`52-week high ₹${inr(hi)}`,my:"My pivot / stop / target"};
   const lvCol={mtc:"#d97706",base:P.s4,vcp:cssv("--vb-cup")||P.s3,pat:P.ink,hi:P.muted,my:P.up};
   if(iv!=="M"){
