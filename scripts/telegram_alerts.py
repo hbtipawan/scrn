@@ -338,6 +338,19 @@ def evening():
     elif GTOK:
         lines += ["", "⭐ No synced watchlists found — turn on <i>Sync devices</i> on the Watchlists tab."]
 
+    # PKC 15: only the switch and the buy list. Holdings stay in the browser, so sell orders are on the site only.
+    k15 = load("pkc15.json")
+    if k15 and k15.get("asof") == asof:
+        w = k15["sw"]
+        dm = lambda x: f"{datetime.strptime(x, '%Y-%m-%d'):%d %b}"
+        lines += ["", f"<b>🎯 PKC 15 — shares {'ON' if w['on'] else 'OFF'}</b> since {dm(w['since'])} · market {sgn(w['q'], 1)} from its 125-day average"
+                  + (" · <b>changed today</b>" if w.get("changed") else "")]
+        ready = [x["s"] for x in k15["pool"] if x["rk"] <= k15["top"] and x["w"] == "ok"]
+        if w["on"]:
+            lines.append((f"Ready to buy, best first: {', '.join(sym(s) for s in ready[:15])}" if ready else "No stock is ready to buy today.") + " · sell orders for your holdings are on the site")
+        else:
+            lines.append(f"No share buying. Money stays in GOLDBEES. Next check {dm(w['nr'])}")
+
     top = lambda ids, n=8: sorted(ids, key=lambda s: -((by.get(s) or {}).get("rs") or 0))[:n]
     lines += ["", "<b>🔎 Today's scans</b>"]
     for sid, label in (("combo3", "Confluence (4+ signal groups)"), ("lb_breakout", "Long-base breakouts (100+ day bases)"), ("s2_early", "Early Stage 2, score 70+"), ("res_strong", "Strong results (Quality 70+, PEAD 7+)"), ("f_post", "Post-results breakouts"), ("high52_dcr", "52-week highs, strong close"), ("vcp", "VCP setups")):

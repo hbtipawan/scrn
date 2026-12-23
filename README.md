@@ -1190,3 +1190,12 @@ the old scanner added nothing: -0.03% a trade (t -0.15).
 - **Sales net of excise duty** for ITC, VST, Godfrey Phillips and liquor companies; **profit and EPS of insurers** are read from their own filing format. The first run re-reads their older filings once.
 - **Scan log**: `config/scanlog/<date>.json.gz` keeps every day's scan hits and prices, a live record that cannot be back-fitted.
 - **Audit fixes**: demergers and rights (`price_adjust.py`), calendar return periods (`periods.py`), a check before publishing (`validate.py`), and the corrections listed in the audit report.
+
+## Update 53 - PKC 15 replaces the Momentum page
+- **PKC 15** (Multi > PKC 15, address `#mom` or `#pkc15`): one market switch, 15 share slots, gold (GOLDBEES) for idle money. Views: Today, Portfolio, Buy list, How it works, Test results.
+- `scripts/pkc15.py` works out the switch, the ranked list, every stock's exit line and the gold price each day -> `docs/data/pkc15.json`. The rules are written at the top of that file. On 40 random dates (2011-2026) its top 40, buy list and sell flags were identical to the backtest; the switch agreed on all 5,192 days.
+- `scripts/fetch_prices.py` also downloads GOLDBEES closes to `cache/gold.csv`, kept apart from the stock file.
+- Trades are a ledger saved with the watchlists (`pkc15`), so the same device sync carries them. Holdings, cash, profit and the tax estimate are always worked out from the ledger. Splits and bonuses are entered by themselves.
+- Telegram evening digest: the switch and the ready-to-buy list only. Holdings are never sent.
+- `config/pkc15_evidence.json`: the test result shown on the page.
+- Fixed: `compute.py` used a wrong variable name, so ASM / GSM / price-band / pledge tags were missing on the site.

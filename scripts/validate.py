@@ -12,7 +12,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 SECTIONS = {"fund": "Fundamentals", "bases": "Long bases", "stage2": "Stage 2", "results": "Results", "mf": "Fund flows",
             "rs": "RS history", "dlv": "Delivery", "idx": "Index valuations", "corp": "Corporate actions", "grp": "Group charts",
             "pat": "Patterns", "vcp": "VCP", "up": "Upside", "mb": "Multibagger", "sc": "Stock charts", "vcp2": "Rule-based VCP",
-            "cmp": "Compare lines", "stg": "Stages", "mkt": "Markets", "emax": "EMA crosses", "pfa": "Portfolio scores", "mtc": "Mentors TC"}
+            "cmp": "Compare lines", "stg": "Stages", "mkt": "Markets", "emax": "EMA crosses", "pfa": "Portfolio scores", "mtc": "Mentors TC", "k15": "PKC 15"}
 
 
 def J(n):
@@ -72,6 +72,8 @@ def check(now=None):
             warn.append(f"{name} are not available")
         elif (dt.date.fromisoformat(asof) - dt.date.fromisoformat(rk[k])).days > 4:
             warn.append(f"{name} are from {day(rk[k])}")
+    if m.get("k15") and m["k15"].get("gold") != asof:
+        warn.append("GOLDBEES price is not available today" if not m["k15"].get("gold") else f"GOLDBEES price is from {day(m['k15']['gold'])}")
     st = CFG / "nse" / "status.json"
     cc = json.loads(st.read_text()).get("close_check", {}) if st.exists() else {}
     n = cc.get("checked") if cc.get("date") == asof else 0

@@ -937,6 +937,17 @@ def main():
         import traceback
         traceback.print_exc()
         print(f"portfolio scores skipped: {e}")
+    # ---------------- PKC 15 (pkc15.py): market switch, buy list, exit lines and gold for the "PKC 15" tab
+    k15_meta = None
+    try:
+        import pkc15 as K15
+        k15 = K15.build(PFULL, u, rows, last)
+        dump_later["pkc15.json"] = k15
+        k15_meta = {"on": k15["sw"]["on"], "since": k15["sw"]["since"], "gold": (k15["gold"] or {}).get("d")}
+    except Exception as e:  # never break the daily run
+        import traceback
+        traceback.print_exc()
+        print(f"PKC 15 skipped: {e}")
     # detailed documentation for every scanner (shown in a collapsible panel on the site)
     try:
         import scan_docs as SD
@@ -963,7 +974,7 @@ def main():
                                       if (CFG / "nse" / "fo_list.csv").exists() else set()) if x in aset),
             "filters": {"min_price": S["min_price"], "min_median_turnover_cr": S["min_median_turnover_cr"],
                         "min_market_cap_cr": S["min_market_cap_cr"] if mcap is not None else None},
-            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "mtc": mtc_meta}
+            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "k15": k15_meta, "mtc": mtc_meta}
 
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
@@ -974,7 +985,7 @@ def main():
             r["adjd"] = _adj[r["s"]]
     try:
         import risk_flags
-        _c, _h, _l = (wide[k] for k in ("close", "high", "low"))
+        _c, _h, _l = (W[k] for k in ("close", "high", "low"))
         _bars = {s: (_c[s].iloc[-2], _h[s].iloc[-1], _l[s].iloc[-1], _c[s].iloc[-1]) for s in _c.columns
                  if len(_c) > 1 and _c[s].iloc[-1] == _c[s].iloc[-1] and _c[s].iloc[-2] == _c[s].iloc[-2]}
         meta["risk"] = risk_flags.attach(rows, _bars, last)

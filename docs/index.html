@@ -2079,33 +2079,134 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 .nvh+.sec-head h2,.nvmw+.sec-head h2{font-size:30px}
 @media (max-width:720px){.nvbl{font-size:25px;stroke-width:5px}.nvq,.nvax{font-size:21px}.nvbn{font-size:19px}}
 
-/* update 42: Momentum sub-tab */
-.momtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.momtile{cursor:pointer;text-align:left;font:inherit;color:inherit}.momtile.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow)}
-.momtools{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-bottom:1px solid var(--hair)}
-.momrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.momnote{color:var(--muted);font-size:15px}
-.mr{font-weight:700;padding:2px 7px;border-radius:7px}
-.mr-hi{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up-t)}.mr-up{color:var(--up-t)}
-.mr-lo{background:color-mix(in srgb,var(--down) 20%,transparent);color:var(--down-t)}.mr-dn{color:var(--down-t)}
-.momhow{margin-top:14px}.momhow summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;cursor:pointer;font-size:17px}.momhow summary span{color:var(--muted);font-size:15px}
-.momdef{padding:0 18px 14px;font-size:16px;line-height:1.55}.momdef p{margin:8px 0;max-width:95ch}.momdef .tscroll{margin:10px 0;max-height:none}
-@media (max-width:760px){.momtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* update 43: momentum portfolio */
-.mptiles{grid-template-columns:repeat(4,minmax(0,1fr))}.mptiles small{font-size:18px;color:var(--muted)}
-.mpstart{padding:24px 26px}.mpstart h3{font-size:24px;margin-bottom:8px}.mpstart p{max-width:80ch;color:var(--muted)}
-.mpform{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:14px 0 6px}.mpform label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--muted)}
-.mpform input{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:9px 12px;min-height:44px;width:190px}
-.mpplan{padding:18px 22px;margin-bottom:14px}.mpplan.due{border-color:color-mix(in srgb,var(--up) 60%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--up) 30%,transparent),var(--shadow)}
-.mphd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;padding:16px 18px 8px}.mpplan .mphd{padding:0 0 10px}
-.mphd h3{font-size:22px;font-weight:800}.mphd span{color:var(--muted);font-size:15px}
-.mpcols{display:grid;grid-template-columns:1fr 1.3fr;gap:22px}.mpcols h4{font-size:18px;margin:4px 0 6px}
-.mpt{width:100%;border-collapse:collapse;font-size:16px}.mpt th{font-size:13.5px;color:var(--muted);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--hair)}
-.mpt td{text-align:right;padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}.mpt .l{text-align:left}
-.mpnone{color:var(--muted);margin:6px 0}.mpact{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}.mpact span{color:var(--muted);font-size:15px}
-.mprk{font-weight:800;padding:2px 9px;border-radius:8px}.mprk.in{background:color-mix(in srgb,var(--up) 20%,transparent);color:var(--up-t)}
-.mprk.mid{background:color-mix(in srgb,#F5B82E 22%,transparent);color:var(--accent-ink)}.mprk.out{background:color-mix(in srgb,var(--down) 20%,transparent);color:var(--down-t)}
-@media (max-width:900px){.mpcols{grid-template-columns:1fr}.mptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ══ PKC 15: the momentum system with a market switch and gold (replaces the Momentum sub-tab) ══
+   The page is drawn like a plant mimic panel: a gauge reads the market, a valve sends the money to one of two vessels
+   (15 share slots or gold), and every holding is a level gauge with its exit line. */
+.k15{--sh:#0B8F70;--sh-t:#08735A;--go:#B4730A;--gf:#E09E0C;--go-t:#8A5600;--no:#D42A5E;--no-t:#B81F4E;--pipe:#C9CDE3;--rim:#B9BED8;display:flex;flex-direction:column;gap:18px;font-size:17px;line-height:1.5}
+:root[data-theme="dark"] .k15{--sh:#2DE6B0;--sh-t:#34EBB5;--go:#F0AE2C;--gf:#F0AE2C;--go-t:#F7C55E;--no:#FF5C8A;--no-t:#FF86A8;--pipe:#2C3454;--rim:#3C4670}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .k15{--sh:#2DE6B0;--sh-t:#34EBB5;--go:#F0AE2C;--gf:#F0AE2C;--go-t:#F7C55E;--no:#FF5C8A;--no-t:#FF86A8;--pipe:#2C3454;--rim:#3C4670}}
+.k15 h2{font-size:clamp(30px,4.4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:30ch;margin:0}
+.k15 h3{font-size:24px;font-weight:800;letter-spacing:-.015em}
+.k15 h4{font-size:19px;font-weight:800;margin:0}
+.k15 p{margin:0;max-width:72ch}
+.k15 .mut{color:var(--muted)}
+.k15 .panel{background:var(--nv-glass),var(--card);border:1px solid var(--hair);border-radius:24px;box-shadow:var(--shadow);padding:22px 24px;min-width:0}
+.k15 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:12px}
+.k15 .nw{white-space:nowrap}
+.k15 .cs{color:var(--sh-t)}.k15 .cg{color:var(--go-t)}.k15 .cn{color:var(--no-t)}
+.k15 button.ghost,.k15 button.btn{min-height:46px;font-size:16.5px}
+/* tabs inside the page */
+.k15tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.k15tabs::-webkit-scrollbar{display:none}
+.k15tabs button{flex:0 0 auto;border:0;background:none;color:var(--muted);font-weight:700;font-size:17px;min-height:46px;padding:8px 14px;border-radius:12px;cursor:pointer;border-bottom:3px solid transparent;border-radius:0}
+.k15tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+/* the mimic panel */
+.mim{position:relative;overflow:hidden;padding:26px 28px 24px}
+.mim::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:34px 34px;opacity:.38;-webkit-mask-image:linear-gradient(115deg,transparent 30%,#000);mask-image:linear-gradient(115deg,transparent 30%,#000);pointer-events:none}
+.mim>*{position:relative}
+.mimh{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.mimh p{font-size:18.5px}
+.flow{display:grid;grid-template-columns:minmax(280px,330px) minmax(110px,1fr) minmax(320px,440px);align-items:center}
+.dial{text-align:center}.dial svg{width:100%;max-width:330px;height:auto;display:block;margin:auto}
+.dial .rd{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:-6px}
+.dial .rl{font-size:16px;color:var(--muted);max-width:28ch;margin:8px auto 0}
+.pipes{align-self:stretch;position:relative;min-height:250px}
+.pipes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pipes .b{fill:none;stroke:var(--pipe);stroke-width:14;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pipes .a{fill:none;stroke-width:14;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pipes .f{fill:none;stroke:rgba(255,255,255,.85);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 18;vector-effect:non-scaling-stroke;animation:k15f 1.1s linear infinite}
+@keyframes k15f{to{stroke-dashoffset:-19}}
+.pipes .pd,.pipes .pm{position:absolute;inset:0}.pipes .pm{display:none}
+.valve{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--card);border:3px solid var(--vc);box-shadow:var(--shadow);font-weight:800;font-size:19px;color:var(--vt);line-height:1.05;text-align:center}
+.valve small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.vessels{display:grid;gap:18px}
+.ves{border:2px solid var(--rim);border-radius:20px;padding:14px 16px 16px;background:color-mix(in srgb,var(--card) 80%,transparent);display:grid;gap:10px;min-width:0}
+.ves.live{border-color:var(--vc);box-shadow:0 0 0 4px color-mix(in srgb,var(--vc) 16%,transparent)}
+.ves .vt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ves .vt b{font-size:19px}.ves .vt span{font-size:16.5px;font-weight:700}
+.rack{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;height:62px}
+.rack i{position:relative;border:1.5px solid var(--rim);border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.rack i.e{border-style:dashed}
+.rack i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--l,0%);background:var(--lc,var(--sh))}
+.tank{position:relative;height:62px;border:1.5px solid var(--rim);border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tank i{position:absolute;left:0;right:0;bottom:0;height:var(--l,0%);background:linear-gradient(180deg,color-mix(in srgb,var(--gf) 70%,#fff),var(--gf))}
+/* orders */
+.job{border-left:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stp{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.stp.s{--c:var(--no);--ct:var(--no-t)}.stp.b{--c:var(--sh);--ct:var(--sh-t)}.stp.g{--c:var(--go);--ct:var(--go-t)}
+.stp .no{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--ct);border:2.5px solid var(--c);align-self:start}
+.stp .what{font-size:21px;font-weight:700;line-height:1.35}.stp .what em{font-style:normal;font-weight:800;color:var(--ct)}
+.stp .what .symbtn{font-size:21px;font-weight:800}
+.stp .why{color:var(--muted);font-size:16.5px;margin-top:3px;max-width:68ch}
+.stp .bt{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.k15 .wlbtn{vertical-align:middle}
+.jobf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.calm{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:color-mix(in srgb,var(--sh) 9%,var(--card));border:1px solid color-mix(in srgb,var(--sh) 34%,transparent)}
+.calm svg{flex:none;width:44px;height:44px;color:var(--sh-t)}.calm b{font-size:21px;display:block;line-height:1.3}
+.k15 .warnb{padding:14px 18px;border-radius:16px;background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);font-weight:600}
+:root:not([data-theme="dark"]) .k15 .warnb{--warn:#6B4500}
+/* set-up */
+.k15su{display:grid;gap:18px}.k15su fieldset{border:0;padding:0;margin:0;min-width:0}.k15su legend{font-weight:800;font-size:19px;padding:0;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.opt15{display:grid;grid-template-columns:24px 1fr;gap:4px 10px;align-content:start;border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+.opt15:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+.opt15 input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--accent)}.opt15 b{font-size:18px}.opt15 span{grid-column:2;color:var(--muted);font-size:16px}
+.k15 input.big,.mdl input.big{font:inherit;font-size:24px;font-weight:700;width:100%;max-width:340px;min-height:56px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+/* slots: level gauges */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;justify-items:center;text-align:center;border-radius:16px;padding:8px 4px;min-width:0}
+.slot:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.slot:focus-visible{outline:3px solid var(--accent)}
+.slot .gl{position:relative;width:54px;height:118px;border:2px solid var(--rim);border-radius:14px 14px 18px 18px;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.slot .gl i{position:absolute;left:0;right:0;bottom:0;height:var(--l);background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 72%,#fff),var(--lc))}
+.slot .gl::after{content:"";position:absolute;left:0;right:0;bottom:22%;border-top:2.5px dashed var(--ink)}
+.slot b{font-size:15.5px;line-height:1.2;max-width:100%;overflow-wrap:anywhere}.slot span{font-size:15.5px;font-weight:700}
+.slot b.lg{font-size:13.5px;letter-spacing:-.02em}.slot.e{cursor:default}.slot.e .gl{border-style:dashed}.slot.e b{color:var(--muted);font-weight:600}.slot.e .gl::after{opacity:.25}
+/* tiles, tables */
+.t15{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.t15 .panel{padding:16px 18px}.t15 .k{color:var(--muted);font-weight:600;font-size:16px}.t15 .v{font-size:clamp(24px,2.7vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}.t15 .d{font-size:16px;color:var(--muted)}
+.tb15{width:100%;border-collapse:collapse;font-size:16.5px}.tb15 th{color:var(--muted);font-weight:700;font-size:15.5px;text-align:right;padding:8px 10px;border-bottom:2px solid var(--line);vertical-align:bottom}
+.tb15 td{text-align:right;padding:10px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}.tb15 .l{text-align:left}.tb15 td{white-space:nowrap}.tb15 tr:last-child td{border-bottom:0}
+.sc15{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.k15 .nm{max-width:none;color:var(--muted)}
+.lk15{all:unset;cursor:pointer;color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px}.lk15:focus-visible{outline:3px solid var(--accent)}
+/* buy list rows */
+.bl{display:grid;gap:0}.blr{display:grid;grid-template-columns:54px minmax(170px,1.1fr) minmax(220px,1.6fr) minmax(150px,.8fr);gap:8px 18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--hair)}.blr:last-child{border-bottom:0}
+.blr .rk{font-size:24px;font-weight:800;text-align:center}.blr .rk small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.blr .symbtn{font-size:18.5px;font-weight:800}.blr .nm{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.trk{position:relative;height:50px}.trk .ln{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--no) 55%,transparent),color-mix(in srgb,var(--sh) 25%,transparent) 30%,var(--sh))}
+.trk .dt15{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
+.trk span{position:absolute;top:28px;font-size:15px;color:var(--muted)}.trk span:last-child{right:0}.lane p{margin-top:4px}
+.blr .rt{text-align:right;font-size:16px}.blr .rt b{font-size:18.5px}
+/* charts */
+.ch15{position:relative;width:100%;touch-action:pan-y}.ch15 svg{display:block;width:100%;height:auto;overflow:visible}
+.ch15 text{font-family:var(--body);font-size:15px;fill:var(--muted)}.ch15 .lab{font-weight:800;fill:var(--ink)}
+.tp15{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.4;white-space:nowrap;z-index:3;top:4px}
+.lg15{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px;font-size:16px}.lg15 i{display:inline-block;width:22px;height:4px;border-radius:3px;vertical-align:middle;margin-right:8px}
+/* how it works */
+.lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;counter-reset:s;margin:6px 0 4px;padding:0;list-style:none}
+.lane li{position:relative;border:2px solid var(--rim);border-radius:18px;padding:16px;background:color-mix(in srgb,var(--card) 85%,transparent)}
+.lane li:not(:last-child)::after{content:"";position:absolute;right:-28px;top:50%;width:18px;height:18px;border-top:4px solid var(--accent);border-right:4px solid var(--accent);transform:translateY(-50%) rotate(45deg)}
+.lane .yn{margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--rim);font-size:16.5px}
+.rules{display:grid;gap:0;margin:0}.rules>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 22px;padding:14px 0;border-bottom:1px solid var(--hair)}.rules>div:last-child{border-bottom:0}.rules dt{font-weight:800;font-size:18.5px}.rules dd{margin:0;max-width:72ch}
+.qa details{border-bottom:1px solid var(--hair)}.qa details:last-child{border-bottom:0}.qa summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:48px}.qa details p{padding:0 0 16px}
+.yr{display:grid;gap:7px}.yr>div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}.yr .ax{position:relative;height:30px}.yr .ax i{position:absolute;height:13px;border-radius:4px}.yr .ax span{position:absolute;font-size:15px;font-weight:700;line-height:30px;white-space:nowrap}
+.yr .ax::before{content:"";position:absolute;left:var(--z);top:-4px;bottom:-4px;border-left:1.5px solid var(--rim)}
+/* recording dialog */
+#mdl .rc15{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px}
+#mdl .rc15 input[type=checkbox]{width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--accent)}#mdl .rc15 .fl{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mdl .f15 label{display:block;font-weight:600;font-size:16px}#mdl .f15 label>input:not([type=checkbox]):not([type=radio]),#mdl .f15 label>select{display:block;width:100%;margin-top:4px;min-height:48px;font-size:18px}
+#mdl .f15 .opt15 b,#mdl .f15 .opt15 span{font-weight:inherit}#mdl .f15 .opt15 b{font-weight:800}#mdl .f15{font-size:17px}#mdl .f15 p{font-size:16.5px}
+@media (max-width:1000px){.flow{grid-template-columns:minmax(230px,280px) minmax(70px,1fr) minmax(280px,360px)}.lane{grid-template-columns:1fr 1fr;gap:30px}.lane li:nth-child(2)::after{display:none}.t15{grid-template-columns:1fr 1fr}
+ .blr{grid-template-columns:50px minmax(0,1fr) auto}.blr .trk{grid-column:2/-1;grid-row:2}}
+@media (max-width:720px){.k15{gap:14px}.k15 .panel{padding:18px 16px;border-radius:20px}.mim{padding:20px 16px 18px!important}
+ .flow{grid-template-columns:1fr}.dial svg{max-width:270px}.dial .rd{font-size:38px}.pipes{min-height:0;height:104px;margin-top:10px}.pipes .pd{display:none}.pipes .pm{display:block}.valve{width:72px;height:72px;font-size:18px;top:42%}
+ .vessels{grid-template-columns:1fr 1fr;gap:12px}.ves{padding:12px;align-content:space-between}.rack{grid-template-columns:repeat(5,1fr);height:84px}.tank{height:84px}
+ .stp{grid-template-columns:44px minmax(0,1fr);padding:14px}.stp .no{width:38px;height:38px;font-size:18px}.stp .bt{grid-column:1/-1;flex-direction:row;margin-top:6px}.stp .bt button{flex:1}.stp .what,.stp .what .symbtn{font-size:19px}
+ .slots{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.lane{grid-template-columns:1fr}.lane li::after{right:auto!important;left:50%;top:auto!important;bottom:-24px;transform:translateX(-50%) rotate(135deg)!important}.lane li:nth-child(2)::after{display:block}
+ .blr>div:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}.blr>div:nth-child(2) .nm{flex:1 0 100%}.blr .symbtn{font-size:17px}.blr .rkc{margin:0 5px 0 0}.blr .scbtn,.blr .wlbtn,.tb15 .scbtn{display:none}.blr .nm{margin-left:0;padding-left:0}.blr .rt span{font-size:15px}
+ .rules>div{grid-template-columns:1fr}.k15tabs{margin:0 -8px}.k15tabs button{padding:8px 11px}}
+@media (prefers-reduced-motion:reduce){.pipes .f{animation:none}}
 
 /* update 47: chart style controls */
 .swckr{display:flex;align-items:center;justify-content:space-between;gap:8px}.swckr .swck{flex:1;min-width:0}
@@ -2148,7 +2249,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
   <div class="wrap" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="rotation" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3H3zm0 5.5h16v3H3zM3 16h8v3H3z"/></svg>Rotation</button>
     <button class="tab" role="tab" data-v="breadth" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 13h4l2.5-6 4 11 2.5-6H21"/></svg>Breadth</button>
-    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, Momentum, Upside, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
+    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, PKC 15, Upside, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
     <button class="tab" role="tab" data-v="screener" aria-selected="false" title="Screener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h17l-6.5 7.6V19l-4 1.8v-8.2z"/></svg><span class="lf">Screener</span><span class="ls">Screen</span></button>
     <button class="tab" role="tab" data-v="scanners" aria-selected="false" title="Scanners"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16 16l4.5 4.5"/></svg><span class="lf">Scanners</span><span class="ls">Scans</span><span class="cnt" id="scanCnt"></span></button>
     <button class="tab" role="tab" data-v="results" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5V8"/></svg>Results<span class="cnt" id="resCnt"></span></button>
@@ -2158,7 +2259,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 </nav>
 
 <div class="wrap mxnav" id="mxnav" hidden><div class="subtabs" role="tablist" aria-label="Multi">
-  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="mom" aria-selected="false">Momentum</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
+  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="mom" aria-selected="false">PKC 15</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
 <main class="wrap" id="view" tabindex="-1"><div class="skel" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></div></main>
 
 <footer class="wrap foot" id="foot"></footer>
@@ -5485,7 +5586,10 @@ function wlMerge(a,b){ // first connect on a device that already has lists: keep
   for(const [k,v] of Object.entries(older.meta||{}))if(!out.meta[k])out.meta[k]=v;
   if(older.mb){out.mb=out.mb||{open:[],closed:[]};for(const key of ["open","closed"]){const have=new Set((out.mb[key]||[]).map(x=>x.s+x.d+(x.sd||"")));for(const x of older.mb[key]||[])if(!have.has(x.s+x.d+(x.sd||"")))(out.mb[key]=out.mb[key]||[]).push(x)}}
   const seen=new Set(out.log.map(e=>e.s+e.d+e.o));for(const e of older.log||[])if(!seen.has(e.s+e.d+e.o))out.log.push(e);
-  if(older.mom&&!out.mom)out.mom=older.mom;   // momentum portfolio (update 43)
+  if(older.mom&&!out.mom)out.mom=older.mom;   // the earlier momentum portfolio (update 43)
+  if(older.pkc15&&!out.pkc15)out.pkc15=older.pkc15;   // PKC 15: entries made on either device are kept, deleted ones stay deleted
+  else if(older.pkc15&&out.pkc15&&out.pkc15.d0===older.pkc15.d0){const O=out.pkc15,have=new Set((O.tx||[]).map(t=>t.i)),bye={...(older.pkc15.del||{}),...(O.del||{})};
+    for(const t of older.pkc15.tx||[])if(!have.has(t.i)&&!(t.t==="split"&&O.tx.some(z=>z.t==="split"&&z.s===t.s&&z.d===t.d)))O.tx.push(t);O.tx=O.tx.filter(t=>!bye[t.i]);O.del=bye}
   if(older.drw){out.drw=out.drw||{};for(const [k,v] of Object.entries(older.drw))if(!out.drw[k])out.drw[k]=v}   // chart drawings
   out.del={...(a.del||{})};for(const [k,v] of Object.entries(b.del||{}))if(!(out.del[k]>v))out.del[k]=v;
   for(const L of out.lists)L.items=L.items.filter(i=>!(out.del[wlDelKey(L,i.s)]>(i.t||0)));                                   // deleted on one device
@@ -5509,7 +5613,7 @@ async function syncPull(){if(syncBusy)return syncBusy;return syncBusy=(async()=>
     else if(remote&&ru>lu){WL=wlNorm(remote);wlSave(true);c.rv=ru;ch=true}
     else if(lu>ru)await syncPush(c);
     else c.rv=ru;
-    if(ch){toast("Watchlists updated from your other device");if(st.tab==="watch"&&!document.querySelector("[data-wl-form]"))renderWatch()}
+    if(ch){toast("Watchlists updated from your other device");if(st.tab==="mom"&&$("#mdl").hidden)renderMomentum();if(st.tab==="watch"&&!document.querySelector("[data-wl-form]"))renderWatch()}
     c.at=Date.now();c.err=null}catch(e){c.err=e.message;toast("Sync failed — saved on this device")}syncCfg.set(c)})().finally(()=>{syncBusy=null})}
 function syncPushSoon(){if(!syncCfg.get())return;clearTimeout(syncT);syncT=setTimeout(syncPull,1500)}
 document.addEventListener("visibilitychange",()=>{if(!syncCfg.get())return;if(document.hidden&&!syncT)return;clearTimeout(syncT);syncT=null;syncPull()});
@@ -7838,7 +7942,6 @@ function ssButtons(root){root.querySelectorAll("table.dt[data-tid]").forEach(t=>
    tested record (2016-23). Two views: Candidates, and Bought - positions the user marks with a buy price, kept with the
    watchlists (WL.mb), so they sync between devices with them. */
 let MBD=null;
-st.momv=store.get("momv","rank");st.mom=Object.assign({p:"all",q:"",lq:true},store.get("mom",{}));if(!["all","ti65","yti65","mdt","nmdt","both","nse","bear"].includes(st.mom.p))st.mom.p="all";st.mom.q="";
 st.mb=Object.assign({view:"cand",band:"5+",clean:false,q:"",sec:""},store.get("mb",{}));if(!["5+","3-4","2","0-1"].includes(st.mb.band))st.mb.band="5+";
 const MBC=[["Size","Market cap ₹300–5,000 Cr"],["RS","RS rating 80 or more"],["Volume","Up-day volume at least 1.2× down-day volume, 50 sessions"],["Forgotten","No new all-time high for 2 years or more"],
   ["Cheap","Price to book under 1.5, or price to sales under 1"],["Cash","Operating cash flow at least 8% of market cap"],["Sales","Sales growth 10+ points above the year before"]];
@@ -7858,212 +7961,363 @@ const mbEnginePill=x=>{const e=mbEngine(x);return e?`<span class="mbe ${e.k}" ti
 const mbDots=r=>`<span class="mbdots" role="img" aria-label="${r.k} of 7 checks passed">${MBC.map((c,i)=>`<i class="${r.c[i]?"on":""}" title="${esc(c[0]+": "+c[1]+" — "+(r.c[i]?"passed":"not passed"))}"></i>`).join("")}</span>`;
 const mbOdds=(e,k)=>e?`${e.x5.toFixed(0)}% made 5× in 3 years, ${e.x3.toFixed(0)}% made 3× in 2 years; the typical stock ended ${e.med.toFixed(2)}× and ${e.lower.toFixed(0)}% were lower after 3 years`:"";
 
-/* ════════ update 42: Momentum ranking (Stockbee / Deepvue preset, NSE version) ════════
-   Worked out in the browser from closes.json (the site's ~1 year of split- and bonus-adjusted daily closes).
-   N-day momentum = close ÷ close N sessions ago (Stockbee's "price / price N days ago"; 1.25 = up 25%).
-   TI65 = 7-day average close ÷ 65-day average close (Stockbee Trend Intensity; bullish ≥ 1.05, bearish ≤ 0.95).
-   MDT  = close ÷ 126-day average close (Stockbee Modified Double Trouble; bullish ≥ 1.19, bearish ≤ 0.81).
-   MDT25 / MDT50 = the MDT reading 25 / 50 sessions ago (is the momentum new or lasting?).
-   NSE momentum score = Nifty Momentum index style: 6- and 12-month return each ÷ 1-year volatility, z-scored across
-   the stocks shown, averaged 50/50, shown as a 1–99 percentile. Clenow 90 = annualised 90-day exponential slope × R². */
-const MOMEV={"m3":{"x":0.38,"w":53.45},"m5":{"x":0.06,"w":50.0},"m10":{"x":0.41,"w":51.72},"m25":{"x":1.12,"w":65.52},"m63":{"x":1.5,"w":63.79},"ti65":{"x":1.28,"w":58.62},"mdt":{"x":1.59,"w":67.24},"nse":{"x":2.09,"w":62.07},"clenow":{"x":1.28,"w":63.79},"m126":{"x":1.71,"w":72.41},"m250":{"x":2.89,"w":74.14},"TI65>=1.05":{"x":0.55,"w":68.97},"Young TI65":{"x":0.41,"w":62.07},"MDT>=1.19":{"x":1.59,"w":72.41},"New MDT (MDT25<1.19)":{"x":1.36,"w":70.18},"MDT>=1.19 & MDT50>=1.19":{"x":1.47,"w":71.93},"TI65>=1.05 & MDT>=1.19":{"x":1.6,"w":68.97},"TI65 bear <=0.95":{"x":-1.67,"w":29.31},"MDT bear <=0.81":{"x":-3.25,"w":25.49}};
-let MOMD=null;
-function momCalc(){
-  if(MOMD&&MOMD.cl===CL)return MOMD;
-  const out={},dts=CL?.dates||[];
-  const avg=(a,e,n)=>{if(e-n+1<0)return null;let t=0;for(let j=e-n+1;j<=e;j++){const v=a[j];if(!isNum(v)||v<=0)return null;t+=v}return t/n};
-  const at=(a,e)=>e>=0&&isNum(a[e])&&a[e]>0?a[e]:null;
-  for(const [sym,a] of Object.entries(CL?.c||{})){
-    if(!D.by[sym]||!Array.isArray(a))continue;const e=a.length-1,c=at(a,e);if(!c)continue;
-    const r={};
-    for(const n of [3,5,10,25,63]){const p=at(a,e-n);r["m"+n]=p?c/p:null}
-    const mdtAt=k=>{const p=at(a,e-k),m=avg(a,e-k,126);return p&&m?p/m:null};
-    const a7=avg(a,e,7),a65=avg(a,e,65);r.ti65=a7&&a65?a7/a65:null;
-    const b7=avg(a,e-25,7),b65=avg(a,e-25,65);r.ti65p=b7&&b65?b7/b65:null;
-    r.mdt=mdtAt(0);r.mdt25=mdtAt(25);r.mdt50=mdtAt(50);
-    const p126=at(a,e-126),p250=at(a,e-250);
-    if(p250){let sm=0,sq=0,k=0,okv=true;for(let j=e-249;j<=e;j++){const x=at(a,j),y=at(a,j-1);if(!x||!y){okv=false;break}const l=Math.log(x/y);sm+=l;sq+=l*l;k++}
-      if(okv&&k>1){const sd=Math.sqrt(Math.max(0,(sq-sm*sm/k)/(k-1)))*Math.sqrt(250);if(sd>0){r._r6=(c/p126-1)/sd;r._r12=(c/p250-1)/sd}}}
-    r.r12=p250?(c/p250-1)*100:null;
-    if(e>=89){let ok=true;const y=[];for(let j=e-89;j<=e;j++){const v=at(a,j);if(!v){ok=false;break}y.push(Math.log(v))}
-      if(ok){const n=90,mx=(n-1)/2,my=y.reduce((t,v)=>t+v,0)/n;let sxy=0,sxx=0,syy=0;y.forEach((v,i)=>{sxy+=(i-mx)*(v-my);sxx+=(i-mx)**2;syy+=(v-my)**2});
-        const b=sxy/sxx,r2=syy>0?sxy*sxy/(sxx*syy):0;r.cl90=(Math.exp(b*250)-1)*r2*100}}
-    out[sym]=r}
-  return MOMD={cl:CL,by:out,asof:dts[dts.length-1]||null}}
-function momScore(rows){/* the NSE-style score across exactly the rows being ranked */
-  const ok=rows.filter(r=>isNum(r._r6)&&isNum(r._r12));
-  const zs=k=>{const v=ok.map(r=>r[k]),m=v.reduce((t,x)=>t+x,0)/(v.length||1),sd=Math.sqrt(v.reduce((t,x)=>t+(x-m)**2,0)/(v.length||1))||1;return r=>(r[k]-m)/sd};
-  const z6=zs("_r6"),z12=zs("_r12");ok.forEach(r=>r._z=.5*z6(r)+.5*z12(r));
-  const srt=[...ok].sort((a,b)=>a._z-b._z),n=srt.length;srt.forEach((r,i)=>r.nms=n>1?Math.max(1,Math.min(99,Math.round(1+i/(n-1)*98))):50);
-  rows.forEach(r=>{if(!isNum(r._z))r.nms=null})}
-const MOMP=[["all","All stocks"],["ti65","TI65 bullish"],["yti65","Young TI65"],["mdt","MDT bullish"],["nmdt","New MDT"],["both","TI65 + MDT"],["nse","Top 50 NSE score"],["bear","Bearish — avoid"]];
-const MOMPT={all:"Every stock, sorted by the column you pick.",ti65:"TI65 ≥ 1.05: the 7-day average is at least 5% above the 65-day average.",yti65:"TI65 ≥ 1.05 today but ≤ 1.05 25 sessions ago: momentum that has just started.",
-  mdt:"MDT ≥ 1.19: the close is at least 19% above its 126-day average.",nmdt:"MDT ≥ 1.19 today but below 1.19 25 sessions ago (MDT25): a stock that has just entered long-term momentum.",
-  both:"TI65 ≥ 1.05 and MDT ≥ 1.19: short and long momentum agree.",nse:"The 50 stocks with the highest NSE-style momentum score (6- and 12-month return, each divided by volatility).",
-  bear:"TI65 ≤ 0.95 or MDT ≤ 0.81: falling momentum. In the test these stocks lagged the average — a list to avoid or exit."};
-function momFilter(r,p){switch(p){case "ti65":return r.ti65>=1.05;case "yti65":return r.ti65>=1.05&&isNum(r.ti65p)&&r.ti65p<=1.05;case "mdt":return r.mdt>=1.19;
-  case "nmdt":return r.mdt>=1.19&&isNum(r.mdt25)&&r.mdt25<1.19;case "both":return r.ti65>=1.05&&r.mdt>=1.19;case "bear":return (isNum(r.ti65)&&r.ti65<=.95)||(isNum(r.mdt)&&r.mdt<=.81);default:return true}}
-function momHtml(){
-  if(!CL||!CL.dates?.length)return `<div class="card empty">The daily closes are not in today's data, so momentum cannot be worked out.</div>`;
-  const f=st.mom,M=momCalc();
-  let all=Object.entries(M.by).map(([s,m])=>{const x=D.by[s];return {...m,s,n:x.n,px:x.px,r:x.r||{},rs:x.rs,rsp:x.rsp,st:x.st,std:x.std,stdc:x.stdc,sec:x.sec,ind:x.ind,mc:x.mc,lq:x.lq,vr:x.vr,
-    chg:isNum(x.px)&&isNum(x.r?.["1D"])?x.px-x.px/(1+x.r["1D"]/100):null}});
-  if(f.lq)all=all.filter(r=>r.lq!==0);
-  momScore(all);
-  const cnt=p=>all.filter(r=>momFilter(r,p)).length;
-  let rows=all;const q=(f.q||"").trim().toUpperCase();
-  if(q)rows=all.filter(r=>r.s.includes(q)||String(r.n||"").toUpperCase().includes(q));
-  else if(f.p==="nse")rows=all.filter(r=>isNum(r.nms)).sort((a,b)=>b._z-a._z).slice(0,50);
-  else rows=all.filter(r=>momFilter(r,f.p));
-  const rat=(v,lo,hi)=>!isNum(v)?"–":`<span class="num mr ${v>=hi?"mr-hi":v>=1?"mr-up":v<=lo?"mr-lo":"mr-dn"}">${v.toFixed(2)}</span>`;
-  const mom=n=>({k:"m"+n,label:n+"-Day Momentum",fmt:r=>rat(r["m"+n],n<=5?.95:n<=10?.9:n<=25?.85:.8,n<=5?1.08:n<=10?1.15:n<=25?1.25:1.5),csv:r=>isNum(r["m"+n])?r["m"+n].toFixed(3):""});
-  const cols=[{k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s,r.n),sort:r=>r.s},
-    {k:"px",label:"Price",fmt:r=>`<span class="num">${inr(r.px)}</span>`},
-    {k:"chg",label:"₹ Move today",fmt:r=>`<span class="num ${cls(r.chg)}">${isNum(r.chg)?(r.chg>0?"+":r.chg<0?"−":"")+Math.abs(r.chg).toFixed(2):"–"}</span>`},
-    {k:"d1",label:"% Today",fmt:r=>`<span class="num ${cls(r.r["1D"])}">${sgn(r.r["1D"],2)}</span>`,sort:r=>r.r["1D"],csv:r=>r.r["1D"]??""},
-    {k:"ytd",label:"% YTD",fmt:r=>`<span class="num ${cls(r.r.YTD)}">${sgn(r.r.YTD,2)}</span>`,sort:r=>r.r.YTD,csv:r=>r.r.YTD??""},
-    mom(3),mom(5),mom(10),mom(25),mom(63),
-    {k:"ti65",label:"TI65",fmt:r=>rat(r.ti65,.95,1.05),csv:r=>isNum(r.ti65)?r.ti65.toFixed(3):""},
-    {k:"mdt",label:"MDT",fmt:r=>rat(r.mdt,.81,1.19),csv:r=>isNum(r.mdt)?r.mdt.toFixed(3):""},
-    {k:"mdt25",label:"MDT25",fmt:r=>rat(r.mdt25,.81,1.19),csv:r=>isNum(r.mdt25)?r.mdt25.toFixed(3):""},
-    {k:"mdt50",label:"MDT50",fmt:r=>rat(r.mdt50,.81,1.19),csv:r=>isNum(r.mdt50)?r.mdt50.toFixed(3):""},
-    {k:"nms",label:"NSE Mom score",fmt:r=>rsPill(r.nms)},
-    {k:"r12",label:"12M %",fmt:r=>`<span class="num ${cls(r.r12)}">${sgn(r.r12,1)}</span>`},
-    {k:"cl90",label:"Clenow 90",fmt:r=>`<span class="num ${cls(r.cl90)}">${isNum(r.cl90)?r.cl90.toFixed(0):"–"}</span>`},
-    {k:"rs",label:"RS",fmt:r=>rsPillX(r)},C.st];
-  if(!st.tbl.mom)st.tbl.mom={key:"m25",dir:-1,show:100};
-  const E=MOMEV,ev=(k,l)=>E[k]?`<tr><td class="l">${l}</td><td><span class="num ${cls(E[k].x)}">${sgn(E[k].x,1)}</span></td><td><span class="num">${Math.round(E[k].w)}%</span></td></tr>`:"";
-  return `<div class="momtiles">${[["ti65","TI65 bullish"],["mdt","MDT bullish"],["yti65","Young TI65"],["bear","Bearish"]].map(([p,l])=>`<button type="button" class="card tile momtile ${f.p===p?"on":""}" style="--tc:${p==="bear"?"#FF5C8A":p==="mdt"?"#8B7DFF":p==="yti65"?"#38BDF8":"#2DE6B0"}" data-momp="${p}" aria-pressed="${f.p===p}"><div class="k">${l}</div><div class="v num">${cnt(p).toLocaleString("en-IN")}</div><div class="d">${p==="bear"?"stocks losing momentum":"stocks"}</div></button>`).join("")}</div>
-  <div class="card"><div class="momtools">
-    <div class="seg momseg" role="group" aria-label="Momentum preset">${MOMP.map(([p,l])=>`<button type="button" data-momp="${p}" aria-pressed="${f.p===p}">${esc(l)}</button>`).join("")}</div>
-    <div class="momrow"><input class="search" type="search" id="momq" placeholder="Find any stock — symbol or name" value="${esc(f.q||"")}" aria-label="Find a stock">
-    <label class="check"><input type="checkbox" id="momlq" ${f.lq?"checked":""}>Liquid stocks only</label>
-    <span class="momnote">${q?"Searching every stock.":esc(MOMPT[f.p]||"")} · ${rows.length.toLocaleString("en-IN")} shown · closes to ${fmtDate(M.asof)}</span></div></div>
-    ${dtable("mom",rows,cols,{empty:q?"No stock matches that search.":"No stock fits this preset today."})}</div>
-  <details class="card how momhow"><summary><b>How each column is worked out</b></summary><div class="momdef">
-    <p><b>N-Day Momentum</b> (3, 5, 10, 25, 63): today's close ÷ the close N sessions ago, as Pradeep Bonde (Stockbee) sets it up. 1.00 = flat, 1.25 = up 25%, 0.90 = down 10%. 63 sessions is about 3 months; 25 about a month.</p>
-    <p><b>TI65</b> (Trend Intensity): 7-day average close ÷ 65-day average close. Green at 1.05 or more (bullish), red at 0.95 or less (bearish). <b>Young TI65</b> = bullish now but not 25 sessions ago.</p>
-    <p><b>MDT</b> (Modified Double Trouble): close ÷ 126-day (6-month) average close. Green at 1.19 or more, red at 0.81 or less. <b>MDT25</b> and <b>MDT50</b> are the same reading 25 and 50 sessions ago: a high MDT with a low MDT50 is new momentum; high on all three is lasting momentum.</p>
-    <p><b>NSE Mom score</b>: the method behind NSE's momentum indices — 6-month and 12-month return, each divided by the stock's 1-year volatility, turned into z-scores across the stocks in the list and averaged; shown as a rank from 1 to 99. <b>Clenow 90</b>: the 90-day exponential trend as a yearly %, multiplied by R² (how straight the trend is), from Andreas Clenow's <i>Stocks on the Move</i>.</p>
-    <p>The US version uses "$ move from open"; the site has no opening prices, so <b>₹ Move today</b> is the change from yesterday's close. Prices are split- and bonus-adjusted daily closes; a stock with too short a history shows "–". Every column sorts: tap its header.</p></div></details>
-  <details class="card how momhow"><summary><b>How these did on Indian stocks</b><span>58 month-ends, Nov 2021 to Sep 2026</span></summary><div class="momdef">
-    <p>Each month the liquid stocks (price ₹20+, median turnover ₹1 Cr+) were ranked by each column; the table shows how the top 10% did over the next 3 months against the average stock, and how often they beat it.</p>
-    <div class="tscroll"><table class="dt"><thead><tr><th class="l">Top 10% by</th><th>Next 3 months vs average</th><th>Months it beat the average</th></tr></thead><tbody>
-    ${ev("m3","3-Day Momentum")}${ev("m5","5-Day Momentum")}${ev("m10","10-Day Momentum")}${ev("m25","25-Day Momentum")}${ev("m63","63-Day Momentum")}${ev("ti65","TI65")}${ev("mdt","MDT")}${ev("clenow","Clenow 90")}${ev("nse","NSE Mom score")}${ev("m250","12M return")}</tbody></table></div>
-    <div class="tscroll"><table class="dt"><thead><tr><th class="l">Preset</th><th>Next 3 months vs average</th><th>Months it beat the average</th></tr></thead><tbody>
-    ${ev("TI65>=1.05","TI65 bullish")}${ev("Young TI65","Young TI65")}${ev("MDT>=1.19","MDT bullish")}${ev("New MDT (MDT25<1.19)","New MDT")}${ev("TI65>=1.05 & MDT>=1.19","TI65 + MDT")}${ev("TI65 bear <=0.95","TI65 bearish")}${ev("MDT bear <=0.81","MDT bearish")}</tbody></table></div>
-    <p><b>What it says.</b> Ranking by 3-, 5- or 10-day momentum gave no edge on its own: the biggest short-term gainers did no better than average over the next week or 3 months. Those columns are for Stockbee's momentum-burst trades, where the setup before the move matters more than the rank. Longer momentum worked better: MDT, the NSE score and the 12-month return led, and the bearish lists lagged the average in about 3 months of 4. The edge is modest — a few percent over 3 months — and the test only covers stocks listed today, so stocks that were delisted are missing and results look better than real life.</p></div></details>`}
+/* ════════════════════ PKC 15 ════════════════════
+   The momentum system with a market switch and gold; it took the place of the Momentum sub-tab (the address #mom still
+   works). pkc15.json (scripts/pkc15.py) brings the switch, the ranked list, every stock's exit line and the gold price.
+   The user's trades are a ledger kept with the watchlists (WL.pkc15: same storage, same sync); holdings, cash, gold,
+   profit and tax are always worked out again from that ledger, so correcting one entry corrects everything.
+   The site plans and records. It places no orders. */
+const K15={d:null,miss:false,v:store.get("k15v","today"),wait:null},G15="GOLDBEES";
+if(!["today","pf","list","how","test"].includes(K15.v))K15.v="today";
+async function k15Load(){if(K15.d||K15.miss)return;let j=window.EMBED?.pkc15||null;
+  if(!j){try{const r=await fetch(`data/pkc15.json?v=${encodeURIComponent(D.meta.generated||"")}`);j=r.ok?await r.json():null}catch(e){}}
+  if(j&&j.sw&&j.ln)K15.d=j;else K15.miss=true}
 
-/* ── update 43: Momentum portfolio. Rules as tested (see the Ranking view): hold the top N (20) liquid stocks by NSE
-   Mom score; at each month-end sell a holding only when it falls below rank N×2.5 (50), refill from the top.
-   Holdings live with the watchlists (same storage, same sync). Nothing is traded by the site. ── */
-const mpBook=()=>{const w=wlGet();if(!w.mom||!Array.isArray(w.mom.open))w.mom={open:[],closed:[],cap:0,cash:0,N:20,buf:2.5,last:null,b0:null,d0:null};
-  const m=w.mom;m.closed=m.closed||[];m.N=m.N||20;m.buf=m.buf||2.5;return m};
-const mpYM=d=>d?String(d).slice(0,7):"";
-function mpRank(){/* the tested universe: liquid list, price ₹20+, median turnover ₹1 Cr+; ranked by NSE Mom score */
-  const M=momCalc(),rows=[];
-  for(const [s,m] of Object.entries(M.by)){const x=D.by[s];if(!x||x.lq===0||!(x.px>=20)||!(isNum(x.to)?x.to>=1:true))continue;rows.push({...m,s})}
-  momScore(rows);const ok=rows.filter(r=>isNum(r._z)).sort((a,b)=>b._z-a._z);ok.forEach((r,i)=>r.rk=i+1);
-  return {list:ok,by:Object.fromEntries(ok.map(r=>[r.s,r]))}}
-function mpPlan(B,R){
-  const lim=Math.round(B.N*B.buf),held=new Set(B.open.map(o=>o.s));
-  const sells=B.open.filter(o=>{const r=R.by[o.s];return !r||r.rk>lim||!isNum(pxOf(o.s))});
-  const keeps=B.open.filter(o=>!sells.includes(o));
-  const nb=Math.max(0,B.N-keeps.length),buys=R.list.filter(r=>!held.has(r.s)&&isNum(pxOf(r.s))).slice(0,nb);
-  const sellCash=sells.reduce((t,o)=>t+(isNum(pxOf(o.s))?o.q*pxOf(o.s):0),0);
-  const keepVal=keeps.reduce((t,o)=>t+o.q*pxOf(o.s),0),cash=(B.cash||0)+sellCash,total=keepVal+cash;
-  const per=buys.length?Math.min(total/B.N,cash/buys.length):0;
-  const bq=buys.map(r=>{const px=pxOf(r.s),q=Math.floor(per/px);return {s:r.s,rk:r.rk,px,q,amt:q*px}});
-  return {lim,sells,keeps,buys:bq,cashAfter:cash-bq.reduce((t,b)=>t+b.amt,0)}}
-function mpValue(B){return (B.cash||0)+B.open.reduce((t,o)=>t+(isNum(pxOf(o.s))?o.q*pxOf(o.s):o.q*o.p),0)}
-function mpHtml(){
-  const B=mpBook(),R=mpRank(),asof=D.meta.asof,rs=v=>`₹${Math.round(v).toLocaleString("en-IN")}`;
-  if(!B.open.length&&!B.cap)return `<div class="card mpstart"><h3>Start a momentum portfolio</h3>
-    <p>The site will pick the ${B.N} highest-ranked liquid stocks by NSE Mom score, size each at an equal share of your capital, and from then on tell you at each month-end what to sell and what to buy. It only plans and records; you place the orders with your broker.</p>
-    <form id="mpnew" class="mpform"><label>Capital ₹<input name="cap" type="number" min="10000" step="1000" inputmode="decimal" required placeholder="e.g. 1000000"></label>
-      <label>Number of stocks<input name="n" type="number" min="5" max="40" step="1" value="${B.N}"></label>
-      <button class="btn" type="submit">Show the starting trades</button></form>
-    <p class="note">Tested rules: 20 stocks, sell below rank 50, checked monthly — in re-tests on 2021–26 it made 25–39% a year before tax depending on the rebalance day, with falls of 36–51% from peaks. Delisted stocks are missing from the data, so expect less. See "How these did" in the Ranking view.</p></div>`;
-  const P=mpPlan(B,R),val=mpValue(B),ret=B.cap>0?(val/B.cap-1)*100:null,bp=benchPx(),bret=isNum(bp)&&B.b0>0?(bp/B.b0-1)*100:null;
-  const due=!B.last||mpYM(asof)>mpYM(B.last),nTr=P.sells.length+P.buys.filter(b=>b.q>0).length;
-  const card=(k,v,d,c="")=>`<div class="card tile"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="d">${d}</div></div>`;
-  let h=`<div class="tiles mptiles">${card("Portfolio value",rs(val),`started with ${rs(B.cap)}${B.d0?" on "+fmtDate(B.d0):""}`)}
-    ${card("Return",sgn(ret,1),isNum(bret)?`Nifty 500 ${sgn(bret,1)} over the same time`:"",cls(ret))}
-    ${card("Holdings",`${B.open.length} <small>/ ${B.N}</small>`,`cash ${rs(B.cash||0)}`)}
-    ${card("Next rebalance",due?"Due now":"Month-end",B.last?`last done ${fmtDate(B.last)}`:"not done yet",due?"up":"")}</div>`;
-  h+=`<div class="card mpplan ${due?"due":""}"><div class="mphd"><h3>${due?"Trades to place now":"Trades if you rebalanced today"}</h3><span>Prices: close of ${fmtDate(asof)} · sell when rank is worse than ${P.lim}</span></div>`;
-  if(!nTr)h+=`<p class="mpnone">No trades: every holding is still in the top ${P.lim}${P.buys.length?"":" and the portfolio is full"}.</p>`;
-  else{
-    h+=`<div class="mpcols"><div><h4 class="down">Sell ${P.sells.length}</h4>${P.sells.length?`<table class="mpt"><tr><th class="l">Stock</th><th>Rank now</th><th>Qty</th><th>P&amp;L</th></tr>${P.sells.map(o=>{const px=pxOf(o.s),r=R.by[o.s],pl=isNum(px)?(px/o.p-1)*100:null;
-      return `<tr><td class="l">${symBtn(o.s)}</td><td class="num">${r?r.rk:"out"}</td><td class="num">${o.q.toLocaleString("en-IN")}</td><td class="num ${cls(pl)}">${sgn(pl,1)}</td></tr>`}).join("")}</table>`:`<p class="mpnone">Nothing to sell.</p>`}</div>
-      <div><h4 class="up">Buy ${P.buys.filter(b=>b.q>0).length}</h4>${P.buys.length?`<table class="mpt"><tr><th class="l">Stock</th><th>Rank</th><th>Price</th><th>Qty</th><th>Amount</th></tr>${P.buys.map(b=>`<tr><td class="l">${symBtn(b.s)}</td><td class="num">${b.rk}</td><td class="num">${inr(b.px)}</td><td class="num">${b.q?b.q.toLocaleString("en-IN"):"–"}</td><td class="num">${b.q?rs(b.amt):"too little cash"}</td></tr>`).join("")}</table>`:`<p class="mpnone">Portfolio is full.</p>`}</div></div>
-      <div class="mpact"><button type="button" class="btn" id="mprec">I placed these trades — record them</button><span>Records at the close prices shown. Edit a holding afterwards if your fill price was different.</span></div>`}
-  h+=`</div>`;
-  const lim=P.lim,hold=B.open.map(o=>{const px=pxOf(o.s),r=R.by[o.s];return {...o,n:D.by[o.s]?.n,px,val:isNum(px)?px*o.q:null,ret:isNum(px)?(px/o.p-1)*100:null,rk:r?r.rk:null,st:D.by[o.s]?.st,std:D.by[o.s]?.std}});
-  if(!st.tbl.mph)st.tbl.mph={key:"rk",dir:1,show:100};
-  h+=`<div class="card"><div class="mphd"><h3>Holdings</h3><span><button type="button" class="ghost" id="mpadd">＋ Add a holding</button></span></div>${dtable("mph",hold,[
-    {k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s,r.n),sort:r=>r.s},
-    {k:"rk",label:"Rank now",fmt:r=>`<span class="mprk ${r.rk==null?"out":r.rk<=B.N?"in":r.rk<=lim?"mid":"out"}">${r.rk??"out"}</span>`,sort:r=>r.rk??9999},
-    {k:"d",label:"Bought",fmt:r=>`<span class="num">${fmtDate(r.d)}</span>`,sort:r=>r.d},
-    {k:"p",label:"Buy ₹",fmt:r=>`<span class="num">${inr(r.p)}</span>`},{k:"q",label:"Qty",fmt:r=>`<span class="num">${r.q.toLocaleString("en-IN")}</span>`},
-    {k:"px",label:"Now ₹",fmt:r=>`<span class="num">${inr(r.px)}</span>`},{k:"val",label:"Value ₹",fmt:r=>`<span class="num">${isNum(r.val)?Math.round(r.val).toLocaleString("en-IN"):"–"}</span>`},
-    {k:"ret",label:"Return",fmt:r=>`<span class="num ${cls(r.ret)}">${sgn(r.ret,1)}</span>`},C.st,
-    {k:"_e",label:"",fmt:r=>`<button type="button" class="ghost" data-mped="${esc(r.s)}">Edit</button>`,sort:()=>0,csv:()=>""}],{empty:"No holdings yet.",csv:true})}</div>`;
-  if(B.closed.length){const cl=B.closed.map((c,i)=>({...c,i,pl:(c.op/c.p-1)*100,amt:(c.op-c.p)*c.q}));if(!st.tbl.mpc)st.tbl.mpc={key:"od",dir:-1,show:50};
-    const won=cl.filter(c=>c.pl>0).length;
-    h+=`<div class="card"><div class="mphd"><h3>Closed trades</h3><span>${cl.length} trades · ${Math.round(won/cl.length*100)}% winners · net ${rs(cl.reduce((t,c)=>t+c.amt,0))}</span></div>${dtable("mpc",cl,[
-      {k:"s",label:"Stock",l:1,fmt:r=>symBtn(r.s),sort:r=>r.s},{k:"d",label:"Bought",fmt:r=>`<span class="num">${fmtDate(r.d)}</span>`},{k:"od",label:"Sold",fmt:r=>`<span class="num">${fmtDate(r.od)}</span>`},
-      {k:"p",label:"Buy ₹",fmt:r=>`<span class="num">${inr(r.p)}</span>`},{k:"op",label:"Sell ₹",fmt:r=>`<span class="num">${inr(r.op)}</span>`},{k:"q",label:"Qty",fmt:r=>`<span class="num">${r.q}</span>`},
-      {k:"pl",label:"Return",fmt:r=>`<span class="num ${cls(r.pl)}">${sgn(r.pl,1)}</span>`},{k:"amt",label:"P&L ₹",fmt:r=>`<span class="num ${cls(r.amt)}">${Math.round(r.amt).toLocaleString("en-IN")}</span>`}],{csv:true})}</div>`}
-  h+=`<details class="card how momhow"><summary><b>The rules and settings</b></summary><div class="momdef">
-    <p><b>Once a month, on the last trading day:</b> open this view after the evening update. Sell every holding whose rank has fallen below ${lim}. Buy the highest-ranked stocks you don't own until you hold ${B.N}. Do nothing between month-ends.</p>
-    <p><b>Ranking:</b> NSE Mom score among liquid stocks priced ₹20+ with median turnover of ₹1 Cr+ a day. <b>Size:</b> each new buy gets an equal share (portfolio value ÷ ${B.N}), limited by the cash you have. Holdings that grew are not trimmed.</p>
-    <p><b>Expect:</b> falls of 25–40% from a peak at some point; short-term gains are taxed at 20%. The site records what you tell it; it places no orders.</p>
-    <form id="mpset" class="mpform"><label>Number of stocks<input name="n" type="number" min="5" max="40" step="1" value="${B.N}"></label>
-      <label>Sell below rank (× stocks)<input name="b" type="number" min="1.5" max="4" step="0.5" value="${B.buf}"></label>
-      <label>Cash ₹<input name="c" type="number" min="0" step="1" value="${Math.round(B.cash||0)}"></label>
-      <button class="btn" type="submit">Save settings</button><button type="button" class="ghost danger" id="mpreset">Delete the portfolio</button></form></div></details>`;
-  return h}
-function mpRecord(){const B=mpBook(),R=mpRank(),P=mpPlan(B,R),d=D.meta.asof;
-  for(const o of P.sells){const px=pxOf(o.s);B.cash=(B.cash||0)+o.q*px;B.closed.unshift({s:o.s,d:o.d,p:o.p,q:o.q,od:d,op:px});B.open=B.open.filter(x=>x!==o)}
-  for(const b of P.buys){if(!b.q)continue;B.cash-=b.amt;B.open.push({s:b.s,d,p:b.px,q:b.q})}
-  B.cash=Math.round(B.cash*100)/100;B.last=d;if(!B.d0){B.d0=d;B.b0=benchPx()}wlSave();toast("Trades recorded");renderMomentum()}
-function mpEdit(sym){const B=mpBook(),it=sym?B.open.find(o=>o.s===sym):null;
-  modal(`<form class="mbdlg"><h3>${it?`Edit ${esc(sym)}`:"Add a holding"}</h3>${it?"":`<label>Symbol<input name="s" autocomplete="off" spellcheck="false" style="text-transform:uppercase" required></label>`}
-    <div class="mbform"><label>Buy price ₹<input name="p" type="number" step="any" min="0.01" value="${it?it.p:""}" required></label><label>Quantity<input name="q" type="number" step="1" min="1" value="${it?it.q:""}" required></label>
-    <label>Buy date<input name="d" type="date" max="${D.meta.asof}" value="${it?it.d:D.meta.asof}" required></label></div>
-    ${it?"":`<label class="check"><input type="checkbox" name="pay" checked> Pay for it from the portfolio cash</label>`}
-    <p class="err" id="mperr" hidden></p>
-    <div class="acts">${it?`<button type="button" class="ghost danger" id="mpsell">Sold it</button><button type="button" class="ghost danger" id="mprm">Remove (not a sale)</button>`:""}<button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Save</button></div></form>`,
-  fd=>{const s=it?sym:String(fd.get("s")||"").trim().toUpperCase(),p=+fd.get("p"),q=Math.round(+fd.get("q")),d=String(fd.get("d")||D.meta.asof),er=$("#mperr");
-    const bad=m=>{er.hidden=false;er.textContent=m;return false};
-    if(!D.by[s])return bad(`“${s}” is not a stock on this site.`);if(!(p>0)||!(q>0))return bad("Enter the buy price and quantity.");
-    if(!it&&B.open.some(o=>o.s===s))return bad(`${s} is already held — edit it instead.`);
-    if(it){if(fd.get("pay")===null)B.cash=(B.cash||0)+it.p*it.q-p*q;Object.assign(it,{p,q,d})}
-    else{if(fd.get("pay"))B.cash=(B.cash||0)-p*q;B.open.push({s,d,p,q})}
-    wlSave();renderMomentum()});
-  $("#mprm")?.addEventListener("click",()=>{B.open=B.open.filter(o=>o!==it);wlSave();modalClose();renderMomentum()});
-  $("#mpsell")?.addEventListener("click",()=>{const px=pxOf(sym);if(!isNum(px))return;B.cash=(B.cash||0)+px*it.q;B.closed.unshift({s:it.s,d:it.d,p:it.p,q:it.q,od:D.meta.asof,op:px});B.open=B.open.filter(o=>o!==it);wlSave();modalClose();toast(`${sym} sold at ${inr(px)}`);renderMomentum()})}
-function mpWire(v){
-  $("#mpnew")?.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target),cap=+fd.get("cap"),n=Math.max(5,Math.min(40,Math.round(+fd.get("n")||20)));if(!(cap>=10000))return;
-    const B=mpBook();Object.assign(B,{cap,cash:cap,N:n,open:[],closed:[],last:null,d0:null,b0:null});wlSave();renderMomentum()});
-  $("#mprec")?.addEventListener("click",()=>modal(`<form><h3>Record these trades?</h3><p>Only press this after you have placed the orders with your broker. Holdings are recorded at the close prices shown; edit any holding afterwards to put in your real fill price.</p><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Record</button></div></form>`,()=>{setTimeout(mpRecord,0)}));
-  $("#mpadd")?.addEventListener("click",()=>mpEdit(null));
-  v.querySelectorAll("[data-mped]").forEach(b=>b.addEventListener("click",()=>mpEdit(b.dataset.mped)));
-  $("#mpset")?.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target),B=mpBook();B.N=Math.max(5,Math.min(40,Math.round(+fd.get("n")||20)));B.buf=Math.max(1.5,Math.min(4,+fd.get("b")||2.5));
-    const c=+fd.get("c");if(isNum(c)&&c>=0)B.cash=c;wlSave();toast("Saved");renderMomentum()});
-  $("#mpreset")?.addEventListener("click",()=>modal(`<form><h3>Delete the momentum portfolio?</h3><p>Holdings, closed trades and settings are removed. This cannot be undone.</p><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn danger" type="submit">Delete</button></div></form>`,()=>{const w=wlGet();delete w.mom;wlSave();setTimeout(renderMomentum,0)}))}
-function renderMomentum(){
-  if(!CL){$("#view").innerHTML=`<div class="card empty">Loading the daily closes…</div>`;clLoad().then(()=>{if(st.tab==="mom")renderMomentum()});return}
-  $("#view").innerHTML=`<div class="sec-head"><div><h2>${st.momv==="pf"?"Momentum portfolio":"Momentum ranking"}</h2><p>${st.momv==="pf"?"The tested rules as a portfolio: hold the top 20 liquid stocks by NSE Mom score, check once a month on the last trading day, sell a holding only when it drops below rank 50, refill from the top. The site plans and records; you place the orders.":"Pradeep Bonde's (Stockbee) momentum ranking, laid out like the Deepvue preset with TI65 and MDT, worked out for NSE stocks. Sort by any column to find the fastest movers; the presets are Stockbee's absolute-momentum scans."}</p></div></div>`+`<div class="subtabs" role="group" aria-label="Momentum views"><button type="button" data-momv="rank" aria-pressed="${st.momv!=="pf"}">Ranking</button><button type="button" data-momv="pf" aria-pressed="${st.momv==="pf"}">Portfolio<span class="c">${mpBook().open.length||""}</span></button></div>`+(st.momv==="pf"?mpHtml():momHtml());
-  wireTables($("#view"),renderMomentum);const v=$("#view");
-  v.querySelectorAll("[data-momv]").forEach(b=>b.addEventListener("click",()=>{st.momv=b.dataset.momv;store.set("momv",st.momv);renderMomentum()}));mpWire(v);
-  const mk=()=>store.set("mom",{p:st.mom.p,lq:st.mom.lq});
-  v.querySelectorAll("[data-momp]").forEach(b=>b.addEventListener("click",()=>{st.mom.p=b.dataset.momp;st.mom.q="";if(st.tbl.mom)st.tbl.mom.show=100;
-    if(st.mom.p==="nse"&&st.tbl.mom)st.tbl.mom.key="nms",st.tbl.mom.dir=-1;mk();renderMomentum()}));
-  $("#momq")?.addEventListener("input",e=>{st.mom.q=e.target.value;renderMomentum();const n=$("#momq");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}});
-  $("#momlq")?.addEventListener("change",e=>{st.mom.lq=e.target.checked;mk();renderMomentum()});
-}
+/* ── the ledger. t: in / out (money), buy / sell (s, q, p), split (s, kq, kp) ── */
+const k15Book=()=>{const B=wlGet().pkc15;return B&&Array.isArray(B.tx)?B:null};
+const k15Id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const k15Fee=(s,v)=>v*(s===G15?.0003:.0012);                                  /* STT, exchange, stamp duty, GST: about 0.12% for shares */
+const k15Sort=tx=>tx.filter(t=>!t.off).map((t,i)=>[t,i]).sort((a,b)=>a[0].d<b[0].d?-1:a[0].d>b[0].d?1:((a[0].t==="split"?0:1)-(b[0].t==="split"?0:1))||a[1]-b[1]).map(x=>x[0]);
+function k15Replay(B,upto){
+  const S={cash:0,put:0,lots:{},real:[],fee:0,err:[],last:{},sold:{}};
+  for(const t of k15Sort(B.tx)){if(upto&&t.d>upto)continue;
+    if(t.t==="in"){S.cash+=t.a;S.put+=t.a}else if(t.t==="out"){S.cash-=t.a;S.put-=t.a}
+    else if(t.t==="buy"){const f=k15Fee(t.s,t.q*t.p);S.cash-=t.q*t.p+f;S.fee+=f;(S.lots[t.s]=S.lots[t.s]||[]).push({q:t.q,p:t.p,d:t.d,w:t.w||t.d,f:f/t.q});S.last[t.s]=t.p}
+    else if(t.t==="sell"){const L=S.lots[t.s]||[];let q=t.q;const have=L.reduce((a,l)=>a+l.q,0);if(q>have+1e-6){S.err.push(t.i);q=have}
+      if(!(q>0))continue;const f=k15Fee(t.s,q*t.p);S.cash+=q*t.p-f;S.fee+=f;S.last[t.s]=t.p;S.sold[t.s]=t.d;
+      while(q>1e-9&&L.length){const l=L[0],n=Math.min(q,l.q);S.real.push({s:t.s,q:n,b:l.p,p:t.p,d0:l.d,d1:t.d,g:n*(t.p-l.p-l.f)-f*n/Math.min(t.q,have)});l.q-=n;q-=n;if(l.q<1e-9)L.shift()}
+      if(!L.length)delete S.lots[t.s]}
+    else if(t.t==="split"){const L=S.lots[t.s];if(!L)continue;const old=L.reduce((a,l)=>a+l.q,0);for(const l of L){l.q*=t.kq;l.p*=t.kp;l.f/=t.kq}
+      const nw=Math.floor(old*t.kq+1e-6),sum=L.reduce((a,l)=>a+l.q,0);if(sum>nw&&nw>0)L[L.length-1].q-=sum-nw;if(S.last[t.s])S.last[t.s]*=t.kp}}
+  S.h=Object.entries(S.lots).filter(([s])=>s!==G15).map(([s,L])=>{const q=L.reduce((a,l)=>a+l.q,0);return {s,q,avg:L.reduce((a,l)=>a+l.q*l.p,0)/q,d:L[0].d,w:L[0].w}});
+  const g=S.lots[G15]||[];S.gq=g.reduce((a,l)=>a+l.q,0);S.gavg=S.gq?g.reduce((a,l)=>a+l.q*l.p,0)/S.gq:0;return S}
+const k15Px=(K,S,s)=>s===G15?(K.gold?.px??S?.last?.[G15]??null):(K.ln[s]?.[0]??pxOf(s)??S?.last?.[s]??null);
+function k15Value(K,S){let sh=0;for(const h of S.h)sh+=h.q*(k15Px(K,S,h.s)??h.avg);const go=S.gq*(k15Px(K,S,G15)??0);return {sh,go,cash:S.cash,all:sh+go+S.cash}}
+
+/* ── what to do at the next open: exactly the tested rules ── */
+const k15Days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+function k15Plan(B,S,K){
+  const on=K.sw.on,V=k15Value(K,S),slot=V.all/K.slots,gold=B.idle!=="cash",sells=[],keeps=[],check=[],stuck=[],stk=B.stuck||{};
+  for(const h of S.h){const l=K.ln[h.s],px=k15Px(K,S,h.s);
+    if(!on)sells.push({...h,px,why:"off"});
+    else if(!l){check.push({...h,px});keeps.push(h)}
+    else if(l[2]&&l[2]>=h.w)sells.push({...h,px,why:"line",em:l[1],on:l[2],late:l[2]<K.asof});
+    else keeps.push(h)}
+  for(let i=sells.length;i--;)if(stk[sells[i].s]===K.asof){const h=sells.splice(i,1)[0];stuck.unshift(h);keeps.push(h)}   /* locked today: no money from it, its slot stays taken */
+  const held=new Set(S.h.map(h=>h.s)),free=on?Math.max(0,K.slots-keeps.length):0,skip=B.skip||{};
+  const okSkip=s=>skip[s]==="x"||skip[s]===K.asof,ready=K.pool.filter(x=>x.rk<=K.top&&x.w==="ok"&&!held.has(x.s)&&!okSkip(x.s)&&!(S.sold[x.s]>K.asof));
+  const gpx=k15Px(K,S,G15),gv=V.go,back=sells.reduce((a,h)=>a+h.q*(h.px??h.avg)*.997,0);
+  let have=Math.max(0,S.cash)+back+(gold?gv*.995:0);const buys=[],reserve=[],small=[];
+  for(const x of ready){if(buys.length>=free){if(reserve.length<5)reserve.push(x);continue}
+    const amt=Math.min(slot,.05*(x.to||0)*1e7,have)*.997,q=Math.floor(amt/x.px);
+    if(!(slot>0)||amt<slot*.2||q<1){small.push(x);continue}
+    buys.push({...x,q,amt:q*x.px});have-=q*x.px*1.0012}
+  const spend=buys.reduce((a,b)=>a+b.amt*1.0012,0),free$=S.cash+back-spend;let gs=null,gb=null,nx=null;
+  if(gold&&free$<-1&&S.gq>0){const q=gpx?Math.min(S.gq,Math.ceil(-free$*1.005/gpx)):null;gs={q,amt:gpx?q*gpx:-free$,px:gpx}}
+  else if(!gold&&S.gq>0)gs={q:S.gq,amt:S.gq*(gpx||0),px:gpx,all:true};
+  else if(gold&&free$>0){const parts=B.parts||1,wk=Math.max(0,Math.floor(k15Days(B.d0,K.next)/7)),gf=Math.min(1,(1+wk)/parts),idle=gv+free$;
+    const amt=Math.min(free$,idle*gf-gv)*.997,q=gpx?Math.floor(amt/gpx):null;
+    if(gf<1&&amt<=Math.max(V.all*.01,gpx||0))nx={done:1+wk,of:parts,d:new Date(Date.parse(B.d0)+(wk+1)*7*864e5).toISOString().slice(0,10)};
+    if(amt>Math.max(V.all*.01,gpx||0))gb={q,amt:gpx?q*gpx:amt,px:gpx,part:gf<1?Math.min(parts,1+wk):0,parts}}
+  return {on,V,slot,sells,keeps,check,stuck,free,buys,reserve,small,gs,gb,nx,ready,n:sells.length+buys.length+(gs?1:0)+(gb?1:0)}}
+
+/* ── tax estimate per financial year (April to March), first bought first sold ── */
+const k15Fy=d=>{const y=+d.slice(0,4);return d.slice(5,7)>="04"?y:y-1};
+const k15Long=(a,b)=>{const t=new Date(a+"T00:00:00Z");t.setUTCFullYear(t.getUTCFullYear()+1);return Date.parse(b)>t.getTime()};     /* held more than 12 months */
+function k15Tax(S,slab){const Y={};for(const r of S.real){const y=Y[k15Fy(r.d1)]=Y[k15Fy(r.d1)]||{st:0,lt:0,gs:0,n:0};y.n++;const L=k15Long(r.d0,r.d1);if(L)y.lt+=r.g;else if(r.s===G15)y.gs+=r.g;else y.st+=r.g}
+  let cs=0,cl=0;const out=[];                                                   /* losses carried forward: short, long */
+  for(const k of Object.keys(Y).map(Number).sort((a,b)=>a-b)){const y=Y[k];let g=y.gs,s=y.st,l=y.lt,sl=cs+Math.min(0,g)+Math.min(0,s),ll=cl+Math.min(0,l);g=Math.max(0,g);s=Math.max(0,s);l=Math.max(0,l);
+    const eat=(v,p)=>{const u=Math.min(-p,v);return [v-u,p+u]};[l,ll]=eat(l,ll);
+    for(const o of (slab>20?["g","s"]:["s","g"])){if(o==="g")[g,sl]=eat(g,sl);else [s,sl]=eat(s,sl)}[l,sl]=eat(l,sl);
+    out.push({y:k,...y,tax:1.04*(g*slab/100+s*.2+l*.125),left:sl+ll});cs=sl;cl=ll}
+  return out}
+
+/* ── value of the book on each day of the last year, against the Nifty 500; money added or taken out does not count as profit ── */
+function k15Curve(B,K){if(!CL||!CL.dates.length)return null;const T=k15Sort(B.tx);if(!T.length)return null;
+  const dates=CL.dates.filter(d=>d>=T[0].d);if(dates.length<2)return null;const gi=Object.fromEntries(K.gd.map((d,i)=>[d,K.gold?.c?.[i]])),bn=CL.c?.[benchName()]||[];
+  let prev=null,nav=100,cut=T[0].d<CL.dates[0];const o={d:[],v:[],n:[],b:[]};let b0=null;
+  if(cut){const s=(B.h||[]).filter(x=>x.d<=dates[0]).pop();nav=s?s.n:100}
+  const flows=T.filter(t=>t.t==="in"||t.t==="out");let pd="";
+  for(const d of dates){const S=k15Replay(B,d),i=CL.idx[d];let v=S.cash+S.gq*(gi[d]??S.last[G15]??0);
+    for(const h of S.h){const c=CL.c?.[h.s]?.[i];v+=h.q*(ADJ?adjQ(h.s,d,D.meta.asof):1)*(c??((S.last[h.s]??h.avg)/(ADJ?adjQ(h.s,d,D.meta.asof):1)))}
+    const f=flows.filter(t=>t.d>pd&&t.d<=d).reduce((a,t)=>a+(t.t==="in"?t.a:-t.a),0);
+    if(prev==null){if(f&&!cut)nav*=v/f}else if(prev+f>0)nav*=v/(prev+f);prev=v;pd=d;
+    const b=bn[i];if(b0==null&&isNum(b))b0=b/nav;o.d.push(d);o.v.push(v);o.n.push(nav);o.b.push(isNum(b)&&b0?b/b0:null)}
+  return o}
+function k15Splits(B){if(!ADJ)return 0;let n=0;const asof=D.meta.asof,first={};for(const t of B.tx)if(t.t==="buy"&&!t.off&&t.s!==G15&&(!first[t.s]||t.d<first[t.s]))first[t.s]=t.d;
+  for(const [s,d0] of Object.entries(first))for(const e of ADJ.s?.[s]||[]){if(!(e[0]>d0&&e[0]<=asof)||B.tx.some(t=>t.t==="split"&&t.s===s&&t.d===e[0]))continue;
+    const day=new Date(Date.parse(e[0])-864e5).toISOString().slice(0,10);if(!k15Replay(B,day).lots[s])continue;
+    B.tx.push({i:k15Id(),d:e[0],t:"split",s,kp:e[1],kq:e[2],k:e[3]||"split"});n++}
+  return n}
+
+/* ════ words ════ */
+const k15Rs=v=>!isNum(v)?"–":`${v<0?"−":""}₹${Math.abs(Math.round(v)).toLocaleString("en-IN")}`;
+const k15Lk=v=>{const a=Math.abs(v);return a>=1e7?`₹${(v/1e7).toFixed(2)} crore`:a>=1e5?`₹${(v/1e5).toFixed(2)} lakh`:k15Rs(v)};
+const k15Dy=(d,y)=>{const t=new Date(d+"T00:00:00");return `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][t.getDay()]} ${t.getDate()} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[t.getMonth()]}${y?" "+t.getFullYear():""}`};
+const k15N=v=>isNum(v)?v.toLocaleString("en-IN",{maximumFractionDigits:0}):"–";
+const k15Today=()=>{const d=new Date(Date.now()+330*6e4);return d.toISOString().slice(0,10)};          /* date in India */
+
+/* ════ drawing ════ */
+function k15Dial(q){const R=130,cx=160,cy=160,M=12,A=v=>Math.PI*(1-(Math.max(-M,Math.min(M,v))+M)/(2*M)),pt=(v,r)=>[cx+r*Math.cos(A(v)),cy-r*Math.sin(A(v))].map(n=>n.toFixed(1)).join(" ");
+  const arc=(a,b,c,w=20)=>`<path d="M${pt(a,R)}A${R} ${R} 0 0 1 ${pt(b,R)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  let tk="";for(const v of [-10,-5,5,10])tk+=`<path d="M${pt(v,R-16)}L${pt(v,R-24)}" stroke="var(--muted)" stroke-width="2"/>`;
+  const [lx,ly]=pt(-2,R+14).split(" "),[rx,ry]=pt(2,R+14).split(" ");
+  return `<svg viewBox="-6 -4 332 192" role="img" aria-label="Market gauge: the market index is ${sgn(q,1)} from its 125-day average. Below minus 2 percent turns shares off, above plus 2 percent turns shares on.">
+    ${arc(-M,-2.15,"var(--no)")}${arc(-1.85,1.85,"var(--rim)")}${arc(2.15,M,"var(--sh)")}${tk}
+    <text x="${lx-4}" y="${ly}" text-anchor="end" style="font-size:16px;font-weight:700" fill="var(--ink)">−2%</text><text x="${+rx+4}" y="${ry}" style="font-size:16px;font-weight:700" fill="var(--ink)">+2%</text>
+    <text x="22" y="182" text-anchor="middle" style="font-size:18px;font-weight:800" fill="var(--no-t)">OFF</text><text x="298" y="182" text-anchor="middle" style="font-size:18px;font-weight:800" fill="var(--sh-t)">ON</text>
+    <path d="M${pt(q,R-20)}L${cx+7*Math.sin(A(q))} ${cy+7*Math.cos(A(q))}L${cx-7*Math.sin(A(q))} ${cy-7*Math.cos(A(q))}Z" fill="var(--ink)"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--ink)"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--card)"/></svg>`}
+function k15Say(w){const q=w.q,a=`The market index is ${Math.abs(q).toFixed(1)}% ${q>=0?"above":"below"} its 125-day average.`;
+  return a+" "+(w.on?(q<-2?"If it is still more than 2% below at the next check, shares go OFF.":"Shares stay ON unless it is more than 2% below at a weekly check."):(q>2?"If it is still more than 2% above at the next check, shares go ON.":"It must be more than 2% above at a weekly check to turn shares ON."))}
+function k15Level(K,h){const l=K.ln[h.s];if(!l)return null;return (l[0]/l[1]-1)*100}
+const k15Fill=d=>d>=0?22+Math.min(d,45)/45*74:Math.max(5,22+d);
+const k15Lc=d=>d<0?"var(--no)":d<5?"var(--go)":"var(--sh)";
+function k15Mimic(K,B,S,P){const w=K.sw,on=w.on,c=on?"sh":"go",V=P?.V,tot=V?.all||0,n=S?S.h.length:0;
+  const gp=V&&tot>0?Math.max(0,Math.min(100,V.go/tot*100)):on?0:100,gold=!B||B.idle!=="cash";
+  const UP="M0 125H150V66H300",DN="M0 125H150V184H300",M1="M150 0V44H75V104",M2="M150 0V44H225V104";
+  const net=(vb,a,b,act)=>`<svg viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="${on?b:a}"/><path class="a" d="${act}" stroke="var(--${on?"sh":"gf"})"/><path class="f" d="${act}"/></svg>`;
+  const cells=[];for(let i=0;i<K.slots;i++){const h=S?.h[i],d=h?k15Level(K,h):null;cells.push(h?`<i style="--l:${k15Fill(d??10).toFixed(0)}%;--lc:${k15Lc(d??10)}"></i>`:`<i class="e"></i>`)}
+  const idle=gold?"gold":"cash";
+  return `<section class="panel mim" aria-label="Market switch">
+    <div class="mimh"><h2>${on?(n<K.slots?"Shares are ON. Fill the empty slots.":"Shares are ON. Hold your 15 stocks."):`Shares are OFF. Keep the money in ${idle}.`}</h2>
+      <p>${w.changed?`<b class="${on?"cs":"cn"}">This changed today.</b> `:""}The switch went ${on?"ON":"OFF"} on ${k15Dy(w.since,1)}. It is checked again on <b>${k15Dy(w.nr)}</b>, the last trading day of that week.</p></div>
+    <div class="flow"><div class="dial">${k15Dial(w.q)}<div class="rd num">${sgn(w.q,1)}</div><p class="rl">${k15Say(w)}</p></div>
+      <div class="pipes"><div class="pd">${net("0 0 300 250",UP,DN,on?UP:DN)}</div><div class="pm">${net("0 0 300 104",M1,M2,on?M1:M2)}</div>
+        <div class="valve" style="--vc:var(--${on?"sh":"no"});--vt:var(--${on?"sh":"no"}-t)"><span>${on?"ON":"OFF"}<small>shares</small></span></div></div>
+      <div class="vessels"><div class="ves${on?" live":""}" style="--vc:var(--sh)"><div class="vt"><b>Shares</b><span class="cs">${n} of ${K.slots} slots</span></div><div class="rack" aria-hidden="true">${cells.join("")}</div><span>${V?k15Lk(V.sh):on?"Your money goes here":"Empty while OFF"}</span></div>
+        <div class="ves${on?"":" live"}" style="--vc:var(--gf)"><div class="vt"><b>${gold?"Gold":"Cash"}</b>${gold?`<span class="cg">${K.gold?`₹${K.gold.px.toFixed(2)}`:""}</span>`:""}</div><div class="tank" aria-hidden="true"><i style="--l:${(gold?gp:V&&tot>0?Math.max(0,V.cash/tot*100):100).toFixed(0)}%"></i></div><span>${V?(gold?`${k15Lk(V.go)}${S.gq?`, ${k15N(S.gq)} units`:""}`:k15Lk(V.cash)):on?"Only idle money":"Your money goes here"}</span></div></div></div></section>`}
+
+/* one line of the job list */
+const k15Sym=(s,n)=>symBtn(s,n);
+function k15Steps(K,B,S,P){let i=0;const o=[],step=(c,what,why,bt)=>o.push(`<li class="stp ${c}"><span class="no">${++i}</span><div><div class="what">${what}</div><div class="why">${why}</div></div><div class="bt">${bt}</div></li>`);
+  for(const h of P.sells)step("s",`<em>Sell</em> all ${k15N(h.q)} shares of ${k15Sym(h.s)}`,h.why==="off"?`Shares are OFF, so every share is sold. Last price ₹${inr(h.px)}, about ${k15Rs(h.q*h.px)}.`
+    :`${h.late?`<b class="cn">This sale is late. Place it first.</b> `:""}It closed below its exit line on ${k15Dy(h.on)}. Last price ₹${inr(h.px)}, exit line ₹${inr(h.em)}, about ${k15Rs(h.q*h.px)}.`,`<button type="button" class="btn" data-k15="rec" data-r="s|${esc(h.s)}">Sold it</button><button type="button" class="ghost" data-k15="stuck" data-s="${esc(h.s)}">Could not sell</button>`);
+  if(P.gs)step("g",P.gs.q?`<em>Sell</em> ${k15N(P.gs.q)} units of GOLDBEES`:`<em>Sell</em> GOLDBEES worth ${k15Rs(P.gs.amt)}`,P.gs.all?"You chose cash for idle money, so the gold is sold.":`This pays for the new shares. About ${k15Rs(P.gs.amt)}.`,`<button type="button" class="btn" data-k15="rec" data-r="gs">Sold it</button>`);
+  for(const b of P.buys)step("b",`<em>Buy</em> ${k15N(b.q)} shares of ${k15Sym(b.s)}`,`${esc(b.n)}. Rank ${b.rk}. Last price ₹${inr(b.px)}, about ${k15Rs(b.amt)}. It is ${Math.abs(b.dp).toFixed(1)}% below its pivot of ₹${inr(b.pv)}.`,
+    `<button type="button" class="btn" data-k15="rec" data-r="b|${esc(b.s)}">Bought it</button><button type="button" class="ghost" data-k15="skip" data-s="${esc(b.s)}">Could not buy</button>`);
+  if(P.gb)step("g",P.gb.q?`<em>Buy</em> ${k15N(P.gb.q)} units of GOLDBEES`:`<em>Buy</em> GOLDBEES for ${k15Rs(P.gb.amt)}`,`${P.gb.part?`Part ${P.gb.part} of ${P.gb.parts}, one part each week. `:""}${P.on?"This is money no stock needs today":"Gold holds the money while shares are OFF"}. ${P.gb.px?`Last price ₹${P.gb.px.toFixed(2)}, about ${k15Rs(P.gb.amt)}.`:"The gold price is missing today, so check it with your broker."}`,`<button type="button" class="btn" data-k15="rec" data-r="gb">Bought it</button>`);
+  return o}
+function k15Job(K,B,S,P){const st15=k15Steps(K,B,S,P),nd=k15Dy(K.next),skipped=Object.entries(B.skip||{}).filter(([,v])=>v==="x"||v===K.asof).map(x=>x[0]);
+  let h=`<section class="panel job"><div class="hd"><h3>${st15.length?`${st15.length} order${st15.length>1?"s":""} for ${nd}`:P.stuck.length?`Orders done for ${nd}`:`Nothing to do on ${nd}`}</h3><span class="mut">From the closing prices of ${k15Dy(K.asof)}</span></div>`;
+  if(st15.length)h+=`<ol class="steps">${st15.join("")}</ol>
+    <div class="jobf">${st15.length>1?`<button type="button" class="btn" data-k15="rec" data-r="all">Record all ${st15.length} orders</button>`:""}<p class="mut">Place them with your broker when the market opens at 9:15 AM, as delivery (CNC) orders, from the top down. Then record the price you got.</p></div>`;
+  else if(!P.stuck.length)h+=`<div class="calm"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M13 23l6.5 6.5L31.5 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${P.on?(P.free?"No stock is ready to buy today.":"All your stocks are above their exit lines."):P.nx?`Part ${P.nx.done} of ${P.nx.of} is in gold. The next part is due from ${k15Dy(P.nx.d)}.`:`Your money is where it should be: in ${B.idle==="cash"?"cash":"gold"}.`}</b><p class="mut">Look again after 6 PM on ${nd}.</p></div></div>`;
+  if(P.on&&P.reserve.length&&P.free)h+=`<p style="margin-top:14px"><b>If a stock cannot be bought</b> because it is locked at its upper limit, press “Could not buy”. The next in line comes up: ${P.reserve.slice(0,3).map(x=>symBtn(x.s)).join(", ")}.</p>`;
+  if(P.on&&P.free>P.buys.length)h+=`<p class="mut" style="margin-top:12px">${P.free-P.buys.length} slot${P.free-P.buys.length>1?"s stay":" stays"} empty today. ${P.V.all>0&&P.ready.length<P.free?"Only stocks at the right price are bought.":"Some stocks need more money than one slot has, or trade too little."} The money waits in ${B.idle==="cash"?"cash":"gold"}.</p>`;
+  if(P.check.length)h+=`<p class="warnb" style="margin-top:14px">No price today for ${P.check.map(x=>esc(x.s)).join(", ")}. Trading may be stopped, or the symbol may have changed. Check it with your broker.</p>`;
+  if(S.cash<-Math.max(500,P.V.all*.01))h+=`<p class="warnb" style="margin-top:14px">Your recorded cash is ${k15Rs(S.cash)}. A sale or a deposit is probably not recorded yet.</p>`;
+  if(P.stuck.length)h+=`<p class="warnb" style="margin-top:14px">Not sold yet: ${P.stuck.map(x=>`${esc(x.s)} <button type="button" class="lk15" data-k15="unstuck" data-s="${esc(x.s)}">it is sold now</button>`).join(", ")}. Place the sale again tomorrow morning. Its slot stays taken until then.</p>`;
+  if(skipped.length)h+=`<p style="margin-top:12px" class="mut">Skipped: ${skipped.map(s=>`${esc(s)}${B.skip[s]==="x"?" (always)":" (today)"} <button type="button" class="lk15" data-k15="unskip" data-s="${esc(s)}">allow again</button>`).join(", ")}</p>`;
+  return h+`</section>`}
+function k15Slots(K,B,S,P){if(!S.h.length&&!K.sw.on)return "";const c=[];
+  const H=[...S.h].sort((a,b)=>(k15Level(K,a)??99)-(k15Level(K,b)??99));
+  for(let i=0;i<Math.max(K.slots,H.length);i++){const h=H[i];if(!h){c.push(`<div class="slot e"><div class="gl"></div><b>Empty</b></div>`);continue}
+    const d=k15Level(K,h);c.push(`<button type="button" class="slot" data-k15="hold" data-s="${esc(h.s)}" aria-label="${esc(h.s)}, ${d==null?"no price":`${Math.abs(d).toFixed(0)} percent ${d<0?"below":"above"} its exit line`}"><div class="gl"><i style="--l:${k15Fill(d??10).toFixed(0)}%;--lc:${k15Lc(d??10)}"></i></div><b${h.s.length>9?` class="lg"`:""}>${esc(h.s)}</b><span class="${d==null?"":d<0?"cn":d<5?"cg":"cs"}">${d==null?"no price":d<0?"Sell":sgn(d,0)}</span></button>`)}
+  return `<section class="panel"><div class="hd"><h3>Your ${K.slots} slots</h3><span class="mut">Closest to its exit line first</span></div><div class="slots">${c.join("")}</div>
+    <p class="mut" style="margin-top:12px">The dashed line is the exit line, the stock’s 100-day EMA. The number shows how far the price is above it. When a stock closes below the line, sell it at the next open. Tap a stock for details.</p></section>`}
+function k15Setup(K){const old=(wlGet().mom?.open||[]).filter(o=>o&&o.s&&o.q>0&&o.p>0);
+  return `<section class="panel"><div class="hd"><h3>Start your PKC 15 portfolio</h3></div><p class="mut" style="margin-bottom:16px">Answer three questions. The page then tells you each evening what to buy, sell or keep, with quantities. You place the orders yourself.</p>
+   <form class="k15su" id="k15new"><fieldset><legend>1. How much money will you use?</legend><input class="big num" name="cap" inputmode="numeric" autocomplete="off" required aria-label="Money in rupees" placeholder="₹ 10,00,000"><p class="mut" id="k15cap" style="margin-top:8px">It is split into ${K.slots} equal slots. Use at least ₹1.5 lakh, so that a slot can buy most stocks.</p></fieldset>
+   <fieldset><legend>2. Where should money wait when it is not in shares?</legend><div class="opts"><label class="opt15"><input type="radio" name="idle" value="gold" checked><b>Gold (GOLDBEES)</b><span>As tested: ${K.ev?`${K.ev.s.g[0].toFixed(1)}% a year after tax, against ${K.ev.s.c[0].toFixed(1)}% with cash.`:"it did better than cash."} Gold can also fall.</span></label><label class="opt15"><input type="radio" name="idle" value="cash"><b>Cash</b><span>Steadier while you wait. Keep it in your broker account or a liquid fund.</span></label></div></fieldset>
+   <fieldset id="k15pt"><legend>3. How do you want to enter gold the first time?</legend><div class="opts"><label class="opt15"><input type="radio" name="parts" value="4" checked><b>In 4 weekly parts</b><span>Avoids buying all of it on one bad day. This is a caution; it was not tested.</span></label><label class="opt15"><input type="radio" name="parts" value="1"><b>All at once</b><span>Exactly as tested.</span></label></div></fieldset>
+   ${old.length?`<fieldset><legend>Your old momentum portfolio has ${old.length} stock${old.length>1?"s":""}</legend><label class="opt15"><input type="checkbox" name="old"><b>Bring them in at their buying price</b><span>PKC 15 rules will then apply to them.${K.sw.on?"":" Shares are OFF now, so the page will tell you to sell them."} If you leave this empty they stay listed under Portfolio.</span></label></fieldset>`:""}
+   <div class="jobf"><button class="btn" type="submit">Start</button><label class="ghost" style="cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;font-size:16.5px;border-radius:14px">Restore a backup<input type="file" accept=".json,application/json" id="k15res" hidden></label></div><p class="err cn" id="k15err" role="alert" hidden></p></form></section>`}
+function k15SwCard(K){const w=K.sw,L=w.flips.filter(f=>f.d>=w.d[0]).slice(-6).reverse();
+  return `<section class="panel"><div class="hd"><h3>The switch over the last two years</h3><span class="mut">Distance of the market index from its 125-day average</span></div><div class="ch15" id="k15sw"></div>
+   <div class="sc15" style="margin-top:12px"><table class="tb15"><thead><tr><th class="l">Changed on</th><th class="l">Shares</th><th>Reading that day</th></tr></thead><tbody>${L.map(f=>`<tr><td class="l nw">${fmtDate(f.d)}</td><td class="l"><b class="${f.on?"cs":"cn"}">${f.on?"ON":"OFF"}</b></td><td>${sgn(f.q,1)}</td></tr>`).join("")}</tbody></table></div>
+   <p class="mut" style="margin-top:12px">The index holds the 500 most-traded NSE stocks in equal parts. It is not the Nifty. Between −2% and +2% the switch stays as it was, so that it does not flip every week.</p></section>`}
+
+/* ════ portfolio ════ */
+function k15Pf(K,B,S,P){if(!B)return k15Setup(K);const V=P.V,pl=V.all-S.put,C=k15Curve(B,K),slab=B.slab??30,T=k15Tax(S,slab),gp=k15Px(K,S,G15);
+  const tile=(k,v,d,c="")=>`<div class="panel"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="d">${d}</div></div>`;
+  const pk=Math.max(B.pk||0,...(C?C.n:[100])),nv=C?C.n[C.n.length-1]:null,dd=nv&&pk?(nv/pk-1)*100:0;
+  let h=`<div class="t15">${tile("Portfolio value",k15Rs(V.all),`you put in ${k15Rs(S.put)}`)}${tile("Profit",k15Rs(pl),`${sgn(S.put>0?pl/S.put*100:null,1)} before tax`,cls(pl))}${tile("Shares",k15Rs(V.sh),`${S.h.length} of ${K.slots} slots`)}${B.idle==="cash"&&!S.gq?tile("Cash",k15Rs(V.cash),"waiting for stocks"):tile("Gold",k15Rs(V.go),S.gq?`${k15N(S.gq)} units, ${sgn(gp?(gp/S.gavg-1)*100:null,1)}. Cash ${k15Rs(V.cash)}`:`cash ${k15Rs(V.cash)}`)}</div>`;
+  if(dd<=-45)h+=`<p class="warnb">Your portfolio is ${Math.abs(dd).toFixed(0)}% below its highest value. That is worse than the falls seen in testing. Stop new buying and review the system.</p>`;
+  h+=`<div class="jobf" style="margin:0"><button type="button" class="btn" data-k15="trade">Record a trade</button><button type="button" class="ghost" data-k15="money">Add or withdraw money</button><button type="button" class="ghost" data-k15="set">Settings</button><button type="button" class="ghost" data-k15="save">Download backup</button></div>`;
+  if(C&&C.d.length>4)h+=`<section class="panel"><div class="hd"><h3>Your portfolio against the Nifty 500</h3><span class="mut">Both start at 100. Money you add or withdraw is not counted as profit.</span></div><div class="lg15"><span><i style="background:var(--sh)"></i>Your portfolio</span><span><i style="background:var(--muted)"></i>Nifty 500</span></div><div class="ch15" id="k15cv"></div></section>`;
+  const H=[...S.h].sort((a,b)=>b.q*(k15Px(K,S,b.s)??0)-a.q*(k15Px(K,S,a.s)??0));
+  h+=`<section class="panel"><div class="hd"><h3>Holdings</h3></div>${H.length||S.gq?`<div class="sc15"><table class="tb15"><thead><tr><th class="l">Stock</th><th>Quantity</th><th>Bought at ₹</th><th>Now ₹</th><th>Value</th><th>Profit</th><th>Exit line ₹</th><th>Above it</th><th></th></tr></thead><tbody>${H.map(x=>{const px=k15Px(K,S,x.s),l=K.ln[x.s],d=k15Level(K,x),r=px?(px/x.avg-1)*100:null;
+     return `<tr><td class="l">${symBtn(x.s)}</td><td>${k15N(x.q)}</td><td>${inr(x.avg)}</td><td>${inr(px)}</td><td>${k15Rs(px?px*x.q:null)}</td><td class="${cls(r)}">${sgn(r,1)}</td><td>${l?inr(l[1]):"–"}</td><td class="${d==null?"":d<0?"cn":d<5?"cg":"cs"}"><b>${sgn(d,1)}</b></td><td><button type="button" class="lk15" data-k15="hold" data-s="${esc(x.s)}">Details</button></td></tr>`}).join("")}${S.gq?`<tr><td class="l"><b class="cg">GOLDBEES</b></td><td>${k15N(S.gq)}</td><td>${inr(S.gavg)}</td><td>${inr(gp)}</td><td>${k15Rs(V.go)}</td><td class="${cls(gp-S.gavg)}">${sgn(gp?(gp/S.gavg-1)*100:null,1)}</td><td>–</td><td>–</td><td></td></tr>`:""}</tbody></table></div>`:`<p class="mut">No holdings yet. Your orders are on the Today page.</p>`}</section>`;
+  if(T.length)h+=`<section class="panel"><div class="hd"><h3>Tax on sales so far (estimate)</h3></div><div class="sc15"><table class="tb15"><thead><tr><th class="l">Year</th><th>Shares held up to 1 year</th><th>Shares and gold held longer</th><th>Gold held up to 1 year</th><th>Tax</th></tr></thead><tbody>${T.reverse().map(t=>`<tr><td class="l">FY ${t.y}-${String(t.y+1).slice(2)}</td><td class="${cls(t.st)}">${k15Rs(t.st)}</td><td class="${cls(t.lt)}">${k15Rs(t.lt)}</td><td class="${cls(t.gs)}">${k15Rs(t.gs)}</td><td><b>${k15Rs(t.tax)}</b></td></tr>`).join("")}</tbody></table></div>
+    <p class="mut" style="margin-top:12px">Rates used: 20%, 12.5% and your ${slab}% slab for gold, plus 4% cess. Losses are set off and carried forward. It leaves out the ₹1.25 lakh yearly allowance on long-term share gains, surcharge, and your other trades. Your tax adviser’s figure is the right one.</p></section>`;
+  const L=k15Sort(B.tx).reverse(),lim=K15.all?1e9:12,nm={in:"Money in",out:"Money out",buy:"Bought",sell:"Sold",split:"Split or bonus"};
+  h+=`<section class="panel"><div class="hd"><h3>Trade log</h3><span class="mut">Made a mistake? Delete the entry and record it again. Everything is worked out afresh.</span></div><div class="sc15"><table class="tb15"><thead><tr><th class="l">Date</th><th class="l">What</th><th class="l">Stock</th><th>Quantity</th><th>Price ₹</th><th>Amount</th><th></th></tr></thead><tbody>${L.slice(0,lim).map(t=>`<tr><td class="l nw">${fmtDate(t.d)}</td><td class="l">${t.t==="split"?esc(({split:"Split",bonus:"Bonus"})[t.k]||String(t.k)):nm[t.t]}</td><td class="l">${t.s?esc(t.s):""}</td><td>${t.q?k15N(t.q):t.kq&&t.kq!==1?`× ${+t.kq.toFixed(3)}`:""}</td><td>${t.p?inr(t.p):""}</td><td>${k15Rs(t.a??(t.q&&t.p?t.q*t.p:null)).replace("–","")}</td><td><button type="button" class="lk15 cn" data-k15="del" data-i="${esc(t.i)}">Delete</button></td></tr>`).join("")}</tbody></table></div>${L.length>lim?`<div class="jobf"><button type="button" class="ghost" data-k15="more">Show all ${L.length} entries</button></div>`:""}</section>`;
+  return h+k15Old()}
+function k15Old(){const o=(wlGet().mom?.open||[]).filter(x=>x&&x.s);if(!o.length)return "";
+  return `<section class="panel"><div class="hd"><h3>Your old momentum portfolio</h3><span class="mut">Kept from the earlier page. It is not part of PKC 15.</span></div><div class="sc15"><table class="tb15"><thead><tr><th class="l">Stock</th><th>Quantity</th><th>Bought at ₹</th><th>Now ₹</th><th>Profit</th><th>From 100-day EMA</th><th></th></tr></thead><tbody>${o.map(x=>{const px=pxOf(x.s),l=K15.d.ln[x.s],r=isNum(px)?(px/x.p-1)*100:null,d=l?(l[0]/l[1]-1)*100:null;return `<tr><td class="l">${symBtn(x.s)}</td><td>${k15N(x.q)}</td><td>${inr(x.p)}</td><td>${inr(px)}</td><td class="${cls(r)}">${sgn(r,1)}</td><td class="${cls(d)}">${sgn(d,1)}</td><td><button type="button" class="lk15 cn" data-k15="olddel" data-s="${esc(x.s)}">Remove</button></td></tr>`}).join("")}</tbody></table></div></section>`}
+
+/* ════ buy list ════ */
+function k15List(K,B,S){const held=new Set(S?S.h.map(h=>h.s):[]),top=K.pool.filter(x=>x.rk<=K.top),R=top.filter(x=>x.w==="ok"),W=top.filter(x=>x.w!=="ok");
+  const row=x=>{const lo=Math.min(x.em,x.px),span=(x.pv-lo)||1,at=Math.max(3,Math.min(97,(x.px-lo)/span*100));
+    return `<div class="blr"><div class="rk">${x.rk}<small>rank</small></div><div style="min-width:0">${symBtn(x.s)}<span class="nm">${held.has(x.s)?`<b class="cs">Held.</b> `:""}${esc(x.n)}</span></div>
+     <div class="rt"><b class="num">₹${inr(x.px)}</b><br><span class="cs">${Math.abs(x.dp).toFixed(1)}% below pivot</span></div>
+     <div class="trk" role="img" aria-label="Exit line ${inr(x.em)}, price ${inr(x.px)}, pivot ${inr(x.pv)}"><div class="ln"></div><div class="dt15" style="left:${at.toFixed(1)}%"></div><span>Exit ₹${inr(x.em)}</span><span>Pivot ₹${inr(x.pv)}</span></div></div>`};
+  const why={above:x=>x.dp<.05?"Just above its pivot":`${x.dp.toFixed(1)}% above its pivot, already moved up`,far:x=>`${Math.abs(x.dp).toFixed(1)}% below its pivot, too far`,ema:()=>"Below its exit line"};
+  return `${K.sw.on?"":`<p class="warnb">Shares are OFF. This list is for watching only. Do not buy any of these until the switch goes ON.</p>`}
+   <section class="panel"><div class="hd"><h3>${R.length} stock${R.length===1?" is":"s are"} ready to buy</h3><span class="mut">Best rank first. Closing prices of ${k15Dy(K.asof)}</span></div>
+   <p class="mut" style="margin-bottom:6px">Ready means: among the top ${K.top} by rank, 0 to 5% below the pivot, and above the exit line. The dot shows where today’s price sits between the exit line and the pivot.</p>${R.length?`<div class="bl">${R.map(row).join("")}</div>`:`<p>None today.</p>`}</section>
+   <section class="panel"><div class="hd"><h3>${W.length} more in the top ${K.top}, not at the right price</h3></div><div class="sc15"><table class="tb15"><thead><tr><th class="l">Rank</th><th class="l">Stock</th><th class="l">Why not now</th><th>Price ₹</th><th>Pivot ₹</th><th>6 months</th><th>12 months</th><th>Traded a day</th></tr></thead><tbody>${W.map(x=>`<tr><td class="l"><b>${x.rk}</b></td><td class="l">${symBtn(x.s)}</td><td class="l">${why[x.w]?.(x)??""}</td><td>${inr(x.px)}</td><td>${inr(x.pv)}</td><td class="${cls(x.r6)}">${sgn(x.r6,0)}</td><td class="${cls(x.r12)}">${sgn(x.r12,0)}</td><td>₹${x.to} Cr</td></tr>`).join("")}</tbody></table></div>
+   <p class="mut" style="margin-top:12px">${k15N(K.nr)} stocks are ranked today, out of ${k15N(K.ne)} that trade enough. The pivot is the highest price of the last 50 sessions before today.</p></section>`}
+
+/* ════ how it works ════ */
+function k15How(K){const st4=(t,b,y)=>`<li><h4>${t}</h4><p>${b}</p>${y?`<div class="yn">${y}</div>`:""}</li>`;
+  return `<section class="panel"><div class="hd"><h3>Every trading day, about 5 minutes</h3></div><ol class="lane">
+     ${st4("Open the page","After 6 PM. The day’s closing prices are in by then.")}
+     ${st4("Read the orders","The Today page lists what to sell and what to buy, with quantities.","No orders? <b>You are done for the day.</b>")}
+     ${st4("Place them at 9:15 AM","Next morning, in your broker’s app. Sell first, then buy.","Locked at a limit? Press <b>Could not buy</b> or <b>Could not sell</b>.")}
+     ${st4("Record the price","Press the button beside each order and type the price you got.","The page then keeps your slots, profit and tax.")}</ol></section>
+   <section class="panel"><div class="hd"><h3>On the last trading day of each week</h3></div><ol class="lane" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="k15wk">
+     ${st4("The market is measured","The index of 500 stocks is compared with its own 125-day average.")}
+     ${st4("The switch is set","More than 2% above: <b class='cs'>ON</b>.<br>More than 2% below: <b class='cn'>OFF</b>.<br>In between: no change.")}
+     ${st4("You follow it","<b class='cs'>ON:</b> sell gold as slots are filled with stocks.<br><b class='cn'>OFF:</b> sell every share and move to gold.","It changes about 2 or 3 times a year.")}</ol></section>
+   <section class="panel"><div class="hd"><h3>The rules in full</h3></div><dl class="rules">
+    <div><dt>Which stocks</dt><dd>NSE stocks in the EQ series, listed for about a year, priced ₹20 or more, with at least ₹1 crore traded on a normal day.</dd></div>
+    <div><dt>Ranking</dt><dd>6-month and 12-month return, each divided by how much the stock swings. Smaller, less-traded stocks get a small plus. The price must be within 25% of its one-year high.</dd></div>
+    <div><dt>When to buy</dt><dd>Shares are ON, a slot is empty, and the stock is in the top 40, closed 0 to 5% below its pivot, and is above its 100-day EMA. Take the best rank first.</dd></div>
+    <div><dt>How much</dt><dd>Portfolio value ÷ 15 for each stock. Never more than 5% of what the stock trades in a day. Do not add to a stock you hold and do not trim it.</dd></div>
+    <div><dt>When to sell</dt><dd>The stock closes below its 100-day EMA. Sell all of it at the next open. There is no other stop loss and no profit target. Its rank no longer matters once you own it.</dd></div>
+    <div><dt>Idle money</dt><dd>Goes into GOLDBEES, also when only some slots are empty. You can choose cash instead under Settings.</dd></div></dl></section>
+   <section class="panel qa"><div class="hd"><h3>What if…</h3></div>
+    <details><summary>I missed a day</summary><p>Do today’s orders. A sale you missed stays on the list, marked late, until you record it. A buy you missed is gone; the page picks from today’s list.</p></details>
+    <details><summary>A sell order does not go through (lower circuit)</summary><p>Press “Could not sell”, and place it again every morning until it is sold. It stays on your list. In testing about 2 sales in 100 had to wait.</p></details>
+    <details><summary>A buy order does not go through (upper circuit)</summary><p>Press “Could not buy”. The next stock in line takes its place, with a new quantity.</p></details>
+    <details><summary>I do not trust a company on the list</summary><p>Press “Could not buy”, then “Never buy it”. You may skip a buy for fraud, bad news or an ASM or GSM tag beside the name. Never skip a sell.</p></details>
+    <details><summary>A stock gives a bonus or a split</summary><p>The page changes your quantity and buying price by itself on that date. You will see the entry in the trade log.</p></details>
+    <details><summary>A stock I hold falls 20% in a week</summary><p>Follow the exit line, nothing else. Tighter stops were tested and lowered the return.</p></details>
+    <details><summary>Prices say “First look”</summary><p>The 4:30 PM update can still change a little. Wait for the final update at about 6 PM before you decide.</p></details>
+    <details><summary>I use a phone and a PC</summary><p>Turn on “Sync devices” on the Watchlists tab once on each device. Your PKC 15 trades travel with your watchlists.</p></details></section>`}
+
+/* ════ test results ════ */
+function k15Test(K){const E=K.ev;if(!E)return `<section class="panel"><p>The test results are not in today’s data.</p></section>`;const s=E.s,end=a=>a[a.length-1];
+  const mx=Math.max(...E.y.flatMap(r=>[r[1],r[3]])),mn=Math.min(...E.y.flatMap(r=>[r[1],r[3]])),sp=(mx-mn)*1.16,z=(-mn+(mx-mn)*.08)/sp*100,bar=(v,c,t)=>`<i style="left:${(v>=0?z:z+v/sp*100).toFixed(1)}%;width:${Math.max(.4,Math.abs(v)/sp*100).toFixed(1)}%;top:${t}px;background:${c}"></i>`;
+  return `<section class="panel"><div class="hd"><h3>₹1 lakh put in at the start of 2006</h3><span class="mut">After tax and costs, up to 18 Dec 2026</span></div>
+    <div class="lg15"><span><i style="background:var(--go)"></i>PKC 15 with gold</span><span><i style="background:var(--s1)"></i>PKC 15 with cash</span><span><i style="background:var(--muted)"></i>Average of 500 stocks</span></div><div class="ch15" id="k15ev"></div>
+    <div class="sc15" style="margin-top:14px"><table class="tb15"><thead><tr><th class="l"></th><th>A year</th><th>Worst fall</th><th>₹1 lakh became</th></tr></thead><tbody>
+     <tr><td class="l"><b>PKC 15 with gold</b></td><td><b>${s.g[0].toFixed(1)}%</b></td><td>−${-s.g[1]}%</td><td>₹${Math.round(end(E.g))} lakh</td></tr><tr><td class="l">PKC 15 with cash</td><td>${s.c[0].toFixed(1)}%</td><td>−${-s.c[1]}%</td><td>₹${Math.round(end(E.c))} lakh</td></tr><tr><td class="l">Average of 500 stocks, no tax taken</td><td>${s.n[0].toFixed(1)}%</td><td>−${-s.n[1]}%</td><td>₹${end(E.n).toFixed(1)} lakh</td></tr></tbody></table></div>
+    <p class="mut" style="margin-top:12px">Since February 2012 the Nifty 500 index grew ${E.since[2]}% a year without dividends. PKC 15 with gold made ${E.since[1]}% a year in the same time.</p></section>
+   <section class="panel"><div class="hd"><h3>What to expect</h3></div><dl class="rules">
+    <div><dt>Plan on 18 to 23% a year</dt><dd>Real life is usually worse than a test. These rules were also chosen after looking at this history, so part of the result may be luck. No version came near 50% a year.</dd></div>
+    <div><dt>Be ready for a 40% fall</dt><dd>The test’s worst was ${Math.abs(s.g[1])}%. It once took ${E.under[0]} months, from January 2018 to August 2020, to get back to its old high.</dd></div>
+    <div><dt>Most trades lose</dt><dd>About ${E.hold.win} in 100 trades made money, ${E.hold.aw}% each on average. The others lost ${Math.abs(E.hold.al)}% each. The few big winners make the whole return, so do not sell early.</dd></div>
+    <div><dt>About ${E.hold.n} sales a year</dt><dd>Less than one a week. Many weeks have no orders at all.</dd></div></dl></section>
+   <section class="panel"><div class="hd"><h3>Year by year</h3></div><div class="lg15"><span><i style="background:var(--go);height:10px"></i>PKC 15 with gold</span><span><i style="background:var(--muted);height:10px"></i>Average of 500 stocks</span></div>
+    <div class="yr" style="--z:${z.toFixed(1)}%">${[...E.y].reverse().map(r=>`<div title="${r[0]}: PKC 15 ${r[1]}%, average stock ${r[3]}%"><b class="num">${r[0]}</b><div class="ax">${bar(r[1],"var(--go)",1)}${bar(r[3],"var(--muted)",16)}<span style="left:${(z+Math.max(0,r[1],r[3])/sp*100+1).toFixed(1)}%">${sgn(r[1],0)}</span></div></div>`).join("")}</div>
+    <p class="mut" style="margin-top:14px">The numbers are for PKC 15 with gold, after tax.</p></section>
+   <section class="panel"><div class="hd"><h3>How it was tested</h3></div><p>Every NSE stock from 2006 to 2026 was used, including companies that were later removed from the exchange. Buying and selling was at the next morning’s opening price. A stock locked at its limit could not be traded. Costs were doubled to be safe. Gold gains were taxed at a 30% slab. The figures are the middle of 20 runs, each with a random 20% of stocks left out.</p><p style="margin-top:12px"><b>This is research, not personal advice.</b> It does not promise future returns. The site places no orders.</p></section>`}
+
+/* ════ line charts, drawn at the real width so the text stays readable ════ */
+function k15Chart(el,o){if(!el)return;const W=Math.max(300,el.clientWidth),H=o.h||(W<600?260:320),L=o.l||52,R=14,T=14,Bt=30,n=o.x.length,lg=o.log,f=v=>lg?Math.log(v):v,all=o.s.flatMap(s=>s.v.filter(isNum));
+  let lo=Math.min(...all,...(o.inc||[])),hi=Math.max(...all,...(o.inc||[]));if(!lg){const p=(hi-lo)*.06||1;lo-=p;hi+=p}else{lo*=.9;hi*=1.12}
+  const X=i=>L+i*(W-L-R)/Math.max(1,n-1),Y=v=>T+(1-(f(v)-f(lo))/(f(hi)-f(lo)))*(H-T-Bt),ticks=o.ticks?o.ticks.filter(v=>v>=lo&&v<=hi):(()=>{const r=(hi-lo)/4,m=10**Math.floor(Math.log10(r)),k=[1,2,2.5,5,10].map(x=>x*m).find(x=>x>=r),a=[];for(let v=Math.ceil(lo/k)*k;v<=hi;v+=k)a.push(+v.toFixed(6));return a})();
+  let g="";for(const z of o.zones||[])g+=`<rect x="${X(z.a).toFixed(1)}" y="${T}" width="${Math.max(1,X(z.b)-X(z.a)).toFixed(1)}" height="${H-T-Bt}" fill="${z.c}" opacity=".13"/>`;
+  if(o.band)g+=`<rect x="${L}" y="${Y(o.band[1]).toFixed(1)}" width="${W-L-R}" height="${(Y(o.band[0])-Y(o.band[1])).toFixed(1)}" fill="var(--rim)" opacity=".5"/>`;
+  for(const v of ticks)g+=`<path d="M${L} ${Y(v).toFixed(1)}H${W-R}" stroke="var(--hair)"/><text x="${L-8}" y="${(Y(v)+5).toFixed(1)}" text-anchor="end">${o.fy(v)}</text>`;
+  const every=Math.ceil(o.xt.length/(W<600?4:8));let lx=-99;o.xt.forEach(([i,t],k)=>{if(k%every)return;const x=X(i);if(x>W-30||x-lx<72)return;lx=x;g+=`<text x="${x.toFixed(1)}" y="${H-6}" text-anchor="${x<L+22?"start":"middle"}">${t}</text>`});
+  for(const s of o.s){let d="",pen=0;s.v.forEach((v,i)=>{if(!isNum(v)){pen=0;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=1});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round"/>`}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">${g}<g class="hv" hidden><path stroke="var(--ink)" stroke-width="1.5"/></g></svg><div class="tp15" hidden></div>`;
+  const sv=el.querySelector("svg"),hv=el.querySelector(".hv"),tp=el.querySelector(".tp15"),off=()=>{hv.setAttribute("hidden","");tp.hidden=true};off();
+  const mv=e=>{const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(n-1)))),x=X(i);hv.removeAttribute("hidden");
+    hv.innerHTML=`<path d="M${x.toFixed(1)} ${T}V${H-Bt}" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>`+o.s.map(s=>isNum(s.v[i])?`<circle cx="${x.toFixed(1)}" cy="${Y(s.v[i]).toFixed(1)}" r="5" fill="${s.c}" stroke="var(--card)" stroke-width="2"/>`:"").join("");
+    tp.hidden=false;tp.innerHTML=o.tip(i);const w=tp.offsetWidth;tp.style.left=Math.max(0,Math.min(W-w,x>W/2?x-w-12:x+12))+"px"};
+  sv.addEventListener("pointermove",mv);sv.addEventListener("pointerdown",mv);sv.addEventListener("pointerleave",off)}
+function k15Charts(){const K=K15.d;if(!K)return;const yt=(a,m)=>{const o=[];a.forEach((d,i)=>{if(!i||d.slice(0,4)!==a[i-1].slice(0,4))o.push([i,d.slice(0,4)])});return o},mt=a=>{const o=[];a.forEach((d,i)=>{if(i&&d.slice(0,7)!==a[i-1].slice(0,7))o.push([i,new Date(d+"T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"2-digit"})])});return o};
+  const w=K.sw,z=[];let a=0;for(let i=1;i<=w.d.length;i++)if(i===w.d.length||w.on_s[i]!==w.on_s[a]){z.push({a,b:Math.min(i,w.d.length-1),c:w.on_s[a]==="1"?"var(--sh)":"var(--no)"});a=i}
+  k15Chart($("#k15sw"),{x:w.d,xt:mt(w.d),s:[{v:w.qs,c:"var(--ink)"}],zones:z,band:[-2,2],inc:[-4,4],fy:v=>sgn(v,0),h:260,label:"Distance of the market index from its 125-day average over two years, with the periods when shares were on and off",tip:i=>`${fmtDate(w.d[i])}<br><b>${sgn(w.qs[i],1)}</b>, shares ${w.on_s[i]==="1"?"ON":"OFF"}`});
+  const E=K.ev;if(E&&$("#k15ev"))k15Chart($("#k15ev"),{x:E.d,xt:yt(E.d).filter(t=>t[1]!=="2005"),log:1,ticks:[.5,1,2,5,10,20,50,100],l:64,s:[{v:E.n,c:"var(--muted)"},{v:E.c,c:"var(--s1)"},{v:E.g,c:"var(--go)"}],fy:v=>v<1?`₹50k`:`₹${v}L`,label:"Growth of one lakh rupees from 2006 to 2026",
+    tip:i=>`${new Date(E.d[i]+"-01T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"numeric"})}<br>With gold <b>₹${E.g[i].toFixed(1)} lakh</b><br>With cash <b>₹${E.c[i].toFixed(1)} lakh</b><br>Average stock <b>₹${E.n[i].toFixed(1)} lakh</b>`});
+  const B=k15Book();if(B&&$("#k15cv")){const C=k15Curve(B,K);if(C)k15Chart($("#k15cv"),{x:C.d,xt:C.d.length>70?mt(C.d):C.d.map((d,i)=>[i,new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})]),s:[{v:C.b,c:"var(--muted)"},{v:C.n,c:"var(--sh)"}],fy:v=>v.toFixed(v%1?1:0),label:"Your portfolio and the Nifty 500, both from 100",tip:i=>`${fmtDate(C.d[i])}<br>Your portfolio <b>${C.n[i].toFixed(1)}</b> (${k15Rs(C.v[i])})<br>Nifty 500 <b>${isNum(C.b[i])?C.b[i].toFixed(1):"–"}</b>`})}}
+
+/* ════ dialogs ════ */
+function k15Commit(msg){const B=k15Book();if(B){for(const s of Object.keys(B.skip||{}))if(B.skip[s]!=="x"&&B.skip[s]<K15.d.asof)delete B.skip[s];for(const s of Object.keys(B.stuck||{}))if(B.stuck[s]<K15.d.asof)delete B.stuck[s]}wlSave();if(msg)toast(msg);renderMomentum()}
+function k15Rec(rows,title){const B=k15Book(),K=K15.d,today=k15Today(),many=rows.length>1;let warned="";
+  modal(`<form class="f15"><h3>${esc(title)}</h3>${today<K.next?`<p class="k15warn"><b>These orders are for ${k15Dy(K.next)}.</b> Record them after you have placed them.</p>`:`<p>Type the average price you got. ${many?"Untick any order that was not done.":""}</p>`}
+    <label>Date of the trade<input type="date" name="d" value="${today}" max="${today}" min="${B.d0<"2000"?"2000-01-01":""}" required></label>
+    ${rows.map((r,i)=>`<div class="rc15"><input type="checkbox" name="u${i}" checked aria-label="Include ${esc(r.s)}"${many?"":" hidden"}><b style="font-size:18px">${r.t==="buy"?"Bought":"Sold"} ${esc(r.s)}</b><div class="fl"><label>Quantity<input name="q${i}" type="number" inputmode="numeric" step="1" min="1" value="${r.q?Math.round(r.q):""}"></label><label>Price ₹<input name="p${i}" type="number" inputmode="decimal" step="any" min="0.01" value="${r.px??""}"></label></div></div>`).join("")}
+    <p class="err" id="k15e" role="alert" hidden></p><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Record</button></div></form>`,
+  fd=>{const er=$("#k15e"),bad=m=>{er.hidden=false;er.textContent=m;er.scrollIntoView({block:"nearest"});return false},d=String(fd.get("d")||""),out=[];
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>today)return bad("Choose the date of the trade. It cannot be in the future.");
+    const odd=[];
+    for(let i=0;i<rows.length;i++){if(many&&!fd.get("u"+i))continue;const r=rows[i],q=Math.round(+fd.get("q"+i)),p=+fd.get("p"+i);if(!(q>0)||!(p>0))return bad(`Enter the quantity and price for ${r.s}.`);
+      if(r.px&&Math.abs(p/r.px-1)>.25)odd.push(`${r.s}: ₹${inr(p)} is far from the last close of ₹${inr(r.px)}`);out.push({i:k15Id(),d,t:r.t,s:r.s,q,p})}
+    if(!out.length)return bad("Tick at least one order.");
+    out.sort((a,b)=>(a.t==="sell"?0:1)-(b.t==="sell"?0:1));const t={tx:[...B.tx,...out]},S=k15Replay(t);
+    const e=S.err.find(x=>out.some(o=>o.i===x));if(e){const o=out.find(x=>x.i===e),q=k15Replay(B,d).lots[o.s]?.reduce((a,l)=>a+l.q,0)||0;return bad(q?`You hold ${k15N(q)} of ${o.s} on that date, so ${k15N(o.q)} cannot be sold.`:`You do not hold ${o.s} on that date.`)}
+    if(out.some(o=>o.t==="buy")&&S.cash<-Math.max(500,k15Value(K,S).all*.02))return bad(`This needs ${k15Rs(-S.cash)} more than your cash. Record the sale that paid for it first, or add money.`);
+    const w=odd.join(". ");if(w&&warned!==w){warned=w;return bad(w+". If it is right, press Record again.")}
+    B.tx.push(...out);setTimeout(()=>k15Commit(out.length>1?`${out.length} trades recorded`:"Trade recorded"),0)})}
+function k15Rows(which){const K=K15.d,B=k15Book(),S=k15Replay(B),P=k15Plan(B,S,K),o=[];
+  const sel=h=>({t:"sell",s:h.s,q:h.q,px:h.px}),buy=b=>({t:"buy",s:b.s,q:b.q,px:b.px}),gs=()=>({t:"sell",s:G15,q:P.gs.q,px:P.gs.px}),gb=()=>({t:"buy",s:G15,q:P.gb.q,px:P.gb.px});
+  if(which==="all"){o.push(...P.sells.map(sel));if(P.gs)o.push(gs());o.push(...P.buys.map(buy));if(P.gb)o.push(gb())}
+  else if(which==="gs"&&P.gs)o.push(gs());else if(which==="gb"&&P.gb)o.push(gb());
+  else{const [k,s]=which.split("|"),h=(k==="s"?P.sells:P.buys).find(x=>x.s===s);if(h)o.push(k==="s"?sel(h):buy(h))}
+  return o}
+function k15Trade(s0,side0){const K=K15.d,B=k15Book(),today=k15Today();
+  modal(`<form class="f15"><h3>Record a trade</h3><div class="opts" style="margin:6px 0 10px"><label class="opt15"><input type="radio" name="t" value="buy"${side0==="sell"?"":" checked"}><b>Bought</b></label><label class="opt15"><input type="radio" name="t" value="sell"${side0==="sell"?" checked":""}><b>Sold</b></label></div>
+   <label>Stock symbol<input name="s" value="${esc(s0||"")}" autocomplete="off" spellcheck="false" list="k15dl" style="text-transform:uppercase" required placeholder="GOLDBEES for gold"></label><datalist id="k15dl"><option value="GOLDBEES">${k15Replay(B).h.map(h=>`<option value="${esc(h.s)}">`).join("")}</datalist>
+   <div class="fl" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><label>Quantity<input name="q" type="number" inputmode="numeric" min="1" step="1" required></label><label>Price ₹<input name="p" type="number" inputmode="decimal" min="0.01" step="any" required></label></div>
+   <label style="margin-top:10px">Date<input name="d" type="date" value="${today}" max="${today}" required></label><p class="err" id="k15e" role="alert" hidden></p>
+   <div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Record</button></div></form>`,
+  fd=>{const er=$("#k15e"),bad=m=>{er.hidden=false;er.textContent=m;return false},s=String(fd.get("s")||"").trim().toUpperCase().replace(/^NSE:/,""),q=Math.round(+fd.get("q")),p=+fd.get("p"),d=String(fd.get("d")),t=fd.get("t");
+    if(!(s===G15||D.by[s]||k15Replay(B).lots[s]))return bad(`“${s}” is not a stock on this site. Check the spelling.`);if(!(q>0)||!(p>0))return bad("Enter the quantity and the price.");if(!d||d>today)return bad("The date cannot be in the future.");
+    const x={i:k15Id(),d,t,s,q,p},S=k15Replay({tx:[...B.tx,x]});if(S.err.includes(x.i))return bad(`You did not hold ${k15N(q)} of ${s} on that date.`);if(S.err.length)return bad("A later sale in the log would no longer fit. Check the trade log first.");
+    if(t==="buy"&&S.cash<-Math.max(500,k15Value(K,S).all*.02))return bad(`This needs ${k15Rs(-S.cash)} more than your cash. Record the sale that paid for it first, or add money.`);
+    B.tx.push(x);setTimeout(()=>k15Commit("Trade recorded"),0)})}
+function k15Money(){const B=k15Book(),K=K15.d,today=k15Today();modal(`<form class="f15"><h3>Add or withdraw money</h3><div class="opts" style="margin:6px 0 12px"><label class="opt15"><input type="radio" name="t" value="in" checked><b>Add money</b></label><label class="opt15"><input type="radio" name="t" value="out"><b>Withdraw money</b></label></div>
+   <label>Amount ₹<input name="a" inputmode="numeric" autocomplete="off" required placeholder="1,00,000"></label><label style="margin-top:10px">Date<input name="d" type="date" value="${today}" max="${today}" min="${B.d0}" required></label><p class="err" id="k15e" role="alert" hidden></p>
+   <div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Save</button></div></form>`,
+  fd=>{const er=$("#k15e"),bad=m=>{er.hidden=false;er.textContent=m;return false},a=k15Num(fd.get("a")),t=fd.get("t"),d=String(fd.get("d"));if(!(a>0))return bad("Enter the amount in rupees.");if(!d||d>today)return bad("The date cannot be in the future.");
+    if(t==="out"&&a>k15Replay(B).cash+1)return bad(`Only ${k15Rs(Math.max(0,k15Replay(B).cash))} is in cash. Sell gold or shares first and record the sale.`);
+    B.tx.push({i:k15Id(),d,t,a});setTimeout(()=>k15Commit(t==="in"?"Money added":"Money withdrawn"),0)})}
+const k15Num=v=>+String(v??"").replace(/[₹,\s]/g,"");
+function k15Set(){const B=k15Book();modal(`<form class="f15"><h3>Settings</h3><label>Money that is not in shares<select name="idle"><option value="gold"${B.idle!=="cash"?" selected":""}>Gold (GOLDBEES), as tested</option><option value="cash"${B.idle==="cash"?" selected":""}>Cash</option></select></label>
+   <label style="margin-top:12px">First entry into gold<select name="parts"><option value="1"${(B.parts||1)===1?" selected":""}>All at once, as tested</option><option value="4"${B.parts===4?" selected":""}>In 4 weekly parts</option></select></label>
+   <label style="margin-top:12px">Your income tax slab<select name="slab">${[0,5,10,15,20,25,30].map(v=>`<option value="${v}"${(B.slab??30)===v?" selected":""}>${v}%</option>`).join("")}</select></label>
+   <div class="acts"><button type="button" class="ghost danger" id="k15del" style="margin-right:auto">Delete portfolio</button><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Save</button></div></form>`,
+  fd=>{B.idle=fd.get("idle")==="cash"?"cash":"gold";B.parts=+fd.get("parts")||1;B.slab=+fd.get("slab");setTimeout(()=>k15Commit("Settings saved"),0)});
+  $("#k15del").addEventListener("click",()=>modal(`<form class="f15"><h3>Delete the PKC 15 portfolio?</h3><p>All trades, money entries and settings are removed. Download a backup first if you may need them.</p><div class="acts"><button type="button" class="ghost" data-mclose>Keep it</button><button class="btn danger" type="submit">Delete</button></div></form>`,()=>{delete wlGet().pkc15;setTimeout(()=>k15Commit("Portfolio deleted"),0)}))}
+function k15Skip(s){const B=k15Book();modal(`<form class="f15"><h3>Could not buy ${esc(s)}?</h3><p>The next stock in line will take its place.</p><div class="opts"><label class="opt15"><input type="radio" name="k" value="day" checked><b>Skip it today</b><span>It was locked at its upper limit, or I ran out of time. It may come back tomorrow.</span></label><label class="opt15"><input type="radio" name="k" value="x"><b>Never buy it</b><span>I do not trust this company.</span></label></div><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Skip it</button></div></form>`,
+  fd=>{B.skip=B.skip||{};B.skip[s]=fd.get("k")==="x"?"x":K15.d.asof;setTimeout(()=>k15Commit(`${s} skipped`),0)})}
+function k15Hold(s){const K=K15.d,B=k15Book(),S=k15Replay(B),h=S.h.find(x=>x.s===s);if(!h)return;const px=k15Px(K,S,s),l=K.ln[s],d=k15Level(K,h),r=px?(px/h.avg-1)*100:null;
+  modal(`<form class="f15"><h3>${esc(s)}</h3><p>${esc(nameOf(s))}</p><table class="tb15"><tbody><tr><td class="l">Quantity</td><td><b>${k15N(h.q)}</b></td></tr><tr><td class="l">Bought</td><td>${fmtDate(h.d)} at ₹${inr(h.avg)}</td></tr><tr><td class="l">Price now</td><td>₹${inr(px)}</td></tr><tr><td class="l">Profit</td><td class="${cls(r)}"><b>${sgn(r,1)}</b> (${k15Rs(px?(px-h.avg)*h.q:null)})</td></tr>${l?`<tr><td class="l">Exit line (100-day EMA)</td><td>₹${inr(l[1])}</td></tr><tr><td class="l">Room before the exit line</td><td class="${cls(d)}"><b>${sgn(d,1)}</b></td></tr>`:""}</tbody></table>
+   <p style="margin-top:12px">${d==null?"There is no price for it today.":l[2]&&l[2]>=h.w&&K.sw.on?"It closed below its exit line. Sell it at the next open.":K.sw.on?"Keep it. Sell only when it closes below its exit line.":"Shares are OFF. Sell it at the next open."}</p>
+   <div class="acts"><button type="button" class="ghost" id="k15hs">Record a sale</button><button type="button" class="ghost symbtn" data-sym="${esc(s)}" id="k15hc">Open chart</button><button type="submit" class="btn">Close</button></div></form>`,()=>true);
+  $("#k15hs").addEventListener("click",()=>k15Rec([{t:"sell",s,q:h.q,px}],`Sold ${s}`));$("#k15hc").addEventListener("click",()=>setTimeout(modalClose,0))}
+function k15Save(){const b=new Blob([JSON.stringify({app:"PKC15",v:1,saved:new Date().toISOString(),book:k15Book()},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`PKC15 backup ${k15Today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);toast("Backup downloaded")}
+function k15Valid(b){const D8=/^\d{4}-\d{2}-\d{2}$/,n=v=>isNum(v)&&v>0;return b&&Array.isArray(b.tx)&&D8.test(b.d0||"")&&b.tx.length>0&&b.tx.every(t=>t&&D8.test(t.d)&&typeof t.i==="string"&&((["in","out"].includes(t.t)&&n(t.a))||(["buy","sell"].includes(t.t)&&/^[A-Z0-9&\-_.]{1,30}$/.test(t.s)&&n(t.q)&&n(t.p))||(t.t==="split"&&/^[A-Z0-9&\-_.]{1,30}$/.test(t.s)&&n(t.kq)&&n(t.kp))))}
+
+/* ════ the page ════ */
+function k15Sync(){const B=k15Book(),K=K15.d;if(!B||!K)return;let ch=0;ch+=k15Splits(B);
+  const C=k15Curve(B,K);if(C){const m=Math.max(...C.n);if(m>(B.pk||0)*1.002){B.pk=+m.toFixed(2);ch++}
+    B.h=B.h||[];const L=B.h[B.h.length-1]?.d;if(C.d.length&&(!L||k15Days(L,K.asof)>=7)&&C.d[C.d.length-1]===K.asof){B.h.push({d:K.asof,n:+C.n[C.n.length-1].toFixed(3)});ch++}}
+  if(ch)wlSave()}
+function renderMomentum(){const el=$("#view");
+  if(!K15.d&&!K15.miss||!CL||!ADJ){el.innerHTML=`<div class="card empty">Loading PKC 15…</div>`;if(!K15.wait)K15.wait=Promise.all([k15Load(),clLoad(),adjLoad()]).then(()=>{K15.wait=null;if(st.tab==="mom")renderMomentum()});return}
+  if(K15.miss){el.innerHTML=`<div class="k15"><section class="panel"><h3>PKC 15 has no data yet</h3><p style="margin-top:8px">It is written by the daily update. On GitHub, open the Actions tab, choose “Daily update” and press “Run workflow”. It takes about 25 minutes. Then reload this page.</p></section></div>`;return}
+  const K=K15.d;try{k15Sync()}catch(e){console.error(e)}
+  const B=k15Book(),S=B?k15Replay(B):null,P=B?k15Plan(B,S,K):null,v=K15.v,T=[["today","Today"],["pf","Portfolio"],["list","Buy list"],["how","How it works"],["test","Test results"]];
+  let h=`<div class="k15tabs" role="tablist" aria-label="PKC 15">${T.map(t=>`<button type="button" role="tab" data-k15v="${t[0]}" aria-selected="${t[0]===v}">${t[1]}</button>`).join("")}</div>`;
+  if(v==="today")h+=k15Mimic(K,B,S,P)+(B?k15Job(K,B,S,P)+k15Slots(K,B,S,P):k15Setup(K))+k15SwCard(K);
+  else if(v==="pf")h+=k15Pf(K,B,S,P);else if(v==="list")h+=k15List(K,B,S);else if(v==="how")h+=k15How(K);else h+=k15Test(K);
+  el.innerHTML=`<div class="k15">${h}</div>`;k15Charts();
+  $("#k15new")?.addEventListener("submit",k15Start);$("#k15new [name=cap]")?.addEventListener("input",e=>{const n=k15Num(e.target.value),c=$("#k15cap");if(n>0){e.target.value=n.toLocaleString("en-IN");c.textContent=`${k15Lk(n)} in ${K.slots} slots of ${k15Rs(n/K.slots)} each.${n<150000?" That is small: some stocks cost more than one slot.":""}`}});
+  el.querySelectorAll("#k15new [name=idle]").forEach(r=>r.addEventListener("change",()=>{$("#k15pt").hidden=r.value==="cash"&&r.checked}));
+  $("#k15res")?.addEventListener("change",async e=>{const f=e.target.files?.[0],er=$("#k15err");if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=="PKC15"||!k15Valid(j.book))throw 0;wlGet().pkc15=j.book;k15Commit("Backup restored")}catch(x){er.hidden=false;er.textContent="This file is not a PKC 15 backup."}})}
+function k15Start(e){e.preventDefault();const fd=new FormData(e.target),er=$("#k15err"),cap=k15Num(fd.get("cap")),K=K15.d,d=k15Today();if(!(cap>=15000)){er.hidden=false;er.textContent="Enter the amount in rupees, at least ₹15,000.";return}
+  const w=wlGet(),B={v:1,d0:d,idle:fd.get("idle")==="cash"?"cash":"gold",parts:+fd.get("parts")||1,slab:30,skip:{},tx:[{i:k15Id(),d,t:"in",a:cap}]};
+  if(fd.get("old")){for(const o of (w.mom?.open||[])){if(!(o&&o.s&&o.q>0&&o.p>0))continue;const dt=/^\d{4}-\d{2}-\d{2}$/.test(o.d||"")&&o.d<=d?o.d:d,q=Math.round(o.q);B.tx.push({i:k15Id(),d:dt,t:"in",a:+(q*o.p*1.0012).toFixed(2)},{i:k15Id(),d:dt,t:"buy",s:o.s,q,p:o.p,w:K.asof});if(dt<B.d0)B.d0=dt}w.mom.moved=w.mom.open;w.mom.open=[]}
+  B.start=d;w.pkc15=B;K15.v="today";k15Commit("Portfolio started");window.scrollTo(0,Math.max(0,$("#view").offsetTop-80))}
+document.addEventListener("click",e=>{if(st.tab!=="mom")return;const t=e.target.closest("[data-k15v]");if(t){K15.v=t.dataset.k15v;store.set("k15v",K15.v);renderMomentum();$(`[data-k15v="${K15.v}"]`)?.focus({preventScroll:true});return}
+  const b=e.target.closest("[data-k15]");if(!b)return;const a=b.dataset.k15,B=k15Book();if(a==="olddel"){const s=b.dataset.s,w=wlGet();modal(`<form class="f15"><h3>Remove ${esc(s)} from the old list?</h3><p>This only removes it from this list. It does not sell anything.</p><div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn" type="submit">Remove</button></div></form>`,()=>{w.mom.open=w.mom.open.filter(o=>o.s!==s);setTimeout(()=>k15Commit(`${s} removed`),0)});return}
+  if(!B)return;
+  if(a==="rec"){const r=k15Rows(b.dataset.r);if(r.length)k15Rec(r,r.length>1?"Record your orders":`${r[0].t==="buy"?"Bought":"Sold"} ${r[0].s}`)}
+  else if(a==="stuck"){(B.stuck=B.stuck||{})[b.dataset.s]=K15.d.asof;k15Commit(`${b.dataset.s} stays on your list for tomorrow`)}
+  else if(a==="unstuck"){delete B.stuck[b.dataset.s];k15Commit()}
+  else if(a==="skip")k15Skip(b.dataset.s);else if(a==="unskip"){delete B.skip[b.dataset.s];k15Commit(`${b.dataset.s} allowed again`)}
+  else if(a==="hold")k15Hold(b.dataset.s);else if(a==="trade")k15Trade();else if(a==="money")k15Money();else if(a==="set")k15Set();else if(a==="save")k15Save();
+  else if(a==="more"){K15.all=true;renderMomentum()}
+  else if(a==="del"){const x=B.tx.find(z=>z.i===b.dataset.i);if(!x)return;const left=k15Replay({tx:B.tx.filter(z=>z!==x)});
+    modal(`<form class="f15"><h3>Delete this entry?</h3><p>${fmtDate(x.d)}: ${x.s?`${x.t==="buy"?"bought":x.t==="sell"?"sold":"split or bonus in"} ${x.q?k15N(x.q)+" ":""}${esc(x.s)}${x.p?` at ₹${inr(x.p)}`:""}`:`money ${x.t} ${k15Rs(x.a)}`}.</p>${left.err.length>k15Replay(B).err.length?`<p class="err">A later sale of ${esc(x.s||"")} depends on it. Delete that sale too, or your quantities will be wrong.</p>`:""}<div class="acts"><button type="button" class="ghost" data-mclose>Cancel</button><button class="btn danger" type="submit">Delete</button></div></form>`,()=>{if(x.t==="split")x.off=1;else{B.tx=B.tx.filter(z=>z!==x);(B.del=B.del||{})[x.i]=Date.now()}setTimeout(()=>k15Commit("Entry deleted"),0)})}});
+{let k15r=0,k15w=innerWidth;window.addEventListener("resize",()=>{if(st.tab!=="mom"||innerWidth===k15w)return;k15w=innerWidth;clearTimeout(k15r);k15r=setTimeout(k15Charts,160)})}
 function renderMulti(){
   if(!MBD){$("#view").innerHTML=`<div class="card empty">${D.meta.mb?"Loading the multibagger checks…":"The multibagger checks are not in today's data yet. They appear after the next daily update."}</div>`;
     if(D.meta.mb)Promise.all([mbLoad(),clLoad()]).then(()=>{if(st.tab==="multi")renderMulti()});return}
@@ -8954,11 +9208,11 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("tr[data-gopen],.gmini[data-gopen]")){e.preventDefault();e.target.click();return}
   const r=e.target.closest?.(".brow,.heat tr.hr,[data-hp]");if(r&&e.target===r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();r.click();document.querySelector(`[data-g="${CSS.escape(r.dataset.g||"")}"]`)?.focus()}
 });
-window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(HASHVIEW[t]){if(st.tab!=="scanners"||st.scanView!==HASHVIEW[t])go(t);return}if(TABS.includes(t)&&(t!==st.tab||(t==="scanners"&&VIEWHASH[st.scanView]))){if(t==="scanners")st.scanView="lib";go(t)}});
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1).replace(/^pkc15$/,"mom");if(HASHVIEW[t]){if(st.tab!=="scanners"||st.scanView!==HASHVIEW[t])go(t);return}if(TABS.includes(t)&&(t!==st.tab||(t==="scanners"&&VIEWHASH[st.scanView]))){if(t==="scanners")st.scanView="lib";go(t)}});
 $("#themeBtn").addEventListener("click",()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur==="dark"?"light":"dark";store.set("theme",d.dataset.theme)});
 (()=>{const t=store.get("theme",null);if(t)document.documentElement.dataset.theme=t;Object.assign(st,store.get("prefs",{}));st.uni=store.get("uni","all");st.rrgset=store.get("rrgset","sector");st.gsig=store.get("gsig",{kind:"all",win:"5"});st.pulseOpen=!!store.get("pulseOpen",false);Object.assign(st.rs,store.get("rs",{}));Object.assign(st.up,store.get("up",{}));{const z=store.get("sx",null);if(z&&Array.isArray(z.f))st.sx={uni:z.uni==="all"?"all":"lq",f:z.f.filter(f=>f&&SXB[f.id]),cols:(z.cols||[]).filter(id=>SXB[id]),name:z.name||"",need:z.need||null}}st.up.q="";st.brange=store.get("brange","6M");Object.assign(st.bx,store.get("bx",{}));Object.assign(st.px,store.get("px",{}));st.px.q="";Object.assign(st.s2,store.get("s2",{}));st.rsView=store.get("rsView","rank");Object.assign(st.g2,store.get("g2",{}));st.g2.q="";Object.assign(st.rx,store.get("rx",{}));st.rx.q="";st.rx.season="";st.scanView=store.get("scanView","lib");st.scan=store.get("scan2",st.scan);st.scanTop=+store.get("scanTop",0)||0;st.scanFund=+store.get("scanFund",0)||0;
   Object.assign(st.mf,store.get("mf",{}));st.mf.q="";
-  const h=location.hash.slice(1);if(HASHVIEW[h]){st.scanView=HASHVIEW[h];st.tab="scanners"}else{if(h==="scanners")st.scanView="lib";st.tab=TABS.includes(h)?h:store.get("tab","rotation")}})();
+  const h=location.hash.slice(1).replace(/^pkc15$/,"mom");if(HASHVIEW[h]){st.scanView=HASHVIEW[h];st.tab="scanners"}else{if(h==="scanners")st.scanView="lib";st.tab=TABS.includes(h)?h:store.get("tab","rotation")}})();
 
 load().then(()=>{index();staleBar();renderHeader();renderFoot();render();updateWlBadge();wlCheckShared();syncPull();adjLoad().then(A=>{const w=wlGet(),a=D.meta.asof;if(w.lists.some(l=>l.items.some(i=>(A.s[i.s]||[]).some(e=>e[0]<=a&&(e[0]>i.d||w.meta[i.s])))))clLoad().then(()=>{if(wlAdjust()&&st.tab==="watch")renderWatch()})});vpxLoad().then(()=>{refreshStars();updateWlBadge()});
   Promise.all([vpxLoad(),D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{eyeGapRun();if(st.tab==="scanners"&&st.scanView==="lib"){if(st.scan==="eye_gap")renderScanners();else drawRail()}})}).catch(err=>{

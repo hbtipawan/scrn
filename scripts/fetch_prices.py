@@ -218,6 +218,30 @@ def run_pool(rows, job, workers, label):
     return out, failed
 
 
+# ---------------------------------------------------------------- gold (PKC 15 tab)
+GOLD_ISIN = "INF204KB17I5"                               # Nippon India ETF Gold BeES, NSE: GOLDBEES
+
+
+def fetch_gold(source, days):
+    """GOLDBEES closes -> cache/gold.csv. Kept apart from the stock file, so no scan or average ever sees an ETF."""
+    today = today_ist()
+    d = None
+    if source == "upstox":
+        d = upstox_history(f"NSE_EQ|{GOLD_ISIN}", (today - timedelta(days=days)).isoformat(), today.isoformat())
+        now = datetime.now(IST)
+        if d is not None and d["date"].iloc[-1] < today.isoformat() and today.weekday() < 5 and now.hour * 60 + now.minute >= 15 * 60 + 40:
+            t = upstox_today(f"NSE_EQ|{GOLD_ISIN}")
+            if t is not None:
+                d = pd.concat([d, t[t["date"] == today.isoformat()]], ignore_index=True)
+    if d is None or not len(d):
+        d = yahoo_candles("GOLDBEES", "etf", days)
+    if d is None or not len(d):
+        raise RuntimeError("no GOLDBEES prices")
+    d = d.drop_duplicates("date", keep="last")[["date", "close"]]
+    d.to_csv(CACHE / "gold.csv", index=False)
+    print(f"GOLDBEES: {len(d)} closes to {d['date'].iloc[-1]} (Rs {float(d['close'].iloc[-1]):.2f})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", choices=["upstox", "yahoo"], default=os.environ.get("PRICE_SOURCE", "upstox"))
@@ -298,6 +322,10 @@ def main():
         "seconds": round(time.time() - t0)}, indent=1))
     print(f"Saved {p.symbol.nunique()} symbols, {len(p)} rows, last date {p.date.max()}, "
           f"failed {len(failed)}, {time.time() - t0:.0f}s")
+    try:
+        fetch_gold(a.source, days)
+    except Exception as e:                               # the site works without it: the gold price is then shown as missing
+        print(f"GOLDBEES skipped: {e!r}")
     # Guard: a broken run must never overwrite the website.
     if len(failed) > 0.3 * len(rows):
         sys.exit("Too many failures - not publishing")
