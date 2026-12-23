@@ -1,16 +1,12 @@
 {
- "run": "2026-12-22 18:49",
+ "run": "2026-12-23 12:05",
  "delivery": {
-  "added": [
-   "2026-12-22"
-  ],
+  "added": [],
   "not_published": [],
   "last": "2026-12-22"
  },
  "indices": {
-  "added": [
-   "2026-12-22"
-  ],
+  "added": [],
   "not_published": [],
   "last": "2026-12-22"
  },
@@ -18,10 +14,15 @@
  "close_check": {
   "date": "2026-12-22",
   "checked": 2613,
-  "disagree": 0,
+  "disagree": 1,
   "corrected": 0,
-  "skipped": 0,
+  "skipped": 1,
   "examples": {},
-  "skipped_examples": {}
+  "skipped_examples": {
+   "BOSCHLTD": [
+    2735.0,
+    54735.0
+   ]
+  }
  }
 }
