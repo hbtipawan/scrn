@@ -773,7 +773,7 @@ details.exp>div{padding:0 0 8px}
 /* rotation-row badges and chart button */
 .gbadges{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:8px;vertical-align:2px}
 .gbrk{font-size:13px;font-weight:700;border-radius:6px;padding:0 6px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.gtrail{font-size:14px;white-space:nowrap}.gtrail b{font-weight:800}.gtrail .tv{font-weight:500}.gtrail .tar{margin:0 3px;font-size:11px;vertical-align:1px;color:var(--muted)}.gtrail .tar.up{color:var(--up)}.gtrail .tar.dn{color:var(--down)}
+.rkc{display:inline-block;margin-left:5px;padding:0 6px;border-radius:6px;font-size:12.5px;font-weight:700;line-height:1.55;white-space:nowrap;vertical-align:1px;background:#FFF0C2;color:#4A3400;border:1px solid #D9A92E}.rkc.r{background:#B3123A;color:#fff;border-color:#B3123A}.rkul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.55}.rkul li{padding:4px 0;overflow-wrap:anywhere}.gtrail{font-size:14px;white-space:nowrap}@media (max-width:720px){.gbrk.gtrail{white-space:normal}.brow .bname{grid-column:1/-1}.wchip{white-space:normal}.seg{flex-wrap:wrap}.seg button{white-space:normal}}.gtrail b{font-weight:800}.gtrail .tv{font-weight:500}.gtrail .tar{margin:0 3px;font-size:11px;vertical-align:1px;color:var(--muted)}.gtrail .tar.up{color:var(--up)}.gtrail .tar.dn{color:var(--down)}
 .gbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:28px;margin-left:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;vertical-align:-6px}
 .gbtn svg{width:18px;height:18px}
 .gbtn:hover{border-color:var(--accent)}
@@ -1172,7 +1172,7 @@ body{background:var(--wash),var(--desk);background-attachment:scroll;min-height:
   .uptiles .tile .v{font-size:25px}
 }
 
-.vupl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}.vupl>span{color:var(--muted);font-weight:600}.vupl small{color:var(--muted);font-size:14px}
+.vupl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}.vupl>span:not(.upp){color:var(--muted);font-weight:600}.vupl small{color:var(--muted);font-size:14px}
 .wlchk{display:inline-flex;align-items:baseline;gap:1px;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;border:1.5px solid currentColor;cursor:help}
 .wlchk b{font-size:16px}
 .scanand{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}.scanand .sak{font-weight:800;font-size:15px;color:var(--ink)}
@@ -2195,7 +2195,21 @@ function rsPill(v){if(!isNum(v))return "–";const c=v>=90?"rs-a":v>=70?"rs-b":v
 const rsPillX=x=>rsPill(x?.rs)+(x?.rsp&&isNum(x?.rs)?`<sup class="rsp" title="Provisional: less than a year of prices, so the rating uses the months that exist">*</sup>`:"");
 function stagePill(s,d,c){if(!s)return "–";const t=isNum(d)?` title="${c?"At least ":""}${d.toLocaleString("en-IN")} trading day${d===1?"":"s"} in Stage ${s}"`:"";
   return s===2?`<span class="pill p-up"${t}>Stage 2</span>`:s===4?`<span class="pill p-down"${t}>Stage 4</span>`:s===1?`<span class="pill p-mut"${t}>Stage 1</span>`:`<span class="pill p-mut"${t}>Stage 3</span>`}
-const symBtn=(s,n,ex)=>wlStar(s)+`<button type="button" class="symbtn" data-sym="${esc(s)}"${ex?` data-ex="${esc(ex)}"`:""}>${esc(s)}</button>${scBtn(s)}${n?`<span class="nm">${esc(n)}</span>`:""}`;
+/* warnings that travel with the name: delivery-only series (no intraday, 5% band) and a price history adjusted by an estimate */
+/* trading-risk flags (scripts/risk_flags.py): x.sv [[level,tag,words]], x.band %, x.pl % of promoter shares encumbered, x.lk U/L */
+const rkChip=(t,ti,red)=>`<span class="rkc${red?" r":""}" title="${esc(ti)}">${esc(t)}</span>`;
+const rkBad=x=>!!x&&((x.sv||[]).some(z=>z[0]>=2||/ASM|GSM|ESM/.test(z[1]))||(x.band>0&&x.band<=5)||x.pl>=25||!!x.t2t);
+function rkList(x){const o=[];if(!x)return o;
+  for(const z of x.sv||[])o.push([z[0],z[1],z[2]]);
+  if(x.lk)o.push([2,x.lk==="U"?"Upper circuit":"Lower circuit",x.lk==="U"?"Closed at the upper price limit: a buy order may not fill":"Closed at the lower price limit: a sell order may not fill"]);
+  if(x.band>0&&x.band<=5)o.push([x.band<=2?2:1,x.band+"% band",`Can move only ${x.band}% a day: a gap down can lock you in for days, and a stop order may not fill`]);
+  if(x.pl>=25)o.push([x.pl>=50?2:1,`Pledge ${Math.round(x.pl)}%`,`${x.pl.toFixed(1)}% of the promoters' shares are pledged or otherwise encumbered`]);
+  else if(x.pl4>=5)o.push([1,"Pledge up",`Pledged or encumbered promoter shares rose ${x.pl4.toFixed(1)} points in a quarter, to ${(x.pl||0).toFixed(1)}%`]);
+  if(x.t2t&&!(x.sv||[]).some(z=>z[1]==="BZ"))o.push([1,"BE","Trade-for-trade series: delivery only, no intraday exit"]);
+  return o.sort((a,b)=>b[0]-a[0])}
+const symWarn=s=>{const x=D.by?.[s];if(!x)return "";const R=rkList(x);
+  return R.slice(0,2).map(r=>rkChip(r[1],r[2],r[0]>=2)).join("")+(R.length>2?rkChip("+"+(R.length-2),R.slice(2).map(r=>r[2]).join(". ")):"")+(x.adjd?`<span class="pill p-mut" style="font-size:12px;margin-left:4px" title="Prices before ${esc(x.adjd)} are adjusted for a demerger, rights issue or special dividend, using the opening price of that day (an estimate)">adj</span>`:"")};
+const symBtn=(s,n,ex)=>wlStar(s)+`<button type="button" class="symbtn" data-sym="${esc(s)}"${ex?` data-ex="${esc(ex)}"`:""}>${esc(s)}</button>${symWarn(s)}${scBtn(s)}${n?`<span class="nm">${esc(n)}</span>`:""}`;
 function fmtDate(d){if(!d)return"";const t=new Date(String(d).slice(0,10)+"T00:00:00");return isNaN(t)?String(d):t.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
 
 /* ════════════════════ data ════════════════════ */
@@ -2272,13 +2286,27 @@ function renderPulse(){
     ${others.map(([k,v])=>`<span class="ms opt"><span>${esc(nm(k))}</span><b class="num ${cls(v.r["1D"])}">${sgn(v.r["1D"])}</b></span>`).join("")}
     <span class="ms"><span>Breadth</span><b class="${vd[1]}" style="${vd[1]?"":"color:var(--accent)"}">${vd[0]}</b><span class="num">${a50.toFixed(0)}% above 50 DMA</span></span>
     <span class="ms opt2"><span>Adv / dec</span><b class="num"><span class="up">${adv}</span> / <span class="down">${dec}</span></b></span>
-    ${m.idx?.vix?`<span class="ms opt2"><span>VIX</span><b class="num">${m.idx.vix.v.toFixed(1)}</b></span>`:""}
+    ${m.idx?.vix?`<span class="ms opt2"><span>VIX${m.idx.asof&&m.idx.asof!==m.asof?" · "+fmtDate(m.idx.asof):""}</span><b class="num">${m.idx.vix.v.toFixed(1)}</b></span>`:""}
     <button type="button" class="msbtn" data-pulse="1" aria-expanded="false">Market detail ▾</button>`
     :`<button type="button" class="msbtn" data-pulse="0" aria-expanded="true">Hide market detail ▴</button>`;
 }
+/* a plain warning when the data is older than it should be, or when parts of the update did not arrive */
+function staleBar(){
+  const m=D.meta,hol=new Set((m.corp?.holidays||[]).map(h=>h.date)),now=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4);
+  let d=new Date(now);const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  if(now.getHours()*60+now.getMinutes()<18*60+30)d.setDate(d.getDate()-1);
+  while(d.getDay()%6===0||hol.has(iso(d)))d.setDate(d.getDate()-1);
+  const out=[],W=m.health?.warn||[];
+  if(m.asof<iso(d))out.push(`<b>These prices are old.</b> They end on ${fmtDate(m.asof)}; the ${fmtDate(iso(d))} update has not arrived. Do not act on today's scans.`);
+  if(W.length&&m.asof>=iso(d))out.push(`<b>First look, final update due around 6 PM.</b> ${W.map(esc).join(" · ")}`);
+  document.getElementById("staleBar")?.remove();
+  if(!out.length)return;
+  const b=document.createElement("div");b.id="staleBar";b.setAttribute("role","status");
+  b.style.cssText="margin:10px auto;max-width:1400px;padding:12px 16px;border-radius:12px;font-size:16px;line-height:1.5;background:#FFF4D6;color:#3B2A00;border:1px solid #E0B040";
+  b.innerHTML=out.join("<br>");$("#view").before(b)}
 function renderFoot(){
   const m=D.meta,f=m.filters||{};
-  $("#foot").innerHTML=`<p class="fbrand"><b>PKC<i>SCREEN</i></b><span>· prices to ${fmtDate(m.asof)}</span></p><p>Breadth and rotation: ${m.all_stocks?`all ${m.all_stocks.toLocaleString("en-IN")} NSE main-board stocks that traded in the last 3 sessions (no liquidity filter), or the liquid universe with the switch. `:""}Scanners and RS ranking: ${m.universe.toLocaleString("en-IN")} liquid NSE stocks (price ≥ ₹${f.min_price}, median daily turnover ≥ ₹${f.min_median_turnover_cr} Cr${f.min_market_cap_cr?`, market cap ≥ ₹${f.min_market_cap_cr} Cr`:""}). Prices from ${m.source==="upstox"?"Upstox (split- and bonus-adjusted), with today's candle checked against the NSE bhavcopy":m.source==="yahoo"?"Yahoo Finance (backup source)":esc(m.source)}. Refreshed every weekday evening.</p><p>For personal research. Not investment advice.${D.meta.grp?` Group charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ (Apache 2.0).`:""}</p>`;
+  $("#foot").innerHTML=`<p class="fbrand"><b>PKC<i>SCREEN</i></b><span>· prices to ${fmtDate(m.asof)}</span></p><p>Breadth and rotation: ${m.all_stocks?`all ${m.all_stocks.toLocaleString("en-IN")} NSE main-board stocks that traded in the last 3 sessions (no liquidity filter), or the liquid universe with the switch. `:""}Scanners and RS ranking: ${m.universe.toLocaleString("en-IN")} liquid NSE stocks (price ≥ ₹${f.min_price}, median daily turnover ≥ ₹${f.min_median_turnover_cr} Cr${f.min_market_cap_cr?`, market cap ≥ ₹${f.min_market_cap_cr} Cr`:""}). Prices from ${m.source==="upstox"?`Upstox, adjusted for splits, bonuses, demergers and rights issues. ${m.health?.closes?`Closes checked against NSE's official file: ${m.health.closes.toLocaleString("en-IN")} stocks`:"Closes of the latest session are <b>provisional</b>: NSE's official file was not out yet"}`:m.source==="yahoo"?"Yahoo Finance (backup source)":esc(m.source)}. Refreshed every weekday evening.</p><p>For personal research. Not investment advice.${D.meta.grp?` Group charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ (Apache 2.0).`:""}</p>`;
 }
 
 /* ════════════════════ generic table ════════════════════ */
@@ -2367,7 +2395,7 @@ const gMin=g=>g==="Industry"?iMin():(D.meta.min_group_size||3);   /* update 48: 
    last 21 sessions, the period starts and 26 weeks; ranking it here gives the same 1-99 rating as the run when the
    filter is 1. ── */
 const IMINS=["1","2","3","4","5","7","10"];
-function iMin(){if(st.imin==null)st.imin=String(store.get("imin","1"));return IMINS.includes(String(st.imin))?+st.imin:1}
+function iMin(){if(st.imin==null)st.imin=String(store.get("imin","3"));return IMINS.includes(String(st.imin))?+st.imin:3}
 const iCnt=(name,u)=>(D.groups.Industry?.[name]||[]).filter(s=>D.by[s]&&(u!=="l"||D.by[s].lq!==0)).length;
 const rHE=x=>{const f=Math.floor(x),d=x-f;return d>0.5+1e-9?f+1:d<0.5-1e-9?f:(f%2===0?f:f+1)};   /* round half to even, as numpy */
 function iRanks(vals){const idx=vals.map((v,i)=>[v,i]).filter(p=>isNum(p[0])).sort((a,b)=>a[0]-b[0]),n=idx.length,out=vals.map(()=>null);
@@ -2471,7 +2499,7 @@ function nvRot(now,ranked){
   const a50=b.a50[L],a200=b.a200[L],adv=b.adv[L],dec=b.dec[L],nh=b.nh[L],nl=b.nl[L],d50=a50-b.a50[Math.max(0,L-5)];
   const vd=a50>=60?["Strong","healthy"]:a50>=40?["Mixed","mixed"]:["Weak","weak"];
   const top=ranked[0],bot=ranked[ranked.length-1],r1=main?.r?.[P];
-  const hl=top.v>0&&bot.v<0?`Money is racing into <span class="gx">${esc(top.name)}</span>, while ${esc(bot.name)} cools off.`
+  const hl=top.v>0&&bot.v<0?`<span class="gx">${esc(top.name)}</span> leads (${sgn(top.v,1)}), while ${esc(bot.name)} is weakest (${sgn(bot.v,1)}).`
     :top.v>0?`<span class="gx">${esc(top.name)}</span> leads the field; ${esc(bot.name)} lags.`
     :`Selling is wide: <span class="gx">${esc(top.name)}</span> holds up best, ${esc(bot.name)} falls hardest.`;
   const others=Object.entries(ix).filter(([k])=>k!==bn),nm=k=>k.replace("NIFTY ","").replace("SMLCAP","Smallcap").replace("MIDCAP","Midcap").replace("MICROCAP","Microcap ").replace(/^(\d)/,"Nifty $1");
@@ -2482,7 +2510,7 @@ function nvRot(now,ranked){
     <p class="nvsub">${a50.toFixed(0)}% of ${(b.n?b.n[L]:m.universe).toLocaleString("en-IN")} ${st.uni==="lq"?"liquid ":""}stocks sit above their 50 DMA, <span class="${cls(d50)}">${d50>=0?"up":"down"} ${Math.abs(d50).toFixed(1)} points</span> in a week. Ranked by ${esc(st.agg)} ${esc(pl)} return.</p>
     <div class="nvix"><div><div class="nvk">${esc(nm(bn))}</div><div class="nvv num">${main?inr(main.px):"–"} <span class="${cls(r1)}">${isNum(r1)?(r1>=0?"▲ ":"▼ ")+Math.abs(r1).toFixed(2)+"%":""}</span><small> · ${esc(pl)}</small></div></div>${spark}</div>
     <div class="nvchips">${others.map(([k,v])=>`<span class="nvchip">${esc(nm(k))} <b class="num ${cls(v.r?.[P])}">${sgn(v.r?.[P])}</b></span>`).join("")}</div></div>
-    <div class="nvbr"><div class="nvk">Market breadth</div>${ring}<div class="nvst"><div><b class="num">${a200.toFixed(1)}%</b><span><i style="background:#8B7DFF"></i>above 200 DMA</span></div><div><b class="num"><span class="up">${adv}</span> / <span class="down">${dec}</span></b><span><i style="background:#38BDF8"></i>advance / decline</span></div><div><b class="num"><span class="up">${nh}</span> / <span class="down">${nl}</span></b><span><i style="background:#2DE6B0"></i>52-week high / low</span></div></div></div></div>`;
+    <div class="nvbr"><div class="nvk">Market breadth</div>${ring}<div class="nvst"><div><b class="num">${a200.toFixed(1)}%</b><span><i style="background:#8B7DFF"></i>above 200 DMA</span></div><div><b class="num"><span class="up">${adv}</span> / <span class="down">${dec}</span></b><span><i style="background:#38BDF8"></i>advance / decline</span></div><div><b class="num"><span class="up">${nh}</span> / <span class="down">${nl}</span></b><span>52-week high / low</span></div><div><b class="num">${a50.toFixed(1)}%</b><span><i style="background:#2DE6B0"></i>above 50 DMA</span></div></div></div></div>`;
   /* rotation map: across = return over the chosen period, up = return over the last week (last day when the period is a week or a day) */
   const P2=P==="1D"?"1W":P==="1W"?"1D":"1W",y2=Object.fromEntries(groupStats(false,P2).map(g=>[g.name,g.v]));
   const rkMap=Object.fromEntries(ranked.map(g=>[g.name,g.rank])),nAll=ranked.length,many=nAll>40;
@@ -3479,6 +3507,8 @@ function renderScanners(){
   const andIds=st.scanAnd.filter(id=>D.scanMeta[id]&&id!==m.id);
   if(andIds.length){const before=rows.length;for(const id of andIds){const set=new Set(S.hits[id]||[]);rows=rows.filter(r=>set.has(r.s))}
     topNote=`${rows.length} of ${before} stocks are also in ${andIds.map(id=>"“"+D.scanMeta[id].name+"”").join(" and ")}. `}
+  if(st.rkHide==null)st.rkHide=store.get("rkHide",false);
+  if(st.rkHide&&D.meta.risk){const b=rows.length;rows=rows.filter(r=>!rkBad(D.by[r.s]));if(b>rows.length)topNote+=`${b-rows.length} hidden for trading risk. `}
   const nAll=rows.length;
   if(st.scanFund){const before=rows.length;rows=rows.filter(r=>(r.fr??0)>=st.scanFund);topNote=`${rows.length} of ${before} stocks have a Fund rating of ${st.scanFund}+. `}
   if(st.scanTop){const top=new Set(groupStats(false,st.period,"Themes").sort((a,b)=>b.v-a.v).slice(0,st.scanTop).map(g=>g.name));
@@ -3527,7 +3557,7 @@ function renderScanners(){
     <div class="ctl"><span>Slower EMA</span><select class="select" id="emxS" aria-label="Slower EMA">${N.filter(n=>n>o.f).map(n=>`<option value="${n}"${n===o.s?" selected":""}>EMA ${n}</option>`).join("")}</select></div>
     <div class="ctl"><span>Cross</span>${seg("emxDir",["up","down"],o.dir,{up:`▲ ${o.f} above ${o.s}`,down:`▼ ${o.f} below ${o.s}`})}</div>
     <div class="ctl"><span>Crossed within</span>${seg("emxWin",EMX_WIN,String(o.win),{"1":"Today","3":"3 days","5":"5 days","10":"10 days","20":"20 days","50":"50 days","100":"100 days",all:"Any time"})}</div></div>`})():""}
-  <div class="sh-ctl"><div class="ctl"><span>Stocks shown</span>${seg("scanTop",["0","5","10"],String(st.scanTop),{"0":"All","5":"Top 5 themes","10":"Top 10 themes"})}</div>
+  <div class="sh-ctl">${D.meta.risk?`<div class="ctl"><span>Trading risk</span>${seg("rkHide",["0","1"],st.rkHide?"1":"0",{"0":"Show all","1":"Hide ASM, GSM, 5% band, pledge 25%+"})}</div>`:""}<div class="ctl"><span>Stocks shown</span>${seg("scanTop",["0","5","10"],String(st.scanTop),{"0":"All","5":"Top 5 themes","10":"Top 10 themes"})}</div>
   ${D.meta.fund?`<div class="ctl"><span>Fundamentals</span>${seg("scanFund",["0","60","80"],String(st.scanFund),{"0":"Any","60":"Fund 60+","80":"Fund 80+"})}</div>`:""}
   ${rows.length?`<div class="ctl"><span>&nbsp;</span><button type="button" class="ghost" data-wl-addall="${esc(JSON.stringify(rows.map(r=>r.s)))}" data-label="${esc(andIds.length?[m.name,...andIds.map(id=>D.scanMeta[id].name)].join(" + "):m.name)} stocks">☆ Add all ${rows.length} to a watchlist</button></div>`:""}</div>${topNote?`<p class="note" style="margin:8px 0 0">${esc(topNote)}</p>`:""}${scfBox(preScf,rows.length)}</div>
   <div class="cgbar">${cgCtl("scan")}</div>
@@ -4721,6 +4751,8 @@ const VP={mode:"completed",prorate:true,tab:"fresh",cache:{},rot:null,q:"",sec:"
 const GATES=[["g1","G1","EMA 13 above EMA 26"],["g2","G2","Close above EMA 13"],["g3","G3","EMA 13 rising over 3 weeks"],["g4","G4","Close above prior 13-week high"],["g5","G5","VPCI > 0, above signal, rising"],["g6","G6","13-week return positive"],["g7","G7","Close and EMA 13 above 40-week SMA"]];
 const VTABS=[["fresh","🔥 Fresh signals"],["buy","★ Buyable (7/7)"],["watch","◉ Watchlist (6/7)"],["all","All results"],["rank","🏆 Ranked"],["g4","🎯 G4 pending"],["young","🌱 New listings"],["sect","🏭 Sector leadership"],["rotn","📈 Sector rotation"]];
 const vfile=()=>VP.mode==="running"&&!VP.prorate?"running_raw":VP.mode;
+/* finished weeks: what everything outside the VPCI tab uses (falls back to the study file if it is missing) */
+const vpFin=()=>vpLoad("finished").catch(()=>vpLoad("completed"));
 async function vpLoad(f){if(window.EMBED_VP)return window.EMBED_VP[f];if(!VP.cache[f]){const r=await fetch(`data/vpci/${f}.json?v=${gv()}`);if(!r.ok)throw new Error(`vpci/${f}.json (${r.status})`);VP.cache[f]=await r.json()}return VP.cache[f]}
 async function vpRot(){if(window.EMBED_VP)return window.EMBED_VP.rotation;if(!VP.rot){const r=await fetch(`data/vpci/rotation.json?v=${gv()}`);VP.rot=r.ok?await r.json():{weeks:0,table:{columns:[],rows:[]}}}return VP.rot}
 const objs=t=>(t?.rows||[]).map(r=>Object.fromEntries(t.columns.map((c,i)=>[c,r[i]])));
@@ -4741,6 +4773,7 @@ function vcols(rows,keys){
     if(k==="_up")return VUPCOL;
     if(k==="symbol")return {k,label:"Stock",l:1,fmt:r=>symBtn(r.symbol,r["Company Name"]||r.name,r.exchange),sort:r=>r.symbol,csv:r=>r.symbol};
     if(k==="gates")return {k,label:"Gates",l:1,fmt:gateDots,sort:r=>r.gate_count,csv:r=>r.gate_count};
+    if(k==="Market Cap")return {k,label:"Mcap ₹Cr",fmt:r=>`<span class="num">${isNum(D.by[r.symbol]?.mc)?Math.round(D.by[r.symbol].mc).toLocaleString("en-IN"):"–"}</span>`,sort:r=>D.by[r.symbol]?.mc??null,csv:r=>D.by[r.symbol]?.mc??""};
     if(k==="status")return {k,label:"Status",l:1,fmt:r=>statusPill(r.status),sort:r=>r.status,csv:r=>r.status};
     if(k==="Company Name")return {k,label:"Company",l:1,fmt:r=>esc(r[k]),sort:r=>r[k]};
     if(k==="composite_score")return {k,label:"composite score",fmt:r=>`<span class="sbar" style="width:${Math.round((r[k]||0)*70)}px"></span><span class="num">${isNum(r[k])?r[k].toFixed(3):"–"}</span>`,sort:r=>r[k]};
@@ -4753,12 +4786,14 @@ function vcols(rows,keys){
 const CORE=["symbol","Market Cap","close","status","gates","vpci","rs_return","pct_from_52w","trail_stop","init_sl","risk_pct","vol_ratio","scenario","position_state","Sector","Industry"];
 function appCols(rows){let c=rows.length?Object.keys(rows[0]):[];c=c.filter(x=>x!=="Company Name");if(c.includes("Market Cap")){c=c.filter(x=>x!=="Market Cap");c.splice(c.indexOf("symbol")+1,0,"Market Cap")}return c}
 function vfilter(rows){const q=VP.q.trim().toUpperCase();return rows.filter(r=>(!q||String(r.symbol).toUpperCase().includes(q)||String(r["Company Name"]||"").toUpperCase().includes(q))&&(!VP.sec||r.Sector===VP.sec))}
+const vStudy=r=>{const d=VP.cache?.completed;return VP.mode==="completed"&&!!d?.study?.open&&String(r.week_ending||"").slice(0,10)===d.study.friday};
 function sigCard(r){
   const s=(k,v,c="")=>`<div><dt>${k}</dt><dd class="num ${c}">${v}</dd></div>`;
   const mc=r["Market Cap"]&&r["Market Cap"]!=="N/A"?" · ₹"+esc(String(r["Market Cap"]).replace(" crore inr"," Cr")):"";
   return `<article class="card scard">
-    <div class="t"><div><div class="sym">${symBtn(r.symbol,"",r.exchange)}</div><div class="co">${esc(r["Company Name"]||"")}${mc}</div></div>
-      <div style="text-align:right"><div class="px num">₹${inr(r.close)}</div>${statusPill(r.status)}</div></div>
+    <div class="t"><div><div class="sym">${symBtn(r.symbol,"",r.exchange)}</div>${vStudy(r)?`<div class="rkc" style="margin:4px 0">This week, not finished: study only</div>`:""}<div class="co">${esc(r["Company Name"]||"")}${mc}</div></div>
+      <div style="text-align:right"><div class="px num">₹${inr(r.close)}</div>${(()=>{const n=D.by[r.symbol]?.px,g=isNum(n)&&r.close>0?(n/r.close-1)*100:null;
+        return isNum(g)&&Math.abs(g)>=.05?`<div class="nm" style="max-width:none">week close · now ₹${inr(n)} (<span class="${cls(g)}">${sgn(g,1)}</span>)</div>`:""})()}${statusPill(r.status)}${isNum(D.by[r.symbol]?.px)&&r.init_sl>0&&D.by[r.symbol].px<r.init_sl?`<div class="down" style="font-weight:700">Already below its initial stop</div>`:""}</div></div>
     <div class="vupl"><span>Upside</span>${upPill(vUp(r.symbol))}${(()=>{const u=vUp(r.symbol);return isNum(u)?`<small>${u>=80?"80+: the strongest mix in the test":u<50?"under 50: the weakest mix in the test":"50–79: in between"}</small>`:"<small>not ranked (too new, illiquid or not on NSE)</small>"})()}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">${gateDots(r)}<span class="state">${esc(r.position_state||"")}</span></div>
     <dl>${s("VPCI",isNum(r.vpci)?r.vpci.toFixed(2):"–")}${s("RS 13w",sgn(r.rs_return,1),cls(r.rs_return))}${s("From 52W high",isNum(r.pct_from_52w)?r.pct_from_52w.toFixed(1)+"%":"–")}
@@ -4839,7 +4874,7 @@ async function renderVpci(){
   $("#view").innerHTML=`<div class="sec-head"><div><h2>VPCI screener</h2><p>Your Streamlit screener — VPCI v3, 7 gates, true-fresh position tracking — run on the full list every evening with the same code and defaults.</p></div>
     <a class="btn alt" href="https://pkcvpc.streamlit.app/" target="_blank" rel="noopener">Open the live Streamlit app ↗</a></div>
   <div class="card toolbar">
-    <div class="ctl"><span>Weekly candle</span>${seg("vpmode",["completed","running"],VP.mode,{completed:"Completed weeks (app default after close)",running:"Running week, live candle"})}</div>
+    <div class="ctl"><span>Weekly candle</span>${seg("vpmode",["completed","finished","running"],VP.mode,{completed:"Study: this week so far",finished:"Trade: finished weeks only",running:"Running week, pro-rated"})}</div>
     ${VP.mode==="running"?`<div class="ctl"><span>Pro-rate partial-week volume</span>${seg("vpprorate",["on","off"],VP.prorate?"on":"off",{on:"On",off:"Off"})}</div>`:""}
   </div>${vs2Switch()}<div id="vpBody"><div class="card empty">Loading scan…</div></div>`;
   vs2WireSwitch();
@@ -4847,7 +4882,9 @@ async function renderVpci(){
   VP.d=d;VP.res=objs(d.results);VP.yng=objs(d.young);
   const res=VP.res,failed=d.failed||[],cnt=s=>res.filter(r=>s.includes(r.status)).length,n=res.length||1,gp=GATES.map(g=>res.filter(r=>r[g[0]]).length);
   let h="";
-  if(!d.live&&d.bar_week?.unfinished)h+=`<div class="warnbox">ℹ️ As in your app, this mode uses Upstox's weekly candle, which already contains this unfinished week. The engine keeps that bar for stocks whose week-so-far volume is at least 25% of last week's, without pro-rating it; quieter stocks fall back to last week's bar.</div>`;
+  if(d.study)h+=d.study.open?`<div class="warnbox">👀 <b>Study view, not for trades yet.</b> ${d.study.n.toLocaleString("en-IN")} stocks are shown on this week's unfinished candle (week ending ${fmtDate(d.study.friday)}) because they already have at least 25% of last week's volume; the rest are on last week's candle. Cards on the unfinished candle are tagged. After Friday's close, take trades from “Trade: finished weeks only”.</div>`:`<div class="warnbox">This week is complete, so this view and “Trade: finished weeks only” show the same candles.</div>`;
+  if(d.mode==="finished")h+=`<div class="warnbox">✅ Only weeks that are over: week ending ${fmtDate(d.week_ending)}. The stock card, Screener, watchlists and Telegram use these signals.</div>`;
+  if(!d.live&&!d.study&&d.bar_week?.unfinished)h+=`<div class="warnbox">ℹ️ As in your app, this mode uses Upstox's weekly candle, which already contains this unfinished week. The engine keeps that bar for stocks whose week-so-far volume is at least 25% of last week's, without pro-rating it; quieter stocks fall back to last week's bar.</div>`;
   if(d.live)h+=`<div class="warnbox">⚠️ Signals on the running week are <b>provisional</b> — they can and do flip before Friday's close. Weigh them by the <code>week_confidence</code> column.</div>`;
   if(d.live&&d.project_volume===false)h+=`<div class="err" style="margin-bottom:12px">🚨 <b>Pro-rate is OFF.</b> The running week holds only part of a week's volume, so <code>VM = SMA_V(5)/SMA_V(20)</code> and <code>VPR</code> collapse, VPCI goes negative, <b>G5 fails and the 7/7 count craters</b>. This is arithmetic, not signal.</div>`;
   const tl=(k,val,sub="")=>`<div class="card tile"><div class="k">${k}</div><div class="v num">${val}</div>${sub?`<div class="d" style="color:var(--muted)">${sub}</div>`:""}</div>`;
@@ -4879,7 +4916,7 @@ async function vpTab(){
   const tbl=(id,rows,first)=>dtable(`vp_${id}_${f}`,rows,vcols(rows,VP.allcols?appCols(rows):first),{empty:"No stocks."});
   const dflt=(id,key,dir)=>{if(!st.tbl[`vp_${id}_${f}`])st.tbl[`vp_${id}_${f}`]={key,dir,show:100}};
   if(t==="fresh"){
-    h+=`<p class="note" style="margin:0 0 12px"><b>Upside matters here.</b> In a 2010–26 test of buying every fresh signal (stop 4×ATR, sell on a close below the 50-day or on the VPCI trailing stop), stocks with Upside 80+ made 18.1% a year with a worst fall of −27.9%; stocks with Upside under 50 made 3.4% a year. The ready screen “VPCI fresh signal + Upside 80+” in the Screener lists exactly these.</p><p class="note" style="margin:0 0 12px"><b>Fresh = a genuinely new entry.</b> All 7 gates open this week and no open prior position — never signalled before, or the last position was closed by a sell (weekly close below the 3×ATR trailing stop). Re-passes inside a live position show as 📌 Continuing.</p>`+vtools(true);
+    h+=`<p class="note" style="margin:0 0 12px"><b>Upside matters here.</b> In an earlier test, fresh signals in stocks with a high Upside score did better than those with a low one; that test is not published here, so treat it as a guide only. The ready screen “VPCI fresh signal + Upside 80+” in the Screener lists exactly these.</p><p class="note" style="margin:0 0 12px"><b>Fresh = a genuinely new entry.</b> All 7 gates open this week and no open prior position — never signalled before, or the last position was closed by a sell (weekly close below the 3×ATR trailing stop). Re-passes inside a live position show as 📌 Continuing.</p>`+vtools(true);
     const fr=by(["🔥 FRESH BUY","🔥 FRESH EXT"]);dflt("fresh","pct_from_52w",1);
     if(!fr.length)h+=`<div class="card empty">No genuinely fresh signals this week (first-ever, or first after a sell).</div>`;
     else h+=VP.view==="cards"?`<div class="cards">${[...fr].sort((a,b)=>a.pct_from_52w-b.pct_from_52w).map(sigCard).join("")}</div>`:`<div class="card">${tbl("fresh",fr,["symbol","Market Cap","close","status","gates","position_state","last_exit_date","vpci","rs_return","pct_from_52w","trail_stop","init_sl","risk_pct","vol_ratio","scenario","Sector","source","exchange"])}</div>`;
@@ -5105,12 +5142,20 @@ function mfScheme(s,brand){
 
 /* ════════════════════ stock drawer ════════════════════ */
 let lastFocus=null;
+function rkCard(x){const R=rkList(x),k=D.meta.risk;if(!k)return "";
+  const facts=[isNum(x.band)?(x.band?`Price band ${x.band}%`:"No fixed price band (F&O stock)"):null,isNum(x.pl)?`Promoter pledge ${x.pl.toFixed(1)}%`:"Promoter pledge not reported"].filter(Boolean).join(" · ");
+  return `<div class="dsec" id="rksec"><h4>Trading risk</h4>${R.length?`<ul class="rkul">${R.map(r=>`<li>${rkChip(r[1],r[2],r[0]>=2)} ${esc(r[2])}</li>`).join("")}</ul>`:`<p style="margin:0;font-size:16px">No surveillance measure, tight price band or high pledge.</p>`}
+    <p class="note" style="margin:8px 0 0">${facts}. NSE data: surveillance ${k.surveillance?fmtDate(k.surveillance):"not available"}, bands ${k.band?fmtDate(k.band):"not available"}; pledge from the latest quarterly filing.</p></div>`}
 async function openDrawer(sym,ex,focusWl){
   const reopen=!$("#drawer").hidden;if(!reopen)lastFocus=document.activeElement;
-  await vpxLoad();ex=ex||exOf(sym);
+  let shown=false;const wait=setTimeout(()=>{shown=true;toast(`Opening ${sym}…`)},250);
+  /* everything the card needs, asked for at once instead of one after the other */
+  const pre=[s2Load,basesLoad,resLoad,mfLoad,patLoad,stgLoad,fundLoad,()=>vpFin(),()=>vpLoad("running")].map(f=>{try{return Promise.resolve(f()).catch(()=>null)}catch(e){return null}});
+  await vpxLoad();await Promise.all(pre);clearTimeout(wait);if(shown)$("#toast").hidden=true;
+  ex=ex||exOf(sym);
   const x=D.by[sym];let vr=null;
   let vrun=null;
-  try{const d=await vpLoad("completed");vr=objs(d.results).find(r=>r.symbol===sym)||null}catch(e){}
+  try{const d=await vpFin();vr=objs(d.results).find(r=>r.symbol===sym)||null}catch(e){}
   try{const d=await vpLoad("running");vrun=objs(d.results).find(r=>r.symbol===sym)||null}catch(e){}
   const rankOf=grp=>{const g=groupStats(false,st.period,grp).sort((a,b)=>b.v-a.v);const m={};g.forEach((x,i)=>m[x.name]={rank:i+1,of:g.length,v:x.v});return m};
   const thR=rankOf("Themes"),secR=rankOf("Sector");
@@ -5128,7 +5173,7 @@ async function openDrawer(sym,ex,focusWl){
     <div class="dacts">${x&&D.meta?.sc?`<button type="button" class="ghost scopen" data-schart="${esc(sym)}">${SC_ICON}Candle chart</button>`:""}<a class="ghost tvl" href="${tv(sym,ex||vr?.exchange)}" target="_blank" rel="noopener">TradingView ↗</a><button class="close" type="button" data-close aria-label="Close ${esc(sym)}"><b aria-hidden="true">✕</b> Close</button></div>
     <nav class="dnav" aria-label="Sections">${navs.map(([id,l])=>`<button type="button" data-jump="${id}">${l}</button>`).join("")}</nav></header>
   <div class="body"><div class="dcols"><div class="dcol">
-    ${x?`<div id="pchartSlot"></div>${eyeCard(x)}${wlCardHtml(sym)}
+    ${x?`${rkCard(x)}<div id="pchartSlot"></div>${eyeCard(x)}${wlCardHtml(sym)}
     <div id="patSlot"></div><div id="s2Slot">${hasS2?stage2Section(sym):""}</div><div id="baseSlot"></div>
     ${x.lq===0?`<p class="note" style="margin:0 0 12px">Outside the liquid universe (median turnover under ₹${D.meta.filters?.min_median_turnover_cr??1} Cr a day, price under ₹${D.meta.filters?.min_price??20}${D.meta.filters?.min_market_cap_cr?` or market cap under ₹${D.meta.filters.min_market_cap_cr} Cr`:""}), so it is not in the scanners or the RS ranking. It counts in breadth and sector rotation; its RS rating places it among the liquid stocks.</p>`:""}
     <div class="dsec" id="retsec"><h4>Returns</h4><dl class="dgrid">${per}</dl></div>
@@ -5142,7 +5187,7 @@ async function openDrawer(sym,ex,focusWl){
     ${fundHtml?`<div id="fundsec">${fundHtml}</div>`:""}
     ${hasMF?mfSection(sym):""}
     ${x&&D.meta.dlv&&(isNum(x.dq)||x.t2t)?`<div id="dlvSlot"></div>`:""}
-    ${vr?`<div class="dsec" id="vpcisec"><h4>VPCI screener · completed weeks</h4><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">${statusPill(vr.status)}${gateDots(vr)}<span style="color:var(--muted)">${esc(vr.position_state||"")}</span></div>
+    ${vr?`<div class="dsec" id="vpcisec"><h4>VPCI screener · finished weeks</h4><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">${statusPill(vr.status)}${gateDots(vr)}<span style="color:var(--muted)">${esc(vr.position_state||"")}</span></div>
       <dl class="dgrid">${kv("Gates",vr.gate_count+"/7")}${kv("VPCI",isNum(vr.vpci)?vr.vpci.toFixed(2):"–")}${kv("Trail stop","₹"+inr(vr.trail_stop))}${kv("Risk",isNum(vr.risk_pct)?vr.risk_pct.toFixed(1)+"%":"–")}</dl>
       ${vrun?`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><span style="color:var(--muted);font-weight:600">Running week (live, pro-rated):</span>${statusPill(vrun.status)}${gateDots(vrun)}<span class="num">${vrun.gate_count}/7</span></div>`:""}</div>`:""}
     ${(D.themesOf[sym]||[]).length||x?.sec?`<div class="dsec"><h4>Groups · rank by ${esc(PL[st.period]||st.period)} return</h4><div class="chips">${(D.themesOf[sym]||[]).map(t=>{const r=thR[t];return `<button type="button" class="chipbtn" data-theme-go="${esc(t)}">${esc(t)}${r?` · #${r.rank} of ${r.of} <span class="num ${cls(r.v)}">${sgn(r.v,1)}</span>`:""}</button>`}).join("")}${x?.sec&&secR[x.sec]?`<span class="chipbtn" style="cursor:default">Sector: ${esc(x.sec)} · #${secR[x.sec].rank} of ${secR[x.sec].of} <span class="num ${cls(secR[x.sec].v)}">${sgn(secR[x.sec].v,1)}</span></span>`:""}</div>
@@ -5184,10 +5229,12 @@ const WLK="radar.wl.v1",FLAGS=[["b","Blue"],["o","Orange"],["t","Teal"],["y","Ye
 let WL=null,WLMEM=null,VPX=null,CL=null,POPA=null;
 const wlBlank=()=>({v:1,updated:0,active:"w1",lists:[{id:"w1",name:"Watchlist",items:[]}],meta:{},log:[],settings:{}});
 function wlNorm(w){if(!w||!Array.isArray(w.lists))w=wlBlank();w.meta=w.meta||{};w.log=w.log||[];w.settings=w.settings||{};
-  if(!w.lists.length)w.lists.push({id:"w1",name:"Watchlist",items:[]});w.lists.forEach(l=>l.items=l.items||[]);
+  if(!w.lists.length)w.lists.push({id:"w1",name:"Watchlist",items:[]});w.lists.forEach(l=>{if(!/^[\w-]{1,40}$/.test(l.id)){const n=wlNewId();if(w.active===l.id)w.active=n;l.id=n}
+    l.items=(l.items||[]).filter(i=>i&&typeof i.s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(i.d))});
+  for(const k of Object.keys(w.meta))if(w.meta[k]&&!FLAGS.some(f=>f[0]===w.meta[k].flag))w.meta[k].flag="";
   if(!w.lists.find(l=>l.id===w.active))w.active=w.lists[0].id;return w}
 function wlGet(){if(WL)return WL;let w=null;try{const t=localStorage.getItem(WLK);w=t?JSON.parse(t):null}catch(e){w=WLMEM}return WL=wlNorm(w)}
-function wlSave(fromSync){const w=wlGet();if(!fromSync)w.updated=Date.now();try{localStorage.setItem(WLK,JSON.stringify(w))}catch(e){WLMEM=w}
+function wlSave(fromSync){const w=wlGet();if(!fromSync)w.updated=Date.now();try{localStorage.setItem(WLK,JSON.stringify(w))}catch(e){WLMEM=w;if(!fromSync)setTimeout(()=>toast("Not saved: this browser's storage is full or blocked"),50)}
   if(!fromSync)syncPushSoon();refreshStars();updateWlBadge()}
 const wlList=id=>wlGet().lists.find(l=>l.id===id);
 const wlListsOf=s=>wlGet().lists.filter(l=>l.items.some(i=>i.s===s));
@@ -5217,20 +5264,25 @@ async function lvGo(syms){
   const list=[...new Set(syms)];
   if(list.length>LVMAX){LVERR=`This list has ${list.length} stocks — live refresh works for up to ${LVMAX}.`;LVST=null;drawWatch();return}
   LVBUSY=1;LVERR="";LVST=null;drawWatch();
+  await Promise.all([adjLoad(),caLoad()]);
   const K=await ukLoad(),todo=list.filter(s=>K[s]),miss=list.length-todo.length;
-  let i=0,ok=0,fail=0,old=0;
+  let i=0,ok=0,fail=0,old=0,same=0;
   const one=async()=>{while(i<todo.length){const sy=todo[i++];
     try{
       const r=await fetch(LVURL+encodeURIComponent(K[sy])+"/days/1",{cache:"no-store"});
       if(!r.ok)throw 0;
-      const c=(await r.json())?.data?.candles?.[0],p=c?+c[4]:0,base=D.by[sy]?.px;
+      const c=(await r.json())?.data?.candles?.[0],p=c?+c[4]:0;let base=D.by[sy]?.px;
       if(!c||!isNum(p)||p<=0){fail++;continue}
-      if(String(c[0]).slice(0,10)!==lvToday())old++;
-      LV[sy]={p,c:isNum(base)&&base>0?(p/base-1)*100:null,v:+c[5]||null,d:String(c[0]).slice(0,10)};ok++;
+      const ld=String(c[0]).slice(0,10);
+      if(ld<=D.meta.asof){delete LV[sy];same++;continue}      /* the site already has this session: keep its own 1-day change */
+      const k=adjK(sy,D.meta.asof,ld);if(k<1&&p/base<Math.sqrt(k))base*=k;   /* split / bonus / demerger went ex since the close */
+      if(ld!==lvToday())old++;
+      LV[sy]={p,c:isNum(base)&&base>0?(p/base-1)*100:null,b:base,v:+c[5]||null,d:String(c[0]).slice(0,10)};ok++;
     }catch(e){fail++}}};
   await Promise.all(Array.from({length:Math.min(5,todo.length)||1},one));
   LVBUSY=0;
   if(ok){LVAT=Date.now();LVST={ok,fail,miss,old}}
+  else if(same){LVERR=`The site already has the latest session (${fmtDate(D.meta.asof)}), so there is nothing newer to fetch.`;LVST=null}
   else{LVERR=UKEYS&&Object.keys(UKEYS).length?"Could not get live prices — the connection was refused or the market data is not available right now.":"Live prices need data/ukeys.json, which the daily update writes. It will be there after the next run.";LVST=null}
   drawWatch()}
 function lvBar(syms){
@@ -5245,26 +5297,56 @@ function lvBar(syms){
     ${note}</div>`}
 const nameOf=s=>D.by[s]?.n||VPX?.[s]?.["Company Name"]||"";
 const exOf=s=>D.by[s]?null:VPX?.[s]?.exchange||null;
-async function vpxLoad(){if(VPX)return VPX;const m={};try{const d=await vpLoad("completed");for(const r of objs(d.results))m[r.symbol]=r}catch(e){}return VPX=m}
+async function vpxLoad(){if(VPX)return VPX;const m={};try{const d=await vpFin();for(const r of objs(d.results))m[r.symbol]=r}catch(e){}return VPX=m}
 async function clLoad(){if(CL)return CL;let c=window.EMBED?.closes||null;
   if(!c){try{const r=await fetch(`data/closes.json?v=${encodeURIComponent(D.meta.generated||"")}`);c=r.ok?await r.json():null}catch(e){}}
   c=c||{dates:[],c:{}};c.idx=Object.fromEntries(c.dates.map((d,i)=>[d,i]));return CL=c}
 function clIdx(date){if(!CL||!CL.dates.length)return -1;const d=CL.dates;if(date>=d[d.length-1])return d.length-1;if(date<d[0])return -1;
   let lo=0,hi=d.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(d[m]<=date)lo=m;else hi=m-1}return lo}
 function wlAdd(lid,s,o={}){const L=wlList(lid);if(!L||L.items.some(i=>i.s===s))return false;const p=o.p??pxOf(s);
-  L.items.push({s,d:o.d||D.meta.asof,p:isNum(p)?p:null,b:o.b??benchPx()});return true}
+  L.items.push({s,d:o.d||D.meta.asof,p:isNum(p)?p:null,b:o.b??benchPx(),t:Date.now()});return true}
+const wlDelKey=(L,s)=>L.name.trim().toLowerCase()+"|"+s;
 function wlRemove(lid,s,log=true){const L=wlList(lid);if(!L)return;const it=L.items.find(i=>i.s===s);if(!it)return;L.items=L.items.filter(i=>i!==it);
+  {const w=wlGet();w.del=w.del||{};w.del[wlDelKey(L,s)]=Date.now();const lim=Date.now()-120*864e5;for(const k in w.del)if(w.del[k]<lim)delete w.del[k]}   /* remembered, so sync does not bring it back */
   if(log){const w=wlGet();w.log.unshift({s,l:L.name,d:it.d,p:it.p,b:it.b,o:D.meta.asof,po:pxOf(s),bo:benchPx()});w.log=w.log.slice(0,500)}}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
 const wlStar=s=>{const on=WL?wlHas(s):false;return `<button type="button" class="wlbtn${on?" on":""}" data-wl="${esc(s)}" aria-pressed="${on}" aria-label="Watchlists for ${esc(s)}" title="Add to a watchlist">${on?"★":"☆"}</button>`};
 function refreshStars(){document.querySelectorAll(".wlbtn[data-wl]").forEach(b=>{const on=wlHas(b.dataset.wl);b.classList.toggle("on",on);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on)})}
 
+/* ── splits, bonuses, demergers: move the saved prices with the stock (adj.json: [ex-date, price factor, share factor, kind]) ──
+   Stored prices are typed or saved on one day's basis; from the ex-date the site's prices are on another. A saved price is
+   moved only when it fits the old basis better than the new one, so it can never be moved twice, and a level already
+   changed by hand is left alone. */
+let ADJ=null;
+async function adjLoad(){if(ADJ)return ADJ;let j=window.EMBED?.adj||null;
+  if(!j){try{const r=await fetch(`data/adj.json?v=${encodeURIComponent(D.meta.generated||"")}`);j=r.ok?await r.json():null}catch(e){}}
+  return ADJ=j&&j.s?j:{s:{}}}
+const adjK=(s,after,upto)=>(ADJ?.s?.[s]||[]).reduce((k,e)=>e[0]>after&&e[0]<=upto?k*e[1]:k,1);
+const adjQ=(s,after,upto)=>(ADJ?.s?.[s]||[]).reduce((k,e)=>e[0]>after&&e[0]<=upto?k*e[2]:k,1);
+const adjOld=(p,ref,k)=>k<.95&&isNum(p)&&p>0&&isNum(ref)&&ref>0&&Math.abs(Math.log(p*k/ref))<Math.abs(Math.log(p/ref));
+function wlAdjust(){
+  if(!ADJ||!CL)return 0;const w=wlGet(),asof=D.meta.asof,moved=new Set();
+  const cl=(s,d)=>{const i=clIdx(d);return i<0?null:CL.c?.[s]?.[i]};
+  const fix=(o,pk,dk,s)=>{const k=adjK(s,o[dk]||"9",asof);if(k<1&&adjOld(o[pk],cl(s,o[dk]),k)){o[pk]=+(o[pk]*k).toFixed(2);moved.add(s);return k}return 1};
+  for(const l of w.lists)for(const it of l.items)fix(it,"p","d",it.s);
+  for(const r of w.log)if(r&&r.s){fix(r,"p","d",r.s);fix(r,"po","o",r.s)}
+  for(const [s,m] of Object.entries(w.meta)){const x=D.by[s];if(!x||!m)continue;
+    const k=adjK(s,m.d||"2026-09-01",asof);if(!(k<.75))continue;                       /* small factors cannot be told from an ordinary distance */
+    const lv=["pivot","stop","target"].filter(z=>isNum(m[z])&&m[z]>0);
+    if(lv.length&&lv.every(z=>adjOld(m[z],x.px,k))){for(const z of lv)m[z]=+(m[z]*k).toFixed(2);m.d=asof;moved.add(s)}}
+  if(moved.size){wlSave();toast(`Saved prices moved for a split, bonus or demerger: ${[...moved].slice(0,4).join(", ")}${moved.size>4?" …":""}`)}
+  return moved.size}
+
+/* a live price on the ex-date is already on the new basis while the saved levels move with the evening update: compare like with like */
+const lvK=s=>LV[s]?adjK(s,D.meta.asof,LV[s].d):1;
+const lvMeta=(s,m)=>{const k=lvK(s),x=D.by[s];if(!(k<1)||!m)return m||{};const o={...m};for(const z of ["pivot","stop","target"])if(isNum(m[z]))o[z]=+(m[z]*k).toFixed(2);return o};
 /* ── per-stock numbers ── */
 function itemStats(it){
-  const s=it.s,x=D.by[s],px=lvPx(s),bn=benchPx(),m=wlGet().meta[s]||{};   /* update 50: live price when refreshed */
+  if(lvK(it.s)<1&&isNum(it.p))it={...it,p:it.p*lvK(it.s)};
+  const s=it.s,x=D.by[s],px=lvPx(s),bn=benchPx(),m=lvMeta(s,wlGet().meta[s]);   /* update 50: live price when refreshed */
   const o={since:isNum(px)&&isNum(it.p)&&it.p>0?(px/it.p-1)*100:null};
   o.bret=isNum(bn)&&isNum(it.b)&&it.b>0?(bn/it.b-1)*100:null;
-  o.alpha=isNum(o.since)&&isNum(o.bret)?o.since-o.bret:null;
+  o.alpha=!LV[s]&&isNum(o.since)&&isNum(o.bret)?o.since-o.bret:null;   /* live price against yesterday's index: not comparable */
   o.days=Math.max(0,Math.round((new Date(D.meta.asof+"T00:00:00")-new Date(it.d+"T00:00:00"))/864e5));
   const c=CL?.c?.[s];
   if(c&&isNum(it.p)){const i0=Math.max(0,clIdx(it.d));const seg=c.slice(i0).filter(isNum);if(seg.length){o.maxg=(Math.max(...seg)/it.p-1)*100;o.maxdd=(Math.min(...seg)/it.p-1)*100}}
@@ -5301,19 +5383,20 @@ function sma50(c,i){if(!c||i<49)return null;let t=0;for(let k=i-49;k<=i;k++){if(
 function wlAlerts(syms){
   const out=[],w=wlGet(),asof=D.meta.asof;
   for(const s of syms){
-    const x=D.by[s],px=lvPx(s),m=w.meta[s]||{},lists=wlListsOf(s).map(l=>l.name).join(", ");
+    const x=D.by[s],px=lvPx(s),m=lvMeta(s,w.meta[s]),lists=wlListsOf(s).map(l=>l.name).join(", ");
     const add=(lvl,txt,rank)=>out.push({s,lvl,txt,rank,lists});
     /* update 50: with a live price the previous close is the day the data was built; otherwise work it back from the 1-day change */
-    const prev=LV[s]?(isNum(x?.px)?x.px:null):(x&&isNum(x.r?.["1D"])?px/(1+x.r["1D"]/100):null);
+    const prev=LV[s]?(isNum(LV[s].b)?LV[s].b:null):(x&&isNum(x.r?.["1D"])?px/(1+x.r["1D"]/100):null);
     if(isNum(px)&&isNum(m.stop)){if(px<m.stop)add("crit",isNum(prev)&&prev>=m.stop?`${LV[s]?"Now":"Closed"} below your stop ₹${inr(m.stop)}${LV[s]?"":" today"}`:`Below your stop ₹${inr(m.stop)} (${((px/m.stop-1)*100).toFixed(1)}%)`,0);
       else if(px/m.stop-1<=.03)add("warn",`Within ${((px/m.stop-1)*100).toFixed(1)}% of your stop ₹${inr(m.stop)}`,2)}
     if(isNum(px)&&isNum(m.target)&&px>=m.target)add("good",`Reached your target ₹${inr(m.target)}`,3);
     if(isNum(px)&&isNum(m.pivot)){const fp=(px/m.pivot-1)*100;
-      if(isNum(prev)&&prev<=m.pivot&&px>m.pivot)add("good",`Broke out above your pivot ₹${inr(m.pivot)}${isNum(x?.vr)?` on ${x.vr.toFixed(1)}× volume`:""}`,1);
+      if(isNum(prev)&&prev<=m.pivot&&px>m.pivot)add("good",`Broke out above your pivot ₹${inr(m.pivot)}${!LV[s]&&isNum(x?.vr)?` on ${x.vr.toFixed(1)}× volume`:""}`,1);
       else if(fp>=0&&fp<=5)add("good",`In the buy zone, +${fp.toFixed(1)}% above pivot ₹${inr(m.pivot)}`,4);
       else if(fp<0&&fp>=-3)add("info",`${Math.abs(fp).toFixed(1)}% below your pivot ₹${inr(m.pivot)} — get ready`,5)}
     const bad=(D.scansOf[s]||[]).filter(id=>BEAR_SCANS.includes(id)).map(id=>D.scanMeta[id]?.name).filter(Boolean);
     if(bad.length)add("warn",`Warning: ${bad.join(", ")}`,2);
+    {const R=rkList(x);if(R.length)add(R[0][0]>=2?"warn":"info",`Trading risk: ${R.map(r=>r[2]).join(". ")}`,R[0][0]>=2?3:8)}
     const good=(D.scansOf[s]||[]).filter(id=>BULL_SCANS.includes(id)).map(id=>D.scanMeta[id]?.name).filter(Boolean);
     if(good.length)add("good",`In today's scans: ${good.join(", ")}`,6);
     if(x&&isNum(x.rs)&&isNum(x.rs1w)&&x.rs<70&&x.rs1w>=70)add("warn",`RS rating fell to ${x.rs} (was ${x.rs1w} a week ago)`,7);
@@ -5404,6 +5487,8 @@ function wlMerge(a,b){ // first connect on a device that already has lists: keep
   const seen=new Set(out.log.map(e=>e.s+e.d+e.o));for(const e of older.log||[])if(!seen.has(e.s+e.d+e.o))out.log.push(e);
   if(older.mom&&!out.mom)out.mom=older.mom;   // momentum portfolio (update 43)
   if(older.drw){out.drw=out.drw||{};for(const [k,v] of Object.entries(older.drw))if(!out.drw[k])out.drw[k]=v}   // chart drawings
+  out.del={...(a.del||{})};for(const [k,v] of Object.entries(b.del||{}))if(!(out.del[k]>v))out.del[k]=v;
+  for(const L of out.lists)L.items=L.items.filter(i=>!(out.del[wlDelKey(L,i.s)]>(i.t||0)));                                   // deleted on one device
   out.updated=Date.now();return out}
 async function syncConnect(tok){const w=wlGet();const mine=await gh("/gists?per_page=100",null,tok);let g=mine.find(x=>x.files&&x.files[GFILE]);
   if(g){const full=await gh("/gists/"+g.id,null,tok);let remote=null;try{remote=JSON.parse(full.files[GFILE].content)}catch(e){}
@@ -5412,11 +5497,24 @@ async function syncConnect(tok){const w=wlGet();const mine=await gh("/gists?per_
     await gh("/gists/"+g.id,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(WL)}}})},tok)}
   else g=await gh("/gists",{method:"POST",body:JSON.stringify({description:"PKCSCREEN watchlists",public:false,files:{[GFILE]:{content:JSON.stringify(w)}}})},tok);
   syncCfg.set({tok,id:g.id,at:Date.now(),err:null})}
-async function syncPull(){const c=syncCfg.get();if(!c)return;try{const full=await gh("/gists/"+c.id,null,c.tok);const remote=JSON.parse(full.files[GFILE]?.content||"null");
-    if(remote&&(remote.updated||0)>(wlGet().updated||0)){WL=wlNorm(remote);wlSave(true);if(st.tab==="watch")renderWatch();toast("Watchlists updated from your other device")}
-    c.at=Date.now();c.err=null}catch(e){c.err=e.message}syncCfg.set(c)}
-let syncT=null;
-function syncPushSoon(){const c=syncCfg.get();if(!c)return;clearTimeout(syncT);syncT=setTimeout(async()=>{try{await gh("/gists/"+c.id,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(wlGet())}}})},c.tok);c.at=Date.now();c.err=null}catch(e){c.err=e.message;toast("Sync failed — saved on this device")}syncCfg.set(c)},1500)}
+/* Two-way sync. rv = the stamp of the copy this device last saw in the gist. Every push first reads the gist: when both
+   sides changed since then they are merged, so an old open tab can no longer wipe what the phone saved. */
+let syncT=null,syncBusy=null;
+async function syncPush(c){await gh("/gists/"+c.id,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(wlGet())}}})},c.tok);c.rv=wlGet().updated}
+async function syncPull(){if(syncBusy)return syncBusy;return syncBusy=(async()=>{const c=syncCfg.get();if(!c)return;try{
+    const F=(await gh("/gists/"+c.id,null,c.tok)).files[GFILE];let remote=JSON.parse((F?.truncated?await(await fetch(F.raw_url)).text():F?.content)||"null");
+    if(remote&&!Array.isArray(remote.lists))remote=null;
+    const L=wlGet(),lu=L.updated||0,ru=remote?.updated||0,rv=c.rv||0;let ch=false;
+    if(remote&&ru>rv&&lu>rv&&rv&&lu!==ru){WL=wlMerge(L,wlNorm(remote));wlSave(true);await syncPush(c);ch=true}
+    else if(remote&&ru>lu){WL=wlNorm(remote);wlSave(true);c.rv=ru;ch=true}
+    else if(lu>ru)await syncPush(c);
+    else c.rv=ru;
+    if(ch){toast("Watchlists updated from your other device");if(st.tab==="watch"&&!document.querySelector("[data-wl-form]"))renderWatch()}
+    c.at=Date.now();c.err=null}catch(e){c.err=e.message;toast("Sync failed — saved on this device")}syncCfg.set(c)})().finally(()=>{syncBusy=null})}
+function syncPushSoon(){if(!syncCfg.get())return;clearTimeout(syncT);syncT=setTimeout(syncPull,1500)}
+document.addEventListener("visibilitychange",()=>{if(!syncCfg.get())return;if(document.hidden&&!syncT)return;clearTimeout(syncT);syncT=null;syncPull()});
+/* another tab of this browser saved: use its copy instead of overwriting it later */
+window.addEventListener("storage",e=>{if(e.key===WLK&&e.newValue){try{const w=JSON.parse(e.newValue);if((w.updated||0)>=(WL?.updated||0)){WL=wlNorm(w);refreshStars();updateWlBadge();if(st.tab==="watch")drawWatch()}}catch(_){}}});
 function syncDialog(){const c=syncCfg.get();
   modal(c?`<form><h3>Sync is on</h3><p>Your watchlists (and the lines you draw on charts) are saved to a private GitHub gist and kept the same on every device where you connect the same token. Last synced: ${c.at?new Date(c.at).toLocaleString("en-IN"):"–"}.${c.err?`<br><span class="err">${esc(c.err)}</span>`:""}</p>
       <p style="font-size:15px"><b>Telegram alerts:</b> save this same token as the <code>GIST_TOKEN</code> secret in your repository and the Telegram bot reads these lists — your pivot, stop and target levels — live during market hours (README → Telegram alerts).</p>
@@ -5440,7 +5538,7 @@ function eyeChecks(x){if(!x)return [];const out=[],n=isNum,f1=v=>(v>0?"+":"")+(+
   if(x.st)add("Trend",x.st===2,`Stage 2 on the weekly chart${n(x.std)?` · ${x.std} days`:""}`,`Stage ${x.st} on the weekly chart (${x.st===4?"declining":x.st===3?"topping":"basing"})`,`Stage ${x.st}`,"Weinstein stage from the weekly engine, as in the Stage column.");
   if(x.tt!=null)add("Trend",x.tt,"Minervini trend template: all 8 rules pass","Minervini trend template not met","No trend template");
   if(x.a200!=null)add("Trend",x.a200,`Above the 200-day average (${f1(x.d200)}%)`,`Below the 200-day average (${f1(x.d200)}%)`,"Below 200-day");
-  if(n(x.adx)&&x.adx>=25&&x.st)add("Trend",x.st===2||x.st===1?true:x.st===4?false:null,`Trending: ADX ${x.adx.toFixed(0)}`,`Strong downtrend: ADX ${x.adx.toFixed(0)} in Stage 4`,"Strong downtrend");
+  if(n(x.adx)&&x.adx>=25&&x.st)add("Trend",(x.st===2||x.st===1)&&x.a50===true?true:x.st===4?false:null,`Trending: ADX ${x.adx.toFixed(0)}`,`Strong downtrend: ADX ${x.adx.toFixed(0)} in Stage 4`,"Strong downtrend");
   if(x.a50!=null)add("Trend",x.a50,`Above the 50-day average (${f1(x.d50)}%)`,`Below the 50-day average (${f1(x.d50)}%)`,"Below 50-day","A close below the 50-day is the exit in the tested Upside plan.");
   // Strength
   if(n(x.rs))add("Strength",x.rs>=80,`RS rating ${x.rs} — in the top fifth of the market`,`RS rating ${x.rs} — under 80`,"RS under 80","Holding RS 90+ for 8 weeks beat the average stock by 4.2% over 3 months (2021–26).");
@@ -5463,6 +5561,7 @@ function eyeChecks(x){if(!x)return [];const out=[],n=isNum,f1=v=>(v>0?"+":"")+(+
   if(x.bst){const m={bo0:"Broke out of its base today",bo:"Broke out of a base in the last 20 sessions",near:"Within 5% of its base pivot"}[x.bst];
     if(m)add("Setup",true,m,"","");else if(x.bst==="ext")add("Setup",false,"","Extended above its base pivot — chasing raises risk","Extended")}
   if(x.s2p)add("Setup",x.s2p!=="L",x.s2p==="E"?"Early in its Stage 2 advance":"Mid-way through its Stage 2 advance","Late in its Stage 2 advance (many bases, a big gain or a slowing trend)","Late Stage 2","Late, weakening Stage 2 stocks trailed the average stock by about 2% over the next year (20-year test).");
+  for(const r of rkList(x))add("Risk",false,"",r[2],r[1]);
   if(x.next_results){const dd=Math.round((new Date(x.next_results+"T00:00:00")-new Date(D.meta.asof+"T00:00:00"))/864e5);if(dd>=0&&dd<=7)add("Setup",false,"",`Results due in ${dd} day${dd===1?"":"s"} — gap risk`,`Results in ${dd}d`)}
   // Volume and money
   if(n(x.r?.["1D"])&&n(x.vr)&&x.vr>=1.5&&Math.abs(x.r["1D"])>=4)add("Money",x.r["1D"]>0,`Up ${x.r["1D"].toFixed(1)}% today on ${x.vr.toFixed(1)}× volume`,`Down ${Math.abs(x.r["1D"]).toFixed(1)}% today on ${x.vr.toFixed(1)}× volume`,"Heavy-volume drop");
@@ -5474,7 +5573,7 @@ function eyeChecks(x){if(!x)return [];const out=[],n=isNum,f1=v=>(v>0?"+":"")+(+
   if(n(x.promoter_1y)&&x.promoter_1y<=-1)add("Money",false,"",`Promoter holding down ${Math.abs(x.promoter_1y).toFixed(2)} points in a year`,"Promoter selling");
   {const v=VPX?.[x.s];if(v&&n(v.gate_count)){const op=vpOpen(v);add("Money",v.gate_count>=6||op?true:v.gate_count<=3?false:null,`VPCI: ${v.gate_count} of 7 gates${op?" · in a VPCI position":""}`,`VPCI: only ${v.gate_count} of 7 gates`,"VPCI weak")}}
   // Business
-  if(n(x.up))add("Business",x.up>=80?true:x.up<50?false:null,`Upside score ${x.up} (80+)`,`Upside score ${x.up} (under 50)`,"Upside under 50","Fresh VPCI signals with Upside 80+ made 18.1% a year; with Upside under 50, 3.4%.");
+  if(n(x.up))add("Business",x.up>=80?true:x.up<50?false:null,`Upside score ${x.up} (80+)`,`Upside score ${x.up} (under 50)`,"Upside under 50","In our own earlier test, fresh VPCI signals did better with a high Upside score. The test files are not published.");
   if(n(x.rq))add("Business",x.rq>=55?true:x.rq<40?false:null,`Latest result: Quality ${x.rq}`,`Weak latest result: Quality ${x.rq}`,"Weak result");
   if(n(x.fr))add("Business",x.fr>=60?true:x.fr<40?false:null,`Fund rating ${x.fr}`,`Fund rating ${x.fr} (under 40)`,"Weak fundamentals");
   if(n(x.fr)||x.qe)add("Business",!(x.flags&&x.flags.length),"No fundamental red flags",`Red flag${x.flags?.length>1?"s":""}: ${(x.flags||[]).slice(0,2).join("; ")}${x.flags?.length>2?" …":""}`,"Red flags");
@@ -5513,7 +5612,7 @@ function wlColPicker(){const cur=st.wl.cols||WLCOLS0;
 function renderWatch(){
   if(st.wl.sub==="pfa"){renderPfa();return}
   $("#view").innerHTML=pfSubnav()+`<div class="empty">Loading watchlists…</div>`;
-  Promise.all([vpxLoad(),clLoad(),D.meta.corp?.n?caLoad():null,D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{if(st.tab==="watch")drawWatch();updateWlBadge()})}
+  Promise.all([vpxLoad(),clLoad(),adjLoad(),D.meta.corp?.n?caLoad():null,D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{wlAdjust();if(st.tab==="watch")drawWatch();updateWlBadge()})}
 /* ── ready-made index lists and the Today card (update 20) ── */
 function wlIxSyms(name){const b=D.meta.broad?.[name];if(b)return b.filter(s=>D.by[s]);const g=D.groups?.["NSE Index"]?.[name];return g?g.filter(s=>D.by[s]):null}
 function wlIxBar(){const br=Object.keys(D.meta.broad||{}),nx=Object.keys(D.groups?.["NSE Index"]||{}).sort();if(!br.length&&!nx.length)return "";const cur=st.wl.ix||"";
@@ -5612,7 +5711,7 @@ function drawWatch(){
     ${st.wl.view==="custom"?wlColPicker():""}
     <div class="cgbar">${cgCtl("wl")}</div>
     <div id="wlT">${cgOn("wl")?cgHtml("wl",tSorted(tid,rows,views[st.wl.view]).map(r=>r.s)):dtable(tid,rows,views[st.wl.view],{empty:"No stocks with this flag."})}</div></div>
-    ${st.wl.view==="decide"?`<p class="note"><b>Checks</b> (hover for the list): Upside 80+, RS 70+, Stage 2, above the 50-day, industry RS 60+, VPCI 6+ gates or in a VPCI position. <b>Trim flags</b> are the exits and weak spots from the tests: a close below the 50-day (the Upside plan's exit), Upside under 50 (fresh VPCI signals with Upside under 50 made 3.4% a year against 18.1% for Upside 80+), Stage 3 or 4, RS down 15+ points in 4 weeks, the price within 5% of or below the VPCI trailing stop, a weak industry (RS under 40) or a strong industry losing 10+ RS points in 4 weeks (these lagged in testing), and results due within 7 days.</p>`:""}
+    ${st.wl.view==="decide"?`<p class="note"><b>Checks</b> (hover for the list): Upside 80+, RS 70+, Stage 2, above the 50-day, industry RS 60+, VPCI 6+ gates or in a VPCI position. <b>Trim flags</b> are the exits and weak spots from the tests: a close below the 50-day (the Upside plan's exit), Upside under 50, Stage 3 or 4, RS down 15+ points in 4 weeks, the price within 5% of or below the VPCI trailing stop, a weak industry (RS under 40) or a strong industry losing 10+ RS points in 4 weeks (these lagged in testing), and results due within 7 days.</p>`:""}
     ${st.wl.view==="eye"?`<p class="note"><b>PKC Eye</b> runs every stock in this list through the same yes/no checks as the card in its stock window — trend, strength, setup, money and the business — and counts the ones with a clear answer. <b>Against it</b> lists every failed check; hover a tag for the detail, tap the score for the full card. A summary to decide what needs a look, not a tested score.</p>`:""}
     ${st.wl.view==="rot"?`<p class="note">Industry and sector strength use the group RS rating (3–12 months; industries 1–9 months, as on the Rotation tab): Strong = 70+, Middle = 40–69, Weak = under 40, and Strong but fading = rated 70+ but down 10+ points in 4 weeks. In 2007–26 NSE tests, stocks in strong groups beat the average stock over the next 3 months, weak groups lagged, and strong-but-fading groups lagged too. Smaller moves (grey arrows) carried no signal.</p>`:""}
     <p class="note">Buy zone = pivot to 5% above it (IBD). Above that is extended — chasing raises risk. “Best since” and “Worst dip” use daily closes since the day added. Rows sort by any column; ✎ sets pivot, stop, target, flag and note.</p>`;
@@ -5683,9 +5782,12 @@ const PF_ACT={add:["Add","p-up","Strong on price and business, and near support:
 const pfCr=v=>!isNum(v)?"–":Math.abs(v)>=1e7?`₹${(v/1e7).toFixed(2)} Cr`:Math.abs(v)>=1e5?`₹${(v/1e5).toFixed(2)} L`:`₹${inr(Math.round(v))}`;
 const PF_ORDER=["exit","reduce","trim","add","hold","na"];
 function pfBand(q){return !isNum(q)?null:q>=80?"80+":q>=65?"65-79":q>=50?"50-64":q>=35?"35-49":q>=20?"20-34":"under 20"}
+/* shares after a split or bonus since the file was loaded (the file's own last price tells which basis it is on) */
+const pfQK=h=>{const f=pfHold()?.d||pfHold()?.at,d=typeof f==="string"?f.slice(0,10):f?new Date(f).toISOString().slice(0,10):null;if(!d||!ADJ)return 1;
+  const k=adjK(h.s,d,D.meta.asof);return k<.75&&adjOld(h.l,D.by[h.s]?.px,k)?adjQ(h.s,d,D.meta.asof):1};
 function pfOne(h,ctx){
   const x=D.by[h.s],p=PFA?.s?.[h.s],S=ctx.S;
-  const px=x?.px??h.l,cur=isNum(h.c)?h.c:isNum(px)?h.q*px:null,inv=isNum(h.i)?h.i:isNum(h.a)?h.q*h.a:null;
+  const px=x?.px??h.l,cur=isNum(x?.px)?h.q*pfQK(h)*x.px:isNum(h.c)?h.c:isNum(px)?h.q*px:null,inv=isNum(h.i)?h.i:isNum(h.a)?h.q*h.a:null;
   const o={s:h.s,n:x?.n||nameOf?.(h.s)||"",q:h.q,a:h.a,px,cur,inv,pnl:isNum(cur)&&isNum(inv)?cur-inv:null,pnlp:isNum(cur)&&isNum(inv)&&inv>0?(cur/inv-1)*100:null,sec:x?.sec||"",ind:x?.ind||"",x,p,over:[],pros:[],cons:[],notes:[],L:[]};
   if(!x||!p||!isNum(p.t)){o.act="na";o.pros=[];o.cons=[];o.notes=[x?"The site has prices for this stock but not enough history to score it.":"Not in the site's data: ETFs, REITs, SME stocks, suspended and very new listings are not scored."];return o}
   const wT=S.style==="long"?.45:.6,T=p.t,F=p.f,Q=Math.round(isNum(F)?wT*T+(1-wT)*F:T);
@@ -5694,7 +5796,9 @@ function pfOne(h,ctx){
   const dead=isNum(p.r252)&&p.r252>=-10&&p.r252<=10&&isNum(x.rs)&&x.rs<50;
   let act;
   if(Q<35||T<20)act="exit";else if(Q<50&&dead)act="exit";else if(Q<50||T<35)act="reduce";
-  else if(Q>=65&&T>=65&&x.st===2&&!clim&&isNum(d50)&&d50>=-3&&d50<=10)act="add";else act="hold";
+  else if(Q>=65&&T>=65&&x.st===2&&!clim&&isNum(d50)&&d50>=-3&&d50<=10)act=x.lq===0?"hold":"add";else act="hold";
+  if(act==="add"&&rkList(x).some(r=>r[0]>=2)){act="hold";o.notes=["Would score as an Add, but: "+rkList(x)[0][2]+"."]}
+  if(act==="hold"&&x.lq===0&&Q>=65&&T>=65)o.notes=["Would score as an Add, but it trades too little for the tested rule (under ₹1 Cr a day or under ₹20)."];
   o.tested=act==="hold"&&clim?"hold (climax)":act;o.clim=clim;o.dead=dead;
   /* your position-size settings (classic risk rules, not tested signals) */
   o.w=isNum(cur)&&ctx.tot>0?cur/ctx.tot*100:null;const big=isNum(o.w)&&o.w>=S.maxPos+0.05,eqw=100/ctx.n;
@@ -5733,7 +5837,7 @@ function pfOne(h,ctx){
   o.L=L;return o}
 function pfRun(){
   const H=pfHold(),S=pfSet();if(!H?.rows?.length||!PFA)return null;
-  const pre=H.rows.map(h=>{const x=D.by[h.s],px=x?.px??h.l;return {h,cur:isNum(h.c)?h.c:isNum(px)?h.q*px:0,sec:x?.sec||"Not classified"}});
+  const pre=H.rows.map(h=>{const x=D.by[h.s],px=x?.px??h.l;return {h,cur:isNum(x?.px)?h.q*pfQK(h)*x.px:isNum(h.c)?h.c:isNum(px)?h.q*px:0,sec:x?.sec||"Not classified"}});
   const tot=pre.reduce((a,r)=>a+(r.cur||0),0),secW={};pre.forEach(r=>{secW[r.sec]=(secW[r.sec]||0)+(tot>0?r.cur/tot*100:0)});
   const ctx={S,tot,n:H.rows.length,secW};
   const R=H.rows.map(h=>pfOne(h,ctx));
@@ -5783,7 +5887,7 @@ function pfUploadCard(){const H=pfHold(),S=pfSet();
 function pfSubnav(){const on=st.wl.sub==="pfa";return `<div class="subtabs pfsub" role="tablist" aria-label="Watchlists"><button type="button" role="tab" data-wlsub="lists" aria-pressed="${!on}">Watchlists</button><button type="button" role="tab" data-wlsub="pfa" aria-pressed="${on}">Portfolio analysis</button></div>`}
 async function renderPfa(){
   $("#view").innerHTML=pfSubnav()+`<div class="empty">Loading portfolio scores…</div>`;
-  await Promise.all([pfaLoad(),clLoad(),D.meta.grp?grpLoad().catch(()=>null):null]);if(st.tab!=="watch"||st.wl.sub!=="pfa")return;drawPfa()}
+  await Promise.all([pfaLoad(),clLoad(),adjLoad(),D.meta.grp?grpLoad().catch(()=>null):null]);if(st.tab!=="watch"||st.wl.sub!=="pfa")return;drawPfa()}
 function drawPfa(){
   let h=pfSubnav()+`<div class="sec-head"><div><h2>Portfolio analysis</h2><p>Every holding gets a technical and a fundamental score and one action — Add, Hold, Trim, Reduce or Exit — from rules tested on 20 years of NSE data, then the portfolio is checked as a whole: concentration, sectors and what to swap.</p></div></div>`;
   if(!PFA){$("#view").innerHTML=h+`<div class="card"><div class="empty">Portfolio scores are not in today's data yet. They appear after the next Daily update run.</div></div>`;pfWire();return}
@@ -5802,7 +5906,6 @@ function pfResults(run){const {R,tot,secW,S}=run,ok=R.filter(r=>r.act!=="na");
   const tile=(k,v,d,c="")=>`<div class="card tile"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="d">${d}</div></div>`;
   let h=`<div class="tiles pftiles">${tile("Portfolio score",`${Math.round(wq)}<small> / 100</small>`,`<b class="${word[1]}">${word[0]}</b> · value-weighted overall score`,"")}
     ${tile("Current value",pfCr(tot),`invested ${pfCr(inv)} · <span class="${cls(pnl)}">${pnl>=0?"+":"−"}${pfCr(Math.abs(pnl))} (${sgn(inv>0?pnl/inv*100:null,1)})</span>`)}
-    ${tile("Tested 6-month edge",sgn(edge,1),"what stocks with these scores did vs the average stock (2025–26 test); a guide, not a forecast",cls(edge))}
     ${tile("Market breadth",`<span class="${mk[1]}">${mk[0]}</span>`,`${a50.toFixed(0)}% of stocks above their 50-day · context only`)}</div>`;
   h+=`<div class="card pfacts">${PF_ORDER.filter(k=>byAct(k).length).map(k=>{const a=byAct(k);return `<div class="pfact"><span class="pill ${PF_ACT[k][1]} pfpill">${PF_ACT[k][0]}</span><b class="num">${a.length}</b><span class="nm">stock${a.length===1?"":"s"} · ${vOf(a).toFixed(0)}% of value</span><span class="pfsyms">${a.map(r=>`<button type="button" class="pfjump" data-pfgo="${esc(r.s)}">${esc(r.s)}</button>`).join(" ")}</span></div>`}).join("")}</div>`;
   /* holdings table */
@@ -5872,8 +5975,8 @@ function pfBuyRange(s,S){const x=D.by[s],p=PFA?.s?.[s];if(!x||!p||!isNum(p.t))re
   const wT=S.style==="long"?.45:.6,T=p.t,F=p.f,Q=Math.round(isNum(F)?wT*T+(1-wT)*F:T);
   const clim=isNum(x.d200)&&(x.d200>=100||(x.d200>=70&&isNum(p.r15)&&p.r15>=25));
   const ck=[[`Overall score 65+ (now ${Q})`,Q>=65],[`Technical score 65+ (now ${T})`,T>=65],[`Stage 2 uptrend (now Stage ${x.st||"–"})`,x.st===2],
-    ["No climax run",!clim],[`Within −3% to +10% of the 50-day (now ${isNum(x.d50)?sgn(x.d50,1):"–"})`,isNum(x.d50)&&x.d50>=-3&&x.d50<=10]];
-  const ok=ck.every(c=>c[1]),near=!ok&&Q>=65&&T>=65&&x.st===2&&!clim;  /* everything but the distance from the 50-day */
+    ["Liquid enough: ₹1 Cr+ a day, price ₹20+",x.lq!==0],["No climax run",!clim],[`Within −3% to +10% of the 50-day (now ${isNum(x.d50)?sgn(x.d50,1):"–"})`,isNum(x.d50)&&x.d50>=-3&&x.d50<=10]];
+  const ok=ck.every(c=>c[1]),near=!ok&&x.lq!==0&&Q>=65&&T>=65&&x.st===2&&!clim;  /* everything but the distance from the 50-day */
   return {ok,near,ck,Q,T,F,zone:isNum(p.s50)?[p.s50*0.97,p.s50*1.1]:null,d50:x.d50}}
 function pfSoldCard(S){const L=pfSold();
   const rows=L.map(z=>{const px=pxOf(z.s),bn=benchPx(),br=pfBuyRange(z.s,S);
@@ -5939,23 +6042,26 @@ function wlCardHtml(s){const w=wlGet(),m=w.meta[s]||{},mem=wlListsOf(s);
       <div class="risk" id="wlrisk"></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Save</button><label class="f" style="flex-direction:row;align-items:center;gap:8px">Risk per trade ₹<input name="risk" inputmode="numeric" value="${isNum(w.settings.risk)?w.settings.risk:""}" style="width:110px" placeholder="e.g. 5000"></label></div>
     </form></div>`}
-function wlRiskText(f,s){const n=k=>{const v=parseFloat(f.elements[k].value);return isFinite(v)&&v>0?v:null},pv=n("pivot"),sp=n("stop"),tg=n("target"),rk=n("risk"),px=pxOf(s);
+function wlRiskText(f,s){const n=k=>{const v=parseFloat(String(f.elements[k].value).replace(/[,₹\s]/g,""));return isFinite(v)&&v>0?v:null},pv=n("pivot"),sp=n("stop"),tg=n("target"),rk=n("risk"),px=pxOf(s);
   if(!pv||!sp)return `Set a pivot and a stop to see risk and position size.${isNum(px)?` Price now ₹${inr(px)}.`:""}`;
   if(sp>=pv)return `<span class="down">Stop must be below the pivot.</span>`;
   const r=(pv-sp)/pv*100;let t=`Risk from pivot to stop: <b>${r.toFixed(1)}%</b>${r>8?` <span class="down">(wider than 7–8% — most pros keep it tighter)</span>`:""}`;
   if(tg&&tg>pv)t+=` · Reward/risk: <b>${((tg-pv)/(pv-sp)).toFixed(1)}×</b>`;
-  if(rk){const sh=Math.floor(rk/(pv-sp));t+=`<br>For ₹${rk.toLocaleString("en-IN")} risk: <b>${sh.toLocaleString("en-IN")} shares</b> ≈ ₹${Math.round(sh*pv).toLocaleString("en-IN")} position`}
+  if(rk){const sh=Math.floor(rk/(pv-sp));t+=`<br>For ₹${rk.toLocaleString("en-IN")} risk: <b>${sh.toLocaleString("en-IN")} shares</b> ≈ ₹${Math.round(sh*pv).toLocaleString("en-IN")} position`;
+    const to=D.by[s]?.to;if(isNum(to)&&to>0&&sh>0){const pc=sh*pv/(to*1e7)*100,dy=Math.ceil(pc/10);
+      t+=`<br>That is <b>${pc<.1?"under 0.1":pc.toFixed(1)}%</b> of a normal day's turnover${pc>10?` <span class="down">— too big for this stock: about ${dy} days to exit at 10% of volume a day</span>`:pc>2?" — use limit orders":""}`}
+    const R=rkList(D.by[s]);if(R.length)t+=`<br><span class="down">${esc(R[0][2])}.</span>`}
   return t}
 function wireWlCard(s){const f=document.querySelector(`[data-wl-form="${CSS.escape(s)}"]`);if(!f)return;const upd=()=>$("#wlrisk").innerHTML=wlRiskText(f,s);upd();f.addEventListener("input",upd);
   f.addEventListener("submit",e=>{e.preventDefault();const w=wlGet(),num=k=>{const v=parseFloat(String(f.elements[k].value).replace(/,/g,""));return isFinite(v)&&v>0?v:null};
-    const m={pivot:num("pivot"),stop:num("stop"),target:num("target"),note:f.elements.note.value.trim(),flag:f.elements.flag.value||""};
+    const m={pivot:num("pivot"),stop:num("stop"),target:num("target"),note:f.elements.note.value.trim(),flag:f.elements.flag.value||"",d:D.meta.asof};
     const rk=num("risk");w.settings.risk=rk;
     if(!m.pivot&&!m.stop&&!m.target&&!m.note&&!m.flag)delete w.meta[s];else w.meta[s]=m;
     let added="";if(w.meta[s]&&!wlHas(s)){wlAdd(w.active,s);added=` and added to “${wlList(w.active).name}”`}
     wlSave();toast("Saved"+added);if(st.tab==="watch")drawWatch();openDrawer(s,null,true)});
   document.querySelectorAll(`[data-wl-date][data-sym="${CSS.escape(s)}"]`).forEach(inp=>inp.addEventListener("change",async()=>{await clLoad();const it=wlList(inp.dataset.wlDate).items.find(i=>i.s===s);if(!it||!inp.value)return;
     it.d=inp.value>D.meta.asof?D.meta.asof:inp.value;const i=clIdx(it.d),c=CL.c[s],bc=CL.c[benchName()];if(i>=0&&c&&isNum(c[i]))it.p=c[i];if(i>=0&&bc&&isNum(bc[i]))it.b=bc[i];wlSave();if(st.tab==="watch")drawWatch();openDrawer(s,null,true)}));
-  document.querySelectorAll(`[data-wl-p][data-sym="${CSS.escape(s)}"]`).forEach(inp=>inp.addEventListener("change",()=>{const it=wlList(inp.dataset.wlP).items.find(i=>i.s===s);const v=parseFloat(inp.value);if(it&&isFinite(v)&&v>0){it.p=v;wlSave();if(st.tab==="watch")drawWatch();openDrawer(s,null,true)}}))}
+  document.querySelectorAll(`[data-wl-p][data-sym="${CSS.escape(s)}"]`).forEach(inp=>inp.addEventListener("change",()=>{const it=wlList(inp.dataset.wlP).items.find(i=>i.s===s);const v=parseFloat(String(inp.value).replace(/[,₹\s]/g,""));if(it&&isFinite(v)&&v>0){it.p=v;wlSave();if(st.tab==="watch")drawWatch();openDrawer(s,null,true)}}))}
 function priceChart(s){const c=CL?.c?.[s];if(!c||c.filter(isNum).length<30)return "";
   const n=c.length,W=PCW,H=Math.round(Math.min(330,Math.max(230,PCW*.46))),pl=50,pr=8,pt=10,pb=26,m=wlGet().meta[s]||{},ma=c.map((v,i)=>sma50(c,i));
   const items=wlListsOf(s).map(l=>l.items.find(i=>i.s===s)).filter(Boolean);
@@ -6696,7 +6802,7 @@ const viVer=()=>swInd("vp3")?"v3":swInd("vpci")?"v31":null;
 function viOpt(){const s=store.get("vp31",{}),D=window.VPCI31?.DEF||{},v3=viVer()==="v3";let o={};
   if(v3){const s3=store.get("vp3",{});o={...(window.VPCI31?.V3||{}),use40wEx:s3.use40wEx??true,useRelax:!!s3.useRelax}}else for(const [k] of VI_SW)o[k]=k in s?!!s[k]:D[k];
   o.gradeAtr=D.gradeAtr??6;o.gradeCls=D.gradeCls??0.9;
-  return {o,ui:{shade:s.shade??true,trail:s.trail??true,ext:s.ext??true,compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??matchMedia("(max-width:760px)").matches,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
+  return {o,ui:{shade:s.shade??true,trail:s.trail??true,ext:s.ext??true,compact:s.compact??matchMedia("(max-width:760px)").matches,min:s.min??true,size:s.size||"M",pos:s.pos||"BL",set:!!s.set}}}
 function viSave(patch){store.set("vp31",{...store.get("vp31",{}),...patch})}
 /* is the last weekly bar a finished week? (its last session is a Friday, or that week's Friday has passed in India) */
 function viWeekDone(t){const d=new Date(t+"T00:00:00Z"),dow=d.getUTCDay();if(dow===5||dow===6)return true;
@@ -7066,7 +7172,7 @@ async function swEarn(sym){const el=$("#swearn");if(!el)return;
   {const L=Q[last],snap=r=>{if(!isNum(r)||r<=0)return 1;if(Math.abs(r-1)<0.05)return 1;for(const k of [2,3,4,5,10])for(const c of [k,1/k])if(Math.abs(r/c-1)<0.05)return c;return 1};
     const shL=isNum(L[6])&&L[6]>0?L[6]:null,impl=r=>isNum(r[2])&&isNum(r[3])&&Math.abs(r[2])>=0.5&&Math.abs(r[3])>=0.05&&r[2]*r[3]>0?r[2]/r[3]:null;
     Q.forEach((r,i)=>{if(i===last||!isNum(r[3]))return;let k=1;
-      if(shL&&isNum(r[6])&&r[6]>0)k=Math.abs(r[6]/shL-1)<0.01?1:r[6]/shL;
+      if(shL&&isNum(r[6])&&r[6]>0&&shL/r[6]<=25&&shL/r[6]>=.04)k=Math.abs(r[6]/shL-1)<0.01?1:r[6]/shL;
       else{const a=impl(r),b=impl(L);if(a&&b)k=snap(a/b)}
       if(k!==1){Q[i]=r.slice();Q[i][3]=r[3]*k;Q[i].adj=1}})}
   const cell=(i,vi,fmt,isM)=>{const r=Q[i],v=r[vi],y=Q[i-4],p=Q[i-1];
@@ -7483,7 +7589,7 @@ wlGet();
 
 /* ════════════════════ QUARTERLY RESULTS ════════════════════ */
 let RES=null;
-async function resLoad(){if(window.EMBED?.results)return RES=RES||resIndex(window.EMBED.results);if(!D.meta.results)return null;if(!RES){const r=await fetch(`data/results.json?v=${gv()}`);if(!r.ok)return null;RES=resIndex(await r.json())}return RES}
+async function resLoad(){if(window.EMBED?.results)return RES=RES||resIndex(window.EMBED.results);if(!D.meta.results)return null;if(!RES){try{const r=await fetch(`data/results.json?v=${gv()}`);if(!r.ok)return null;RES=resIndex(await r.json())}catch(e){return null}}return RES}
 function resIndex(R){R.by={};for(const r of R.rows){(R.by[r.s]=R.by[r.s]||[]).push(r)}for(const k in R.by)R.by[k].sort((a,b)=>b.d.localeCompare(a.d));return R}
 const GRADE={ex:["EXCELLENT","g-ex","gp-ex"],vg:["VERY GOOD","g-vg","gp-vg"],gd:["GOOD","g-gd","gp-gd"],wk:["WEAK","g-wk","gp-wk"],vw:["VERY WEAK","g-vw","gp-vw"]};
 const gradeOf=q=>!isNum(q)?null:q>=85?"ex":q>=70?"vg":q>=55?"gd":q>=40?"wk":"vw";
@@ -7877,7 +7983,7 @@ function mpHtml(){
     <form id="mpnew" class="mpform"><label>Capital ₹<input name="cap" type="number" min="10000" step="1000" inputmode="decimal" required placeholder="e.g. 1000000"></label>
       <label>Number of stocks<input name="n" type="number" min="5" max="40" step="1" value="${B.N}"></label>
       <button class="btn" type="submit">Show the starting trades</button></form>
-    <p class="note">Tested rules: 20 stocks, sell below rank 50, checked monthly — about 28–33% a year in 2021–26 before tax, with falls of 25–40% from peaks along the way. See "How these did" in the Ranking view.</p></div>`;
+    <p class="note">Tested rules: 20 stocks, sell below rank 50, checked monthly — in re-tests on 2021–26 it made 25–39% a year before tax depending on the rebalance day, with falls of 36–51% from peaks. Delisted stocks are missing from the data, so expect less. See "How these did" in the Ranking view.</p></div>`;
   const P=mpPlan(B,R),val=mpValue(B),ret=B.cap>0?(val/B.cap-1)*100:null,bp=benchPx(),bret=isNum(bp)&&B.b0>0?(bp/B.b0-1)*100:null;
   const due=!B.last||mpYM(asof)>mpYM(B.last),nTr=P.sells.length+P.buys.filter(b=>b.q>0).length;
   const card=(k,v,d,c="")=>`<div class="card tile"><div class="k">${k}</div><div class="v num ${c}">${v}</div><div class="d">${d}</div></div>`;
@@ -8146,7 +8252,7 @@ function renderUpside(){
   const t30=UPD.rows.slice(0,30).map(r=>D.by[r.s]?.sec).filter(Boolean),cnt={};t30.forEach(s=>cnt[s]=(cnt[s]||0)+1);
   const [csec,cn]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||["",0];
   const nTop=UPD.rows.filter(r=>r.d===9).length;
-  let h=`<div class="sec-head"><div><h2>Upside score</h2><p>Every liquid stock ranked 1–99 on its odds of beating the average stock over the next 3 months, from the site's own numbers: trend, RS, the RS line, sector and industry rotation, volatility, volume and market breadth. It ranks odds, it does not predict: in testing, about 4 in 10 top-10% picks were still lower after 3 months.</p></div></div>`;
+  let h=`<div class="sec-head"><div><h2>Upside score</h2><p>Every liquid stock ranked 1–99 (a rank, not a probability) on how similar stocks did over the next 3 months, from the site's own numbers: trend, RS, the RS line, sector and industry rotation, volatility, volume and market breadth. It does not predict: the edge of the top 10% came from a minority of big winners, the typical pick did not beat the average stock, and in testing about 4 in 10 top-10% picks were still lower after 3 months.</p></div></div>`;
   if(top)h+=`<div class="tiles uptiles">
     <div class="card tile"><div class="k">Top 10% today</div><div class="v num">${nTop.toLocaleString("en-IN")} stocks</div><div class="d">Upside 90+ · in testing they beat the average stock by <b class="up">${sgn(top.x63,1)}</b> over 3 months</div></div>
     <div class="card tile"><div class="k">Chance of +20% before −8%</div><div class="v num">${top.hit.toFixed(0)}%</div><div class="d">for the top 10%, within 3 months · ${E.base_hit.toFixed(0)}% for all stocks</div></div>
@@ -8346,6 +8452,9 @@ const SXF=[],SXB={};
   N("px","Price ₹","size",x=>x.px,{dec:2,ps:[le("Under ₹100",100),["₹100–1,000",100,1000],ge("Above ₹1,000",1000)]});
   E("bix","In NSE index","size",x=>D.meta.broad?bixOf(x.s):null,()=>Object.keys(D.meta.broad||{}).map(k=>[k,k]));
   B("fno","F&O stock (futures and options on NSE)","size",x=>D.meta.fno?fnoHas(x.s):null);
+  E("rksv","Surveillance and trading risk","size",x=>D.meta.risk?(rkBad(x)?((x.sv||[]).some(z=>/ASM|GSM|ESM/.test(z[1]))?"sv":"oth"):"no"):null,()=>[["no","None"],["sv","Under ASM, GSM or ESM"],["oth","Other: 5% band, 25%+ pledge, trade-for-trade, insolvency"]]);
+  N("band","Price band % (0 = no fixed band)","size",x=>x.band,{dec:0,ps:[["5% or less",1,5],["10%",10,10],["20%",20,20],["No band (F&O)",0,0]]});
+  N("pl","Promoter shares pledged %","size",x=>x.pl,{u:"%",ps:[le("None, 0",0),ge("25%+",25),ge("50%+",50)]});
   N("mc","Market cap ₹Cr","size",x=>x.mc,{dec:0,ps:[le("Micro, under 1,000",1000),["Small, 1,000–5,000",1000,5000],["Mid, 5,000–20,000",5000,20000],ge("Large, 20,000+",20000)]});
   N("to","Turnover ₹Cr a day (50-day median)","size",x=>x.to,{ps:[ge("3+",3),ge("10+",10),ge("50+",50)]});
   for(const p of PERIODS)N("r"+p,`Return, ${PL[p]==="Today"?"today":PL[p]}`,"perf",x=>x.r?.[p],{u:"%",sg:1,ps:[ge("Up",0),ge("+10% or more",10),ge("+25% or more",25),le("Down",0)]});
@@ -8451,7 +8560,7 @@ const SXF=[],SXB={};
   E("wl","In watchlist","sig",x=>wlListsOf(x.s).map(l=>l.id),()=>wlGet().lists.map(l=>[l.id,l.name]));
   for(const f of SXF)SXB[f.id]=f})();
 const SXP=[
-  ["VPCI fresh signal + Upside 80+","This week's fresh VPCI buy (7/7 gates, not extended, from flat) in a stock with Upside 80+ — 18.1% a year in the 2010–26 test",[{id:"vpfresh",v:true},{id:"up",min:80}]],
+  ["VPCI fresh signal + Upside 80+","This week's fresh VPCI buy (7/7 gates, not extended, from flat) in a stock with Upside 80+",[{id:"vpfresh",v:true},{id:"up",min:80}]],
   ["Multibagger candidates","5 or more of the 7 multibagger checks, profitable, debt to equity under 1.5 — see the Multibagger tab for the tested odds",[{id:"mb",min:5},{id:"pe",min:0.01},{id:"de",max:1.5}]],
   ["Leaders near their highs","RS 85+, within 10% of the high, Stage 2, above the 50-day",[{id:"rs",min:85},{id:"h52",min:-10},{id:"st",in:[2]},{id:"a50",v:true}]],
   ["Top Upside in Stage 2","Upside 90+, Stage 2, turnover ₹3 Cr+, ATR 6% or less",[{id:"up",min:90},{id:"st",in:[2]},{id:"to",min:3},{id:"atrp",max:6}]],
@@ -8667,7 +8776,7 @@ function drawScreener(inPlace){
   const ids=[...new Set([...SXC.lead,...used,...extra,...SXC.tail])].filter(id=>SXC.B[id]);
   const cols=SXC.cols(ids.map(id=>sxCol(SXC.B[id])));
   if(R.need&&SXPASS){const P=SXPASS;cols.splice(2,0,{k:"sx_pass",label:"Filters passed",fmt:r=>`<span class="num"><b>${P.get(r)}</b>/${R.nAct}</span>`,sort:r=>P.get(r),csv:r=>P.get(r)});if(st.tbl.sx&&!cols.some(c=>c.k===st.tbl.sx.key))st.tbl.sx.key="sx_pass"}
-  if(!st.tbl.sx.key||!cols.some(c=>c.k===st.tbl.sx.key))st.tbl.sx.key=used[0]&&SXC.B[used[0]].t==="n"?"sx_"+used[0]:SXC.sort;
+  if(!st.tbl.sx.key||(st.tbl.sx.key!=="mc"&&!cols.some(c=>c.k===st.tbl.sx.key)))st.tbl.sx.key=used[0]&&SXC.B[used[0]].t==="n"?"sx_"+used[0]:SXC.sort;
   const rest=SXC.F.filter(d=>!ids.includes(d.id)&&!fixed.includes(d.id));
   const head=`<div class="bxhead"><span><b class="num">${R.rows.length.toLocaleString("en-IN")}</b> ${SXC.noun}${R.rows.length===1?"":"s"}${R.nAct?` · ${esc(S.f.filter(sxOn).map(sxDesc).join(" · "))}`:""}</span><span class="sxtools">
     <select class="select sxsel" id="sxColAdd" aria-label="Add a column"><option value="">+ Column</option>${Object.entries(SXC.G).map(([g,[gn]])=>{const a=rest.filter(d=>d.g===g);return a.length?`<optgroup label="${esc(gn)}">${a.map(d=>`<option value="${d.id}">${esc(d.label)}</option>`).join("")}</optgroup>`:""}).join("")}</select>
@@ -8686,11 +8795,11 @@ function sxClick(e){
   if(ds.sxps){const [i,k]=ds.sxps.split("|").map(Number),f=S.f[i],p=SXC.B[f.id].ps[k],same=(p[1]??null)===(f.min??null)&&(p[2]??null)===(f.max??null);f.min=same?null:p[1];f.max=same?null:p[2];sxChanged();return true}
   if(ds.sxb){const [i,k]=ds.sxb.split("|").map(Number),f=S.f[i],v=k===1;f.v=f.v===v?null:v;sxChanged();return true}
   if(ds.sxe){const j=ds.sxe.indexOf("|"),f=S.f[+ds.sxe.slice(0,j)],v=ds.sxe.slice(j+1),a=(f.in||[]).map(String);f.in=a.includes(v)?a.filter(q=>q!==v):[...a,v];sxChanged();return true}
-  if(ds.sxpre!=null){const p=SXC.P[+ds.sxpre];st.sx={...S,f:JSON.parse(JSON.stringify(p[2])),name:p[0],cols:[]};st.tbl.sx=null;store.set(SXC.key,st.sx);renderScreener();return true}
-  if(ds.sxload!=null){const p=sxSaved()[+ds.sxload];if(p){st.sx={uni:p.uni||SXC.uni0,f:JSON.parse(JSON.stringify(p.f)),cols:[...(p.cols||[])],name:p.name};st.tbl.sx=null;store.set(SXC.key,st.sx);renderScreener()}return true}
+  if(ds.sxpre!=null){const p=SXC.P[+ds.sxpre];st.sx={...S,f:JSON.parse(JSON.stringify(p[2])),name:p[0],cols:[],need:null};st.tbl.sx=null;store.set(SXC.key,st.sx);renderScreener();return true}
+  if(ds.sxload!=null){const p=sxSaved()[+ds.sxload];if(p){st.sx={uni:p.uni||SXC.uni0,f:JSON.parse(JSON.stringify(p.f)),cols:[...(p.cols||[])],name:p.name,need:p.need||null};st.tbl.sx=null;store.set(SXC.key,st.sx);renderScreener()}return true}
   if(ds.sxrm!=null){const a=sxSaved(),p=a[+ds.sxrm];if(p){a.splice(+ds.sxrm,1);store.set(SXC.saved,a);if(S.name===p.name){S.name="";store.set(SXC.key,S)}renderScreener();toast(`Deleted “${p.name}”`)}return true}
   if(ds.sxsave!=null){const b=$("#sxSaveBox");b.hidden=!b.hidden;if(!b.hidden){const i=$("#sxName");i.value=S.name||"";i.focus();i.onkeydown=ev=>{if(ev.key==="Enter")$("[data-sxsaveok]").click();if(ev.key==="Escape")b.hidden=true}}return true}
-  if(ds.sxsaveok!=null){const nm=($("#sxName").value||"").trim().slice(0,40);if(!nm){$("#sxName").focus();return true}const a=sxSaved().filter(p=>p.name!==nm);a.push({name:nm,uni:S.uni,f:S.f.filter(sxOn),cols:S.cols||[]});store.set(SXC.saved,a);S.name=nm;store.set(SXC.key,S);renderScreener();toast(`Saved “${nm}”`);return true}
+  if(ds.sxsaveok!=null){const nm=($("#sxName").value||"").trim().slice(0,40);if(!nm){$("#sxName").focus();return true}const a=sxSaved().filter(p=>p.name!==nm);a.push({name:nm,uni:S.uni,f:S.f.filter(sxOn),cols:S.cols||[],need:S.need||null});store.set(SXC.saved,a);S.name=nm;store.set(SXC.key,S);renderScreener();toast(`Saved “${nm}”`);return true}
   if(ds.sxclear!=null){st.sx={uni:S.uni,f:[],cols:[],name:""};st.tbl.sx=null;store.set(SXC.key,st.sx);renderScreener();return true}
   if(ds.sxcolclr!=null){S.cols=[];store.set(SXC.key,S);drawScreener();return true}
   return false}
@@ -8743,7 +8852,7 @@ const QS={list:null,sel:0,items:[]};
 async function searchList(){
   if(QS.list)return QS.list;if(!D.stocks)return [];
   const L=D.stocks.map(x=>({s:x.s,n:x.n||"",x})),have=new Set(L.map(o=>o.s));
-  try{const d=await vpLoad("completed");for(const r of objs(d.results))if(r.symbol&&!have.has(r.symbol)){have.add(r.symbol);L.push({s:r.symbol,n:r["Company Name"]||"",ex:r.exchange})}}catch(e){}
+  try{const d=await vpFin();for(const r of objs(d.results))if(r.symbol&&!have.has(r.symbol)){have.add(r.symbol);L.push({s:r.symbol,n:r["Company Name"]||"",ex:r.exchange})}}catch(e){}
   return QS.list=L;
 }
 function qScore(o,q){const s=o.s,n=o.n.toUpperCase();if(s===q)return 0;if(s.startsWith(q))return 1;if(n.startsWith(q))return 2;if(s.includes(q))return 3;if(n.split(/[\s.&()-]+/).some(w=>w.startsWith(q)))return 4;return n.includes(q)?5:9}
@@ -8809,6 +8918,7 @@ document.addEventListener("click",e=>{
     if(k.startsWith("r_")){const kk=k.slice(2);st.rx[kk]=v;store.set("rx",st.rx);RX_SHOW=60;if(st.tbl.results)st.tbl.results.show=100;if(kk==="season"||kk==="view"){renderResults();return}s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawResults();return}
     if(k.startsWith("p_")){st.px[k.slice(2)]=v;store.set("px",{...st.px,q:""});if(st.tbl.pat)st.tbl.pat.show=100;s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawPatterns();return}
     if(k.startsWith("b_")){st.bx[k.slice(2)]=v;store.set("bx",st.bx);if(st.tbl.bases)st.tbl.bases.show=100;s.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===s));drawBases();return}
+    if(k==="rkHide"){st.rkHide=v==="1";store.set("rkHide",st.rkHide);renderScanners();return}
     if(k==="scanTop"){st.scanTop=+v;store.set("scanTop",st.scanTop);renderScanners();return}
     if(k==="eyeGap"){store.set("eyeGap",v);eyeGapRun();if(st.tbl.scan_eye_gap)st.tbl.scan_eye_gap.show=100;renderScanners();return}
     if(k==="emxDir"||k==="emxWin"){const o=emxOpt();o[k==="emxDir"?"dir":"win"]=v;store.set("emx",o);emxRun();if(st.tbl.scan_ema_x)st.tbl.scan_ema_x.show=100;renderScanners();return}
@@ -8846,11 +8956,11 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(HASHVIEW[t]){if(st.tab!=="scanners"||st.scanView!==HASHVIEW[t])go(t);return}if(TABS.includes(t)&&(t!==st.tab||(t==="scanners"&&VIEWHASH[st.scanView]))){if(t==="scanners")st.scanView="lib";go(t)}});
 $("#themeBtn").addEventListener("click",()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur==="dark"?"light":"dark";store.set("theme",d.dataset.theme)});
-(()=>{const t=store.get("theme",null);if(t)document.documentElement.dataset.theme=t;Object.assign(st,store.get("prefs",{}));st.uni=store.get("uni","all");st.rrgset=store.get("rrgset","sector");st.gsig=store.get("gsig",{kind:"all",win:"5"});st.pulseOpen=!!store.get("pulseOpen",false);Object.assign(st.rs,store.get("rs",{}));Object.assign(st.up,store.get("up",{}));{const z=store.get("sx",null);if(z&&Array.isArray(z.f))st.sx={uni:z.uni==="all"?"all":"lq",f:z.f.filter(f=>f&&SXB[f.id]),cols:(z.cols||[]).filter(id=>SXB[id]),name:z.name||""}}st.up.q="";st.brange=store.get("brange","6M");Object.assign(st.bx,store.get("bx",{}));Object.assign(st.px,store.get("px",{}));st.px.q="";Object.assign(st.s2,store.get("s2",{}));st.rsView=store.get("rsView","rank");Object.assign(st.g2,store.get("g2",{}));st.g2.q="";Object.assign(st.rx,store.get("rx",{}));st.rx.q="";st.rx.season="";st.scanView=store.get("scanView","lib");st.scan=store.get("scan2",st.scan);st.scanTop=+store.get("scanTop",0)||0;st.scanFund=+store.get("scanFund",0)||0;
+(()=>{const t=store.get("theme",null);if(t)document.documentElement.dataset.theme=t;Object.assign(st,store.get("prefs",{}));st.uni=store.get("uni","all");st.rrgset=store.get("rrgset","sector");st.gsig=store.get("gsig",{kind:"all",win:"5"});st.pulseOpen=!!store.get("pulseOpen",false);Object.assign(st.rs,store.get("rs",{}));Object.assign(st.up,store.get("up",{}));{const z=store.get("sx",null);if(z&&Array.isArray(z.f))st.sx={uni:z.uni==="all"?"all":"lq",f:z.f.filter(f=>f&&SXB[f.id]),cols:(z.cols||[]).filter(id=>SXB[id]),name:z.name||"",need:z.need||null}}st.up.q="";st.brange=store.get("brange","6M");Object.assign(st.bx,store.get("bx",{}));Object.assign(st.px,store.get("px",{}));st.px.q="";Object.assign(st.s2,store.get("s2",{}));st.rsView=store.get("rsView","rank");Object.assign(st.g2,store.get("g2",{}));st.g2.q="";Object.assign(st.rx,store.get("rx",{}));st.rx.q="";st.rx.season="";st.scanView=store.get("scanView","lib");st.scan=store.get("scan2",st.scan);st.scanTop=+store.get("scanTop",0)||0;st.scanFund=+store.get("scanFund",0)||0;
   Object.assign(st.mf,store.get("mf",{}));st.mf.q="";
   const h=location.hash.slice(1);if(HASHVIEW[h]){st.scanView=HASHVIEW[h];st.tab="scanners"}else{if(h==="scanners")st.scanView="lib";st.tab=TABS.includes(h)?h:store.get("tab","rotation")}})();
 
-load().then(()=>{index();renderHeader();renderFoot();render();updateWlBadge();wlCheckShared();syncPull();vpxLoad().then(()=>{refreshStars();updateWlBadge()});
+load().then(()=>{index();staleBar();renderHeader();renderFoot();render();updateWlBadge();wlCheckShared();syncPull();adjLoad().then(A=>{const w=wlGet(),a=D.meta.asof;if(w.lists.some(l=>l.items.some(i=>(A.s[i.s]||[]).some(e=>e[0]<=a&&(e[0]>i.d||w.meta[i.s])))))clLoad().then(()=>{if(wlAdjust()&&st.tab==="watch")renderWatch()})});vpxLoad().then(()=>{refreshStars();updateWlBadge()});
   Promise.all([vpxLoad(),D.meta.grp?grpLoad().catch(()=>null):null]).then(()=>{eyeGapRun();if(st.tab==="scanners"&&st.scanView==="lib"){if(st.scan==="eye_gap")renderScanners();else drawRail()}})}).catch(err=>{
   $("#asof").textContent="";
   $("#view").innerHTML=`<div class="err"><b>Data files could not be loaded.</b><br>${esc(err.message)}. The evening job may not have run yet — open the Actions tab on GitHub, run “Daily update” once, then reload.</div>`;

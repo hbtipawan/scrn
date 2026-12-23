@@ -115,7 +115,11 @@ def norm_name(s, amc=""):
     s = re.sub(r"\b(january|february|march|april|may|june|july|august|september|october|november|december|"
                r"jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\b", " ", s)
     s = re.sub(r"\b(19|20)\d{2}\b|\b\d{1,2}(st|nd|rd|th)\b", " ", s)
-    return " ".join(s.split())
+    w = s.split()
+    h = len(w) // 2
+    if len(w) >= 4 and len(w) % 2 == 0 and w[:h] == w[h:]:          # some files print the name twice (HSBC, Oct 2026)
+        w = w[:h]
+    return " ".join(w)
 
 
 SD_AMC = {"sbi": "SBI Funds", "icici": "ICICI Prudential", "hdfc": "HDFC Asset", "nippon": "Nippon Life", "kotak": "Kotak Mahindra",
@@ -402,7 +406,7 @@ def link_schemes(E, months, amfi):
     for i, g in info.sort_values("ym", ascending=False).groupby("id", sort=False):
         hit = g[g.amfi_cat.notna()]
         r = hit.iloc[0] if len(hit) else g.iloc[0]
-        cls[i] = classify(r.amfi_name or r.scheme, r.amfi_cat)
+        cls[i] = classify(r.amfi_name if isinstance(r.amfi_name, str) and r.amfi_name else r.scheme, r.amfi_cat)
         cat[i] = r.amfi_cat
         alloc[i] = r.alloc if len(hit) else None
     info["cls"] = info.id.map(cls)

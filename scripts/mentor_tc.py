@@ -80,12 +80,12 @@ def detect(o, h, l, c, v, e21, e50, e200, t, rs, young_ok=False, n_listed=None):
     tcs = [((h[t - k + 1:t + 1].max() - l[t - k + 1:t + 1].min()) / c[t] * 100, k) for k in (7, 6, 5, 4) if t - k + 1 >= 0]
     tc, tck = next((x for x in tcs if x[0] < 10), tcs[-1])
     tc_low = l[t - tck + 1:t + 1].min()
-    tc_high = h[t - tck + 1:t + 1].max()
+    tc_high = h[t - tck + 1:t].max()                      # the line never includes today's own high
     if is_ipo:
         top = np.nanmax(h[t - n_hist + 1:t + 1])
         if c[t] >= 0.75 * top:
             types.append("ipo")
-            line = top
+            line = np.nanmax(h[t - n_hist + 1:t])
     else:
         if not (np.isfinite(e200[t]) and np.isfinite(e200[t - 20]) and c[t] > e50[t] > e200[t] and e200[t] > e200[t - 20]):
             return None
@@ -119,7 +119,7 @@ def detect(o, h, l, c, v, e21, e50, e200, t, rs, young_ok=False, n_listed=None):
                     hs = np.nanmax(h[bo:t + 1])
                     if c[t] > prev_top and c[t] >= 0.90 * hs:
                         types.append("ftb")
-                        line = hs
+                        line = np.nanmax(h[bo:t])
                     break
         # flag: a rise of 40%+ within 15 sessions ending 3-15 sessions ago
         for e in range(t - 15, t - 2):
@@ -130,7 +130,7 @@ def detect(o, h, l, c, v, e21, e50, e200, t, rs, young_ok=False, n_listed=None):
                 ptop = np.nanmax(h[e:t + 1])
                 if np.nanmin(l[e:t + 1]) >= 0.85 * ptop and c[t] >= 0.85 * ptop:
                     types.append("flag")
-                    line = line or ptop
+                    line = line or np.nanmax(h[e:t])
                 break
         # unfilled gap-up of 3%+ in the last 40 sessions
         for i in range(max(1, t - 39), t + 1):

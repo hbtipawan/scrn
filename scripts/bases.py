@@ -466,7 +466,9 @@ def scans(B):
     # breakout from a long base: the row itself, or an inner breakout of a still longer base
     ib = R["ib"] if "ib" in R else pd.Series(None, index=R.index)
     bo_len = pd.Series({s: (R.at[s, "len"] if R.at[s, "st"] in ("bo0", "bo") else
-                            (ib[s]["len"] if isinstance(ib[s], dict) and ib[s]["ext"] <= BUY_RANGE * 100 else 0)) for s in R.index})
+                            (ib[s]["len"] if isinstance(ib[s], dict) and 0 <= ib[s]["ext"] <= BUY_RANGE * 100 else 0)) for s in R.index})
+    # still at or above the pivot: a breakout that slipped back under it is on the Bases tab as "Back at the pivot"
+    over = pd.Series({s: R.at[s, "dist"] <= 0 if R.at[s, "st"] in ("bo0", "bo") else True for s in R.index})
     hits, metric, meta = {}, {}, []
 
     def add(id_, name, desc, mask, m_label, m_vals, fmt="int", sort="metric"):
@@ -478,12 +480,12 @@ def scans(B):
     add("lb_breakout", "Long-base breakout",
         "Closed above the pivot of a base of 100+ trading days in the last 20 sessions and is still within 5% of it "
         "(the buy range). In 20 years of NSE data, 200-800-day bases did best when the stock was in an uptrend with RS 70+.",
-        bo_len >= 100, "Base days", bo_len)
+        (bo_len >= 100) & over, "Base days", bo_len)
     add("lb_near", "Long base near pivot",
         "In a base of 200+ trading days and within 5% below its pivot - watch for the breakout.",
         (R.st == "near") & (R.len >= 200), "Base days", R.len)
     add("lb_best", "Big base, top Base Score",
         "Base of 200+ trading days with a Base Score of 70+ (uptrend, RS, tight right side, base built after an advance) and "
-        "no more than 15% below its pivot. Score 70+ breakouts beat NIFTY 500 by 14-17% on average over the next year in the backtest.",
+        "no more than 15% below its pivot. In a 2021-25 re-test, score-70+ breakouts beat the average liquid stock by about 7% over the next year; under half of them did.",
         (R.len >= 200) & (R.sc >= 70) & (R.st != "ext") & (R.dist <= 15), "Base Score", R.sc)
     return meta, hits, metric

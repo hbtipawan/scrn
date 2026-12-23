@@ -557,13 +557,14 @@
     const score = pyRound(sTight + sContr + sDry + sNear + sBase + sRs + sSurge + sTrend);
     const grade = score >= 75 ? "A" : score >= 60 ? "B" : "C";
     const K = base.k;
+    const en = status === "Coiling" ? base.piv : c;           // a coiling base is bought at its pivot, not at today's close
     return {
       close: npRound(c, 2), status, grade, score,
       base_len: Math.trunc(base.bk), tightness: RND(K.t, base.tight * 100, 1), contraction: RND(K.c, base.contr, 2),
       dryup: npRound(base.dry, 2), near_high: npRound(nh * 100, 1), low_dist: distLow !== null ? npRound(distLow, 1) : null,
       rs: npRound(rs * 100, 1), pivot: RND(K.p, base.piv, 2), stop: RND(K.b, base.blo, 2),
       dist_pivot: npRound((base.piv - c) / c * 100, 2), vol_surge: npRound(volSurge, 2),
-      target: npRound(c + 2 * (c - base.blo), 2), base_type: baseType, slope, pole, note, short_hist: short,
+      target: npRound(en + 2 * (en - base.blo), 2), base_type: baseType, slope, pole, note, short_hist: short,
       g: geo(base.g, { vs: volSurge, hi52, lo52, v50: vol50, sc: [sTight, sContr, sDry, sNear, sBase, sRs, sSurge, sTrend],
         ma: [maf, mam, mal, MAF[i - roffF], MAL[i - roffL]], roff: [roffF, roffL] })
     };

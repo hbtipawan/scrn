@@ -18,6 +18,7 @@ Without the secrets the script does nothing and exits cleanly.
 import argparse
 import html
 import json
+import math
 import os
 import sys
 import time
@@ -118,6 +119,32 @@ def wl_symbols(wl):
     return out
 
 
+def _ledger():
+    """Splits, bonuses, demergers: {symbol: [(ex, price factor)]} (config/nse/price_adjust.csv, see price_adjust.py)"""
+    out = {}
+    try:
+        for line in (CFG / "nse" / "price_adjust.csv").read_text().splitlines()[1:]:
+            s, ex, _, k = line.split(",")[:4]
+            out.setdefault(s, []).append((ex, float(k)))
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def on_basis(m, s, day, px, led):
+    """Saved pivot / stop / target on today's price basis (twin of wlAdjust in docs/index.html)."""
+    k = 1.0
+    for ex, f in led.get(s, []):
+        if (m.get("d") or "2026-09-01") < ex <= day:
+            k *= f
+    lv = [z for z in ("pivot", "stop", "target") if m.get(z)]
+    if k >= .75 or not lv or not px:
+        return m
+    if all(abs(math.log(m[z] * k / px)) < abs(math.log(m[z] / px)) for z in lv):
+        return {**m, **{z: round(m[z] * k, 2) for z in lv}}
+    return m
+
+
 def lists_of(wl, s):
     return [L["name"] for L in wl.get("lists", []) if any(i["s"] == s for i in L.get("items", []))]
 
@@ -149,10 +176,14 @@ def watch_alerts(wl, by, scans_of, scan_name, closes, vp, asof, corp=None):
     for r in (corp or {}).get("rows", []):
         ca.setdefault(r.get("symbol"), []).append(r)
     meta = wl.get("meta", {})
+    led = _ledger()
     for s in wl_symbols(wl):
         x, m = by.get(s), meta.get(s, {}) or {}
         px = (x or {}).get("px") or (vp.get(s) or {}).get("close")
+        m = on_basis(m, s, asof, px, led)
         add = lambda lvl, txt, rank: out.append((lvl, rank, s, txt))
+        for z in [z for z in (x or {}).get("sv", []) if z[0] >= 2][:1]:
+            add("warn", f"Trading risk: {z[2]}", 2)
         r1 = ((x or {}).get("r") or {}).get("1D")
         prev = px / (1 + r1 / 100) if px and r1 is not None else None
         stop, piv, tgt = m.get("stop"), m.get("pivot"), m.get("target")
@@ -224,7 +255,7 @@ def evening():
         print(f"NSE holiday today ({hol[today]}): no evening digest")
         return
     closes = load("closes.json")
-    vpj = load("vpci/completed.json")
+    vpj = (load("vpci/finished.json") or load("vpci/completed.json"))
     vp = {}
     if vpj:
         cols = vpj["results"]["columns"]
@@ -249,11 +280,11 @@ def evening():
     if vx.get("v") is not None or pe.get("pe") is not None:
         bits = []
         if vx.get("v") is not None:
-            bits.append(f"India VIX {vx['v']:.2f} ({sgn(vx.get('d1'), 1)})")
+            bits.append(f"India VIX {vx['v']:.2f} ({sgn(vx.get('d1'), 1)})" + (f" on {ix['asof']}" if ix.get("asof") not in (None, asof) else ""))
         if pe.get("pe") is not None:
             bits.append(f"Nifty 50 P/E {pe['pe']:.1f}" + (f" ({'lowest since Apr 2021' if pe['p'] == 0 else ordinal(pe['p']) + ' percentile since Apr 2021'})" if pe.get("p") is not None else ""))
         lines.append(" · ".join(bits))
-    if meta.get("asof") != today and now_ist.weekday() < 5 and now_ist.hour >= 18 and today not in hol:
+    if meta.get("asof") != today and now_ist.weekday() < 5 and now_ist.hour >= 16 and today not in hol:
         lines.append(f"⚠️ Prices are still from {datetime.strptime(meta['asof'], '%Y-%m-%d'):%d %b} — today's data did not arrive")
     th = []
     for name, syms in (groups or {}).get("Themes", {}).items():
@@ -415,6 +446,7 @@ def live(force=False):
             s, k = line.split(",", 1)
             keys[s] = k
     meta = wl.get("meta", {})
+    led = _ledger()
     frac = max(0.05, min(1.0, ((now - open_).total_seconds() / 60) / 375))
     alerts = []
     for s in wl_symbols(wl):
@@ -433,6 +465,10 @@ def live(force=False):
         if not hist:
             continue
         prev = hist[-1][4]
+        m = on_basis(m, s, today, ltp, led)
+        kx = math.prod(f for ex, f in led.get(s, []) if str(hist[-1][0])[:10] < ex <= today)
+        if kx < 1 and ltp / prev < math.sqrt(kx):        # went ex today and the history is not adjusted yet
+            prev *= kx
         av = [c[5] for c in hist[-50:] if c[5]]
         pace = vol / (sum(av) / len(av) * frac) if av else None
         chg = (ltp / prev - 1) * 100

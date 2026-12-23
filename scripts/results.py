@@ -347,7 +347,8 @@ def today_ist():
 
 
 def load_quarters(names=None):
-    R = pd.read_csv(CFG / "fund_results.csv", dtype={"symbol": str})
+    import fundamentals as _F
+    R = _F.net_excise(pd.read_csv(CFG / "fund_results.csv", dtype={"symbol": str}))
     info = pd.read_csv(CFG / "fund_info.csv", dtype={"symbol": str}).set_index("symbol")
     R["qe"] = pd.to_datetime(R.qe)
     fin_sec = info["sector"].astype(str).str.contains("Financial", na=False) if "sector" in info else pd.Series(dtype=bool)

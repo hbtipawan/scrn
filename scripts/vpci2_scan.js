@@ -148,6 +148,10 @@ function main() {
     const posState = b.inTradeAfter
       ? (b.buy ? "🔥 Entered on this bar" : `📌 In position since ${op ? op.t0 : "?"} (${op && fin(op.pnl) ? (op.pnl >= 0 ? "+" : "") + op.pnl.toFixed(1) + "%" : "–"})`)
       : (lastTrade ? `Flat — last exit ${lastTrade.t1} (${lastTrade.pnl >= 0 ? "+" : ""}${lastTrade.pnl.toFixed(1)}%)` : "Flat — never signalled");
+    // an early (mid-week) signal that no longer holds: say so, instead of "never signalled"
+    const faded = !!(last && last.src === "day" && last.latest !== today && !b.inTradeAfter);
+    const chg = last && fin(last.px) && last.px > 0 ? (close / last.px - 1) * 100 : null;
+    const stateText = faded ? `✖ Signal of ${last.first} at ₹${r2(last.px)} faded (${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% since) — not a position` : posState;
     const gN = ["EMA13>26", "Cl>EMA13", "EMA rising", "13w breakout", "VPCI", "13w return", ">40w SMA"];
     const mc = x.mc;
     rows.push({
@@ -170,7 +174,7 @@ function main() {
       close_in_range: r2(b.cls * 100, 0), a_grade_today: !!b.gA,
       trail_stop: r2(trail), init_sl: r2(isl), risk_pct: r2((close - isl) / close * 100, 1),
       vol_ratio: r2(b.vx, 2), limit_entry: r2(b.lim), candle_type: b.cLb, scenario: b.scn,
-      in_open_position: !!b.inTradeAfter, position_state: posState,
+      in_open_position: !!b.inTradeAfter, position_state: stateText, since_signal_pct: r2(chg, 1),
       entry_date: op ? op.t0 : null, entry_price: op ? r2(op.entry) : null, open_pnl_pct: op ? r2(op.pnl, 1) : null,
       last_exit_date: lastTrade ? lastTrade.t1 : null,
       closed_trades: res.trades.length,

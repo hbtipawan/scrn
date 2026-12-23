@@ -70,8 +70,9 @@ def build_universe():
         eq.columns = [c.strip() for c in eq.columns]
         companies = set(eq["ISIN NUMBER"].astype(str).str.strip())
         (CACHE / "equity_l.csv").write_text(e.text)
+        (ROOT / "config" / "equity_l.csv").write_text(e.text)      # last good list, for a day NSE does not answer
     except Exception as ex:
-        cached = CACHE / "equity_l.csv"
+        cached = next((x for x in (CACHE / "equity_l.csv", ROOT / "config" / "equity_l.csv") if x.exists()), CACHE / "equity_l.csv")
         if cached.exists():
             eq = pd.read_csv(cached)
             eq.columns = [c.strip() for c in eq.columns]
@@ -268,7 +269,8 @@ def main():
                 def tjob(row):
                     rl.wait()
                     return upstox_today(row.key)
-                tod, _ = run_pool(still, tjob, 8, "today")
+                tod, tfail = run_pool(still, tjob, 8, "today")
+                failed += [f"{x}:today" for x in tfail]            # counted: validate.py stops a half-filled day
                 for s, d in tod.items():
                     d = d[d["date"] == to]
                     if len(d):

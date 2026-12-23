@@ -76,6 +76,92 @@ missing = WANTED - _found
 if missing:
     sys.exit(f"app.py no longer defines: {', '.join(sorted(missing))} — update scripts/vpci_app_run.py")
 
+
+# ── weekly bars from the site's own price file ─────────────────────────────────────────────────────────────────
+# One price source for the whole site: cache/prices.csv.gz (NSE's official closes, demergers and late splits adjusted).
+#   completed = Pawan's STUDY view, as in his app: a stock whose volume so far this week is already 25%+ of last week's
+#               is shown on this week's unfinished candle (volume not scaled), to see what is coming up. Not for trades.
+#   finished  = weeks that are really over (holidays counted): the trade view, and what the stock card, Screener,
+#               watchlists, Telegram and the sector history use.
+#   running   = the week so far; volume scaled by this week's real number of sessions (4 in a holiday week, not 5).
+# BSE-only stocks are not in that file: they are still downloaded, and get the same two rules.
+_ORIG_FETCH = fetch_weekly_any
+_PX, _CAL, _HOL, _ASOF, _STUDY = {}, [], set(), None, False
+
+
+def load_site_prices():
+    global _CAL, _HOL, _ASOF
+    f = ROOT / "cache" / "prices.csv.gz"
+    if not f.exists():
+        return
+    import price_adjust as PA
+    p = pd.read_csv(f, dtype={"symbol": str, "date": str})
+    u = pd.read_csv(ROOT / "cache" / "universe.csv", dtype={"symbol": str})
+    kinds = dict(zip(u.symbol, u.kind))
+    p, _ = PA.apply(p, kinds)
+    bench = p[p.symbol == "NIFTY 500"].date
+    _CAL = sorted(set(bench)) or sorted(p.date.unique())
+    _ASOF = _CAL[-1]
+    p = p[p.date.isin(set(_CAL)) & (p.date >= (pd.Timestamp(_ASOF) - pd.Timedelta(days=760)).date().isoformat())
+          & (p.close > 0) & p.symbol.map(kinds).eq("stock")]
+    h = ROOT / "config" / "nse" / "holidays.json"
+    _HOL = {x["date"] for x in json.loads(h.read_text()).get("trading", [])} if h.exists() else set()
+    d = pd.to_datetime(p.date)
+    wd = d.dt.weekday
+    # weeks run Monday-Friday and are labelled by their Friday; a weekend session belongs to the week before it
+    p = p.assign(wk=d + pd.to_timedelta(4 - wd, unit="D"))
+    g = p.groupby(["symbol", "wk"], sort=True)
+    w = g.agg(Open=("open", "first"), High=("high", "max"), Low=("low", "min"), Close=("close", "last"), Volume=("volume", "sum"))
+    for s, x in w.groupby(level=0):
+        _PX[s] = x.droplevel(0).astype(float)
+
+
+def _week():
+    """(Friday label of the latest session's week, sessions held so far, sessions in the whole week)"""
+    d = pd.Timestamp(_ASOF)
+    fri = d + pd.Timedelta(days=4 - d.weekday())
+    days = [(fri - pd.Timedelta(days=k)).date().isoformat() for k in range(4, -1, -1)]
+    held = [x for x in days if x in set(_CAL)]
+    left = [x for x in days if x > _ASOF and x not in _HOL]
+    return fri, len(held), len(held) + len(left)
+
+
+def site_weekly(symbol, source_order, min_bars=MIN_BARS, live=False, project_volume=True):
+    s = str(symbol).strip().upper()
+    if not _PX:
+        return _ORIG_FETCH(symbol, source_order, min_bars=min_bars, live=live, project_volume=project_volume)
+    fri, held, total = _week()
+    if s in _PX:
+        w, src, exch = _PX[s].copy(), "Site prices", "NSE"
+    else:
+        w, src, exch = _ORIG_FETCH(symbol, source_order, min_bars=min_bars, live=True, project_volume=False)
+        if w is None:
+            return None, "", ""
+        w = w.copy()
+        w.index = pd.DatetimeIndex(w.index).normalize()
+        w = w[w.index <= fri]
+    if held < total and not live:                       # the running week is not a completed week
+        last = w[w.index == fri]
+        prev = w[w.index < fri]
+        keep = _STUDY and len(last) and len(prev) and last.Volume.iloc[-1] >= .25 * prev.Volume.iloc[-1] > 0
+        if not keep:
+            w = prev
+    want = fri if (live or held >= total) else fri - pd.Timedelta(days=7)
+    w = w[(w.Close > 0) & (w.Volume > 0)]
+    if len(w) < min_bars or w.index[-1] < want:        # not traded in the week looked at: no current signal
+        return None, "", ""
+    if live:
+        raw, mult = float(w.Volume.iloc[-1]), 1.0
+        if project_volume and 0 < held < total:
+            mult = total / held
+            w.iloc[-1, w.columns.get_loc("Volume")] = raw * mult
+        w.attrs.update({"partial_week": held < total, "elapsed_sessions": held, "raw_partial_volume": raw,
+                        "volume_projected": mult > 1, "projection_mult": round(mult, 2),
+                        "week_confidence": round(held / total, 2) if total else 1.0, "asof": _ASOF})
+    return w, src, exch
+
+
+NS["fetch_weekly_any"] = site_weekly
 process_symbol, status_label = NS["process_symbol"], NS["status_label"]
 rank_stocks, rank_g4_pending = NS["rank_stocks"], NS["rank_g4_pending"]
 fetch_mcap, format_mcap = NS["fetch_mcap"], NS["format_mcap"]
@@ -172,7 +258,7 @@ def with_sector(df, sector_map):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--modes", default="completed,running,running_raw")
+    ap.add_argument("--modes", default="completed,finished,running,running_raw")
     a = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -180,6 +266,17 @@ def main():
     symbols, upath = get_universe()
     if a.limit:
         symbols = symbols[:a.limit]
+    load_site_prices()
+    # liquid stocks missing from the app's own list (new listings, renamed companies) are scanned too
+    extra = {}
+    sj = ROOT / "docs" / "data" / "stocks.json"
+    if sj.exists() and not a.limit:
+        have = {str(s).strip().upper() for s in symbols}
+        for r in json.loads(sj.read_text()):
+            if r.get("lq") != 0 and r["s"].upper() not in have and r["s"] in _PX:
+                extra[r["s"]] = r
+        symbols = list(symbols) + sorted(extra)
+        print(f"added {len(extra)} liquid stocks that are not in {Path(upath).name}")
     inst = load_upstox_instruments()
     print(f"Universe {len(symbols)} symbols from {upath}; Upstox master "
           f"{len(inst.get('NSE', {})):,} NSE + {len(inst.get('BSE', {})):,} BSE")
@@ -188,6 +285,8 @@ def main():
     for mode in a.modes.split(","):
         # running     = "Screen the RUNNING week" ON, "Pro-rate partial-week volume" ON
         # running_raw = "Screen the RUNNING week" ON, "Pro-rate partial-week volume" OFF
+        global _STUDY
+        _STUDY = mode == "completed"
         df, young, failed, secs = run_scan(mode.startswith("running"), symbols,
                                            project_volume=(mode != "running_raw"))
         scans[mode] = (df, young, failed, secs)
@@ -213,6 +312,10 @@ def main():
               f"({sum(1 for v in mcap_dict.values() if v)} found)")
 
     sector_map = load_sector_map(upath)
+    if extra and not sector_map.empty:
+        add = pd.DataFrame([{"symbol": s, "name": r.get("n") or "", "sector": r.get("sec") or "Unknown",
+                             "industry": r.get("ind") or "Unknown"} for s, r in extra.items()])
+        sector_map = pd.concat([sector_map, add], ignore_index=True)
     now = datetime.now(IST)
     for mode, (df, young, failed, secs) in scans.items():
         out = {"mode": mode, "live": mode.startswith("running"), "project_volume": mode != "running_raw",
@@ -223,12 +326,16 @@ def main():
                         "g4": split(None), "sector": {}})
         else:
             df = enrich(df, mcap_dict, upath)
+            if "Company Name" in df and extra:
+                df["Company Name"] = [n or (extra.get(s) or {}).get("n", "") for n, s in zip(df["Company Name"], df["symbol"])]
             ranked = rank_stocks(df, include_relaxed=False)
             g4 = rank_g4_pending(df)
             lead = build_sector_leadership(attach_sector_columns(df, sector_map)) if not sector_map.empty else None
             out.update({
                 "week_ending": str(df["week_ending"].mode().iloc[0]) if "week_ending" in df else None,
-                "bar_week": bar_week(df, mode.startswith("running")),
+                "bar_week": {**(bar_week(df, True) or {}), "unfinished": bool(mode.startswith("running") and _PX and _week()[1] < _week()[2])},
+                **({"study": {"friday": str(_week()[0].date()), "open": bool(_week()[1] < _week()[2]),
+                              "n": int((pd.to_datetime(df["week_ending"]) == _week()[0]).sum())}} if mode == "completed" and _PX else {}),
                 "source_counts": df["source"].value_counts().to_dict() if "source" in df else {},
                 "exchange_counts": df["exchange"].value_counts().to_dict() if "exchange" in df else {},
                 "results": split(with_sector(df, sector_map)),
@@ -239,7 +346,7 @@ def main():
             })
             # Weekly snapshot (completed-week scan only), app's own schema,
             # one file per week: re-runs during the week overwrite it.
-            if mode == "completed" and lead is not None and lead["sector_both"]["stocks_passing"].sum() > 0:
+            if mode == "finished" and lead is not None and lead["sector_both"]["stocks_passing"].sum() > 0:
                 wk = pd.Timestamp(out["week_ending"]) if out.get("week_ending") else pd.Timestamp(now.date())
                 friday = (wk + pd.offsets.Week(weekday=4)) if wk.weekday() != 4 else wk
                 snap = {"scan_date": friday.date().isoformat(),

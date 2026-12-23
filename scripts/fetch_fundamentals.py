@@ -41,7 +41,9 @@ full_url = lambda u: u if str(u).startswith("http") else XPRE + str(u)
 QUARTERS_KEPT = 12          # quarters of results kept per stock
 RES_COLS = ["symbol", "qe", "basis", "aud", "filed", "bank", "rev", "oi", "inc", "exp", "fin", "dep", "exc", "pbt", "tax", "pat", "pat_own", "eps",
             "paidup", "fv", "prov", "equity", "borrow", "cash", "cwip", "assets", "inv", "recv", "ocf", "capex", "ytd_rev", "ytd_pat", "xbrl",
-            "first_filed"]
+            "first_filed", "excise", "ytd_excise"]
+EXCISE = ["ITC", "VSTIND", "GODFRYPHLP", "UNITDSPR", "RADICO", "UBL", "GLOBUSSPR", "TI", "ABDL", "PICCADIL", "GMBREW", "SDBL",
+          "ASALCBR", "GOLDENTOBC"]   # sales are filed including excise duty: older filings of these are re-read once
 SHP_QUARTERS = 5            # shareholding XBRLs per stock (latest quarter + 1 year back)
 _tl = threading.local()
 
@@ -193,6 +195,54 @@ def first(d, *keys):
 
 
 CR = 1e7
+EXC_DESC = re.compile(r'DescriptionOfOtherExpenses\b[^>]*contextRef="((One|Four)Expenses\d+D)"[^>]*>([^<]*)<', re.I)
+
+
+def excise_duty(text, f, which):
+    """Excise duty is filed as one of the itemised 'other expenses' (or as its own line in some formats)."""
+    v = first(f.get(which + "D", {}), "ExciseDuty")
+    if v:
+        return v
+    return sum(f.get(ctx, {}).get("OtherExpenses", 0) or 0 for ctx, w, d in EXC_DESC.findall(text)
+               if w == which and "excise" in d.lower())
+
+
+def parse_insurer(f):
+    """Life (LI) and general (GI) insurers use their own format. Revenue here = gross premium."""
+    q, y, i = f.get("OneD", {}), f.get("FourD", {}), f.get("OneI", {})
+    prem = lambda d: first(d, "GrossPremiumIncome", "GrossPremiumsWritten")
+    pat = lambda d: first(d, "ProfitLossAfterTaxAndExtraordinaryItems", "ProfitLossAfterTax")
+    if prem(q) is None or pat(q) is None:
+        return None
+    eps = next((v for k, v in q.items() if re.match(r"Basic(AndDiluted)?EPSAfterExtraordinaryItems", k)), None)
+    pbt = first(q, "ProfitLossBeforeTax", "ProfitOrLossBeforeTax")
+    r = {"bank": 0, "rev": prem(q), "inc": None, "exp": None, "pbt": pbt, "tax": q.get("ProvisionForTax"), "pat": pat(q),
+         "eps": eps, "paidup": first(i, "PaidUpEquityShareCapital", "PaidUpEquityCapital"), "ytd_rev": prem(y), "ytd_pat": pat(y),
+         "excise": 0.0, "ytd_excise": 0.0}
+    for k, v in list(r.items()):
+        if k not in ("bank", "eps") and v is not None:
+            r[k] = round(v / CR, 3)
+    r["fv"] = 10.0 if r["paidup"] else None
+    return r
+
+
+def fix_units(res):
+    """A few filings give every amount in the wrong unit (Metro Brands, Sep 2025: 1/100 of the real figures).
+    Corrected only when paid-up capital, profit / EPS and revenue all point to the same factor."""
+    money = [c for c in RES_COLS if c not in ("symbol", "qe", "basis", "aud", "filed", "bank", "eps", "fv", "xbrl", "first_filed")]
+    res = res.copy()
+    res[money] = res[money].astype(float)
+    g = res.symbol
+    med, mrev, n = (res.groupby(g).paidup.transform("median"), res.groupby(g).rev.transform("median"),
+                    res.groupby(g).qe.transform("size"))
+    imp = (res.pat / res.eps.where(res.eps.abs() > .2)).abs()
+    ri = imp / imp.groupby(g).transform("median")
+    for k in (1e2, 1e3, 1e5, 1e7):
+        bad = ((res.paidup * k / med).between(.8, 1.25) & (ri * k).between(.4, 2.5) & (res.rev * k / mrev).between(.1, 10) & (n >= 5))
+        if bad.any():
+            res.loc[bad, money] *= k
+            print(f"unit corrected x{k:g}: " + ", ".join(f"{s} {q}" for s, q in zip(res.symbol[bad], res.qe[bad])))
+    return res
 
 
 def parse_result(text):
@@ -200,6 +250,9 @@ def parse_result(text):
     q, y, i = f.get("OneD", {}), f.get("FourD", {}), f.get("OneI", {})
     if not q:
         return None
+    ins = parse_insurer(f)
+    if ins:
+        return ins
     bank = "InterestEarned" in q and "RevenueFromOperations" not in q
     rev = first(q, "RevenueFromOperations", "InterestEarned", "Income")
     # Net profit for the period (as Screener / StockScan report it). Some filers leave the
@@ -229,6 +282,7 @@ def parse_result(text):
         # cash flow (FourD = year to date: 6 months in Sep, 12 months in Mar)
         "ocf": y.get("CashFlowsFromUsedInOperatingActivities"),
         "capex": y.get("PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
+        "excise": excise_duty(text, f, "One"), "ytd_excise": excise_duty(text, f, "Four"),
         "ytd_rev": first(y, "RevenueFromOperations", "InterestEarned", "Income"),
         "ytd_pat": first(y, "ProfitOrLossAttributableToOwnersOfParent", "ProfitLossForPeriod", "ProfitLossForThePeriod"),
     }
@@ -323,6 +377,15 @@ def main():
     # keep only recent quarters
     cutoff_q = str(pd.Timestamp(today) - pd.DateOffset(months=3 * QUARTERS_KEPT + 3))[:10]
     lst = lst[lst.qe >= cutoff_q]
+    if len(old):          # once: older filings of insurers and of companies that file sales including excise duty
+        ex = old["excise"] if "excise" in old else pd.Series(float("nan"), index=old.index)
+        pays = set(old.symbol[ex.fillna(0) > 0]) | set(EXCISE)
+        redo = old[ex.isna() & (old.symbol.isin(pays) | old.xbrl.astype(str).str.contains("_LI_|_GI_")) & old.symbol.isin(want)]
+        if len(redo):
+            redo = redo.assign(filed_dt=pd.to_datetime(redo.filed, errors="coerce"))
+            keep = [c for c in lst.columns if c in redo.columns]
+            lst = pd.concat([lst, redo[keep]], ignore_index=True)
+            print(f"  re-reading {len(redo)} older filings (insurers, excise duty)")
     print(f"Results files to download: {len(lst)}")
 
     def job_r(row):
@@ -344,7 +407,7 @@ def main():
         res["first_filed"] = res.groupby(["symbol", "qe"])["first_filed"].transform("min")
         res["pref"] = (res.basis == "C").astype(int)
         res = res.sort_values(["pref", "filed"]).drop_duplicates(["symbol", "qe"], keep="last").drop(columns="pref")
-        res = res[res.qe >= cutoff_q].sort_values(["symbol", "qe", "basis"])
+        res = fix_units(res[res.qe >= cutoff_q].sort_values(["symbol", "qe", "basis"]))
         res.reindex(columns=RES_COLS).to_csv(F_RES, index=False)
     print(f"fund_results.csv: {len(res)} rows, {res.symbol.nunique() if len(res) else 0} stocks")
 

@@ -35,6 +35,7 @@ def r2(x, nd=2):
     return round(float(x), nd)
 
 
+ADJ = []  # corporate actions adjusted here (price_adjust.py)
 LONG = None  # full download (about 6 years) for the long-base identifier
 PFULL = None  # the same with open/high/low, for the group charts (group_index.py)
 
@@ -50,6 +51,10 @@ def load():
     if stray:
         p = p[~p.date.isin(stray)]
         print(f"dropped {len(stray)} non-session date(s): {', '.join(sorted(stray)[:5])}")
+    # demergers, rights issues and late splits: the price source leaves the gap in (price_adjust.py)
+    global ADJ
+    import price_adjust as PA
+    p, ADJ = PA.apply(p, dict(zip(u.symbol, u.kind)))
     LONG = p[["symbol", "date", "high", "close", "volume"]]     # high: the base ceiling as candles show it (update 37)
     global PFULL
     bcal_full = set(p.loc[p.symbol == S["benchmark"], "date"])
@@ -63,6 +68,8 @@ def load():
     p = p[p.date.isin(set(cal))]
     wide = {f: p.pivot_table(index="date", columns="symbol", values=f, aggfunc="last").reindex(cal)
             for f in ["open", "high", "low", "close", "volume"]}
+    import periods
+    PERIODS.update(periods.sessions(cal))                              # 3M, 6M, 1Y start on the calendar date
     return wide, u
 
 
@@ -502,6 +509,15 @@ def main():
     if (CFG / "ath.csv").exists():
         a = pd.read_csv(CFG / "ath.csv", dtype={"symbol": str}).drop_duplicates("symbol").set_index("symbol")
         cutoff = str(a["cutoff"].iloc[0]) if len(a) else last
+        # the file is built weekly on the source's basis: put it on today's basis for actions adjusted here and for a
+        # split / bonus since it was built; the 6-year file covers a high made after a demerger
+        import price_adjust as PA
+        built = str(a["built"].iloc[0]) if "built" in a and len(a) else cutoff
+        led, here = PA.ledger(), {(x["s"], x["ex"]) for x in ADJ}
+        for z in led[led.ex <= last].itertuples():
+            if z.symbol in a.index and ((z.symbol, z.ex) in here or (z.q != 1 and z.ex > built)):
+                h_ = LONG.loc[(LONG.symbol == z.symbol) & (LONG.date < cutoff), "high"].max()
+                a.loc[z.symbol, "ath_before"] = np.fmax(a.loc[z.symbol, "ath_before"] * z.k, h_)
         since = Hu.loc[(Hu.index >= cutoff) & (Hu.index < last)].max()
         ath_prior = pd.Series(np.fmax(a["ath_before"].reindex(U).to_numpy(dtype=float), since.reindex(U).to_numpy(dtype=float)), index=U)
         # stocks missing from the file: only trust the daily data if the whole listed life is inside it
@@ -952,10 +968,34 @@ def main():
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
     dump("meta.json", meta)
+    _adj = {x["s"]: x["ex"] for x in ADJ if x["ex"] >= dates[max(0, len(dates) - 260)]}
+    for r in rows:
+        if r["s"] in _adj:
+            r["adjd"] = _adj[r["s"]]
+    try:
+        import risk_flags
+        _c, _h, _l = (wide[k] for k in ("close", "high", "low"))
+        _bars = {s: (_c[s].iloc[-2], _h[s].iloc[-1], _l[s].iloc[-1], _c[s].iloc[-1]) for s in _c.columns
+                 if len(_c) > 1 and _c[s].iloc[-1] == _c[s].iloc[-1] and _c[s].iloc[-2] == _c[s].iloc[-2]}
+        meta["risk"] = risk_flags.attach(rows, _bars, last)
+        dump("meta.json", meta)
+    except Exception as e:                      # optional: the site works without the flags
+        print(f"risk flags skipped: {e!r}")
     dump("stocks.json", rows)
     dump("groups.json", groups)
     dump("breadth.json", breadth)
     dump("scans.json", scans)
+    # one small file per day with every scan's hits, kept in the repository: a live record that cannot be back-fitted
+    try:
+        import gzip
+        _sc = scans["hits"]
+        (CFG / "scanlog").mkdir(exist_ok=True)
+        _px = {r["s"]: r["px"] for r in rows}
+        _used = {s for v in _sc.values() for s in v}
+        with gzip.GzipFile(CFG / "scanlog" / f"{last}.json.gz", "wb", mtime=0) as z:
+            z.write(json.dumps({"d": last, "hits": _sc, "px": {s: _px.get(s) for s in sorted(_used)}}, separators=(",", ":")).encode())
+    except Exception as e:
+        print(f"scan log skipped: {e!r}")
     for name, obj in dump_later.items():
         dump(name, obj)
 
@@ -977,6 +1017,7 @@ def main():
         # update 50: the same keys for the browser - the Watchlists tab's "Refresh prices" button asks Upstox's
         # public candle service for the stocks in the open list only. Instrument codes, not credentials.
         dump("ukeys.json", dict(zip(uk["symbol"], uk["key"])))
+    dump("adj.json", PA.site_file(ADJ, last))
     print("scans: " + ", ".join(f"{k}={len(v)}" for k, v in scans["hits"].items()))
     print(f"breadth today: >50DMA {breadth['a50'][-1]}%  >200DMA {breadth['a200'][-1]}%  "
           f"A/D {breadth['adv'][-1]}/{breadth['dec'][-1]}")

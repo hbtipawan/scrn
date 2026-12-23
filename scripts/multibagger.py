@@ -25,7 +25,8 @@ def _annual(cfg: Path, last: str):
     f = cfg / "fund_results.csv"
     if not f.exists():
         return {}, {}
-    r = pd.read_csv(f, dtype={"symbol": str}, usecols=["symbol", "qe", "basis", "ytd_rev", "ocf"])
+    import fundamentals as _F
+    r = _F.net_excise(pd.read_csv(f, dtype={"symbol": str}))[["symbol", "qe", "basis", "ytd_rev", "ocf"]]   # sales net of excise duty
     r = r[r.qe.str[5:7] == "03"]                                   # March year-ends (as in fundamentals.py)
     r = r.sort_values(["symbol", "qe", "basis"]).drop_duplicates(["symbol", "qe"], keep="first")   # consolidated ("C") first
     fresh = (pd.Timestamp(last) - pd.to_datetime(r.qe)).dt.days <= 640       # year end + filing time + a year in use
@@ -39,7 +40,7 @@ def _annual(cfg: Path, last: str):
         if len(v) >= 3 and bool(fresh.reindex(v.index).iloc[-1]):
             a, b, c = (float(x) for x in v.ytd_rev.iloc[-3:])
             y = [int(q[:4]) for q in v.qe.iloc[-3:]]
-            if a > 0 and b > 0 and c > 0 and y[2] - y[1] == 1 and y[1] - y[0] == 1:
+            if a > 0 and b > 0 and c > 0 and y[2] - y[1] == 1 and y[1] - y[0] == 1 and v.basis.iloc[-3:].nunique() == 1:
                 acc[s] = ((c / b - 1) - (b / a - 1)) * 100, (c / b - 1) * 100
     return ocf, acc
 
@@ -87,7 +88,7 @@ def build(PFULL, rows, ath_prior, last, cfg: Path):
              bool(u is not None and u >= 1.2),
              bool(sn is not None and sn >= 504 and (hist[s] >= 504 or (ath_prior is not None and np.isfinite(ath_prior.get(s, np.nan))))),
              bool((num(pb) and 0 < pb < 1.5) or (num(ps) and 0 < ps < 1)),
-             bool(cy is not None and cy >= 8),
+             bool(cy is not None and cy >= 8 and not r.get("fin")),          # a lender's cash flow is mostly deposits
              bool(ac is not None and ac[0] >= 10)]
         pts = int(sum(c))
         row = {"s": s, "k": pts, "c": [int(x) for x in c],

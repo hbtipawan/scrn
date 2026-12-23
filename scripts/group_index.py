@@ -292,6 +292,9 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
     S = Stocks(P[P.symbol.isin(syms)], cal)
     uset = set(U)
     used, rows, files = set(), [], {}
+    import periods
+    NP = periods.sessions(cal)
+    est = set()                                   # NSE indices whose last bar is an estimate from the members
     series = {}                                   # (kind, name) -> {"a": df, "l": df|None, "src": ...}
     for kind, gs in groups.items():
         for name, mem in gs.items():
@@ -306,6 +309,10 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
             if kind == "NSE Index":
                 off = official_ohlc(name, cal)
                 if off is not None:
+                    # NSE's index file comes out around 5:15 PM: until then today's bar is estimated from the members
+                    if pd.isna(off.c.iloc[-1]) and pd.notna(off.c.iloc[-2]) and pd.notna(a.c.iloc[-1]):
+                        off.iloc[-1] = (off.c.iloc[-2] * a[["o", "h", "l", "c"]].iloc[-1] / a.c.iloc[-2]).to_numpy()
+                        est.add(name)
                     have = off.c.notna() & a.c.notna()
                     if have.sum() >= 0.95 * a.c.notna().sum():
                         for df in (a, l):
@@ -401,13 +408,13 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
             rkw = pd.Series(df.rk.values, index=pd.to_datetime(c.index)).groupby(pd.to_datetime(c.index).to_period("W")).last()
             fired = {k: int(L - np.flatnonzero(sig[k].iloc[:L + 1].to_numpy())[-1]) for k in sig if sig[k].iloc[max(0, L - 19):L + 1].any()}
             share = df.nh.iloc[L] / df.n.iloc[L] if df.n.iloc[L] else np.nan
-            rec[u] = {"r": {"1D": ret(1), "1W": ret(5), "1M": ret(21), "3M": ret(63), "6M": ret(126), "1Y": ret(252),
+            rec[u] = {"r": {"1D": ret(1), "1W": ret(5), "1M": ret(NP["1M"]), "3M": ret(NP["3M"]), "6M": ret(NP["6M"]), "1Y": ret(NP["1Y"]),
                             "YTD": _r((c.iloc[L] / y0.iloc[-1] - 1) * 100) if len(y0) else None},
                       "rk": _r(df.rk.iloc[L], 0), "rk4": _r(df.rk.iloc[L - 20], 0) if L >= 20 else None,
                       "rk12": _r(df.rk.iloc[L - 60], 0) if L >= 60 else None,
                       # the RS rating at the start of each Rotation period, so the RS change follows the period picked
                       "rka": {p: (_r(df.rk.iloc[i], 0) if 0 <= i < L else None) for p, i in
-                              {"1D": L - 1, "1W": L - 5, "1M": L - 21, "3M": L - 63, "6M": L - 126, "1Y": L - 252,
+                              {"1D": L - 1, "1W": L - 5, "1M": L - NP["1M"], "3M": L - NP["3M"], "6M": L - NP["6M"], "1Y": L - NP["1Y"],
                                "YTD": c.index.get_loc(y0.index[-1]) if len(y0) else -1}.items()},
                       "h52": _r((c.iloc[L] / hi52 - 1) * 100, 1), "rh52": _r((rsl.iloc[L] / rhi - 1) * 100, 1),
                       "st": stage, **({"std": sg_["days"], **({"stc": 1} if sg_["cap"] else {})} if sg_ and stage and sg_["days"] is not None else {}),
@@ -421,7 +428,7 @@ def build(P, groups, U, bench, out_dir, asof, evidence=None):
                 scs = df["sc"]
                 at = lambda i: _r(scs.iloc[i], 6) if 0 <= i <= L else None
                 rec[u]["sd"] = [at(i) for i in range(L - IND_KEEP + 1, L + 1)]
-                rec[u]["sx"] = {"1M": at(L - 21), "12": at(L - 60), "3M": at(L - 63), "6M": at(L - 126), "1Y": at(L - 252),
+                rec[u]["sx"] = {"1M": at(L - NP["1M"]), "12": at(L - 60), "3M": at(L - NP["3M"]), "6M": at(L - NP["6M"]), "1Y": at(L - NP["1Y"]),
                                 "YTD": at(c.index.get_loc(y0.index[-1])) if len(y0) else None}
                 scw = pd.Series(scs.values, index=pd.to_datetime(c.index)).groupby(pd.to_datetime(c.index).to_period("W")).last()
                 rec[u]["sw"] = [_r(x, 6) for x in scw.iloc[-26:]]

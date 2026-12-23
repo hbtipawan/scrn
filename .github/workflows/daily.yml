@@ -1,7 +1,10 @@
 name: Daily update
 
 on:
-  # The daily update runs at 4:30 PM IST, Monday to Friday.
+  # Two updates each weekday: a FIRST LOOK at 4:30 PM IST and the FINAL one at 5:47 PM IST. NSE publishes its official
+  # closes, delivery, index and VIX files at about 5:15 PM, so only the second run has everything; until then the site
+  # shows a "first look" note. The Telegram digest goes out with the final run.
+  # (On cron-job.org add a second job at 5:47 PM, a copy of the 4:30 PM one.)
   # 1) The exact 4:30 PM start comes from cron-job.org, which presses "Run workflow" with run_kind = auto
   #    (GitHub's own scheduler gives no time guarantee - it has started these runs hours late).
   # 2) GitHub's schedule below is only a backup (4:30, 5:07, 6:13, 7:19 PM IST). The "check" job lets an automatic run
@@ -11,6 +14,7 @@ on:
   schedule:
     - cron: "0 11 * * 1-5"     # 4:30 PM IST
     - cron: "37 11 * * 1-5"    # 5:07 PM IST
+    - cron: "17 12 * * 1-5"    # 5:47 PM IST  (final)
     - cron: "43 12 * * 1-5"    # 6:13 PM IST
     - cron: "49 13 * * 1-5"    # 7:19 PM IST
   workflow_dispatch:
@@ -61,11 +65,12 @@ jobs:
           if [ "$EVENT" = "schedule" ] || [ "$KIND" = "auto" ]; then
             dow=$(TZ=Asia/Kolkata date +%u)                       # 1 = Monday ... 7 = Sunday
             hm=$(TZ=Asia/Kolkata date +%H%M)
-            since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 16:29 +0530" +%Y-%m-%dT%H:%M:%SZ)
+            mark=16:29; if [ "$hm" -ge 1745 ]; then mark=17:44; fi     # after 5:45 PM the final update is what counts
+            since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) $mark +0530" +%Y-%m-%dT%H:%M:%SZ)
             if [ "$dow" -ge 6 ]; then go=false; why="Saturday or Sunday"
             elif [ "$hm" -lt 1629 ]; then go=false; why="before 4:29 PM IST (a late start from an earlier trigger)"
             else
-              why="no update has succeeded since 4:29 PM today"
+              why="no update has succeeded since $mark today"
               ids=$(gh api -X GET "repos/$REPO/actions/workflows/daily.yml/runs" -f created=">=$since" -f per_page=50 \
                       --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id" 2>/dev/null) || ids=""
               for id in $ids; do
@@ -162,6 +167,14 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_ath.py
 
+      - name: Trading-risk flags (surveillance, price bands, promoter pledge)
+        continue-on-error: true
+        run: python scripts/risk_flags.py
+
+      # Never publish an old copy: whatever a step fails to write today must be missing, not months old
+      - name: Clear old data files
+        run: rm -rf docs/data/*.json docs/data/vpci/*.json docs/data/sc docs/data/grp docs/data/cmp docs/data/mkt docs/data/pat
+
       - name: Compute dashboard data
         run: python scripts/compute.py
 
@@ -181,7 +194,19 @@ jobs:
         timeout-minutes: 20
         run: node scripts/vpci2_scan.js
 
-      - name: Telegram evening digest (only if the Telegram secrets are set)
+      # Stops the job here (the site keeps its last good data) when the day is wrong or half filled
+      - name: Check the data before publishing
+        id: valid
+        run: python scripts/validate.py
+
+      - name: Is this the final run of the day?
+        id: final
+        run: |
+          hm=$(TZ=Asia/Kolkata date +%H%M); dow=$(TZ=Asia/Kolkata date +%u)
+          if [ "$hm" -ge 1745 ] && [ "$dow" -le 5 ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "yes=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Telegram evening digest (final run only, if the Telegram secrets are set)
+        if: steps.final.outputs.yes == 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -189,19 +214,6 @@ jobs:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: python scripts/telegram_alerts.py --evening
-
-      - name: Save data to the repository
-        run: |
-          git config user.name "radar-bot"
-          git config user.email "radar-bot@users.noreply.github.com"
-          # Keep only what the next run needs (config incl. fundamentals, weekly VPCI sector snapshots).
-          # The website's data files are published straight to Pages below, so they are not
-          # committed every night - that keeps the repository small.
-          git add config docs/data/vpci/history
-          git diff --cached --quiet || git commit -m "Data update $(date -u +%F)"
-          # Take in any commit made while this job ran (e.g. an edit to themes.csv)
-          git pull --rebase --autostash -X theirs origin main
-          git push
 
       # Commits made by this job do not trigger a GitHub Pages rebuild,
       # so the job publishes the website itself.
@@ -228,3 +240,20 @@ jobs:
       - id: deployment3
         if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      - name: Save data to the repository
+        if: ${{ !cancelled() && steps.valid.outcome == 'success' }}
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          # Keep only what the next run needs (config incl. fundamentals, weekly VPCI sector snapshots).
+          # The website's data files are published straight to Pages below, so they are not
+          # committed every night - that keeps the repository small.
+          git add -A config docs/data/vpci/history
+          git diff --cached --quiet || git commit -m "Data update $(date -u +%F)"
+          # Take in any commit made while this job ran (e.g. an edit to themes.csv)
+          for i in 1 2 3; do
+            git pull --rebase --autostash -X theirs origin main && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

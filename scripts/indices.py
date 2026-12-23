@@ -103,6 +103,8 @@ def build(asof):
     last = I.date.max()
     close = I.pivot_table(index="date", columns="index", values="close", aggfunc="last").sort_index()
     val = {k: I.pivot_table(index="date", columns="index", values=k, aggfunc="last").sort_index() for k in ("pe", "pb", "dy")}
+    import periods
+    PERIODS.update({k: v for k, v in periods.sessions(list(close.index)).items() if v})
     rows = []
     for grp, names in (("Broad market", BROAD), ("Sector", SECTORS), ("Theme", THEMES)):
         for n in names:

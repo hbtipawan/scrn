@@ -88,7 +88,7 @@ def rank_stocks(df, include_relaxed=False, min_gates=7):
     if len(pool) == 0:
         return pool
 
-    pool["score_vpci"] = pool["vpci"].rank(pct=True)
+    pool["score_vpci"] = (pool["vpci"] / pool["close"]).rank(pct=True)     # VPCI is in rupees: compare it per rupee of price
     pool["score_rs"] = pool["rs_return"].rank(pct=True)
     pool["score_52w"] = (pool["pct_near_52w"].clip(0, 100) / 100.0)
     pool["score_tight"] = 1.0 - pool["risk_pct"].rank(pct=True)
@@ -138,7 +138,7 @@ def rank_g4_pending(df):
     if len(pool) == 0:
         return pool
 
-    pool["score_vpci"] = pool["vpci"].rank(pct=True)
+    pool["score_vpci"] = (pool["vpci"] / pool["close"]).rank(pct=True)     # VPCI is in rupees: compare it per rupee of price
     pool["score_rs"] = pool["rs_return"].rank(pct=True)
     pool["score_52w"] = (pool["pct_near_52w"].clip(0, 100) / 100.0)
     pool["score_tight"] = 1.0 - pool["risk_pct"].rank(pct=True)
@@ -282,6 +282,8 @@ def process_symbol(symbol, params, source_order, live=False, project_volume=True
         r["position_state"] = fv["position_state"]
         r["last_entry_date"] = fv["last_entry_date"]
         r["last_exit_date"] = fv["last_exit_date"]
+        if fv.get("pos_trail") is not None:               # an open position shows its real, ratcheted stop
+            r["trail_stop"] = fv["pos_trail"]
         r.update(_meta)
         return "full", r
 

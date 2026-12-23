@@ -41,8 +41,28 @@ def growth(now, base):
     return float(np.clip(g, -100, 999))
 
 
+def net_excise(r):
+    """Sales net of excise duty, for companies that file them gross (ITC, VST, Godfrey Phillips, distillers).
+    A quarter whose duty is not known is left blank rather than compared with a net one. Insurers: only rows read in
+    their own format count (revenue = gross premium)."""
+    if "excise" not in r or not len(r):
+        return r
+    r = r.copy()
+    top = (r.excise / r.rev).groupby(r.symbol).transform("max")
+    m = top > .03
+    known = r.excise > 0
+    for c in ("rev", "inc", "exp"):
+        r[c] = r[c].where(~m, (r[c] - r.excise).where(known))
+    if "ytd_excise" in r:
+        r["ytd_rev"] = r.ytd_rev.where(~m, (r.ytd_rev - r.ytd_excise).where(r.ytd_excise > 0))
+    ins = r.xbrl.astype(str).str.contains("_LI_|_GI_") & r.pat.isna()
+    r.loc[ins, ["rev", "inc", "exp", "ytd_rev"]] = np.nan
+    return r
+
+
 def load():
     r = pd.read_csv(CFG / "fund_results.csv", dtype={"symbol": str}) if (CFG / "fund_results.csv").exists() else pd.DataFrame()
+    r = net_excise(r)
     h = pd.read_csv(CFG / "fund_holdings.csv", dtype={"symbol": str}) if (CFG / "fund_holdings.csv").exists() else pd.DataFrame()
     i = pd.read_csv(CFG / "fund_info.csv", dtype={"symbol": str}).set_index("symbol") if (CFG / "fund_info.csv").exists() else pd.DataFrame()
     return r, h, i
@@ -54,6 +74,22 @@ def stock_metrics(q, hold):
     q = q.copy()
     q["qe"] = pd.to_datetime(q["qe"])
     q = q.drop_duplicates("qe", keep="last").set_index("qe").sort_index()
+    if len(q):
+        # profit that belongs to the shareholders (after minority interest): what P/E is based on
+        own = q["pat_own"].where(q["basis"] == "C")
+        q["pat_sh"] = own.where(own.notna() & (own.abs() > .01 * q["pat"].abs()), q["pat"])
+        # EPS of the quarters before a split or bonus on today's share count (raw EPS stays in the card's table)
+        import results as RS
+        h_ = q.reset_index()
+        h_["pat"] = h_["pat_sh"]
+        sh_ = RS.shares_count(h_).to_numpy(dtype=float)
+        q["shares_cr"] = sh_ / 1e7
+        q["eps_raw"] = q["eps"]
+        with np.errstate(all="ignore"):
+            ratio = sh_[-1] / sh_
+            f_ = RS.eps_adjust(ratio)
+            f_ = np.where(np.isnan(f_) & (ratio > .5) & (ratio < 1.9), 1.0, f_)      # new shares issued: EPS as reported
+            q["eps"] = q["eps"].to_numpy(dtype=float) / f_
     bank = bool(q["bank"].fillna(0).iloc[-1]) if len(q) else False
     out["bank"] = bank
     if len(q):
@@ -127,6 +163,7 @@ def stock_metrics(q, hold):
             vals = [at(3 * k + off, col) for k in range(4)]
             return float(np.sum(vals)) if all(np.isfinite(v) for v in vals) else np.nan
         out["rev_ttm"], out["pat_ttm"] = ttm("rev"), ttm("pat")
+        out["pat_sh_ttm"] = ttm("pat_sh")
         out["rev_ttm_g"] = growth(out["rev_ttm"], ttm("rev", 12))
         out["pat_ttm_g"] = growth(out["pat_ttm"], ttm("pat", 12))
         # operating margin (non-banks): PBT - exceptional + interest + depreciation - other income
@@ -165,7 +202,7 @@ def stock_metrics(q, hold):
             fy_end = fyb.index[-1] if len(fyb) else None
             if fy_end is not None:
                 back = (last.year * 4 + (last.month - 1) // 3) - (fy_end.year * 4 + (fy_end.month - 1) // 3)
-                fy_pat = sum(at(3 * (back + k), "pat") for k in range(4))
+                fy_pat = sum(at(3 * (back + k), "pat_sh") for k in range(4))
                 fy_ebit = sum(at(3 * (back + k), "pbt") - (at(3 * (back + k), "exc") if np.isfinite(at(3 * (back + k), "exc")) else 0)
                               + (at(3 * (back + k), "fin") if np.isfinite(at(3 * (back + k), "fin")) else 0) for k in range(4))
                 if not np.isfinite(fy_pat):
@@ -223,8 +260,8 @@ def stock_metrics(q, hold):
         t = q.tail(12)                           # 12 quarters: the chart's earnings table shows 8 with a year-earlier quarter for each
         # 7th field: shares (crore) = paid-up capital / face value, so the chart's earnings table can put EPS of
         # quarters before a bonus issue or split on today's share count
-        sh = lambda r: _r(r.paidup / r.fv, 4) if "paidup" in r and "fv" in r and pd.notna(r.paidup) and pd.notna(r.fv) and r.fv > 0 and r.paidup > 0 else None
-        detail["q"] = [[d.strftime("%b %y"), _r(r.rev), _r(r.pat), _r(r.eps, 2), _r(r.get("opm"), 1), _r(r.npm, 1), sh(r)] for d, r in t.iterrows()]
+        sh = lambda r: _r(r.shares_cr, 4) if "shares_cr" in r and pd.notna(r.shares_cr) and r.shares_cr > 0 else None
+        detail["q"] = [[d.strftime("%b %y"), _r(r.rev), _r(r.pat), _r(r.get("eps_raw", r.eps), 2), _r(r.get("opm"), 1), _r(r.npm, 1), sh(r)] for d, r in t.iterrows()]
         detail["basis"] = "Consolidated" if q["basis"].iloc[-1] == "C" else "Standalone"
     if hold is not None and len(hold):
         detail["h"] = [[d.strftime("%b %y"), _r(r.promoter, 2), _r(r.fii, 2), _r(r.dii, 2), _r(r.mf, 2), _r(r.retail, 2), None if pd.isna(r.holders) else int(r.holders)]
@@ -270,7 +307,8 @@ def build(U, ctx):
         if col not in df:
             df[col] = np.nan
     mc = ctx["mcap"].reindex(U)
-    df["pe"] = np.where(df["pat_ttm"] > 0, mc / df["pat_ttm"], np.nan)
+    psh = df["pat_sh_ttm"] if "pat_sh_ttm" in df else df["pat_ttm"]
+    df["pe"] = np.where(psh > 0, mc / psh.where(psh > 0), np.nan)
     df["ps"] = np.where(df["rev_ttm"] > 0, mc / df["rev_ttm"], np.nan)
     df["peg"] = np.where((df["pe"] > 0) & (df["pat_ttm_g"] > 0), df["pe"] / df["pat_ttm_g"], np.nan)
     df["pb"] = np.where(df.get("equity", pd.Series(np.nan, index=df.index)) > 0, mc / df.get("equity"), np.nan)

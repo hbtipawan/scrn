@@ -107,9 +107,9 @@ def rd(x, nd=2):
     return None if x is None or not np.isfinite(x) else round(float(x), nd)
 
 
-def ret(c, dates, days):
-    """% change from the last close on or before (last date - days calendar days)"""
-    t0 = (pd.Timestamp(dates[-1]) - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+def ret(c, dates, months):
+    """% change from the last close on or before the same date `months` earlier (as periods.py)"""
+    t0 = (pd.Timestamp(dates[-1]) - pd.DateOffset(months=months)).strftime("%Y-%m-%d")
     i = int(np.searchsorted(dates, t0, side="right")) - 1
     return rd((c[-1] / c[i] - 1) * 100, 2) if i >= 0 and c[i] > 0 else None
 
@@ -191,7 +191,7 @@ def build(PFULL, last, out_dir):
         h52 = d[d.date > (pd.Timestamp(dates[-1]) - pd.Timedelta(days=365)).strftime("%Y-%m-%d")].high.max()
         card = {"k": key, "n": name, "kind": kind, "unit": unit, "d": str(dates[-1]), "c": rd(c[-1]),
                 "ch": rd((c[-1] / c[-2] - 1) * 100) if len(c) > 1 else None,
-                "r": {"1M": ret(c, dates, 30), "3M": ret(c, dates, 91), "6M": ret(c, dates, 182), "1Y": ret(c, dates, 365)},
+                "r": {"1M": ret(c, dates, 1), "3M": ret(c, dates, 3), "6M": ret(c, dates, 6), "1Y": ret(c, dates, 12)},
                 "h52": rd((c[-1] / h52 - 1) * 100) if h52 > 0 else None,
                 "st": list(sp.date), "sc": [rd(x) for x in sp.close]}
         if inr and fxs is not None and "fx" in rec:

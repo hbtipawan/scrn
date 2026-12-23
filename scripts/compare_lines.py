@@ -53,6 +53,10 @@ def build(PFULL, rows, groups, bench, last, min_size, out_dir):
     col = {s: i for i, s in enumerate(C.columns)}
     Cv, CFv = C.to_numpy(dtype=float), CF.to_numpy(dtype=float)
     L = len(cal) - 1
+    import periods
+    DAILY.update(periods.sessions(cal) | {"1M": periods.sessions(cal)["1M"]})
+    for k_ in ("1D", "1W"):
+        DAILY.pop(k_, None)
     prev_year = [i for i, d in enumerate(cal) if d < cal[-1][:4] + "-01-01"]
     wins = {}
     for per, n in DAILY.items():

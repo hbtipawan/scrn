@@ -376,12 +376,15 @@ def run_all(x):
         "Bullish crossover in the last 3 sessions, price above the 20 EMA.",
         crossed_up(ema20, ema50, 3) & (c > ema20.iloc[-1]))
     e20 = ema20.iloc[-1]
+    calm = C.iloc[-1] / C.iloc[-2] - 1 > -0.04         # a crash day through the average is not a pullback
     add("pb20", "Pullback to 20 EMA in uptrend", "Trend & pullbacks",
-        "Stage-2 stock with RS ≥ 70 whose low tagged the 20 EMA (within 1%) today and closed above it.",
-        uptrend & (rs_now >= 70) & (l <= e20 * 1.01) & (c >= e20), "Dist to 20EMA %", (c / e20 - 1) * 100, "pct")
+        "Stage-2 stock with RS ≥ 70 whose low tagged the 20 EMA (within 1%) today and closed above it, "
+        "down less than 4% on the day.",
+        uptrend & calm & (rs_now >= 70) & (l <= e20 * 1.01) & (c >= e20), "Dist to 20EMA %", (c / e20 - 1) * 100, "pct")
     add("pb50", "Pullback to 50 DMA in uptrend", "Trend & pullbacks",
-        "Stage-2 stock with RS ≥ 70 whose low tagged the 50 DMA (within 1.5%) and closed above it.",
-        uptrend & (rs_now >= 70) & (l <= s50l * 1.015) & (c > s50l), "Dist to 50DMA %", (c / s50l - 1) * 100, "pct")
+        "Stage-2 stock with RS ≥ 70 whose low tagged the 50 DMA (within 1.5%) and closed above it, "
+        "down less than 4% on the day.",
+        uptrend & calm & (rs_now >= 70) & (l <= s50l * 1.015) & (c > s50l), "Dist to 50DMA %", (c / s50l - 1) * 100, "pct")
     add("supertrend", "Supertrend turned bullish", "Trend & pullbacks",
         "Supertrend (10, 3) flipped from sell to buy in the last 2 sessions.",
         (st.iloc[-1] > 0) & (st.iloc[-3:-1] < 0).any())

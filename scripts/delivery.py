@@ -152,6 +152,9 @@ def build(C, V, dates, U, A, sma50, closes_dates, since, folder=None):
         syms = sorted(m.index[m])
         hits[id_] = syms
         metric[id_] = {s: r1(vals[id_].get(s)) for s in syms}
+        if last != dates[-1]:                       # NSE's file for today is not out yet: say which day these signals are from
+            dd = f"{int(last[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(last[5:7]) - 1]}"
+            name, desc = f"{name} ({dd})", f"Signals of {dd}, not of the latest session: NSE had not published today's delivery file. " + desc
         meta.append({"id": id_, "name": name, "cat": cat, "desc": desc, "metric": label, "fmt": fmt, "sort": sort})
     # stock window: last SHOW sessions of delivery % and delivered value (Rs lakh)
     tail = [d for d in closes_dates if d <= last][-SHOW:]

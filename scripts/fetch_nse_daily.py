@@ -39,7 +39,7 @@ CACHE = ROOT / "cache"
 IST = timezone(timedelta(hours=5, minutes=30))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36",
       "Accept": "*/*"}
-HOSTS = ("https://nsearchives.nseindia.com", "https://archives.nseindia.com")
+HOSTS = ("https://nsearchives.nseindia.com", "https://nsearchives.nseindia.in", "https://archives.nseindia.com")   # NSE is moving to nseindia.in
 SERIES = {"EQ", "BE", "BZ", "SM", "ST"}
 KEEP_FROM = "2024-01-01"            # delivery history kept in the repository (older history is used offline only)
 MAX_GAP_DAYS = 45                   # the daily run catches up at most this far back
@@ -141,7 +141,7 @@ def holidays():
 def catch_up(status):
     hol = holidays()
     today = today_ist()
-    after_close = datetime.now(IST).hour * 60 + datetime.now(IST).minute >= 18 * 60   # NSE posts the files by ~6 PM
+    after_close = datetime.now(IST).hour * 60 + datetime.now(IST).minute >= 17 * 60   # NSE posts the files at about 5:05-5:15 PM
     for name, folder, reader, monthly in (("delivery", DLV, read_delivery, True), ("indices", IDX, read_indices, False)):
         last = last_stored(folder)
         start = max(date.fromisoformat(last) + timedelta(days=1) if last else today - timedelta(days=10),
@@ -150,10 +150,10 @@ def catch_up(status):
         d = start
         while d <= today:
             # weekends are tried as well (special sessions such as budget day); only a missing weekday is reported
-            if d.isoformat() not in hol and (d < today or after_close):
+            if d < today or after_close:            # holidays are tried too: a Muhurat session is on the holiday list
                 df = reader(d)
                 if df is None or df.empty:
-                    if d.weekday() < 5:
+                    if d.weekday() < 5 and d.isoformat() not in hol:
                         missing.append(d.isoformat())
                 else:
                     keep = df.drop(columns=["close"]) if name == "delivery" else df
@@ -423,7 +423,7 @@ def main():
     ap.add_argument("--backfill-idx", nargs=2, metavar=("FROM", "TO"), help="index history from NSE, YYYY-MM-DD YYYY-MM-DD")
     ap.add_argument("--no-check", action="store_true", help="skip the official-close check")
     ap.add_argument("--wait", type=int, default=0, metavar="MIN",
-                    help="after 6 PM IST, wait up to MIN minutes for today's NSE files if they are not out yet")
+                    help="after 5 PM IST, wait up to MIN minutes for today's NSE files if they are not out yet")
     a = ap.parse_args()
     NSE.mkdir(parents=True, exist_ok=True)
     if a.seed_eod2:
@@ -440,7 +440,7 @@ def main():
     symbol_changes(status)
     catch_up(status)
     t = today_ist()
-    if a.wait and t.isoformat() not in holidays() and datetime.now(IST).hour >= 18:
+    if a.wait and t.isoformat() not in holidays() and datetime.now(IST).hour >= 17:
         deadline = time.time() + 60 * a.wait
         while time.time() < deadline and t.isoformat() in status["delivery"]["not_published"] + status["indices"]["not_published"]:
             print(f"today's NSE files are not out yet - checking again in 2 minutes")

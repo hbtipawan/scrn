@@ -1181,3 +1181,12 @@ the old scanner added nothing: -0.03% a trade (t -0.15).
 - The detector was checked against the research engine on 120 random dates: all 327 rows identical.
 - Front end: a Grade column and filter (all / A-D / A and B), a gap-through status, the final contraction's length,
   the share of the base the trend template held, and the volume-contraction check in place of the 5-day dry-up.
+
+## Update 52 - audit fixes, trading-risk flags, VPCI study and trade views
+
+- **Trading risk** (`scripts/risk_flags.py`, runs in the daily job): NSE surveillance (ASM, GSM, ESM, insolvency, default and similar), price bands, stocks closed at their price limit, and promoter shares pledged or encumbered. Shown as a tag next to every stock, in a *Trading risk* box on the stock card, in PKC Eye, watchlist alerts, Telegram, Portfolio advice and three Screener fields; Scanners has a switch to hide risky stocks. Saved in `config/nse/risk.csv`; if NSE is down or changes a file, the last good copy stays, with its date.
+- **VPCI v1 views**: *Study: this week so far* (`completed.json`, the app's original rule: this week's candle once it has 25% of last week's volume), *Trade: finished weeks only* (`finished.json`; used by the stock card, Screener, watchlists, Telegram and sector history) and *Running week, pro-rated*.
+- **Position size** compares the order with the stock's normal daily turnover.
+- **Sales net of excise duty** for ITC, VST, Godfrey Phillips and liquor companies; **profit and EPS of insurers** are read from their own filing format. The first run re-reads their older filings once.
+- **Scan log**: `config/scanlog/<date>.json.gz` keeps every day's scan hits and prices, a live record that cannot be back-fitted.
+- **Audit fixes**: demergers and rights (`price_adjust.py`), calendar return periods (`periods.py`), a check before publishing (`validate.py`), and the corrections listed in the audit report.

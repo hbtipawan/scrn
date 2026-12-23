@@ -681,7 +681,7 @@ DOCS = {
         what="The best-scoring big bases: 200+ days with a Base Score of 70+.",
         rules=["Base of 200+ trading days", "Base Score 70+ (uptrend, RS, tight right side, base built after an advance)",
                "Not extended and no more than 15% below its pivot"],
-        use="Score-70+ breakouts beat NIFTY 500 by 14–17% on average over the next year in the backtest.",
+        use="In a 2021–25 re-test, score-70+ breakouts beat the average liquid stock by about 7% over the next year (14–17% against NIFTY 500, mostly because small and mid caps beat the index). Fewer than half beat the average stock, and about 37% failed within 20 sessions.",
         watch="Averages, not promises — see the evidence on the Long bases tab.",
         src="Long-base identifier"),
     # ── Stage 2 phase (stage2.py)

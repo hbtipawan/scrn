@@ -117,6 +117,7 @@ def classify_fresh_v2(df: pd.DataFrame, params: dict = DEFAULT_PARAMS) -> dict:
         last_entry_date = None
         last_exit_date = None
         pos_open_before_last = False   # state coming INTO the last bar
+        last_trail = None              # the ratcheted stop of the open (or just closed) position
 
         for i in range(warmup, n):
             neg = i - n   # negative index so _check_gates_at behaves exactly as in the engine
@@ -129,6 +130,7 @@ def classify_fresh_v2(df: pd.DataFrame, params: dict = DEFAULT_PARAMS) -> dict:
             # ── exit check first (a sell frees the stock to be fresh again) ──
             if in_pos:
                 trail = max(trail, c - trail_mult * atr)
+                last_trail = trail
                 if c < trail:
                     in_pos = False
                     trail = None
@@ -148,7 +150,7 @@ def classify_fresh_v2(df: pd.DataFrame, params: dict = DEFAULT_PARAMS) -> dict:
                 not_ext = True if ext_f == 0 else candle <= ext_f * atr
                 if all(gates) and not_ext:
                     in_pos = True
-                    trail = c - trail_mult * atr
+                    trail = last_trail = c - trail_mult * atr
                     last_entry_date = dates[i]
 
         # ── classify the LAST bar ──
@@ -164,7 +166,8 @@ def classify_fresh_v2(df: pd.DataFrame, params: dict = DEFAULT_PARAMS) -> dict:
 
         out["fresh_v2"]     = bool(full_now and not pos_open_before_last)
         out["fresh_ext_v2"] = bool(ext_now  and not pos_open_before_last)
-        out["in_open_position"] = bool(pos_open_before_last)
+        out["in_open_position"] = bool(pos_open_before_last and in_pos)
+        out["pos_trail"] = round(last_trail, 2) if last_trail is not None and (in_pos or pos_open_before_last) else None
         out["last_entry_date"] = (last_entry_date.date().isoformat()
                                   if last_entry_date is not None else None)
         out["last_exit_date"]  = (last_exit_date.date().isoformat()
@@ -173,6 +176,9 @@ def classify_fresh_v2(df: pd.DataFrame, params: dict = DEFAULT_PARAMS) -> dict:
         if out["fresh_v2"] or out["fresh_ext_v2"]:
             out["position_state"] = ("🔥 First-ever signal" if last_exit_date is None
                                      else f"🔥 Fresh after sell ({out['last_exit_date']})")
+        elif pos_open_before_last and not in_pos:
+            out["position_state"] = (f"🔻 SELL this week: closed below the trailing stop {out['pos_trail']} "
+                                     f"(entered {out['last_entry_date']})")
         elif pos_open_before_last:
             out["position_state"] = (f"📌 Already in open position "
                                      f"(entered {out['last_entry_date']})")
