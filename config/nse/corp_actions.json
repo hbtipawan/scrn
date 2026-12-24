@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-23",
+"fetched": "2026-12-24",
 "rows": [
 {
 "symbol": "SHETHJI",
@@ -69,17 +69,17 @@
 "symbol": "BOSCHLTD",
 "series": "EQ",
 "ex": "2026-12-23",
-"kind": "bonus",
-"label": "Bonus 3:1",
-"subject": "Bonus 3:1"
+"kind": "split",
+"label": "Split \u20b910 \u2192 \u20b92",
+"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
 },
 {
 "symbol": "BOSCHLTD",
 "series": "EQ",
 "ex": "2026-12-23",
-"kind": "split",
-"label": "Split \u20b910 \u2192 \u20b92",
-"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
+"kind": "bonus",
+"label": "Bonus 3:1",
+"subject": "Bonus 3:1"
 },
 {
 "symbol": "679GS2029",
@@ -128,6 +128,14 @@
 "kind": "dividend",
 "label": "Interim dividend \u20b93",
 "subject": "Interim Dividend - Rs 3 Per Share"
+},
+{
+"symbol": "STYLAMIND",
+"series": "EQ",
+"ex": "2027-01-08",
+"kind": "split",
+"label": "Split \u20b95 \u2192 \u20b91",
+"subject": "Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share"
 }
 ]
 }
