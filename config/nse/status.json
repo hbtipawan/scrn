@@ -1,27 +1,37 @@
 {
- "run": "2026-12-24 23:12",
+ "run": "2026-12-25 16:47",
  "delivery": {
-  "added": [
-   "2026-12-24"
-  ],
+  "added": [],
   "not_published": [],
   "last": "2026-12-24"
  },
  "indices": {
-  "added": [
-   "2026-12-24"
-  ],
+  "added": [],
   "not_published": [],
   "last": "2026-12-24"
  },
  "fo_list": 218,
  "close_check": {
   "date": "2026-12-24",
-  "checked": 2607,
-  "disagree": 0,
-  "corrected": 0,
-  "skipped": 0,
-  "examples": {},
-  "skipped_examples": {}
+  "checked": 2611,
+  "disagree": 3,
+  "corrected": 1,
+  "skipped": 2,
+  "examples": {
+   "LADDERUP": [
+    44.0,
+    43.78
+   ]
+  },
+  "skipped_examples": {
+   "ABMINTLLTD": [
+    41.0,
+    40.19
+   ],
+   "ADL": [
+    70.4,
+    69.0
+   ]
+  }
  }
 }
