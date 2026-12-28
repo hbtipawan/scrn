@@ -64,7 +64,7 @@ def build(PFULL, symbols, last, out_file):
     want = set(symbols)
     P = PFULL[PFULL.symbol.isin(want)][["symbol", "date", "open", "high", "low", "close"]]
     P = P[P.date <= last].sort_values(["symbol", "date"])
-    S, E, Cl = {}, {}, {}
+    S, E, R, Cl = {}, {}, {}, {}
     for sym, g in P.groupby("symbol", sort=True):
         # the same bars as the stock's chart (stock_charts.py)
         d = g.dropna(subset=["open", "high", "low", "close"])
@@ -79,8 +79,12 @@ def build(PFULL, symbols, last, out_file):
             row.append(None if x is None else (x[0] + 1) * x[1])
         S[sym] = row
         E[sym] = [rd(em[n][-1]) for n in LENS]
+        # update 52: one bit per length - did that EMA rise today? The Screener's stack filters need it, and a
+        # 13-bit number per stock is far cheaper than sending yesterday's values as well.
+        R[sym] = sum(1 << i for i, n in enumerate(LENS)
+                     if len(em[n]) > 1 and np.isfinite(em[n][-1]) and np.isfinite(em[n][-2]) and em[n][-1] > em[n][-2])
         Cl[sym] = rd(c[-1])
-    out = {"asof": last, "n": list(LENS), "pairs": [list(p) for p in PAIRS], "s": S, "e": E, "c": Cl}
+    out = {"asof": last, "n": list(LENS), "pairs": [list(p) for p in PAIRS], "s": S, "e": E, "r": R, "c": Cl}
     Path(out_file).write_text(json.dumps(out, separators=(",", ":")))
     # self-check on about 25 stocks: a plain loop must give the same last cross (a tie to the last decimal could differ)
     bad = checked = 0

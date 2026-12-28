@@ -1610,6 +1610,11 @@ body.gfocus .gcand .gchart{grid-column:1/-1;grid-row:3;align-self:stretch;height
 .vr-chk{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:1px 9px;margin:1px 4px 1px 0;border:1px solid var(--line);white-space:nowrap}
 .vr-chk.on{color:var(--up-t);border-color:color-mix(in srgb,var(--up) 50%,var(--line))}.vr-chk.off{color:var(--muted);text-decoration:line-through}
 .vr-chks{display:flex;flex-wrap:wrap;gap:4px}
+/* update 52: the Screener's EMA picker */
+.emabar{align-items:center;gap:10px;flex-wrap:wrap}
+.ema3{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--muted)}
+.ema3 select{font-size:16px;font-weight:700;padding:4px 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.emahint{flex:1 1 300px;max-width:none;font-size:15px;line-height:1.45}
 /* update 51: grade badge and the two-column evidence panel */
 .vr-gr{display:inline-block;min-width:30px;text-align:center;font-size:16px;font-weight:800;border-radius:8px;padding:2px 9px;border:1px solid var(--line);white-space:nowrap}
 .vr-gr.gA{background:color-mix(in srgb,var(--up) 26%,var(--card));color:var(--up-t);border-color:color-mix(in srgb,var(--up) 60%,var(--line))}
@@ -3016,6 +3021,43 @@ async function gfileLoad(id){if(GXF[id])return GXF[id];let j=window.EMBED?.grpFi
   if(!j){let r=null;try{r=await fetch(`data/grp/${id}.json?v=${gv()}`)}catch(e){}
     if(!r||!r.ok)throw new Error(window.EMBED?.grpFiles?"This group's chart is not in the offline preview — it works on the website.":"Could not load this group's chart data. Check the connection and try again.");j=await r.json()}
   return GXF[id]=j}
+/* ── update 52: vertical zoom with the wheel, the way TradingView does it. The wheel over the chart itself still
+   zooms time; the wheel over the PRICE SCALE now stretches or squeezes the price axis around the pointer, and a
+   double-click on the scale puts it back on automatic. Dragging the scale already worked, and so did pinch on a
+   phone or iPad — this is the part the mouse was missing. Every chart on the site gets it: lwcLoad wraps
+   createChart once, and the listeners live on the chart's own element, so they go when the chart does. ── */
+function axisZoom(chart){
+  const el=chart.chartElement&&chart.chartElement();if(!el)return;
+  const scaleAt=x=>{                                   /* which price scale is under the pointer, if any */
+    const b=el.getBoundingClientRect();
+    for(const id of ["right","left"]){
+      let ps;try{ps=chart.priceScale(id)}catch(e){continue}
+      const w=ps.width?ps.width():0;if(!w)continue;
+      if(id==="right"?(x>=b.right-w&&x<=b.right+2):(x>=b.left-2&&x<=b.left+w))return ps;
+    }
+    return null};
+  el.addEventListener("wheel",e=>{
+    const ps=scaleAt(e.clientX);if(!ps)return;
+    let r=null;try{r=ps.getVisibleRange()}catch(err){}
+    if(!r||!isFinite(r.from)||!isFinite(r.to)||!(r.to>r.from))return;
+    e.preventDefault();e.stopPropagation();
+    const b=el.getBoundingClientRect(),h=(chart.paneSize&&chart.paneSize().height)||el.clientHeight;
+    const m=ps.options().scaleMargins||{top:0,bottom:0},top=h*(m.top||0),span=h*(1-(m.top||0)-(m.bottom||0));
+    const f=span>0?Math.max(-0.5,Math.min(1.5,(e.clientY-b.top-top)/span)):0.5;
+    const steps=Math.max(0.25,Math.min(3,Math.abs(e.deltaY)/100||1)),k=Math.pow(1.12,e.deltaY>0?steps:-steps);
+    const lg=ps.options().mode===2&&r.from>0&&r.to>0;      /* keep the anchor honest on a log scale */
+    let from,to;
+    if(lg){const lf=Math.log(r.from),lt=Math.log(r.to),la=lt-f*(lt-lf);
+      from=Math.exp(la-(la-lf)*k);to=Math.exp(la+(lt-la)*k)}
+    else{const a=r.to-f*(r.to-r.from);from=a-(a-r.from)*k;to=a+(r.to-a)*k}
+    if(!(to>from)||!isFinite(from)||!isFinite(to))return;
+    try{ps.setAutoScale(false);ps.setVisibleRange({from,to})}catch(err){}
+  },{passive:false,capture:true});
+  el.addEventListener("dblclick",e=>{const ps=scaleAt(e.clientX);if(!ps)return;
+    e.preventDefault();e.stopPropagation();try{ps.setAutoScale(true)}catch(err){}},true);
+}
+/* the library's namespace is frozen, so every chart is made through this instead of calling createChart directly */
+const azChart=(L,...a)=>{const c=L.createChart(...a);try{axisZoom(c)}catch(e){}return c};
 function lwcLoad(){if(window.LightweightCharts)return Promise.resolve(window.LightweightCharts);
   return LWCP=LWCP||new Promise((res,rej)=>{const s=document.createElement("script");s.src="vendor/lightweight-charts-5.2.1.js";s.onload=()=>res(window.LightweightCharts);s.onerror=()=>{LWCP=null;rej(new Error("The chart library did not load. Check the connection and try again."))};document.head.appendChild(s)})}
 const gU=r=>st.uni==="lq"&&r&&r.l?"l":"a";
@@ -3129,7 +3171,7 @@ async function gRenderChart(){
   const rows=gRows(F,u,W);if(rows.length<5){box.innerHTML=`<div class="empty">Not enough history yet.</div>`;return}
   let cmpRows=null;if(GST.cmp&&GST.cmp!=="__bench"){try{const CF=await gfileLoad(GST.cmp);const cr=gRows(CF,gU(GXD.id[GST.cmp]),W);cmpRows=new Map(cr.map(q=>[q.t,q.c]))}catch(e){}}
   const phone=matchMedia("(max-width:700px)").matches;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=azChart(L,box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?52:64},
     timeScale:{borderColor:P.line,rightOffset:3,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const T=rows.map(q=>q.t),C=rows.map(q=>q.c),line=(o)=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -3208,7 +3250,7 @@ async function gMountMini(){const el=document.querySelector(".gmini[data-gopen]"
   try{await Promise.all([grpLoad(),gcomLoad(),lwcLoad()]);const r=gRow(k,n);if(!r){el.innerHTML=`<p class="note" style="margin:8px">No chart for this group (it needs 3 or more stocks with prices).</p>`;return}
     const F=await gfileLoad(r.id);if(!document.body.contains(el))return;const u=gU(r),all=gRows(F,u,false),rows=all.slice(-260),L=window.LightweightCharts,P=gpal();
     el.querySelector(".gmc").innerHTML="";
-    const ch=L.createChart(el.querySelector(".gmc"),{autoSize:true,layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:12,attributionLogo:true},
+    const ch=azChart(L,el.querySelector(".gmc"),{autoSize:true,layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:12,attributionLogo:true},
       grid:{vertLines:{visible:false},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line},timeScale:{borderColor:P.line},handleScroll:false,handleScale:false,crosshair:{mode:L.CrosshairMode.Magnet},localization:{locale:"en-IN"}});
     const a=ch.addSeries(L.AreaSeries,{lineColor:P.s1,topColor:rgba(P.s1,.22),bottomColor:rgba(P.s1,.02),lineWidth:2,priceLineVisible:false});
     a.setData(rows.map(q=>({time:q.t,value:q.c})));
@@ -3723,16 +3765,46 @@ function emxRun(){const S=D.scans;if(!S?.hits)return;const X=LSC.emx,o=emxOpt(),
   a.sort((p,q)=>p[1]-q[1]||q[2]-p[2]||(p[0]<q[0]?-1:1));S.hits.ema_x=a.map(z=>z[0])}
 async function emxLoad(){if(LSC.emx||LSC.busy||!D.meta.emax)return;LSC.busy=true;
   try{const r=await fetch(`data/emax.json?v=${gv()}`);LSC.emx=r.ok?await r.json():{err:1}}catch(e){LSC.emx={err:1}}
-  LSC.busy=false;LSC.ei=LSC.emx?.n?Object.fromEntries(LSC.emx.n.map((n,i)=>[n,i])):{};emxRun();
+  LSC.busy=false;LSC.ei=LSC.emx?.n?Object.fromEntries(LSC.emx.n.map((n,i)=>[n,i])):{};
+  LSC.pi=LSC.emx?.pairs?Object.fromEntries(LSC.emx.pairs.map((p,i)=>[p[0]+"|"+p[1],i])):null;emxRun();
+  if(st.tab==="screener")renderScreener();
   if(st.tab==="scanners"&&st.scanView==="lib"){if(st.scan==="ema_x")renderScanners();else drawRail()}}
 const emxEma=(s,n)=>{const e=LSC.emx?.e?.[s],i=LSC.ei?.[n];return e&&i!=null?e[i]:null};
+/* ── update 52: EMA stacks and crossovers in the Screener. The three EMAs are kept in the same store entry the
+   Scanners tab's EMA-cross list uses, so picking them in one place changes both. Tested on 2011-2026 NSE data:
+   a plain cross predicts nothing once relative strength is held level, while the STACK - fast above mid above
+   slow, all three rising - beats same-RS peers, and beats them more when price has not run away from the fast
+   EMA. config/ema_evidence.json carries the numbers the page shows. ── */
+const EMA3_DEF={f:21,m:50,s:200};
+function ema3(){const o={...EMA3_DEF,...store.get("emx",{})},f=+o.f,m=+o.m,sl=+o.s;
+  return (f>0&&m>0&&sl>0&&f<m&&m<sl)?{f,m,s:sl}:{...EMA3_DEF}}
+function ema3Set(k,v){const o={...store.get("emx",{})};o[k]=+v;const t={...ema3(),...{[k]:+v}};
+  if(!(t.f<t.m&&t.m<t.s))return false;store.set("emx",{...o});return true}
+const emxRise=(s,n)=>{const b=LSC.emx?.r?.[s],i=LSC.ei?.[n];return(b==null||i==null)?null:!!(b>>i&1)};
+const emPct=(a,b)=>isNum(a)&&isNum(b)&&b>0?(a/b-1)*100:null;   /* "pc" is a local name in several places */
+function emxCross(s,a,b){const X=LSC.emx;if(!X||X.err||!LSC.pi)return null;
+  const k=LSC.pi[a<b?a+"|"+b:b+"|"+a];if(k==null)return null;const z=X.s?.[s]?.[k];if(z==null)return null;
+  const up=a<b?z>0:z<0;return {ago:Math.abs(z)-1,up}}
+const emxAgoUp=(s,a,b)=>{const c=emxCross(s,a,b);return c&&c.up?c.ago:null};
+function emStack(sym){const o=ema3(),f=emxEma(sym,o.f),m=emxEma(sym,o.m),sl=emxEma(sym,o.s);
+  if(!isNum(f)||!isNum(m)||!isNum(sl))return null;
+  if(!(f>m&&m>sl))return "no";
+  return [o.f,o.m,o.s].every(n=>emxRise(sym,n)===true)?"rise":"align"}
+const emStkPill=v=>{const o=ema3(),L=`${o.f}▸${o.m}▸${o.s}`;
+  return v==="rise"?`<span class="glab" style="--c:#047857" title="Aligned and all three rising">${L} ▲</span>`
+    :v==="align"?`<span class="glab" style="--c:#B45309" title="Aligned, but not all three are rising">${L}</span>`
+    :v==="no"?`<span class="nm">not stacked</span>`:"–"};
+function emDurable(sym){const o=ema3(),c=emxCross(sym,o.f,o.s),f=emxEma(sym,o.f),sl=emxEma(sym,o.s);
+  if(!isNum(f)||!isNum(sl))return null;
+  if(!(f>sl))return false;
+  return c==null?true:(c.up&&c.ago>=120)}   /* never crossed in the file and above = long above */
 /* Scanners → screener filters: any of the Screener's stock filters, applied to the open scanner's stocks. Kept in this
    browser ("scanSx") and applied to every scanner until cleared, like "AND also in". */
 const scfList=()=>{if(!st.scf){const z=store.get("scanSx",[]);st.scf=Array.isArray(z)?z.filter(f=>f&&SXB[f.id]):[]}return st.scf};
 const scfOn=f=>{const d=SXB[f.id];if(!d)return false;return d.t==="n"?isNum(f.min)||isNum(f.max):d.t==="b"?f.v===true||f.v===false:(f.in||[]).length>0};
 function scfSave(){store.set("scanSx",st.scf)}
 function scfNeed(){const ids=scfList().filter(scfOn).map(f=>f.id),need=[];
-  if(ids.some(id=>SXB[id]?.cl)&&!CL)need.push(clLoad());if(!VPX)need.push(vpxLoad());if(D.meta.grp&&!GXD)need.push(grpLoad().catch(()=>{}));
+  if(ids.some(id=>SXB[id]?.cl)&&!CL)need.push(clLoad());if(ids.some(id=>SXB[id]?.emx)&&!LSC.emx)need.push(emxLoad());if(!VPX)need.push(vpxLoad());if(D.meta.grp&&!GXD)need.push(grpLoad().catch(()=>{}));
   if(D.meta.pat&&!PAT&&ids.includes("pt"))need.push(patLoad().catch(()=>{}));return need}
 function scfApply(rows){const act=scfList().filter(scfOn);if(!act.length)return rows;return rows.filter(x=>act.every(f=>sxTest(SXB[f.id],f,x)))}
 function scfRowsHtml(base){const F=scfList();let prev=base.length,cur=base;
@@ -3788,7 +3860,7 @@ async function cgDraw(cell){const s=cell.dataset.cg,box=cell.querySelector(".cgc
   try{const [C,F,L]=await Promise.all([scComLoad(),scFileLoad(s),lwcLoad()]);if(!document.contains(box))return;
     const rows=scRows(C,F,"D");if(rows.length<5){box.innerHTML=`<div class="empty">Not enough history.</div>`;return}
     const P=gpal(),N=rows.length,k=Math.max(0,N-130),cl=rows.map(q=>q.c),ec=emaCol(P);
-    const ch=L.createChart(box,{autoSize:true,layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontSize:11,fontFamily:"Inter, system-ui, sans-serif",attributionLogo:false},
+    const ch=azChart(L,box,{autoSize:true,layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontSize:11,fontFamily:"Inter, system-ui, sans-serif",attributionLogo:false},
       grid:{vertLines:{visible:false},horzLines:{color:rgba(P.muted.startsWith("#")?P.muted:"#64748b",.12)}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:.24}},
       timeScale:{borderVisible:false,rightOffset:2,fixLeftEdge:true,fixRightEdge:true},handleScroll:false,handleScale:false,crosshair:{mode:0,vertLine:{visible:false},horzLine:{visible:false}}});
     const vs=ch.addSeries(L.HistogramSeries,{priceScaleId:"v",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
@@ -4175,7 +4247,7 @@ function pRenderChart(r,F){const box=$("#pchartbox"),L=window.LightweightCharts,
   const rows=[];for(let i=0;i<(F.d||[]).length;i++){const o=F.o[i],h=F.h[i],l=F.l[i],c=F.c[i];if([o,h,l,c].every(isNum))rows.push({t:F.d[i],o,h,l,c,v:F.v?.[i]||0})}
   if(rows.length<5){box.innerHTML=`<div class="empty">Not enough history.</div>`;return}
   const phone=matchMedia("(max-width:700px)").matches;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=azChart(L,box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?52:64},
     timeScale:{borderColor:P.line,rightOffset:r.st==="fm"?8:4,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const T=rows.map(q=>q.t),C=rows.map(q=>q.c),idx=new Map(T.map((t,i)=>[t,i])),line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -4691,7 +4763,7 @@ function vbRenderChart(r,A,R){const box=$("#vchartbox"),L=window.LightweightChar
   if(VBCH){VBCH.ro?.disconnect();VBCH.dk?.destroy();VBCH.chart.remove();VBCH=null}
   const n=A.n,rows=[];for(let i=0;i<n;i++)rows.push({t:A.d[i],o:A.o[i],h:A.h[i],l:A.l[i],c:A.c[i],v:A.v[i]});
   const phone=matchMedia("(max-width:700px)").matches,tcol=cssv(vbType(r.base_type).c)||P.s3;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=azChart(L,box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?52:64},
     timeScale:{borderColor:P.line,rightOffset:r.status==="Coiling"?10:6,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const T=rows.map(q=>q.t),C=rows.map(q=>q.c),line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -7051,7 +7123,7 @@ function sRender(keep){const box=$("#schartbox"),L=window.LightweightCharts,P=gp
   const phone=matchMedia("(max-width:760px)").matches,N=rows.length,T=rows.map(q=>q.t),Cl=rows.map(q=>q.c),last=rows[N-1].c;
   const prec=last>=1000?1:2,dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
   const grid=dark?"rgba(255,255,255,.045)":"rgba(15,26,42,.055)";
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, Inter, system-ui, sans-serif",fontSize:phone?11:12,attributionLogo:false,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=azChart(L,box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, Inter, system-ui, sans-serif",fontSize:phone?11:12,attributionLogo:false,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:grid},horzLines:{color:grid}},rightPriceScale:{borderVisible:false,minimumWidth:phone?50:62,scaleMargins:{top:.1,bottom:.08}},
     timeScale:{borderVisible:false,rightOffset:iv==="D"?6:3,minBarSpacing:0.5,barSpacing:iv==="D"?7:iv==="W"?9:12},crosshair:{mode:L.CrosshairMode.Normal,vertLine:{labelBackgroundColor:P.ink},horzLine:{labelBackgroundColor:P.ink}},
     localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:true},pinch:false}});
@@ -7398,7 +7470,7 @@ function mRender(keep){const box=$("#mchartbox"),L=window.LightweightCharts,P=gp
   let lr=null;if(MCH){if(keep)lr=MCH.chart.timeScale().getVisibleLogicalRange();MCH.ro?.disconnect();MCH.dk?.destroy();MCH.chart.remove();MCH=null}
   const rows=mRows(F,W);if(rows.length<2){box.innerHTML=`<div class="empty">Not enough history yet.</div>`;return}
   const phone=matchMedia("(max-width:700px)").matches,N=rows.length,T=rows.map(q=>q.t),Cl=rows.map(q=>q.c),last=rows[N-1].c,prec=last>=1000?1:2;
-  const chart=L.createChart(box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
+  const chart=azChart(L,box,{autoSize:true,kineticScroll:{mouse:true,touch:true},layout:{background:{type:"solid",color:P.card},textColor:P.muted,fontFamily:"Inter, system-ui, sans-serif",fontSize:phone?12:13,attributionLogo:true,panes:{separatorColor:P.line,separatorHoverColor:rgba(P.accent,.35),enableResize:true}},
     grid:{vertLines:{color:rgba(P.track.length>6?P.track:P.line,.6)},horzLines:{color:P.track}},rightPriceScale:{borderColor:P.line,minimumWidth:phone?58:72},
     timeScale:{borderColor:P.line,rightOffset:5,minBarSpacing:0.5},crosshair:{mode:L.CrosshairMode.Normal},localization:{locale:"en-IN"},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
   const line=o=>({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,lineWidth:2,...o});
@@ -8691,7 +8763,7 @@ const vpOf=x=>VPX?VPX[x.s]||null:null;
 const vpOpen=v=>!!v&&(!!v.in_open_position||/FRESH/.test(v.status||""));   /* a fresh signal opens the position this week */
 const VPST=[["🔥 FRESH BUY","🔥 Fresh buy"],["🔥 FRESH EXT","🔥 Fresh, extended"],["★ BUYABLE (7/7)","★ Buyable 7/7"],["📌 CONTINUING (7/7)","📌 Continuing 7/7"],["⚡ 7/7 EXTENDED","⚡ 7/7, extended"],["★ RELAXED (6/7)","★ Relaxed 6/7"],["◉ WATCHLIST (6/7)","◉ Watchlist 6/7"],["▲ MOMENTUM (5+)","▲ Momentum 5+"],["Other","Other"]];
 const SXG={size:["Price & size","#1F5FAE"],perf:["Performance","#0E8A6E"],rs:["Relative strength","#15803D"],up:["Upside & rotation","#6D28D9"],trend:["Trend","#0369A1"],
-  vol:["Volatility, volume, delivery","#C2410C"],setup:["Bases, stages, patterns","#4338CA"],res:["Results","#A21CAF"],fund:["Fundamentals","#8A5A00"],own:["Ownership & funds","#BE185D"],vp:["VPCI weekly","#4D7C0F"],sig:["Scanners & lists","#0F766E"]};
+  vol:["Volatility, volume, delivery","#C2410C"],setup:["Bases, stages, patterns","#4338CA"],res:["Results","#A21CAF"],fund:["Fundamentals","#8A5A00"],own:["Ownership & funds","#BE185D"],vp:["VPCI weekly","#4D7C0F"],ema:["EMA stacks & crossovers","#0E7490"],sig:["Scanners & lists","#0F766E"]};
 /* result grade of the latest quarter (fundamentals.py): sales and profit against the same quarter a year earlier */
 const GRADES=[["BB","Blockbuster","Sales up 20%+ and profit up 30%+","#047857"],["G","Good","Sales up 10%+ and profit up 15%+","#15803D"],["TA","Turnaround","A profit now, a loss in the same quarter last year","#1D4ED8"],
   ["ST","Steady","Sales and profit both up, below the Good line","#475569"],["MX","Mixed","One of sales and profit up, the other down","#B45309"],["WK","Weak","Sales and profit both down","#C2410C"],["TR","Loss","A loss this quarter","#B91C1C"]];
@@ -8701,6 +8773,7 @@ let FNOSET=null,BIXOF=null;
 const fnoHas=s=>{if(!FNOSET)FNOSET=new Set(D.meta.fno||[]);return FNOSET.has(s)};
 const bixOf=s=>{if(!BIXOF){BIXOF={};for(const [k,a] of Object.entries(D.meta.broad||{}))for(const x of a)(BIXOF[x]=BIXOF[x]||[]).push(k)}return BIXOF[s]||[]};
 const SXF=[],SXB={};
+const EMX_FILTERS=new Set(["emstk","emext","emgap","emxfm","emxms","emxfs","emdur","emabv","emms","emxdn","emf","emm","ems"]);
 (()=>{const N=(id,label,g,get,o={})=>SXF.push({id,label,g,t:"n",get,dec:1,...o}),B=(id,label,g,get)=>SXF.push({id,label,g,t:"b",get}),E=(id,label,g,get,opts,o={})=>SXF.push({id,label,g,t:"e",get,opts,...o});
   const ge=(l,v)=>[l,v,null],le=(l,v)=>[l,null,v],dd=d=>d?Math.round((new Date(D.meta.asof+"T00:00:00")-new Date(String(d).slice(0,10)+"T00:00:00"))/864e5):null;
   N("px","Price ₹","size",x=>x.px,{dec:2,ps:[le("Under ₹100",100),["₹100–1,000",100,1000],ge("Above ₹1,000",1000)]});
@@ -8716,6 +8789,21 @@ const SXF=[],SXB={};
   N("l52","Above 52-week low","perf",x=>x.l52,{u:"%",sg:1,ps:[ge("30%+",30),ge("100%+",100)]});
   N("rng52","Place in the 52-week range (100 = at the high)","perf",x=>{if(!isNum(x.h52)||!isNum(x.l52))return null;const hi=x.px/(1+x.h52/100),lo=x.px/(1+x.l52/100);return hi>lo?(x.px-lo)/(hi-lo)*100:null},{u:"%",dec:0,ps:[ge("Top 10%",90),ge("Top quarter",75),le("Bottom quarter",25)]});
   N("dsh","Sessions since the 52-week closing high","perf",x=>clStat(x.s)?.dsh,{dec:0,cl:1,ps:[le("Today",0),le("Last 5",5),le("Last 20",20),ge("60+ (resting)",60)]});
+  /* update 52: EMA stacks and crossovers. "emx:1" makes the Screener fetch emax.json first, as "cl:1" does for
+     closes.json. Evidence for each line is in config/ema_evidence.json and shown under the filter list. */
+  E("emstk","EMA stack: fast above mid above slow","ema",x=>emStack(x.s),()=>[["rise","Aligned and all three rising"],["align","Aligned, not all rising"],["no","Not stacked"]],{emx:1,pill:emStkPill});
+  N("emext","Price above the fast EMA %","ema",x=>emPct(x.px,emxEma(x.s,ema3().f)),{u:"%",sg:1,emx:1,ps:[["Within 3% (tested best)",-99,3],["Within 7%",-99,7],ge("More than 15% over (stretched)",15),le("Below the fast EMA",0)]});
+  N("emgap","Gap: fast EMA over mid EMA %","ema",x=>emPct(emxEma(x.s,ema3().f),emxEma(x.s,ema3().m)),{u:"%",sg:1,emx:1,ps:[["Within 5% (tested best)",-99,5],["Within 2% (very tight)",-99,2],ge("More than 10% apart",10),le("Fast below mid",0)]});
+  N("emxfm","Sessions since the fast EMA crossed above the mid","ema",x=>emxAgoUp(x.s,ema3().f,ema3().m),{dec:0,emx:1,ps:[le("Today",0),le("Last 5",5),le("Last 10",10),le("Last 25",25),["61 to 120 (tested worst)",61,120]]});
+  N("emxms","Sessions since the mid EMA crossed above the slow","ema",x=>emxAgoUp(x.s,ema3().m,ema3().s),{dec:0,emx:1,ps:[le("Today",0),le("Last 10",10),le("Last 25",25),le("Last 50",50)]});
+  N("emxfs","Sessions since the fast EMA crossed above the slow","ema",x=>emxAgoUp(x.s,ema3().f,ema3().s),{dec:0,emx:1,ps:[le("Today",0),le("Last 10",10),le("Last 25",25),ge("120+ (durable)",120)]});
+  B("emdur","Fast EMA above the slow for 120+ sessions","ema",x=>emDurable(x.s));
+  B("emabv","Close above the slow EMA","ema",x=>{const v=emxEma(x.s,ema3().s);return isNum(v)&&isNum(x.px)?x.px>v:null});
+  B("emms","Mid EMA above the slow EMA","ema",x=>{const a=emxEma(x.s,ema3().m),b=emxEma(x.s,ema3().s);return isNum(a)&&isNum(b)?a>b:null});
+  B("emxdn","Fast EMA crossed below the mid today","ema",x=>{const c=emxCross(x.s,ema3().f,ema3().m);return c?(!c.up&&c.ago===0):null});
+  N("emf","Fast EMA ₹","ema",x=>emxEma(x.s,ema3().f),{dec:2,emx:1});
+  N("emm","Mid EMA ₹","ema",x=>emxEma(x.s,ema3().m),{dec:2,emx:1});
+  N("ems","Slow EMA ₹","ema",x=>emxEma(x.s,ema3().s),{dec:2,emx:1});
   N("r3m_x","3-month return minus the median stock's","perf",x=>{const m=medR("3M");return isNum(x.r?.["3M"])&&isNum(m)?x.r["3M"]-m:null},{u:"%",sg:1,ps:[ge("Ahead",0),ge("+20 points",20),le("Behind",0)]});
   N("rs","RS rating","rs",x=>x.rs,{dec:0,pill:rsPill,ps:[ge("70+",70),ge("80+",80),ge("90+",90),le("Under 30",30)]});
   N("rsd1","RS change, 1 week","rs",x=>isNum(x.rs)&&isNum(x.rs1w)?x.rs-x.rs1w:null,{dec:0,sg:1,ps:[ge("Up 5+",5),le("Down 5+",-5)]});
@@ -8812,8 +8900,12 @@ const SXF=[],SXB={};
   E("scan","In scanner","sig",x=>D.scansOf[x.s]||[],()=>(D.scans.meta||[]).filter(m=>!m.local).map(m=>[m.id,m.name,m.cat]),{big:1});
   N("nsc","Bullish signal groups today (of 7)","sig",x=>x.nsc,{dec:0,ps:[ge("3+",3),ge("4+",4)]});
   E("wl","In watchlist","sig",x=>wlListsOf(x.s).map(l=>l.id),()=>wlGet().lists.map(l=>[l.id,l.name]));
-  for(const f of SXF)SXB[f.id]=f})();
+  for(const f of SXF){if(EMX_FILTERS.has(f.id))f.emx=1;SXB[f.id]=f}})();
 const SXP=[
+  ["EMA stack in control","The tested one: the fast EMA above the mid above the slow with all three rising, price no more than 3% over the fast EMA and the fast no more than 5% over the mid. Beat same-RS peers by +0.78 points over 60 sessions, in both halves of 2011-2026.",
+    [{id:"emstk",in:["rise"]},{id:"emext",max:3},{id:"emgap",max:5}],"t"],
+  ["Fresh EMA stack","The stack is aligned and rising AND the fast EMA crossed above the mid in the last 10 sessions. +0.83 points against same-RS peers, both halves. The cross earns its place only on a stack that already holds.",
+    [{id:"emstk",in:["rise"]},{id:"emxfm",max:10}],"t"],
   ["VPCI fresh signal + Upside 80+","This week's fresh VPCI buy (7/7 gates, not extended, from flat) in a stock with Upside 80+",[{id:"vpfresh",v:true},{id:"up",min:80}]],
   ["Multibagger candidates","5 or more of the 7 multibagger checks, profitable, debt to equity under 1.5 — see the Multibagger tab for the tested odds",[{id:"mb",min:5},{id:"pe",min:0.01},{id:"de",max:1.5}]],
   ["Leaders near their highs","RS 85+, within 10% of the high, Stage 2, above the 50-day",[{id:"rs",min:85},{id:"h52",min:-10},{id:"st",in:[2]},{id:"a50",v:true}]],
@@ -8977,7 +9069,7 @@ function renderScreener(){
   if(D.meta.pat&&!PAT&&!renderScreener.pl){renderScreener.pl=1;patLoad().then(()=>{if(st.tab==="screener")renderScreener()}).catch(()=>{})}
   if(!VPX&&!renderScreener.vl){renderScreener.vl=1;vpxLoad().then(()=>{if(st.tab==="screener")renderScreener()})}
   if(D.meta.grp&&!GXD&&!renderScreener.gl){renderScreener.gl=1;grpLoad().then(()=>{if(st.tab==="screener")renderScreener()}).catch(()=>{})}
-  sxNeedCL();
+  sxNeedCL();sxNeedEMX();
   if(!renderScreener.mi){renderScreener.mi=1;if(store.get("sxmode","s")==="g"&&D.meta.grp)sxSwap()}
   if(SXC.kind==="g"&&!GXD){$("#view").innerHTML=`<div class="card empty">${D.meta.grp?"Loading group data…":"Group data is not in today's update."}</div>`;return}
   const S=st.sx,saved=sxSaved(),pn=SXC.P.find(p=>p[0]===S.name);
@@ -8985,6 +9077,7 @@ function renderScreener(){
   ${D.meta.grp?`<div class="sxmode" role="group" aria-label="What to screen"><span class="sxk">Screen</span>${seg("sxmode",["s","g"],SXC.kind,{s:"Stocks",g:"Groups — themes, sectors, industries"})}</div>`:""}
   <div class="sxstrip"><span class="sxk">Ready screens</span>${SXC.P.map((p,i)=>`<button type="button" class="sxchip${p[3]?" "+(SXC.pcls?SXC.pcls(p):p[3]):""}" data-sxpre="${i}" title="${esc(p[1])}">${esc(p[0])}</button>`).join("")}${SXC.legend||""}</div>
   ${saved.length?`<div class="sxstrip"><span class="sxk">My screens</span>${saved.map((p,i)=>`<span class="sxchip mine${S.name===p.name?" on":""}"><button type="button" data-sxload="${i}">${esc(p.name)}</button><button type="button" data-sxrm="${i}" aria-label="Delete the screen ${esc(p.name)}">✕</button></span>`).join("")}</div>`:""}
+  ${sxEmaBar()}
   <div class="card sxbox"><div class="sxhead"><div class="sxtitle"><h3>${S.name?esc(S.name):S.f.length?"Your screen":"No filters yet"}</h3><span id="sxCount"></span></div>
       <div class="sxacts">${SXC.uniSeg(S)}
         <span class="sxsave" id="sxSaveBox" hidden><input class="search" id="sxName" maxlength="40" placeholder="Name this screen" aria-label="Screen name"><button type="button" class="btn" data-sxsaveok>Save</button></span><button type="button" class="ghost" data-sxsave ${S.f.some(sxOn)?"":"disabled"}>Save screen</button><button type="button" class="ghost" data-sxclear ${S.f.length?"":"disabled"}>Clear</button></div></div>
@@ -9003,13 +9096,54 @@ function renderScreener(){
     if(t.dataset.sxmin!=null||t.dataset.sxmax!=null){const i=+(t.dataset.sxmin??t.dataset.sxmax),v=t.value===""?null:+t.value;S.f[i][t.dataset.sxmin!=null?"min":"max"]=isNum(v)?v:null;sxChanged(false,true);return}
     if(t.dataset.sxadd!=null&&t.value!==""){const f=S.f[+t.dataset.sxadd];f.in=[...(f.in||[]),t.value];sxChanged();return}});
   box.addEventListener("change",e=>{if(e.target.id==="sxNeedSel"){st.sx.need=e.target.value===""?null:+e.target.value;sxChanged(true)}});
+  const vw=$("#view");                                                              /* update 52: the EMA bar and its
+     evidence panel sit above .sxbox, so they are wired on the view itself */
+  vw?.addEventListener("toggle",e=>{if(e.target.classList?.contains("ema-evid"))store.set("emaEv",e.target.open)},true);
+  vw?.addEventListener("change",e=>{const k=e.target.dataset?.ema3;if(!k)return;
+    if(!ema3Set(k,e.target.value)){toast("The EMAs must go fast, then mid, then slow.");renderScreener();return}
+    sxChanged(true)});
   box.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.dataset.sxmin!=null||e.target.dataset.sxmax!=null))e.target.dispatchEvent(new Event("change",{bubbles:true}))});
   drawScreener();
 }
 /* closes are a large file: fetch them only once a filter or column needs them */
+/* update 52: the EMA filters read emax.json, the way the cl:1 filters read closes.json */
+/* update 52: the three EMAs this screen uses, shown only once an EMA filter or column is on it */
+const EMA3_LENS=[5,8,9,10,13,20,21,26,34,50,100,150,200];
+function sxEmaOn(){const ids=[...st.sx.f.map(f=>f.id),...(st.sx.cols||[])];return SXC.kind==="s"&&ids.some(id=>SXC.B[id]?.emx)}
+function sxEmaBar(){if(!sxEmaOn())return "";
+  const o=ema3(),nm={f:"Fast",m:"Mid",s:"Slow"};
+  const sel=k=>`<label class="ema3"><span>${nm[k]}</span><select data-ema3="${k}" aria-label="${nm[k]} EMA">${EMA3_LENS.map(n=>`<option value="${n}"${n===o[k]?" selected":""}>${n}</option>`).join("")}</select></label>`;
+  return `<div class="sxstrip emabar"><span class="sxk">EMAs</span>${sel("f")}${sel("m")}${sel("s")}
+    <span class="nm emahint">Every EMA filter and column below uses these three, and they must go fast &lt; mid &lt; slow. Shared with the Scanners tab's EMA-cross list. ${LSC.emx?"":D.meta.emax?"Loading EMA data…":"EMA data is not in today's update."}</span></div>
+  ${emaEvidence()}`}
+/* update 52: what the EMA work found, shown with the filters that came out of it */
+function emaEvidence(){const open=store.get("emaEv",false);
+  return `<details class="card evid ema-evid"${open?" open":""}><summary>What the EMA tests found <span>— the cross predicts nothing on its own; the stack does</span></summary><div class="vb-evb">
+  <p><b>What was tested.</b> Every condition on this list was measured on NSE daily data from 2011 to 2026 — 2.7 million stock-days from the same liquid universe this site uses, with the RS rating recomputed as of each day. Each signal was bought at the next open with 0.3% costs, an 8% stop and a 60-session limit, then compared with the stocks that did <i>not</i> have the signal that day, and separately with those in the same RS band — the comparison that matters. Nothing is called tested unless it worked in both 2011–2017 and 2018–2026. Because many combinations were tried, the whole grid was re-run with the signals randomly reassigned: that puts the noise floor at about t = 2.5.</p>
+  <div class="vr-two">
+    <div><h4 class="vr-h">What works</h4><ul class="vb-find">
+      <li><b>The stack, not the cross.</b> While the fast EMA is above the mid and the mid above the slow with all three rising, a stock beat same-RS peers by <b>+0.47 points</b> over the next 60 sessions, in both halves.</li>
+      <li><b>Staying power beats freshness.</b> A fast EMA that has been above the slow one for more than 120 sessions beat peers by <b>+1.07 points</b> — the strongest single condition found.</li>
+      <li><b>Don't chase.</b> Buying within 3% of the fast EMA was worth +0.64, and with the two EMAs within 5% of each other +0.82. Both are monotone: more than 15% over the fast EMA was −1.32.</li>
+      <li><b>EMAs beat SMAs</b> on the stack, and tie at zero on the cross.</li>
+      <li>The two presets above combine these: +0.78 and +0.83 points against same-RS peers, both halves.</li></ul></div>
+    <div><h4 class="vr-h vr-warn">What does not</h4><ul class="vb-find vr-bad">
+      <li><b>The plain crossover.</b> Not one of 46 fast/slow pairs beat same-RS peers. Against the whole market a 21/50 cross looks good, but that is relative strength, not the cross.</li>
+      <li><b>The golden cross is mildly harmful.</b> Crossing up through the 100-, 150- or 200-EMA did worse than peers — 5 over 200 was −0.58, in both halves.</li>
+      <li><b>Freshness, as usually told.</b> A cross 61 to 120 sessions old was −0.45. Recent is mildly good, durable is much better.</li>
+      <li><b>An RS floor.</b> Adding RS 70+ or 80+ to the preset made 2011–2017 negative. There is deliberately none.</li>
+      <li><b>Crossing below</b> as a signal: nothing, over all 46 pairs.</li></ul></div></div>
+  <h4 class="vr-h">Limits</h4>
+  <ul class="vb-find">
+    <li>The price history holds only stocks still listed today, so every raw win rate here flatters. Use the differences against the control.</li>
+    <li>Half of all trades stop out at −8%. The edge is in the tail, and it is under one point a trade — real, but small.</li>
+    <li>The market matters more: the same preset averaged +2.45% with the equal-weight market above its 200-day average and +1.26% below it. The relative edge survived; the money did not. Size with the regime rather than switching the screen off.</li>
+    <li>Nothing here tests exits, sectors or fundamentals.</li></ul></div></details>`}
+function sxNeedEMX(){if(SXC.kind!=="s"||LSC.emx||!D.meta.emax)return;
+  const ids=[...st.sx.f.map(f=>f.id),...(st.sx.cols||[])];if(!ids.some(id=>SXC.B[id]?.emx))return;emxLoad()}
 function sxNeedCL(){if(SXC.kind!=="s"||CL||sxNeedCL.busy)return;const ids=[...st.sx.f.map(f=>f.id),...(st.sx.cols||[])];if(!ids.some(id=>SXC.B[id]?.cl))return;
   sxNeedCL.busy=1;clLoad().then(()=>{if(st.tab==="screener")renderScreener()}).catch(()=>{}).finally(()=>{sxNeedCL.busy=0})}
-function sxChanged(keepName,inPlace){sxNeedCL();if(!keepName)st.sx.name="";store.set(SXC.key,st.sx);if(st.tbl.sx)st.tbl.sx.show=100;
+function sxChanged(keepName,inPlace){sxNeedCL();sxNeedEMX();if(!keepName)st.sx.name="";store.set(SXC.key,st.sx);if(st.tbl.sx)st.tbl.sx.show=100;
   const h=$("#view .sxtitle h3");if(h)h.textContent=st.sx.name||(st.sx.f.length?"Your screen":"No filters yet");
   document.querySelectorAll(".sxchip.mine").forEach(c=>c.classList.toggle("on",!!st.sx.name&&c.firstElementChild.textContent===st.sx.name));
   const sv=$("[data-sxsave]"),cl=$("[data-sxclear]");if(sv)sv.disabled=!st.sx.f.some(sxOn);if(cl)cl.disabled=!st.sx.f.length;drawScreener(inPlace)}

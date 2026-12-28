@@ -1182,20 +1182,19 @@ the old scanner added nothing: -0.03% a trade (t -0.15).
 - Front end: a Grade column and filter (all / A-D / A and B), a gap-through status, the final contraction's length,
   the share of the base the trend template held, and the volume-contraction check in place of the 5-day dry-up.
 
-## Update 52 - audit fixes, trading-risk flags, VPCI study and trade views
-
-- **Trading risk** (`scripts/risk_flags.py`, runs in the daily job): NSE surveillance (ASM, GSM, ESM, insolvency, default and similar), price bands, stocks closed at their price limit, and promoter shares pledged or encumbered. Shown as a tag next to every stock, in a *Trading risk* box on the stock card, in PKC Eye, watchlist alerts, Telegram, Portfolio advice and three Screener fields; Scanners has a switch to hide risky stocks. Saved in `config/nse/risk.csv`; if NSE is down or changes a file, the last good copy stays, with its date.
-- **VPCI v1 views**: *Study: this week so far* (`completed.json`, the app's original rule: this week's candle once it has 25% of last week's volume), *Trade: finished weeks only* (`finished.json`; used by the stock card, Screener, watchlists, Telegram and sector history) and *Running week, pro-rated*.
-- **Position size** compares the order with the stock's normal daily turnover.
-- **Sales net of excise duty** for ITC, VST, Godfrey Phillips and liquor companies; **profit and EPS of insurers** are read from their own filing format. The first run re-reads their older filings once.
-- **Scan log**: `config/scanlog/<date>.json.gz` keeps every day's scan hits and prices, a live record that cannot be back-fitted.
-- **Audit fixes**: demergers and rights (`price_adjust.py`), calendar return periods (`periods.py`), a check before publishing (`validate.py`), and the corrections listed in the audit report.
-
-## Update 53 - PKC 15 replaces the Momentum page
-- **PKC 15** (Multi > PKC 15, address `#mom` or `#pkc15`): one market switch, 15 share slots, gold (GOLDBEES) for idle money. Views: Today, Portfolio, Buy list, How it works, Test results.
-- `scripts/pkc15.py` works out the switch, the ranked list, every stock's exit line and the gold price each day -> `docs/data/pkc15.json`. The rules are written at the top of that file. On 40 random dates (2011-2026) its top 40, buy list and sell flags were identical to the backtest; the switch agreed on all 5,192 days.
-- `scripts/fetch_prices.py` also downloads GOLDBEES closes to `cache/gold.csv`, kept apart from the stock file.
-- Trades are a ledger saved with the watchlists (`pkc15`), so the same device sync carries them. Holdings, cash, profit and the tax estimate are always worked out from the ledger. Splits and bonuses are entered by themselves.
-- Telegram evening digest: the switch and the ready-to-buy list only. Holdings are never sent.
-- `config/pkc15_evidence.json`: the test result shown on the page.
-- Fixed: `compute.py` used a wrong variable name, so ASM / GSM / price-band / pledge tags were missing on the site.
+## Update 52 - vertical zoom on charts, and EMA stacks and crossovers in the Screener
+- Charts: the wheel over the PRICE SCALE now stretches or squeezes the price axis around the pointer, as TradingView
+  does; a double-click on the scale goes back to automatic. The wheel over the chart itself still zooms time, and
+  dragging the scale and pinching on a phone are unchanged. Every chart on the site gets it (axisZoom, called through
+  azChart because the library's namespace is frozen).
+- Screener: a new "EMA stacks & crossovers" group with 13 filters, three EMAs you pick (fast / mid / slow, from the
+  13 lengths ema_cross.py already computes), kept in the same store entry as the Scanners tab's EMA-cross list.
+- scripts/ema_cross.py also writes "r": one bit per length saying whether that EMA rose today, which is what the
+  stack filters need and is far cheaper than shipping yesterday's values.
+- Two ready screens, both tested: "EMA stack in control" (stack aligned and rising, price within 3% of the fast EMA,
+  fast within 5% of the mid) beat same-RS peers by +0.78 points over 60 sessions, +0.47 in 2011-17 and +0.91 in
+  2018-26; "Fresh EMA stack" (the same stack plus a 21/50 cross up in the last 10 sessions) by +0.83 points.
+- The evidence panel on the tab says plainly what did NOT work: a plain two-EMA cross beat same-RS peers in none of
+  46 pairs, crossing up through the 100-, 150- or 200-EMA was worse than peers, a cross 61-120 sessions old was
+  -0.45, and adding an RS floor made 2011-17 negative. Tested on 2.7 million stock-days, 2011-2026, both halves,
+  with a reshuffled-signal placebo setting the noise floor at t = 2.5.
