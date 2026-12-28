@@ -1,5 +1,5 @@
 {
- "run": "2026-12-25 23:18",
+ "run": "2026-12-28 11:17",
  "delivery": {
   "added": [],
   "not_published": [],
@@ -14,24 +14,10 @@
  "close_check": {
   "date": "2026-12-24",
   "checked": 2611,
-  "disagree": 3,
-  "corrected": 1,
-  "skipped": 2,
-  "examples": {
-   "LADDERUP": [
-    44.0,
-    43.78
-   ]
-  },
-  "skipped_examples": {
-   "ABMINTLLTD": [
-    41.0,
-    40.19
-   ],
-   "ADL": [
-    70.4,
-    69.0
-   ]
-  }
+  "disagree": 0,
+  "corrected": 0,
+  "skipped": 0,
+  "examples": {},
+  "skipped_examples": {}
  }
 }

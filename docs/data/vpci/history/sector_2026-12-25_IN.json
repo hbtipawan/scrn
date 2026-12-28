@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-12-25",
- "scan_timestamp": "2026-12-25T23:25:45+05:30",
+ "scan_timestamp": "2026-12-28T11:26:43+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -82,16 +82,10 @@
    "hit_rate_%": 12.5
   },
   {
-   "sector": "Non Ferrous Metals",
-   "stocks_passing": 2,
-   "total_in_universe": 17,
-   "hit_rate_%": 11.8
-  },
-  {
    "sector": "E Commerce and App based Aggregator",
    "stocks_passing": 2,
-   "total_in_universe": 20,
-   "hit_rate_%": 10.0
+   "total_in_universe": 19,
+   "hit_rate_%": 10.5
   },
   {
    "sector": "Packaging",
@@ -167,6 +161,12 @@
   },
   {
    "sector": "Entertainment",
+   "stocks_passing": 1,
+   "total_in_universe": 17,
+   "hit_rate_%": 5.9
+  },
+  {
+   "sector": "Non Ferrous Metals",
    "stocks_passing": 1,
    "total_in_universe": 17,
    "hit_rate_%": 5.9
@@ -566,8 +566,8 @@
   {
    "industry": "IT Services",
    "stocks_passing": 2,
-   "total_in_universe": 49,
-   "hit_rate_%": 4.1
+   "total_in_universe": 48,
+   "hit_rate_%": 4.2
   },
   {
    "industry": "Entertainment Content Providers",
@@ -577,12 +577,6 @@
   },
   {
    "industry": "Plastics Plastic Containers",
-   "stocks_passing": 1,
-   "total_in_universe": 1,
-   "hit_rate_%": 100.0
-  },
-  {
-   "industry": "Shunt Resistors",
    "stocks_passing": 1,
    "total_in_universe": 1,
    "hit_rate_%": 100.0
@@ -2238,6 +2232,12 @@
    "hit_rate_%": 0.0
   },
   {
+   "industry": "Shunt Resistors",
+   "stocks_passing": 0,
+   "total_in_universe": 1,
+   "hit_rate_%": 0.0
+  },
+  {
    "industry": "Small Finance Banks",
    "stocks_passing": 0,
    "total_in_universe": 7,
@@ -2457,9 +2457,9 @@
  "sector_either": [
   {
    "sector": "Pharmaceuticals",
-   "stocks_passing": 82,
+   "stocks_passing": 81,
    "total_in_universe": 101,
-   "hit_rate_%": 81.2
+   "hit_rate_%": 80.2
   },
   {
    "sector": "IT Software",
@@ -2480,16 +2480,16 @@
    "hit_rate_%": 64.4
   },
   {
-   "sector": "FMCG",
-   "stocks_passing": 43,
-   "total_in_universe": 61,
-   "hit_rate_%": 70.5
-  },
-  {
    "sector": "Auto Ancillaries",
    "stocks_passing": 43,
    "total_in_universe": 63,
    "hit_rate_%": 68.3
+  },
+  {
+   "sector": "FMCG",
+   "stocks_passing": 42,
+   "total_in_universe": 61,
+   "hit_rate_%": 68.9
   },
   {
    "sector": "Textiles",
@@ -2511,9 +2511,9 @@
   },
   {
    "sector": "Steel",
-   "stocks_passing": 32,
+   "stocks_passing": 31,
    "total_in_universe": 52,
-   "hit_rate_%": 61.5
+   "hit_rate_%": 59.6
   },
   {
    "sector": "Infrastructure Developers and Operators",
@@ -2529,9 +2529,9 @@
   },
   {
    "sector": "Aerospace and Defence",
-   "stocks_passing": 27,
+   "stocks_passing": 26,
    "total_in_universe": 34,
-   "hit_rate_%": 79.4
+   "hit_rate_%": 76.5
   },
   {
    "sector": "Healthcare",
@@ -2571,9 +2571,9 @@
   },
   {
    "sector": "Logistics",
-   "stocks_passing": 15,
+   "stocks_passing": 16,
    "total_in_universe": 28,
-   "hit_rate_%": 53.6
+   "hit_rate_%": 57.1
   },
   {
    "sector": "Trading",
@@ -2588,16 +2588,16 @@
    "hit_rate_%": 73.7
   },
   {
-   "sector": "Retail",
-   "stocks_passing": 14,
-   "total_in_universe": 26,
-   "hit_rate_%": 53.8
-  },
-  {
    "sector": "E Commerce and App based Aggregator",
    "stocks_passing": 13,
-   "total_in_universe": 20,
-   "hit_rate_%": 65.0
+   "total_in_universe": 19,
+   "hit_rate_%": 68.4
+  },
+  {
+   "sector": "Retail",
+   "stocks_passing": 13,
+   "total_in_universe": 26,
+   "hit_rate_%": 50.0
   },
   {
    "sector": "Sugar",
@@ -2612,6 +2612,12 @@
    "hit_rate_%": 66.7
   },
   {
+   "sector": "Automobile",
+   "stocks_passing": 12,
+   "total_in_universe": 19,
+   "hit_rate_%": 63.2
+  },
+  {
    "sector": "Diamond Gems and Jewellery",
    "stocks_passing": 12,
    "total_in_universe": 23,
@@ -2624,28 +2630,22 @@
    "hit_rate_%": 64.7
   },
   {
-   "sector": "Automobile",
-   "stocks_passing": 11,
-   "total_in_universe": 19,
-   "hit_rate_%": 57.9
-  },
-  {
    "sector": "Packaging",
    "stocks_passing": 11,
    "total_in_universe": 20,
    "hit_rate_%": 55.0
   },
   {
+   "sector": "Cement",
+   "stocks_passing": 11,
+   "total_in_universe": 23,
+   "hit_rate_%": 47.8
+  },
+  {
    "sector": "Readymade Garments and Apparel",
    "stocks_passing": 10,
    "total_in_universe": 12,
    "hit_rate_%": 83.3
-  },
-  {
-   "sector": "Cement",
-   "stocks_passing": 10,
-   "total_in_universe": 23,
-   "hit_rate_%": 43.5
   },
   {
    "sector": "Fertilizers",
@@ -2684,16 +2684,16 @@
    "hit_rate_%": 88.9
   },
   {
+   "sector": "Diversified",
+   "stocks_passing": 8,
+   "total_in_universe": 11,
+   "hit_rate_%": 72.7
+  },
+  {
    "sector": "Alcoholic Beverages",
    "stocks_passing": 8,
    "total_in_universe": 17,
    "hit_rate_%": 47.1
-  },
-  {
-   "sector": "Diversified",
-   "stocks_passing": 7,
-   "total_in_universe": 11,
-   "hit_rate_%": 63.6
   },
   {
    "sector": "Electronics",
@@ -2882,12 +2882,6 @@
    "hit_rate_%": 66.7
   },
   {
-   "sector": "Ferro Alloys",
-   "stocks_passing": 2,
-   "total_in_universe": 3,
-   "hit_rate_%": 66.7
-  },
-  {
    "sector": "Railways",
    "stocks_passing": 2,
    "total_in_universe": 3,
@@ -2930,6 +2924,12 @@
    "hit_rate_%": 50.0
   },
   {
+   "sector": "Ferro Alloys",
+   "stocks_passing": 1,
+   "total_in_universe": 3,
+   "hit_rate_%": 33.3
+  },
+  {
    "sector": "Power Infrastructure",
    "stocks_passing": 1,
    "total_in_universe": 3,
@@ -2964,8 +2964,8 @@
   {
    "industry": "IT Services",
    "stocks_passing": 38,
-   "total_in_universe": 49,
-   "hit_rate_%": 77.6
+   "total_in_universe": 48,
+   "hit_rate_%": 79.2
   },
   {
    "industry": "Specialty Chemicals",
@@ -2975,21 +2975,21 @@
   },
   {
    "industry": "Aerospace and Defence Equipment",
-   "stocks_passing": 19,
+   "stocks_passing": 18,
    "total_in_universe": 23,
-   "hit_rate_%": 82.6
+   "hit_rate_%": 78.3
+  },
+  {
+   "industry": "Miscellaneous",
+   "stocks_passing": 18,
+   "total_in_universe": 32,
+   "hit_rate_%": 56.2
   },
   {
    "industry": "Textiles Readymade Apparel",
    "stocks_passing": 17,
    "total_in_universe": 25,
    "hit_rate_%": 68.0
-  },
-  {
-   "industry": "Miscellaneous",
-   "stocks_passing": 17,
-   "total_in_universe": 32,
-   "hit_rate_%": 53.1
   },
   {
    "industry": "Castings Forgings and Fasteners",
@@ -3022,12 +3022,6 @@
    "hit_rate_%": 51.9
   },
   {
-   "industry": "Pharma CRAMS",
-   "stocks_passing": 12,
-   "total_in_universe": 14,
-   "hit_rate_%": 85.7
-  },
-  {
    "industry": "Hotels",
    "stocks_passing": 12,
    "total_in_universe": 19,
@@ -3046,16 +3040,22 @@
    "hit_rate_%": 54.5
   },
   {
+   "industry": "Cement",
+   "stocks_passing": 12,
+   "total_in_universe": 24,
+   "hit_rate_%": 50.0
+  },
+  {
+   "industry": "Pharma CRAMS",
+   "stocks_passing": 11,
+   "total_in_universe": 14,
+   "hit_rate_%": 78.6
+  },
+  {
    "industry": "Pharma API",
    "stocks_passing": 11,
    "total_in_universe": 16,
    "hit_rate_%": 68.8
-  },
-  {
-   "industry": "Cement",
-   "stocks_passing": 11,
-   "total_in_universe": 24,
-   "hit_rate_%": 45.8
   },
   {
    "industry": "Textiles Spinning",
@@ -3077,12 +3077,6 @@
   },
   {
    "industry": "E Commerce Platform Utility",
-   "stocks_passing": 9,
-   "total_in_universe": 11,
-   "hit_rate_%": 81.8
-  },
-  {
-   "industry": "FMCG Personal Care",
    "stocks_passing": 9,
    "total_in_universe": 11,
    "hit_rate_%": 81.8
@@ -3110,6 +3104,12 @@
    "stocks_passing": 9,
    "total_in_universe": 13,
    "hit_rate_%": 69.2
+  },
+  {
+   "industry": "Diversified",
+   "stocks_passing": 9,
+   "total_in_universe": 14,
+   "hit_rate_%": 64.3
   },
   {
    "industry": "Fertilisers",
@@ -3142,6 +3142,12 @@
    "hit_rate_%": 72.7
   },
   {
+   "industry": "FMCG Personal Care",
+   "stocks_passing": 8,
+   "total_in_universe": 11,
+   "hit_rate_%": 72.7
+  },
+  {
    "industry": "IT Enabled Services",
    "stocks_passing": 8,
    "total_in_universe": 12,
@@ -3152,12 +3158,6 @@
    "stocks_passing": 8,
    "total_in_universe": 13,
    "hit_rate_%": 61.5
-  },
-  {
-   "industry": "Diversified",
-   "stocks_passing": 8,
-   "total_in_universe": 14,
-   "hit_rate_%": 57.1
   },
   {
    "industry": "Services Others",
@@ -3194,12 +3194,6 @@
    "stocks_passing": 7,
    "total_in_universe": 12,
    "hit_rate_%": 58.3
-  },
-  {
-   "industry": "Steel Tubes and Pipes",
-   "stocks_passing": 7,
-   "total_in_universe": 13,
-   "hit_rate_%": 53.8
   },
   {
    "industry": "Infra Construction and Contracting",
@@ -3260,6 +3254,12 @@
    "stocks_passing": 6,
    "total_in_universe": 8,
    "hit_rate_%": 75.0
+  },
+  {
+   "industry": "Steel Tubes and Pipes",
+   "stocks_passing": 6,
+   "total_in_universe": 13,
+   "hit_rate_%": 46.2
   },
   {
    "industry": "Textiles Home Textile",
@@ -3808,12 +3808,6 @@
    "hit_rate_%": 100.0
   },
   {
-   "industry": "Ferro Alloys",
-   "stocks_passing": 2,
-   "total_in_universe": 2,
-   "hit_rate_%": 100.0
-  },
-  {
    "industry": "Finance Investment and Others",
    "stocks_passing": 2,
    "total_in_universe": 2,
@@ -3980,6 +3974,12 @@
    "stocks_passing": 2,
    "total_in_universe": 3,
    "hit_rate_%": 66.7
+  },
+  {
+   "industry": "Auto Bus and LCVs",
+   "stocks_passing": 2,
+   "total_in_universe": 4,
+   "hit_rate_%": 50.0
   },
   {
    "industry": "FMCG Contract Mfg",
@@ -4420,6 +4420,12 @@
    "hit_rate_%": 50.0
   },
   {
+   "industry": "Ferro Alloys",
+   "stocks_passing": 1,
+   "total_in_universe": 2,
+   "hit_rate_%": 50.0
+  },
+  {
    "industry": "Food Processing Others",
    "stocks_passing": 1,
    "total_in_universe": 2,
@@ -4475,12 +4481,6 @@
   },
   {
    "industry": "Resorts",
-   "stocks_passing": 1,
-   "total_in_universe": 2,
-   "hit_rate_%": 50.0
-  },
-  {
-   "industry": "Retail Vehicles",
    "stocks_passing": 1,
    "total_in_universe": 2,
    "hit_rate_%": 50.0
@@ -4616,12 +4616,6 @@
    "stocks_passing": 1,
    "total_in_universe": 3,
    "hit_rate_%": 33.3
-  },
-  {
-   "industry": "Auto Bus and LCVs",
-   "stocks_passing": 1,
-   "total_in_universe": 4,
-   "hit_rate_%": 25.0
   },
   {
    "industry": "Electronics Others",
@@ -4873,6 +4867,12 @@
    "industry": "Restaurants",
    "stocks_passing": 0,
    "total_in_universe": 1,
+   "hit_rate_%": 0.0
+  },
+  {
+   "industry": "Retail Vehicles",
+   "stocks_passing": 0,
+   "total_in_universe": 2,
    "hit_rate_%": 0.0
   },
   {
