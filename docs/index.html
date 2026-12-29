@@ -1612,7 +1612,7 @@ body.gfocus .gcand .gchart{grid-column:1/-1;grid-row:3;align-self:stretch;height
 .vr-chks{display:flex;flex-wrap:wrap;gap:4px}
 /* update 53: the Rotation toolbar — the view strip leads, two controls under it, the rest folded away */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rtbar{display:flex;flex-direction:column;gap:12px}
+.rtbar{display:flex;flex-direction:column;align-items:stretch;gap:12px}   /* .toolbar sets align-items:flex-end, which pushes a column to the right */
 .rtviews{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between}
 .rtviews .ctl.rtv{flex:1 1 auto}
 .rtmain{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;padding-top:11px;border-top:1px solid var(--line)}
@@ -1633,12 +1633,13 @@ body.gfocus .gcand .gchart{grid-column:1/-1;grid-row:3;align-self:stretch;height
 .fsplit{grid-column:1/-1;height:9px;border-radius:99px;background:color-mix(in srgb,var(--down) 72%,transparent);overflow:hidden}
 .fsplit i{display:block;height:100%;background:var(--up);border-radius:99px}
 .fnote{grid-column:1/-1;margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--muted);max-width:92ch}
-.flowwrap{position:relative;display:grid;grid-template-columns:168px minmax(0,1.25fr) minmax(0,1fr);gap:0 34px;margin-top:14px;align-items:start}
-.flowwrap:not(.has-sel){grid-template-columns:168px minmax(0,1.6fr) minmax(0,.7fr)}
+/* the channels between the columns are where the ribbons live, so they are wide on purpose (update 54) */
+.flowwrap{position:relative;display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(54px,7.5vw,122px);margin-top:14px;align-items:start}
+.flowwrap:not(.has-sel){grid-template-columns:150px minmax(0,1.5fr) minmax(0,.62fr)}
 .flowwrap>canvas{position:absolute;inset:0;pointer-events:none;z-index:0}
 .fcol{position:relative;z-index:1;min-width:0}
 .froot{display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:76px}
-.fres{width:54px;height:230px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.10)}
+.fres{width:50px;height:250px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.10)}
 .fres .fin{background:var(--up)}.fres .fout{background:var(--down)}
 .frootlab{text-align:center}.frootlab b{display:block;font-size:17px}
 .frootlab span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
@@ -2023,6 +2024,10 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 .meter{background:var(--track)}.meter i{background:var(--nv-g)}
 /* floating pill navigation */
 .tabbar{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px 0 6px;pointer-events:none}
+/* update 54: the pill floats over the page, so anything scrolling past used to show in fragments around its
+   edges. This scrim sits behind the pill and fades the page out before it reaches it. */
+.tabbar::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:100vw;top:0;height:108px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--desk) 0%,var(--desk) 68%,color-mix(in srgb,var(--desk) 55%,transparent) 86%,transparent 100%)}
 .tabbar .wrap{pointer-events:auto;display:flex;width:max-content;max-width:calc(100% - 40px);margin-inline:auto;padding:5px;gap:2px;border-radius:999px;background:var(--nv-glass),color-mix(in srgb,var(--card) 86%,transparent);border:1px solid var(--hair);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--lift)}
 .tab{border-radius:999px;padding:10px 18px;font-size:16.5px;font-weight:600;color:var(--muted);border:0!important;transition:color .15s,background .15s}
 .tab svg{display:none}
@@ -2092,6 +2097,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 /* phone: bottom glass bar */
 @media (max-width:720px){
  .tabbar{position:fixed!important;left:0;right:0;bottom:0;top:auto;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));pointer-events:none}
+ .tabbar::before{top:auto;bottom:0;height:104px;transform:translateX(-50%);background:linear-gradient(0deg,var(--desk) 0%,var(--desk) 68%,color-mix(in srgb,var(--desk) 55%,transparent) 86%,transparent 100%)}
  .tabbar .wrap{width:auto;max-width:none;margin:0;border-radius:24px;padding:5px}
  .tab{flex:1;border-radius:18px;padding:8px 2px 7px;font-size:12.5px;border:0!important}
  .tab svg{display:block}
@@ -2789,7 +2795,7 @@ function flowRows(kind,p){
     if(n<(kind==="Industry"?iMin():gMin(kind)))continue;
     out.push({name,n,in:nin,out:nout,net:nin-nout,val,ret:rn?ret/rn:null,syms});
   }
-  out.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net));
+  out.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net));   /* the biggest moves first, for picking the top N */
   return out}
 function flowStocks(g,p,k){
   const a=g.syms.map(s=>({s,v:flowNet(s,p),t:flowVal(s,p),r:D.by[s]?.r?.[st.period]}))
@@ -2801,7 +2807,8 @@ function renderFlow(head){
     $("#view").innerHTML=head+`<div class="card empty">Loading the money-flow estimate…</div>`;return}
   if(FLW.err){$("#view").innerHTML=head+`<div class="card empty">The money-flow estimate is not in today's update.</div>`;return}
   const p=flowPer(),rows=flowRows(st.group,p),mk=FLW.mkt?.[p]||{};
-  const top=rows.slice(0,st.flowN||18);
+  /* update 54: the N biggest moves, then listed from the biggest money in down to the biggest money out */
+  const top=rows.slice(0,st.flowN||18).sort((a,b)=>b.net-a.net);
   const sel=top.find(g=>g.name===st.flowG)||null;
   const mx=Math.max(1,...top.map(g=>Math.abs(g.net)));
   const net=(mk.in||0)-(mk.out||0),tot=(mk.in||0)+(mk.out||0);
@@ -2826,7 +2833,7 @@ function renderFlow(head){
         <span class="fbar"><i class="${g.net>=0?"up":"dn"}" style="width:${Math.max(2,Math.abs(g.net)/mx*100)}%"></i></span>
         <b class="num ${cls(g.net)}">${fCrS(g.net)}</b></button>`).join("")}</div>
     ${sel?`<div class="fcol fstocks" id="fStocks">${(()=>{const S=flowStocks(sel,p,8);
-      const li=(x,dir)=>`<button type="button" class="srow ${dir}" data-s="${esc(x.s)}"><span class="fnm">${esc(x.s)}</span><span class="fsub">${esc((D.by[x.s]?.n||"").slice(0,26))}</span><b class="num ${cls(x.v)}">${fCrS(x.v)}</b></button>`;
+      const li=(x,dir)=>`<button type="button" class="srow ${dir}" data-s="${esc(x.s)}" data-net="${x.v.toFixed(2)}"><span class="fnm">${esc(x.s)}</span><span class="fsub">${esc((D.by[x.s]?.n||"").slice(0,26))}</span><b class="num ${cls(x.v)}">${fCrS(x.v)}</b></button>`;
       return `<div class="fsh">${esc(sel.name)}</div>
         ${S.in.length?`<div class="fgrp"><span class="fgh up">Money in</span>${S.in.map(x=>li(x,"in")).join("")}</div>`:""}
         ${S.out.length?`<div class="fgrp"><span class="fgh down">Money out</span>${S.out.map(x=>li(x,"out")).join("")}</div>`:""}`})()}</div>`:
@@ -2840,61 +2847,75 @@ function renderFlow(head){
 }
 let flowAnim=null;
 function flowPaint(){
+  /* update 54: tapered ribbons with a gradient, and particles that travel the way the money went - out of the
+     reservoir into a theme when it is money in, and back into the reservoir when it is money out. */
   if(flowAnim){cancelAnimationFrame(flowAnim);flowAnim=null}
   const cv=$("#flowCv"),wrap=$(".flowwrap");if(!cv||!wrap)return;
-  const slow=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const build=()=>{
     const wb=wrap.getBoundingClientRect(),res=$("#fRes")?.getBoundingClientRect();
     const dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.max(1,Math.round(wb.width*dpr));cv.height=Math.max(1,Math.round(wb.height*dpr));
     cv.style.width=wb.width+"px";cv.style.height=wb.height+"px";
-    const L=[];
-    if(!res)return L;
-    const x0=res.right-wb.left,yMid=res.top-wb.top+res.height/2;
+    const L=[];if(!res)return L;
+    const x0=res.right-wb.left,top=res.top-wb.top,H=res.height;
+    const cut=top+($("#fRes")?.querySelector(".fin")?.getBoundingClientRect().height||H/2);
     const rows=[...wrap.querySelectorAll(".frow")];
     const mx=Math.max(1,...rows.map(r=>Math.abs(+r.dataset.net||1)));
-    /* the ribbons leave the reservoir from the band that matches their colour, in the order the rows appear,
-       so the picture reads as money leaving the green part and returning to the red part */
-    const top=res.top-wb.top,H=res.height;
-    const cut=top+($("#fRes")?.querySelector(".fin")?.getBoundingClientRect().height||H/2);   /* where green meets red */
     const grn=rows.filter(r=>(+r.dataset.net||0)>=0),red=rows.filter(r=>(+r.dataset.net||0)<0);
     const spot=(i,n,a,b)=>a+(b-a)*((i+0.5)/Math.max(1,n));
-    rows.forEach(r=>{const b=r.getBoundingClientRect(),v=+r.dataset.net||0,up=v>=0;
-      const list=up?grn:red,i=list.indexOf(r);
-      const y0=up?spot(i,list.length,top+6,cut-4):spot(i,list.length,cut+4,top+H-6);
+    rows.forEach(r=>{const b=r.getBoundingClientRect(),v=+r.dataset.net||0,up=v>=0,list=up?grn:red,i=list.indexOf(r);
+      const y0=up?spot(i,list.length,top+7,Math.max(top+8,cut-5)):spot(i,list.length,Math.min(top+H-8,cut+5),top+H-7);
       L.push({x0,y0,x1:b.left-wb.left,y1:b.top-wb.top+b.height/2,
-        w:Math.max(1.1,Math.min(9,Math.abs(v)/mx*9)),up,k:Math.abs(v)/mx})});
+        w:Math.max(2.4,Math.min(17,Math.abs(v)/mx*17)),up,k:Math.abs(v)/mx})});
     const sel=wrap.querySelector(".frow.on"),sc=$("#fStocks");
     if(sel&&sc){const sb=sel.getBoundingClientRect(),xs=sb.right-wb.left,ys=sb.top-wb.top+sb.height/2;
-      sc.querySelectorAll(".srow").forEach(r=>{const b=r.getBoundingClientRect();
-        L.push({x0:xs,y0:ys,x1:b.left-wb.left,y1:b.top-wb.top+b.height/2,w:2.2,up:r.classList.contains("in"),k:0.6})})}
+      const srows=[...sc.querySelectorAll(".srow")],sv=srows.map(r=>Math.abs(+r.dataset.net||1)),smx=Math.max(1,...sv);
+      srows.forEach((r,i)=>{const b=r.getBoundingClientRect(),up=r.classList.contains("in");
+        L.push({x0:xs,y0:ys,x1:b.left-wb.left,y1:b.top-wb.top+b.height/2,
+          w:Math.max(1.8,Math.min(10,sv[i]/smx*10)),up,k:Math.min(1,sv[i]/smx)})})}
     return L};
   let links=build(),t0=performance.now();
   const css=getComputedStyle(document.documentElement);
   const UP=css.getPropertyValue("--up").trim()||"#0E8A6E",DN=css.getPropertyValue("--down").trim()||"#D4462C";
   const dpr=Math.min(2,devicePixelRatio||1),ctx=cv.getContext("2d");
-  const curve=(l,t)=>{const mx=(l.x0+l.x1)/2;
-    const a=(1-t)**3,b=3*(1-t)**2*t,c=3*(1-t)*t*t,d=t**3;
-    return [a*l.x0+b*mx+c*mx+d*l.x1, a*l.y0+b*l.y0+c*l.y1+d*l.y1]};
+  const at=(l,t)=>{const m=(l.x0+l.x1)/2,u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;
+    return [a*l.x0+b*m+c*m+d*l.x1, a*l.y0+b*l.y0+c*l.y1+d*l.y1]};
+  const SEG=26;
+  const ribbon=(l,col)=>{                       /* a band that leaves the reservoir wide and lands narrow */
+    const up=[],dn=[];
+    for(let i=0;i<=SEG;i++){const t=i/SEG,[x,y]=at(l,t);
+      const hw=l.w*(1-0.62*t)/2;up.push([x,y-hw]);dn.push([x,y+hw])}
+    ctx.beginPath();ctx.moveTo(up[0][0],up[0][1]);
+    for(const p of up)ctx.lineTo(p[0],p[1]);
+    for(let i=dn.length-1;i>=0;i--)ctx.lineTo(dn[i][0],dn[i][1]);
+    ctx.closePath();
+    const g=ctx.createLinearGradient(l.x0,l.y0,l.x1,l.y1);
+    g.addColorStop(0,col);g.addColorStop(1,col);
+    ctx.fillStyle=g;ctx.globalAlpha=0.20+0.26*l.k;ctx.fill()};
   const draw=now=>{
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,cv.width/dpr,cv.height/dpr);
     for(const l of links){
-      ctx.beginPath();ctx.moveTo(l.x0,l.y0);
-      ctx.bezierCurveTo((l.x0+l.x1)/2,l.y0,(l.x0+l.x1)/2,l.y1,l.x1,l.y1);
-      ctx.strokeStyle=l.up?UP:DN;ctx.globalAlpha=0.17+0.13*l.k;ctx.lineWidth=l.w;ctx.lineCap="round";ctx.stroke();
-      if(slow)continue;
-      const n=Math.max(2,Math.round(4+l.k*7)),sp=0.00011+l.k*0.00009;
+      const col=l.up?UP:DN;
+      ribbon(l,col);
+      if(still)continue;
+      const n=Math.max(3,Math.round(5+l.k*9)),sp=0.00013+l.k*0.00010;
       for(let i=0;i<n;i++){
-        const t=((now-t0)*sp+i/n)%1,[x,y]=curve(l,t);
-        ctx.globalAlpha=0.55*Math.sin(Math.PI*t)+0.18;
-        ctx.beginPath();ctx.arc(x,y,Math.max(1.1,l.w*0.34),0,6.2832);ctx.fillStyle=l.up?UP:DN;ctx.fill()}
+        let t=((now-t0)*sp+i/n)%1;
+        if(!l.up)t=1-t;                         /* money out travels back towards the reservoir */
+        const [x,y]=at(l,t),fade=Math.sin(Math.PI*(l.up?t:1-t));
+        const r=Math.max(1.7,l.w*0.26*(1-0.35*t));
+        ctx.globalAlpha=0.42+0.52*fade;
+        ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fillStyle=col;ctx.fill();
+        ctx.globalAlpha=0.14+0.22*fade;
+        ctx.beginPath();ctx.arc(x,y,r*2.6,0,6.2832);ctx.fill()}
     }
     ctx.globalAlpha=1;
-    flowAnim=slow?null:requestAnimationFrame(draw)};
+    flowAnim=still?null:requestAnimationFrame(draw)};
   requestAnimationFrame(draw);
-  const ro=new ResizeObserver(()=>{links=build()});ro.observe(wrap);
-  wrap._fro?.disconnect();wrap._fro=ro}
+  wrap._fro?.disconnect();
+  const ro=new ResizeObserver(()=>{links=build()});ro.observe(wrap);wrap._fro=ro}
 
 const viewSeg=()=>`<div class="ctl rtv"><span>View</span>${seg("view",["bars",...(D.meta.flow?["flow"]:[]),"track","heat",...(D.meta.grp?["radar","gsig"]:[]),...(D.meta.idx?["rrg"]:[])].filter(v=>v!=="track"||D.meta.grp),st.view,{bars:"Bars",flow:"Money flow",track:"Tracker",heat:"Heatmap",radar:"Rotation radar",gsig:"Group signals",rrg:"NSE index map (RRG)"})}</div>${D.meta.cmp?`<div class="ctl"><span class="vh">Compare</span><button type="button" class="btn cmpbtn" data-cmp-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15l5-5 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l5-3 4 1 7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg> Compare lines</button></div>`:""}`;
 /* ── NSE index data (indices.json, loaded when needed): valuations, India VIX, RRG ── */

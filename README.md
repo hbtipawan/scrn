@@ -1214,3 +1214,17 @@ the old scanner added nothing: -0.03% a trade (t -0.15).
   on the site remain the real ownership data.
 - Toolbar: the View strip now leads, Period / Group by / Stocks sit under it, and Average, Sort and Min stocks fold
   into "More settings" (remembered). The long paragraph under the heading moved into "How to read this".
+
+## Update 54 - Money flow fixes: header, order, direction, and a better-looking flow
+- Header: the floating nav pill sits over the page, so anything scrolling past it showed in fragments around its
+  edges - worst on the Rotation toolbar. A scrim behind the pill now fades the page out before it reaches it
+  (.tabbar::before, absolute so it travels with the bar and never covers the brand at the top of the page).
+- The Rotation toolbar was pushed to the right: .toolbar sets align-items:flex-end, which in a column flex
+  container means "right". Fixed with align-items:stretch.
+- Money flow is now listed from the biggest money in at the top down to the biggest money out at the bottom. The
+  18 shown are still the 18 biggest moves either way; only the order changed.
+- Direction: money-out particles now travel from the theme back towards the reservoir, money-in particles out
+  from it, so the picture reads the way the money went.
+- The ribbons are tapered bands rather than flat lines - wide where they leave the reservoir, narrow where they
+  land - with brighter colour and a soft glow on the particles, and the channels between the three columns are
+  much wider so the ribbons are actually visible instead of hiding behind the cards.
