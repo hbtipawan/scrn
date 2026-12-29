@@ -1198,3 +1198,19 @@ the old scanner added nothing: -0.03% a trade (t -0.15).
   46 pairs, crossing up through the 100-, 150- or 200-EMA was worse than peers, a cross 61-120 sessions old was
   -0.45, and adding an RS floor made 2011-17 negative. Tested on 2.7 million stock-days, 2011-2026, both halves,
   with a reshuffled-signal placebo setting the noise floor at t = 2.5.
+
+## Update 53 - Money flow in the Rotation tab, and a tidier toolbar
+- New view, Rotation > Money flow: where the value traded went. A reservoir on the left splits the market's traded
+  value into up-day and down-day money; ribbons carry it out to the themes, sectors or industries, widest and
+  brightest where the net is largest; tap one and a third column shows the stocks the money moved through, with
+  its own ribbons. Animated on canvas, still ribbons when the device asks for reduced motion, stacked lists with
+  no canvas on a phone.
+- scripts/money_flow.py writes data/flow.json: per stock, for 1D / 1W / 1M / 3M, the value traded and the net
+  (value on up days minus value on down days), in Rs crore. About 160 KB. The browser adds the stocks up per group
+  with the same lists the rest of the tab uses, so a total always matches the group on screen, and the All/Liquid
+  switch and the Min stocks filter apply to it.
+  It is an ESTIMATE of direction and the tab says so: every share traded had a buyer and a seller, so this is where
+  price went while the money changed hands, not a record of who bought. The quarterly FII/DII/MF holdings already
+  on the site remain the real ownership data.
+- Toolbar: the View strip now leads, Period / Group by / Stocks sit under it, and Average, Sort and Min stocks fold
+  into "More settings" (remembered). The long paragraph under the heading moved into "How to read this".

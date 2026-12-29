@@ -607,6 +607,18 @@ def main():
         import traceback
         traceback.print_exc()
         print(f"delivery skipped: {e}")
+    # ---------------- money flow estimate per stock (money_flow.py), added up per group in the browser
+    flow_meta = None
+    try:
+        import money_flow as MF
+        FL = MF.build(PFULL, [r["s"] for r in rows], last)
+        if FL:
+            dump_later["flow.json"] = FL
+            flow_meta = {"asof": FL["asof"], "n": FL["n"], "p": FL["p"], "mkt": FL["mkt"]}
+    except Exception as e:  # never break the daily run
+        import traceback
+        traceback.print_exc()
+        print(f"money flow skipped: {e}")
     # ---------------- NSE index valuations, India VIX, RRG (indices.py) + corporate actions and holidays
     idx_meta = None
     try:
@@ -974,7 +986,7 @@ def main():
                                       if (CFG / "nse" / "fo_list.csv").exists() else set()) if x in aset),
             "filters": {"min_price": S["min_price"], "min_median_turnover_cr": S["min_median_turnover_cr"],
                         "min_market_cap_cr": S["min_market_cap_cr"] if mcap is not None else None},
-            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "k15": k15_meta, "mtc": mtc_meta}
+            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "flow": flow_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "k15": k15_meta, "mtc": mtc_meta}
 
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))

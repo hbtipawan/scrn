@@ -1610,6 +1610,73 @@ body.gfocus .gcand .gchart{grid-column:1/-1;grid-row:3;align-self:stretch;height
 .vr-chk{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:1px 9px;margin:1px 4px 1px 0;border:1px solid var(--line);white-space:nowrap}
 .vr-chk.on{color:var(--up-t);border-color:color-mix(in srgb,var(--up) 50%,var(--line))}.vr-chk.off{color:var(--muted);text-decoration:line-through}
 .vr-chks{display:flex;flex-wrap:wrap;gap:4px}
+/* update 53: the Rotation toolbar — the view strip leads, two controls under it, the rest folded away */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rtbar{display:flex;flex-direction:column;gap:12px}
+.rtviews{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between}
+.rtviews .ctl.rtv{flex:1 1 auto}
+.rtmain{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;padding-top:11px;border-top:1px solid var(--line)}
+.rtmore{margin-top:-2px}
+.rtmore>summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:15px;font-weight:650;color:var(--muted);list-style:none;padding:2px 0}
+.rtmore>summary::-webkit-details-marker{display:none}
+.rtmore>summary::before{content:"+";font-size:17px;font-weight:700;line-height:1}
+.rtmore[open]>summary::before{content:"−"}
+.rtmore>summary:hover{color:var(--ink)}
+.rtmoreb{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;padding-top:11px}
+@media (max-width:720px){.rtviews{gap:10px}.rtmain,.rtmoreb{gap:10px 16px}}
+/* ── update 53: Money flow ── */
+.flowtop{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:10px 26px;align-items:end;padding:18px 20px}
+.fmet{display:flex;flex-direction:column;gap:2px}
+.fmet .fk{font-size:15px;font-weight:650;color:var(--muted);letter-spacing:.01em}
+.fmet b{font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fmet.fnet b{font-size:31px}
+.fsplit{grid-column:1/-1;height:9px;border-radius:99px;background:color-mix(in srgb,var(--down) 72%,transparent);overflow:hidden}
+.fsplit i{display:block;height:100%;background:var(--up);border-radius:99px}
+.fnote{grid-column:1/-1;margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--muted);max-width:92ch}
+.flowwrap{position:relative;display:grid;grid-template-columns:168px minmax(0,1.25fr) minmax(0,1fr);gap:0 34px;margin-top:14px;align-items:start}
+.flowwrap:not(.has-sel){grid-template-columns:168px minmax(0,1.6fr) minmax(0,.7fr)}
+.flowwrap>canvas{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fcol{position:relative;z-index:1;min-width:0}
+.froot{display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:76px}
+.fres{width:54px;height:230px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.10)}
+.fres .fin{background:var(--up)}.fres .fout{background:var(--down)}
+.frootlab{text-align:center}.frootlab b{display:block;font-size:17px}
+.frootlab span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.fgroups{display:flex;flex-direction:column;gap:6px}
+.frow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm val" "sub val" "bar bar";gap:1px 14px;
+  text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 15px;cursor:pointer;
+  transition:border-color .14s,transform .14s,box-shadow .14s}
+.frow:hover{border-color:color-mix(in srgb,var(--ink) 26%,var(--line));transform:translateX(2px)}
+.frow.on{border-color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.frow .fnm{grid-area:nm;font-size:17px;font-weight:700;color:var(--ink)}
+.frow .fsub{grid-area:sub;font-size:14px;color:var(--muted)}
+.frow>b{grid-area:val;align-self:center;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fbar{grid-area:bar;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);margin-top:7px;overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:99px}.fbar i.up{background:var(--up)}.fbar i.dn{background:var(--down)}
+.fstocks{display:flex;flex-direction:column;gap:8px;position:sticky;top:76px}
+.fsh{font-size:18px;font-weight:750;color:var(--ink);padding-bottom:2px}
+.fgrp{display:flex;flex-direction:column;gap:5px}
+.fgh{font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.fgh.up{color:var(--up-t)}.fgh.down{color:var(--down-t)}
+.srow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm val" "sub val";gap:0 12px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 13px;cursor:pointer}
+.srow:hover{border-color:color-mix(in srgb,var(--ink) 26%,var(--line))}
+.srow .fnm{grid-area:nm;font-size:16px;font-weight:700}
+.srow .fsub{grid-area:sub;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow b{grid-area:val;align-self:center;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fhint{padding-top:60px}.fhint p{font-size:16px;color:var(--muted);line-height:1.5}
+@media (max-width:900px){
+  .flowtop{grid-template-columns:repeat(3,1fr);gap:8px 14px;padding:14px}
+  .fmet b{font-size:22px}.fmet.fnet b{font-size:24px}
+  .flowwrap,.flowwrap:not(.has-sel){grid-template-columns:1fr;gap:14px}
+  .flowwrap>canvas{display:none}
+  .froot,.fstocks{position:static}
+  .froot{flex-direction:row;align-items:center;gap:14px}
+  .fres{width:100%;height:16px;flex-direction:row}
+  .fres .fin,.fres .fout{height:100%!important}
+  .fres .fin{width:var(--w,50%)}
+  .frootlab{text-align:left;flex:1 1 auto}
+}
 /* update 52: the Screener's EMA picker */
 .emabar{align-items:center;gap:10px;flex-wrap:wrap}
 .ema3{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--muted)}
@@ -2342,6 +2409,7 @@ function index(){
 /* Breadth and rotation can use every stock trading on NSE (default) or only the liquid universe that the
    scanners and the RS ranking use. */
 const inUni=s=>st.uni!=="lq"||(D.by[s]&&D.by[s].lq!==0);
+if(st.flowG===undefined)st.flowG=store.get("flowG",null);   /* update 53 */
 function uniB(){const b=D.breadth;return st.uni==="lq"&&b.lq?Object.assign({},b,b.lq):b}
 function uniSeg(){const u=D.breadth.universe;if(!u)return "";return `<div class="ctl"><span>Stocks</span>${seg("uni",["all","lq"],st.uni,{all:`All ${u.all.toLocaleString("en-IN")}`,lq:`Liquid ${u.lq.toLocaleString("en-IN")}`})}</div>`}
 const uniWord=()=>st.uni==="lq"?`the ${D.meta.universe.toLocaleString("en-IN")} liquid stocks`:`all ${(D.meta.all_stocks||D.meta.universe).toLocaleString("en-IN")} NSE stocks`;
@@ -2648,6 +2716,7 @@ function nvRot(now,ranked){
 function renderRotation(){
   if(st.view==="rrg"&&D.meta.idx){renderRRG();return}
   if(st.view==="rrg")st.view="bars";
+  if(st.view==="flow"&&!D.meta.flow)st.view="bars";
   if((st.view==="radar"||st.view==="gsig")&&!D.meta.grp)st.view="bars";
   if(st.view==="radar"){renderRadar();return}
   if(st.view==="track"&&!D.meta.grp)st.view="bars";
@@ -2658,16 +2727,22 @@ function renderRotation(){
   let rows=ranked;if(st.sort==="name")rows=[...now].sort((a,b)=>a.name.localeCompare(b.name));if(st.sort==="br")rows=[...now].sort((a,b)=>(b.br??-1)-(a.br??-1));
   if((st.sort==="rs"||st.sort==="rsd")&&D.meta.grp){const v=g=>{const r=gRow(st.group,g.name),x=r&&r[gU(r)];if(!x||!isNum(x.rk))return -999;const pv=gPrev(x);return st.sort==="rs"?x.rk:isNum(pv)?x.rk-pv:-998};rows=[...now].sort((a,b)=>v(b)-v(a)||b.v-a.v)}
   const what=st.group==="Themes"?"theme":st.group==="NSE Index"?"NSE index":st.group.toLowerCase();
-  let h=`<div class="sec-head"><div><h2>Where the money is rotating</h2><p>Average return of the stocks in each ${what}, ranked. The rank on the right is what counts: in 20 years of NSE data, top-third groups by 1-month to 1-year return (green) beat the average stock over the next 1–6 months and bottom-third groups (red) lagged; how the rank moved week to week added nothing. Tap a row for its stocks.</p><details class="how"><summary>What RS and the red tag mean</summary><p><b>RS</b> is the group's RS rating (3–12 months; for industries, 1–9 months ranked among the industries your Min stocks filter keeps) with its change over the period you pick — grey unless it matters: on 1M, <span class="gmv fade">red</span> when a group rated 70+ has lost 10+ points.</p></details></div></div>
-  <div class="card toolbar">
-    <div class="ctl"><span>Period</span>${seg("period",PERIODS,st.period,PL)}</div>
-    <div class="ctl"><span>Group by</span>${seg("group",Object.keys(D.groups),st.group)}</div>
-    ${uniSeg()}${iMinSeg()}
-    <div class="ctl"><span>Average</span>${seg("agg",["mean","median"],st.agg,{mean:"Mean",median:"Median"})}</div>
-    <div class="ctl"><span>Sort</span>${seg("sort",["ret",...(D.meta.grp?["rs","rsd"]:[]),"br","name"],st.sort,{ret:"Return",rs:"RS rating",rsd:`RS change (${st.period==="1D"?"1D":PL[st.period]})`,br:"Breadth",name:"A–Z"})}</div>
-    ${viewSeg()}
+  let h=`<div class="sec-head"><div><h2>Where the money is rotating</h2><p>Average return of the stocks in each ${what}, ranked. Tap a row for its stocks.</p><details class="how"><summary>How to read this</summary><p>The rank on the right is what counts: in 20 years of NSE data, top-third groups by 1-month to 1-year return (green) beat the average stock over the next 1–6 months and bottom-third groups (red) lagged; how the rank moved week to week added nothing.</p><p><b>RS</b> is the group's RS rating (3–12 months; for industries, 1–9 months ranked among the industries your Min stocks filter keeps) with its change over the period you pick — grey unless it matters: on 1M, <span class="gmv fade">red</span> when a group rated 70+ has lost 10+ points.</p></details></div></div>
+  <div class="card toolbar rtbar">
+    <div class="rtviews">${viewSeg()}</div>
+    <div class="rtmain">
+      <div class="ctl"><span>Period</span>${seg("period",PERIODS,st.period,PL)}</div>
+      <div class="ctl"><span>Group by</span>${seg("group",Object.keys(D.groups),st.group)}</div>
+      ${uniSeg()}
+    </div>
+    <details class="rtmore"${store.get("rtmore",false)?" open":""}><summary>More settings</summary><div class="rtmoreb">
+      ${iMinSeg()}
+      <div class="ctl"><span>Average</span>${seg("agg",["mean","median"],st.agg,{mean:"Mean",median:"Median"})}</div>
+      <div class="ctl"><span>Sort</span>${seg("sort",["ret",...(D.meta.grp?["rs","rsd"]:[]),"br","name"],st.sort,{ret:"Return",rs:"RS rating",rsd:`RS change (${st.period==="1D"?"1D":PL[st.period]})`,br:"Breadth",name:"A–Z"})}</div>
+    </div></details>
   </div>`;
   if(!rows.length){$("#view").innerHTML=h+`<div class="card empty">No group has ${gMin(st.group)}+ stocks with data for this period.</div>`;return}
+  if(st.view==="flow"){renderFlow(h);return}
   if(st.view==="track"){renderTracker(h);return}
   if(st.view==="heat"){$("#view").innerHTML=h+heatmap(rows);wireTables($("#view"),renderRotation);if(D.meta.grp)gMountMini();return}
   const mx=Math.max(1,...now.map(g=>Math.abs(g.v))),showRank=st.period!=="1D";
@@ -2688,7 +2763,140 @@ function renderRotation(){
   h+=`</div><p class="note">Bars are the ${st.agg} ${st.period==="1D"?"today's":PL[st.period]} return of stocks in each group, using ${st.group==="Industry"&&D.meta.ind_src==="stockscans"?"StockScans' industry list, "+uniWord()+" (industries with "+iMin()+"+ of them; the industry RS rating is ranked among these industries only)":uniWord()+" (groups need "+gMin(st.group)+"+ stocks)"}.${st.uni!=="lq"?" Small, thinly traded stocks swing more — the median is steadier than the mean.":""}${st.group==="Sector"&&sx?` NSE lists a sector only for the ~750 stocks of its broad indices; ${sx.derived.toLocaleString("en-IN")} other stocks take the sector that their industry belongs to (the two agree for ${sx.agree}% of stocks where both are known).`:""}${(st.group==="Sector"||st.group==="Industry"||st.group==="Themes")&&cl?` Sector and industry come from one master list (${cl.matched.toLocaleString("en-IN")} of ${D.meta.all_stocks.toLocaleString("en-IN")} stocks; ${cl.sectors} sectors, ${cl.industries} industries${cl.corrected?`; ${cl.corrected} sectors corrected by hand where the list was plainly wrong`:""})${st.group==="Themes"?"; each theme takes the companies whose sector or industry is its core business, plus named companies with a large business in it":""}.`:""}${mixedNote(st.group)}${D.meta.grp?" Beside each group: its RS rating at the last 6 weekly closes, this week first (bold); each arrow shows the move into the newer week on its left (green ▲ up, red ▼ down).":""}</p>`;
   $("#view").innerHTML=h;wireTables($("#view"),renderRotation);if(D.meta.grp)gMountMini();
 }
-const viewSeg=()=>`<div class="ctl"><span>View</span>${seg("view",["bars","track","heat",...(D.meta.grp?["radar","gsig"]:[]),...(D.meta.idx?["rrg"]:[])].filter(v=>v!=="track"||D.meta.grp),st.view,{bars:"Bars",track:"Tracker",heat:"Heatmap",radar:"Rotation radar",gsig:"Group signals",rrg:"NSE index map (RRG)"})}</div>${D.meta.cmp?`<div class="ctl"><span>Compare</span><button type="button" class="btn cmpbtn" data-cmp-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15l5-5 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l5-3 4 1 7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg> Compare lines</button></div>`:""}`;
+/* ── update 53: Money flow. There is no feed of who bought what, so this is an estimate: for every session the
+   value traded in a stock counts as money IN when it closed up and OUT when it closed down, and the period's
+   difference is the net (scripts/money_flow.py). Only per-stock numbers are shipped; the groups are added up here
+   from the same lists the rest of the Rotation tab uses, so a total always matches the group on screen. ── */
+let FLW=null,FLWP=null;
+const FLOW_P=["1D","1W","1M","3M"];
+function flowLoad(){if(FLW||FLWP)return FLWP||Promise.resolve(FLW);
+  FLWP=fetch("data/flow.json?v="+(D.meta.stamp||""),{cache:"force-cache"}).then(r=>r.json()).then(j=>{
+    FLW=j;FLW.pi=Object.fromEntries((j.p||FLOW_P).map((p,i)=>[p,i]));return FLW}).catch(e=>{FLW={err:1};return FLW});
+  return FLWP}
+const flowPer=()=>FLOW_P.includes(st.period)?st.period:"3M";
+const flowNet=(s,p)=>{const a=FLW?.v?.[s];return a?a[FLW.pi[p]]:null};
+const flowVal=(s,p)=>{const a=FLW?.t?.[s];return a?a[FLW.pi[p]]:null};
+const fCr=v=>!isNum(v)?"–":(v<0?"−":"")+"₹"+(Math.abs(v)>=1000?Math.round(Math.abs(v)).toLocaleString("en-IN"):Math.abs(v).toFixed(1))+" cr";
+const fCrS=v=>!isNum(v)?"–":(v>0?"+":v<0?"−":"")+"₹"+(Math.abs(v)>=1000?Math.round(Math.abs(v)).toLocaleString("en-IN"):Math.abs(v).toFixed(1))+" cr";
+function flowRows(kind,p){
+  const G=D.groups?.[kind]||{},out=[];
+  for(const [name,syms] of Object.entries(G)){
+    let nin=0,nout=0,val=0,n=0,ret=0,rn=0;
+    for(const s of syms){if(!D.by[s]||!inUni(s))continue;
+      const v=flowNet(s,p);if(!isNum(v))continue;
+      n++;val+=flowVal(s,p)||0;if(v>=0)nin+=v;else nout-=v;
+      const r=D.by[s].r?.[st.period];if(isNum(r)){ret+=r;rn++}}
+    if(n<(kind==="Industry"?iMin():gMin(kind)))continue;
+    out.push({name,n,in:nin,out:nout,net:nin-nout,val,ret:rn?ret/rn:null,syms});
+  }
+  out.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net));
+  return out}
+function flowStocks(g,p,k){
+  const a=g.syms.map(s=>({s,v:flowNet(s,p),t:flowVal(s,p),r:D.by[s]?.r?.[st.period]}))
+    .filter(x=>isNum(x.v)&&D.by[x.s]&&inUni(x.s));
+  const inn=a.filter(x=>x.v>0).sort((x,y)=>y.v-x.v).slice(0,k),ou=a.filter(x=>x.v<0).sort((x,y)=>x.v-y.v).slice(0,k);
+  return {in:inn,out:ou}}
+function renderFlow(head){
+  if(!FLW){flowLoad().then(()=>{if(st.tab==="rotation"&&st.view==="flow")renderRotation()});
+    $("#view").innerHTML=head+`<div class="card empty">Loading the money-flow estimate…</div>`;return}
+  if(FLW.err){$("#view").innerHTML=head+`<div class="card empty">The money-flow estimate is not in today's update.</div>`;return}
+  const p=flowPer(),rows=flowRows(st.group,p),mk=FLW.mkt?.[p]||{};
+  const top=rows.slice(0,st.flowN||18);
+  const sel=top.find(g=>g.name===st.flowG)||null;
+  const mx=Math.max(1,...top.map(g=>Math.abs(g.net)));
+  const net=(mk.in||0)-(mk.out||0),tot=(mk.in||0)+(mk.out||0);
+  const inPct=tot?Math.round((mk.in||0)/tot*100):50;
+  const gl=st.group==="Industry"?"industries":st.group==="Sector"?"sectors":st.group==="NSE Index"?"NSE indices":"themes";
+  const g1=gl==="industries"?"industry":gl==="NSE indices"?"NSE index":gl.replace(/s$/,"");
+  let h=head+`<div class="card flowtop">
+    <div class="fmet"><span class="fk">Money in</span><b class="num up">${fCr(mk.in)}</b></div>
+    <div class="fmet"><span class="fk">Money out</span><b class="num down">${fCr(mk.out)}</b></div>
+    <div class="fmet fnet"><span class="fk">Net</span><b class="num ${cls(net)}">${fCrS(net)}</b></div>
+    <div class="fsplit" role="img" aria-label="${inPct}% of the value traded was on up days"><i style="width:${inPct}%"></i></div>
+    <p class="fnote">Value traded on up days against down days, over ${mk.sessions===1?"the last session":mk.sessions+" sessions"} to ${esc(fmtDate(mk.to||FLW.asof))}. An estimate of direction, not a record of who bought: every share traded had a buyer and a seller. ${FLOW_P.includes(st.period)?"":`The flow is shown for 3M — it is computed for 1D, 1W, 1M and 3M only.`}</p></div>
+  <div class="flowwrap${sel?" has-sel":""}">
+    <canvas id="flowCv" aria-hidden="true"></canvas>
+    <div class="fcol froot"><div class="fres" id="fRes">
+        <i class="fin" style="height:${inPct}%"></i><i class="fout" style="height:${100-inPct}%"></i>
+      </div><div class="frootlab"><b>${st.uni==="lq"?"Liquid stocks":"All stocks"}</b><span>${(rows.reduce((a,g)=>a+g.n,0)).toLocaleString("en-IN")} in ${top.length} of ${rows.length} ${esc(gl)}</span></div></div>
+    <div class="fcol fgroups" id="fGroups">${top.map((g,i)=>`
+      <button type="button" class="frow${sel&&sel.name===g.name?" on":""}" data-fg="${esc(g.name)}" data-i="${i}" data-net="${g.net.toFixed(2)}" aria-pressed="${sel&&sel.name===g.name}">
+        <span class="fnm">${esc(g.name)}</span>
+        <span class="fsub">${g.n} stock${g.n===1?"":"s"}${isNum(g.ret)?" · "+sgn(g.ret,1):""}</span>
+        <span class="fbar"><i class="${g.net>=0?"up":"dn"}" style="width:${Math.max(2,Math.abs(g.net)/mx*100)}%"></i></span>
+        <b class="num ${cls(g.net)}">${fCrS(g.net)}</b></button>`).join("")}</div>
+    ${sel?`<div class="fcol fstocks" id="fStocks">${(()=>{const S=flowStocks(sel,p,8);
+      const li=(x,dir)=>`<button type="button" class="srow ${dir}" data-s="${esc(x.s)}"><span class="fnm">${esc(x.s)}</span><span class="fsub">${esc((D.by[x.s]?.n||"").slice(0,26))}</span><b class="num ${cls(x.v)}">${fCrS(x.v)}</b></button>`;
+      return `<div class="fsh">${esc(sel.name)}</div>
+        ${S.in.length?`<div class="fgrp"><span class="fgh up">Money in</span>${S.in.map(x=>li(x,"in")).join("")}</div>`:""}
+        ${S.out.length?`<div class="fgrp"><span class="fgh down">Money out</span>${S.out.map(x=>li(x,"out")).join("")}</div>`:""}`})()}</div>`:
+      `<div class="fcol fhint"><p>Tap a ${esc(g1)} to see which stocks the money moved through.</p></div>`}
+  </div>`;
+  $("#view").innerHTML=h;
+  flowPaint();
+  $("#fGroups").addEventListener("click",e=>{const b=e.target.closest("[data-fg]");if(!b)return;
+    st.flowG=st.flowG===b.dataset.fg?null:b.dataset.fg;store.set("flowG",st.flowG);renderRotation()});
+  $("#fStocks")?.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)openStockChart(b.dataset.s)});
+}
+let flowAnim=null;
+function flowPaint(){
+  if(flowAnim){cancelAnimationFrame(flowAnim);flowAnim=null}
+  const cv=$("#flowCv"),wrap=$(".flowwrap");if(!cv||!wrap)return;
+  const slow=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const build=()=>{
+    const wb=wrap.getBoundingClientRect(),res=$("#fRes")?.getBoundingClientRect();
+    const dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.max(1,Math.round(wb.width*dpr));cv.height=Math.max(1,Math.round(wb.height*dpr));
+    cv.style.width=wb.width+"px";cv.style.height=wb.height+"px";
+    const L=[];
+    if(!res)return L;
+    const x0=res.right-wb.left,yMid=res.top-wb.top+res.height/2;
+    const rows=[...wrap.querySelectorAll(".frow")];
+    const mx=Math.max(1,...rows.map(r=>Math.abs(+r.dataset.net||1)));
+    /* the ribbons leave the reservoir from the band that matches their colour, in the order the rows appear,
+       so the picture reads as money leaving the green part and returning to the red part */
+    const top=res.top-wb.top,H=res.height;
+    const cut=top+($("#fRes")?.querySelector(".fin")?.getBoundingClientRect().height||H/2);   /* where green meets red */
+    const grn=rows.filter(r=>(+r.dataset.net||0)>=0),red=rows.filter(r=>(+r.dataset.net||0)<0);
+    const spot=(i,n,a,b)=>a+(b-a)*((i+0.5)/Math.max(1,n));
+    rows.forEach(r=>{const b=r.getBoundingClientRect(),v=+r.dataset.net||0,up=v>=0;
+      const list=up?grn:red,i=list.indexOf(r);
+      const y0=up?spot(i,list.length,top+6,cut-4):spot(i,list.length,cut+4,top+H-6);
+      L.push({x0,y0,x1:b.left-wb.left,y1:b.top-wb.top+b.height/2,
+        w:Math.max(1.1,Math.min(9,Math.abs(v)/mx*9)),up,k:Math.abs(v)/mx})});
+    const sel=wrap.querySelector(".frow.on"),sc=$("#fStocks");
+    if(sel&&sc){const sb=sel.getBoundingClientRect(),xs=sb.right-wb.left,ys=sb.top-wb.top+sb.height/2;
+      sc.querySelectorAll(".srow").forEach(r=>{const b=r.getBoundingClientRect();
+        L.push({x0:xs,y0:ys,x1:b.left-wb.left,y1:b.top-wb.top+b.height/2,w:2.2,up:r.classList.contains("in"),k:0.6})})}
+    return L};
+  let links=build(),t0=performance.now();
+  const css=getComputedStyle(document.documentElement);
+  const UP=css.getPropertyValue("--up").trim()||"#0E8A6E",DN=css.getPropertyValue("--down").trim()||"#D4462C";
+  const dpr=Math.min(2,devicePixelRatio||1),ctx=cv.getContext("2d");
+  const curve=(l,t)=>{const mx=(l.x0+l.x1)/2;
+    const a=(1-t)**3,b=3*(1-t)**2*t,c=3*(1-t)*t*t,d=t**3;
+    return [a*l.x0+b*mx+c*mx+d*l.x1, a*l.y0+b*l.y0+c*l.y1+d*l.y1]};
+  const draw=now=>{
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,cv.width/dpr,cv.height/dpr);
+    for(const l of links){
+      ctx.beginPath();ctx.moveTo(l.x0,l.y0);
+      ctx.bezierCurveTo((l.x0+l.x1)/2,l.y0,(l.x0+l.x1)/2,l.y1,l.x1,l.y1);
+      ctx.strokeStyle=l.up?UP:DN;ctx.globalAlpha=0.17+0.13*l.k;ctx.lineWidth=l.w;ctx.lineCap="round";ctx.stroke();
+      if(slow)continue;
+      const n=Math.max(2,Math.round(4+l.k*7)),sp=0.00011+l.k*0.00009;
+      for(let i=0;i<n;i++){
+        const t=((now-t0)*sp+i/n)%1,[x,y]=curve(l,t);
+        ctx.globalAlpha=0.55*Math.sin(Math.PI*t)+0.18;
+        ctx.beginPath();ctx.arc(x,y,Math.max(1.1,l.w*0.34),0,6.2832);ctx.fillStyle=l.up?UP:DN;ctx.fill()}
+    }
+    ctx.globalAlpha=1;
+    flowAnim=slow?null:requestAnimationFrame(draw)};
+  requestAnimationFrame(draw);
+  const ro=new ResizeObserver(()=>{links=build()});ro.observe(wrap);
+  wrap._fro?.disconnect();wrap._fro=ro}
+
+const viewSeg=()=>`<div class="ctl rtv"><span>View</span>${seg("view",["bars",...(D.meta.flow?["flow"]:[]),"track","heat",...(D.meta.grp?["radar","gsig"]:[]),...(D.meta.idx?["rrg"]:[])].filter(v=>v!=="track"||D.meta.grp),st.view,{bars:"Bars",flow:"Money flow",track:"Tracker",heat:"Heatmap",radar:"Rotation radar",gsig:"Group signals",rrg:"NSE index map (RRG)"})}</div>${D.meta.cmp?`<div class="ctl"><span class="vh">Compare</span><button type="button" class="btn cmpbtn" data-cmp-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15l5-5 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l5-3 4 1 7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg> Compare lines</button></div>`:""}`;
 /* ── NSE index data (indices.json, loaded when needed): valuations, India VIX, RRG ── */
 let IXD=null;
 async function ixLoad(){if(IXD)return IXD;let j=window.EMBED?.indices||null;
@@ -9099,6 +9307,7 @@ function renderScreener(){
   const vw=$("#view");                                                              /* update 52: the EMA bar and its
      evidence panel sit above .sxbox, so they are wired on the view itself */
   vw?.addEventListener("toggle",e=>{if(e.target.classList?.contains("ema-evid"))store.set("emaEv",e.target.open)},true);
+  vw?.addEventListener("toggle",e=>{if(e.target.classList?.contains("rtmore"))store.set("rtmore",e.target.open)},true);
   vw?.addEventListener("change",e=>{const k=e.target.dataset?.ema3;if(!k)return;
     if(!ema3Set(k,e.target.value)){toast("The EMAs must go fast, then mid, then slow.");renderScreener();return}
     sxChanged(true)});
