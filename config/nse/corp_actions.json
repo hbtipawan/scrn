@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-29",
+"fetched": "2026-12-30",
 "rows": [
 {
 "symbol": "813GS2045",
@@ -29,17 +29,17 @@
 "symbol": "BOSCHLTD",
 "series": "EQ",
 "ex": "2026-12-23",
-"kind": "split",
-"label": "Split \u20b910 \u2192 \u20b92",
-"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
+"kind": "bonus",
+"label": "Bonus 3:1",
+"subject": "Bonus 3:1"
 },
 {
 "symbol": "BOSCHLTD",
 "series": "EQ",
 "ex": "2026-12-23",
-"kind": "bonus",
-"label": "Bonus 3:1",
-"subject": "Bonus 3:1"
+"kind": "split",
+"label": "Split \u20b910 \u2192 \u20b92",
+"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
 },
 {
 "symbol": "679GS2029",
@@ -90,6 +90,14 @@
 "subject": "Interest Payment"
 },
 {
+"symbol": "ASMS",
+"series": "EQ",
+"ex": "2026-12-30",
+"kind": "rights",
+"label": "Rights 22:63",
+"subject": "Rights 22:63 @ Premium Rs 3.60/-"
+},
+{
 "symbol": "IOC",
 "series": "EQ",
 "ex": "2026-12-30",
@@ -112,6 +120,14 @@
 "kind": "dividend",
 "label": "Interim dividend \u20b91",
 "subject": "Interim Dividend - Re 1 Per Share"
+},
+{
+"symbol": "IRCTC",
+"series": "EQ",
+"ex": "2027-01-01",
+"kind": "dividend",
+"label": "Interim dividend \u20b96",
+"subject": "Interim Dividend - Rs 6/- Per Share"
 },
 {
 "symbol": "STYLAMIND",

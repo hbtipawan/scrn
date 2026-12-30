@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-12-25",
- "scan_timestamp": "2026-12-29T16:44:56+05:30",
+ "scan_timestamp": "2026-12-30T16:53:52+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -96,14 +96,20 @@
   {
    "sector": "Hotels and Restaurants",
    "stocks_passing": 2,
-   "total_in_universe": 32,
-   "hit_rate_%": 6.2
+   "total_in_universe": 31,
+   "hit_rate_%": 6.5
   },
   {
    "sector": "Miscellaneous",
    "stocks_passing": 2,
    "total_in_universe": 34,
    "hit_rate_%": 5.9
+  },
+  {
+   "sector": "Steel",
+   "stocks_passing": 2,
+   "total_in_universe": 53,
+   "hit_rate_%": 3.8
   },
   {
    "sector": "FMCG",
@@ -200,12 +206,6 @@
    "stocks_passing": 1,
    "total_in_universe": 37,
    "hit_rate_%": 2.7
-  },
-  {
-   "sector": "Steel",
-   "stocks_passing": 1,
-   "total_in_universe": 52,
-   "hit_rate_%": 1.9
   },
   {
    "sector": "Infrastructure Developers and Operators",
@@ -500,6 +500,12 @@
    "stocks_passing": 0,
    "total_in_universe": 6,
    "hit_rate_%": 0.0
+  },
+  {
+   "sector": "Unknown",
+   "stocks_passing": 0,
+   "total_in_universe": 1,
+   "hit_rate_%": 0.0
   }
  ],
  "industry_both": [
@@ -540,16 +546,16 @@
    "hit_rate_%": 13.3
   },
   {
-   "industry": "Sugar",
+   "industry": "Hotels",
    "stocks_passing": 2,
    "total_in_universe": 18,
    "hit_rate_%": 11.1
   },
   {
-   "industry": "Hotels",
+   "industry": "Sugar",
    "stocks_passing": 2,
-   "total_in_universe": 19,
-   "hit_rate_%": 10.5
+   "total_in_universe": 18,
+   "hit_rate_%": 11.1
   },
   {
    "industry": "Finance and Investments Others",
@@ -739,6 +745,12 @@
   },
   {
    "industry": "Services Others",
+   "stocks_passing": 1,
+   "total_in_universe": 8,
+   "hit_rate_%": 12.5
+  },
+  {
+   "industry": "Steel",
    "stocks_passing": 1,
    "total_in_universe": 8,
    "hit_rate_%": 12.5
@@ -2274,12 +2286,6 @@
    "hit_rate_%": 0.0
   },
   {
-   "industry": "Steel",
-   "stocks_passing": 0,
-   "total_in_universe": 7,
-   "hit_rate_%": 0.0
-  },
-  {
    "industry": "Steel Products",
    "stocks_passing": 0,
    "total_in_universe": 12,
@@ -2442,6 +2448,12 @@
    "hit_rate_%": 0.0
   },
   {
+   "industry": "Unknown",
+   "stocks_passing": 0,
+   "total_in_universe": 1,
+   "hit_rate_%": 0.0
+  },
+  {
    "industry": "Watches",
    "stocks_passing": 0,
    "total_in_universe": 2,
@@ -2511,9 +2523,9 @@
   },
   {
    "sector": "Steel",
-   "stocks_passing": 31,
-   "total_in_universe": 52,
-   "hit_rate_%": 59.6
+   "stocks_passing": 32,
+   "total_in_universe": 53,
+   "hit_rate_%": 60.4
   },
   {
    "sector": "Infrastructure Developers and Operators",
@@ -2560,8 +2572,8 @@
   {
    "sector": "Hotels and Restaurants",
    "stocks_passing": 19,
-   "total_in_universe": 32,
-   "hit_rate_%": 59.4
+   "total_in_universe": 31,
+   "hit_rate_%": 61.3
   },
   {
    "sector": "Castings Forgings and Fasteners",
@@ -2952,6 +2964,12 @@
    "stocks_passing": 0,
    "total_in_universe": 2,
    "hit_rate_%": 0.0
+  },
+  {
+   "sector": "Unknown",
+   "stocks_passing": 0,
+   "total_in_universe": 1,
+   "hit_rate_%": 0.0
   }
  ],
  "industry_either": [
@@ -3024,8 +3042,8 @@
   {
    "industry": "Hotels",
    "stocks_passing": 12,
-   "total_in_universe": 19,
-   "hit_rate_%": 63.2
+   "total_in_universe": 18,
+   "hit_rate_%": 66.7
   },
   {
    "industry": "Private Banks",
@@ -3352,6 +3370,12 @@
    "hit_rate_%": 62.5
   },
   {
+   "industry": "Steel",
+   "stocks_passing": 5,
+   "total_in_universe": 8,
+   "hit_rate_%": 62.5
+  },
+  {
    "industry": "Cables Power",
    "stocks_passing": 5,
    "total_in_universe": 9,
@@ -3503,12 +3527,6 @@
   },
   {
    "industry": "Recycling",
-   "stocks_passing": 4,
-   "total_in_universe": 7,
-   "hit_rate_%": 57.1
-  },
-  {
-   "industry": "Steel",
    "stocks_passing": 4,
    "total_in_universe": 7,
    "hit_rate_%": 57.1
@@ -4903,6 +4921,12 @@
    "industry": "Textiles Jute and Jute Products",
    "stocks_passing": 0,
    "total_in_universe": 2,
+   "hit_rate_%": 0.0
+  },
+  {
+   "industry": "Unknown",
+   "stocks_passing": 0,
+   "total_in_universe": 1,
    "hit_rate_%": 0.0
   }
  ]
