@@ -2327,7 +2327,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
   <div class="wrap" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="rotation" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v3H3zm0 5.5h16v3H3zM3 16h8v3H3z"/></svg>Rotation</button>
     <button class="tab" role="tab" data-v="breadth" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 13h4l2.5-6 4 11 2.5-6H21"/></svg>Breadth</button>
-    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, PKC 15, Upside, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
+    <button class="tab" role="tab" data-v="mx" aria-selected="false" title="RS, Multibagger, PKC 15, Upside, Swing, Bases, Pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></svg>Multi</button>
     <button class="tab" role="tab" data-v="screener" aria-selected="false" title="Screener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5h17l-6.5 7.6V19l-4 1.8v-8.2z"/></svg><span class="lf">Screener</span><span class="ls">Screen</span></button>
     <button class="tab" role="tab" data-v="scanners" aria-selected="false" title="Scanners"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16 16l4.5 4.5"/></svg><span class="lf">Scanners</span><span class="ls">Scans</span><span class="cnt" id="scanCnt"></span></button>
     <button class="tab" role="tab" data-v="results" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5V8"/></svg>Results<span class="cnt" id="resCnt"></span></button>
@@ -2337,7 +2337,7 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 </nav>
 
 <div class="wrap mxnav" id="mxnav" hidden><div class="subtabs" role="tablist" aria-label="Multi">
-  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="mom" aria-selected="false">PKC 15</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
+  <button type="button" role="tab" data-mx="rs" aria-selected="false">RS</button><button type="button" role="tab" data-mx="multi" aria-selected="false">Multibagger</button><button type="button" role="tab" data-mx="mom" aria-selected="false">PKC 15</button><button type="button" role="tab" data-mx="upside" aria-selected="false">Upside</button><button type="button" role="tab" data-mx="swing" aria-selected="false">Swing</button><button type="button" role="tab" data-mx="bases" aria-selected="false">Bases</button><button type="button" role="tab" data-mx="patterns" aria-selected="false">Pattern<span class="c" id="patCnt"></span></button></div></div>
 <main class="wrap" id="view" tabindex="-1"><div class="skel" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></div></main>
 
 <footer class="wrap foot" id="foot"></footer>
@@ -2352,10 +2352,12 @@ body{background:radial-gradient(1100px 620px at 6% -12%,rgba(124,58,237,.16),tra
 /* ════════════════════ state & helpers ════════════════════ */
 const PERIODS=["1D","1W","1M","3M","6M","YTD","1Y"];
 const PL={"1D":"Today","1W":"1W","1M":"1M","3M":"3M","6M":"6M","YTD":"YTD","1Y":"1Y"};
-const TABS=["rotation","breadth","rs","upside","multi","mom","screener","scanners","bases","patterns","results","watch","vpci"];
-/* "Multi" in the tab bar (update 24): RS, Multibagger, Upside, Bases and Pattern as sub-tabs of one tab */
-const MXG=["rs","multi","mom","upside","bases","patterns"];
-const st={sx:{uni:"lq",f:[],cols:[],name:""},sxq:"",up:{q:"",sec:"",min:"0",s2:false,a50:false,cap:false},brange:"6M",tab:"rotation",period:"1M",group:"Themes",agg:"mean",sort:"ret",view:"bars",open:null,scan:"combo3",scanTop:0,scanFund:0,uni:"all",
+const TABS=["rotation","breadth","rs","upside","swing","multi","mom","screener","scanners","bases","patterns","results","watch","vpci"];
+/* "Multi" in the tab bar (update 24): RS, Multibagger, Upside, Swing, Bases and Pattern as sub-tabs of one tab */
+const MXG=["rs","multi","mom","upside","swing","bases","patterns"];
+const st={sx:{uni:"lq",f:[],cols:[],name:""},sxq:"",up:{q:"",sec:"",min:"0",s2:false,a50:false,cap:false},
+  swing:{q:"",sec:"",min:"5"},
+  brange:"6M",tab:"rotation",period:"1M",group:"Themes",agg:"mean",sort:"ret",view:"bars",open:null,scan:"combo3",scanTop:0,scanFund:0,uni:"all",
   rs:{q:"",sec:"",theme:"",min:0,fmin:0,tt:false,s2:false,a50:false,all:false},tbl:{}};
 let D={};
 const $=s=>document.querySelector(s);
@@ -8901,6 +8903,57 @@ function upEvidence(E){
       <li>Sector and industry membership is today's; the price history has no delisted companies; fixed 3-month holds are not real exits.</li></ul>
     <p class="note">Tested ${esc(E.tested)}. Model: ${esc(E.model)}, trained on outcomes to ${fmtDate(E.trained_to)}.</p></div></details>`;
 }
+
+/* ════════════════════ SWING (Trade Edge score) ════════════════════
+   swing.json (scripts/swing_score.py): every liquid stock scored 0-9, same formula as the trade-edge-report
+   skill's engine.measure() — RS rating, distance from the 52-week high, 5-day tightness in ATR units, quiet
+   volume, and the 150/200-day trend template (bool, "t7"). A chart-only score: no safety, pledge, surveillance,
+   news or results-date checks are run here — those live in a full Trade Edge report on one ticker. */
+let SWD=null;
+async function swLoad(){
+  if(SWD)return SWD;let j=window.EMBED?.swing||null;
+  if(!j){if(!D.meta.swing)return null;try{const r=await fetch(`data/swing.json?v=${encodeURIComponent(D.meta.generated||"")}`);j=r.ok?await r.json():null}catch(e){j=null}}
+  if(j)j.by=Object.fromEntries(j.rows.map(x=>[x.s,x]));
+  return SWD=j}
+function swPill(v){if(!isNum(v))return "–";const c=v>=8?"up-a":v>=6?"up-b":v>=5?"up-c":"up-d";return `<span class="upp ${c}">${v}/9</span>`}
+function renderSwing(){
+  if(!SWD){$("#view").innerHTML=`<div class="card empty">${D.meta.swing?"Loading the Swing score…":"The Swing score is not in today's data yet. It appears after the next daily update."}</div>`;
+    if(D.meta.swing)swLoad().then(()=>{if(st.tab==="swing")renderSwing()});return}
+  const f=st.swing,secs=[...new Set(SWD.rows.flatMap(r=>{const x=D.by[r.s];return x?[x.sec,x.ind]:[]}).filter(Boolean))].sort();
+  const opt=(a,cur)=>a.map(o=>`<option ${o===cur?"selected":""}>${esc(o)}</option>`).join("");
+  const n9=SWD.rows.filter(r=>r.score>=9).length,n8=SWD.rows.filter(r=>r.score>=8).length,n5=SWD.rows.filter(r=>r.score>=5).length;
+  let h=`<div class="sec-head"><div><h2>Swing score</h2><p>Every liquid stock scored 0–9 on five checks: relative strength, distance from the 52-week high, how tight the last 5 days are (in ATR units), quiet volume, and the 150/200-day uptrend template. The same formula a Trade Edge report uses for one stock at a time. A chart-only score — no safety, pledge, surveillance, news or results-date checks have been run; open a Trade Edge report on any ticker before acting.</p></div></div>
+  <div class="tiles"><div class="card tile"><div class="k">Score 9 (perfect)</div><div class="v num">${n9.toLocaleString("en-IN")} stocks</div></div><div class="card tile"><div class="k">Score 8+</div><div class="v num">${n8.toLocaleString("en-IN")} stocks</div></div><div class="card tile"><div class="k">Score 5+</div><div class="v num">${n5.toLocaleString("en-IN")} stocks</div></div></div>
+  <div class="card toolbar">
+    <div class="ctl"><span>Search</span><input class="search" type="search" id="swq" placeholder="Symbol or company" value="${esc(f.q)}" aria-label="Search stocks"></div>
+    <div class="ctl"><span>Sector / industry</span><select class="select" id="swsec" aria-label="Sector or industry"><option value="">All</option>${opt(secs,f.sec)}</select></div>
+    <div class="ctl"><span>Minimum score</span>${seg("swmin",["0","5","6","7","8","9"],String(f.min),{"0":"Any","5":"5+","6":"6+","7":"7+","8":"8+","9":"9 only"})}</div>
+  </div><div class="card" id="swT"></div>
+  <p class="note">Scores use the close of ${fmtDate(SWD.asof)}. Stocks listed less than a year ago are not scored. Not a buy list — check the chart, safety and news before acting; a full Trade Edge report on any of these names gives the order ticket and odds.</p>`;
+  $("#view").innerHTML=h;
+  const on=(id,k,ev)=>$(id).addEventListener(ev,e=>{f[k]=e.target.type==="checkbox"?e.target.checked:e.target.value;if(st.tbl.swing)st.tbl.swing.show=100;store.set("swing",f);drawSwing()});
+  on("#swq","q","input");on("#swsec","sec","change");
+  drawSwing();
+}
+function drawSwing(){
+  const f=st.swing,q=f.q.trim().toUpperCase();
+  const rows=SWD.rows.map(r=>({...r,x:D.by[r.s]||{}})).filter(r=>{const x=r.x;
+    return (!q||r.s.includes(q)||(x.n||r.n||"").toUpperCase().includes(q))&&(!f.sec||x.sec===f.sec||x.ind===f.sec)&&r.score>=+f.min});
+  if(!st.tbl.swing)st.tbl.swing={key:"score",dir:-1,show:100};
+  const cols=[C.stock,
+    {k:"score",label:"Swing score",fmt:r=>swPill(r.score),sort:r=>r.score},
+    {k:"rs",label:"RS",fmt:r=>rsPill(r.rs),sort:r=>r.rs},
+    {k:"off_high",label:"From 52W high",fmt:r=>`<span class="num">${sgn(r.off_high,1)}</span>`,sort:r=>r.off_high},
+    {k:"t5",label:"5-day tightness (ATR)",fmt:r=>isNum(r.t5)?`<span class="num">${r.t5.toFixed(2)}×</span>`:"–",sort:r=>r.t5},
+    {k:"vdry",label:"5-day volume vs 50-day",fmt:r=>isNum(r.vdry)?`<span class="num">${r.vdry.toFixed(2)}×</span>`:"–",sort:r=>r.vdry},
+    {k:"t7",label:"Trend template",fmt:r=>r.t7?`<span class="upp up-a">Pass</span>`:`<span class="upp up-d">No</span>`,sort:r=>r.t7?1:0},
+    {k:"atr_pct",label:"ATR %",fmt:r=>isNum(r.atr_pct)?`<span class="num">${r.atr_pct.toFixed(1)}%</span>`:"–",sort:r=>r.atr_pct},
+    {k:"px",label:"Price",fmt:r=>`<span class="num">${inr(r.px)}</span>`,sort:r=>r.px},
+    {k:"to",label:"Turnover ₹Cr",fmt:r=>isNum(r.to)?`<span class="num">${r.to.toLocaleString("en-IN")}</span>`:"–",sort:r=>r.to},
+    {k:"sec",label:"Sector · industry",l:1,fmt:r=>`<span class="upsec">${esc(r.x.sec||"–")}<small>${esc(r.x.ind||"")}</small></span>`,sort:r=>r.x.sec||"",csv:r=>`${r.x.sec||""} / ${r.x.ind||""}`}];
+  $("#swT").innerHTML=dtable("swing",rows,cols,{empty:"No stocks match. Lower the minimum score or clear a filter."});
+  wireTables($("#swT"),drawSwing);
+}
 function upWireEv(){}
 
 /* ── Benchmark indices and trend participation: small single-series charts with one range for all ── */
@@ -9428,7 +9481,7 @@ function render(){
   document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===st.tab||(b.dataset.v==="mx"&&MXG.includes(st.tab))));
   {const mn=$("#mxnav"),on=MXG.includes(st.tab);mn.hidden=!on;if(on){store.set("mxLast",st.tab);mn.querySelectorAll("[data-mx]").forEach(b=>b.setAttribute("aria-selected",b.dataset.mx===st.tab))}}
   const tw=$("#tabs"),ta=tw.querySelector('.tab[aria-selected="true"]');tw.classList.toggle("ovf",tw.scrollWidth>tw.clientWidth+1);if(ta&&tw.scrollWidth>tw.clientWidth+1){const l=ta.offsetLeft-tw.offsetLeft,r=l+ta.offsetWidth;if(l<tw.scrollLeft||r>tw.scrollLeft+tw.clientWidth)tw.scrollLeft=Math.max(0,l-24)}
-  ({rotation:renderRotation,breadth:renderBreadth,rs:renderRS,upside:renderUpside,multi:renderMulti,mom:renderMomentum,screener:renderScreener,scanners:renderScanners,bases:renderBases,patterns:renderPatterns,results:renderResults,watch:renderWatch,vpci:renderVpci})[st.tab]();
+  ({rotation:renderRotation,breadth:renderBreadth,rs:renderRS,upside:renderUpside,swing:renderSwing,multi:renderMulti,mom:renderMomentum,screener:renderScreener,scanners:renderScanners,bases:renderBases,patterns:renderPatterns,results:renderResults,watch:renderWatch,vpci:renderVpci})[st.tab]();
 }
 function go(tab){
   if(HASHVIEW[tab]){st.scanView=HASHVIEW[tab];store.set("scanView",st.scanView);tab="scanners"}
@@ -9574,7 +9627,7 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("hashchange",()=>{const t=location.hash.slice(1).replace(/^pkc15$/,"mom");if(HASHVIEW[t]){if(st.tab!=="scanners"||st.scanView!==HASHVIEW[t])go(t);return}if(TABS.includes(t)&&(t!==st.tab||(t==="scanners"&&VIEWHASH[st.scanView]))){if(t==="scanners")st.scanView="lib";go(t)}});
 $("#themeBtn").addEventListener("click",()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur==="dark"?"light":"dark";store.set("theme",d.dataset.theme)});
-(()=>{const t=store.get("theme",null);if(t)document.documentElement.dataset.theme=t;Object.assign(st,store.get("prefs",{}));st.uni=store.get("uni","all");st.rrgset=store.get("rrgset","sector");st.gsig=store.get("gsig",{kind:"all",win:"5"});st.pulseOpen=!!store.get("pulseOpen",false);Object.assign(st.rs,store.get("rs",{}));Object.assign(st.up,store.get("up",{}));{const z=store.get("sx",null);if(z&&Array.isArray(z.f))st.sx={uni:z.uni==="all"?"all":"lq",f:z.f.filter(f=>f&&SXB[f.id]),cols:(z.cols||[]).filter(id=>SXB[id]),name:z.name||"",need:z.need||null}}st.up.q="";st.brange=store.get("brange","6M");Object.assign(st.bx,store.get("bx",{}));Object.assign(st.px,store.get("px",{}));st.px.q="";Object.assign(st.s2,store.get("s2",{}));st.rsView=store.get("rsView","rank");Object.assign(st.g2,store.get("g2",{}));st.g2.q="";Object.assign(st.rx,store.get("rx",{}));st.rx.q="";st.rx.season="";st.scanView=store.get("scanView","lib");st.scan=store.get("scan2",st.scan);st.scanTop=+store.get("scanTop",0)||0;st.scanFund=+store.get("scanFund",0)||0;
+(()=>{const t=store.get("theme",null);if(t)document.documentElement.dataset.theme=t;Object.assign(st,store.get("prefs",{}));st.uni=store.get("uni","all");st.rrgset=store.get("rrgset","sector");st.gsig=store.get("gsig",{kind:"all",win:"5"});st.pulseOpen=!!store.get("pulseOpen",false);Object.assign(st.rs,store.get("rs",{}));Object.assign(st.up,store.get("up",{}));Object.assign(st.swing,store.get("swing",{}));st.swing.q="";{const z=store.get("sx",null);if(z&&Array.isArray(z.f))st.sx={uni:z.uni==="all"?"all":"lq",f:z.f.filter(f=>f&&SXB[f.id]),cols:(z.cols||[]).filter(id=>SXB[id]),name:z.name||"",need:z.need||null}}st.up.q="";st.brange=store.get("brange","6M");Object.assign(st.bx,store.get("bx",{}));Object.assign(st.px,store.get("px",{}));st.px.q="";Object.assign(st.s2,store.get("s2",{}));st.rsView=store.get("rsView","rank");Object.assign(st.g2,store.get("g2",{}));st.g2.q="";Object.assign(st.rx,store.get("rx",{}));st.rx.q="";st.rx.season="";st.scanView=store.get("scanView","lib");st.scan=store.get("scan2",st.scan);st.scanTop=+store.get("scanTop",0)||0;st.scanFund=+store.get("scanFund",0)||0;
   Object.assign(st.mf,store.get("mf",{}));st.mf.q="";
   const h=location.hash.slice(1).replace(/^pkc15$/,"mom");if(HASHVIEW[h]){st.scanView=HASHVIEW[h];st.tab="scanners"}else{if(h==="scanners")st.scanView="lib";st.tab=TABS.includes(h)?h:store.get("tab","rotation")}})();
 

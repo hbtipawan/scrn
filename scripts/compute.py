@@ -835,7 +835,26 @@ def main():
     except Exception as e:  # never break the daily run
         import traceback
         traceback.print_exc()
-        print(f"upside skipped: {e}")
+        print(f"upside skipped: {e!r}")
+    # ---------------- Swing (Trade Edge) score (swing_score.py): the trade-edge-report skill's 0-9 chart score
+    # (RS, distance from the 52-week high, 5-day tightness, quiet volume, trend template) for every liquid stock,
+    # from the same cached price history above — no extra per-stock network calls.
+    swing_meta = None
+    try:
+        import swing_score as SW
+        SWR = SW.main(ctx={
+            "U": U, "H": H[A], "L": L[A], "C": Ca, "V": V[A],
+            "rs_now": rs_now, "tt_all": tt_all.reindex(U), "med_to": med_to,
+            "stocks": stocks, "last": last,
+        })
+        json.dumps(SWR, separators=(",", ":"), allow_nan=False)       # must be writable before anything is attached
+        dump_later["swing.json"] = SWR
+        swing_meta = {"n": len(SWR["rows"]), "asof": SWR["asof"]}
+        print(f"swing score: {swing_meta['n']} stocks scored for {swing_meta['asof']}")
+    except Exception as e:  # never break the daily run
+        import traceback
+        traceback.print_exc()
+        print(f"swing score skipped: {e!r}")
     # ---------------- Multibagger checks (multibagger.py): seven yes/no checks that about doubled the odds of a 5x
     # within 3 years in the 2016-23 test (config/multibagger_evidence.json)
     mb_meta = None
@@ -986,7 +1005,7 @@ def main():
                                       if (CFG / "nse" / "fo_list.csv").exists() else set()) if x in aset),
             "filters": {"min_price": S["min_price"], "min_median_turnover_cr": S["min_median_turnover_cr"],
                         "min_market_cap_cr": S["min_market_cap_cr"] if mcap is not None else None},
-            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "flow": flow_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "k15": k15_meta, "mtc": mtc_meta}
+            "min_group_size": S["min_group_size"], "min_ind_size": 1 if SS_IND else S.get("min_industry_size", 2), "ind_src": "stockscans" if SS_IND else "master", "mixed": mixed_meta, "fund": fund_meta, "bases": base_meta, "stage2": s2_meta, "results": res_meta, "mf": mf_meta, "rs": rs_meta, "dlv": dlv_meta, "idx": idx_meta, "flow": flow_meta, "corp": corp_meta, "grp": grp_meta, "pat": pat_meta, "vcp": vcp_meta, "up": up_meta, "swing": swing_meta, "mb": mb_meta, "sc": sch_meta, "vcp2": vcp2_meta, "cmp": cmp_meta, "stg": stg_meta, "mkt": mkt_meta, "emax": emax_meta, "pfa": pfa_meta, "k15": k15_meta, "mtc": mtc_meta}
 
     def dump(name, obj):
         (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
