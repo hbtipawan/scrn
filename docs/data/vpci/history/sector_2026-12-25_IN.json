@@ -1,6 +1,6 @@
 {
  "scan_date": "2026-12-25",
- "scan_timestamp": "2026-12-31T00:03:26+05:30",
+ "scan_timestamp": "2026-12-31T16:43:37+05:30",
  "market": "IN",
  "sector_both": [
   {
@@ -78,8 +78,8 @@
   {
    "sector": "Sugar",
    "stocks_passing": 2,
-   "total_in_universe": 16,
-   "hit_rate_%": 12.5
+   "total_in_universe": 15,
+   "hit_rate_%": 13.3
   },
   {
    "sector": "E Commerce and App based Aggregator",
@@ -546,13 +546,13 @@
    "hit_rate_%": 13.3
   },
   {
-   "industry": "Hotels",
+   "industry": "Sugar",
    "stocks_passing": 2,
-   "total_in_universe": 18,
-   "hit_rate_%": 11.1
+   "total_in_universe": 17,
+   "hit_rate_%": 11.8
   },
   {
-   "industry": "Sugar",
+   "industry": "Hotels",
    "stocks_passing": 2,
    "total_in_universe": 18,
    "hit_rate_%": 11.1
@@ -2612,12 +2612,6 @@
    "hit_rate_%": 50.0
   },
   {
-   "sector": "Sugar",
-   "stocks_passing": 12,
-   "total_in_universe": 16,
-   "hit_rate_%": 75.0
-  },
-  {
    "sector": "Stock and Commodity Brokers",
    "stocks_passing": 12,
    "total_in_universe": 18,
@@ -2634,6 +2628,12 @@
    "stocks_passing": 12,
    "total_in_universe": 23,
    "hit_rate_%": 52.2
+  },
+  {
+   "sector": "Sugar",
+   "stocks_passing": 11,
+   "total_in_universe": 15,
+   "hit_rate_%": 73.3
   },
   {
    "sector": "Entertainment",
@@ -3022,12 +3022,6 @@
    "hit_rate_%": 53.3
   },
   {
-   "industry": "Sugar",
-   "stocks_passing": 14,
-   "total_in_universe": 18,
-   "hit_rate_%": 77.8
-  },
-  {
    "industry": "Diversified Auto Components",
    "stocks_passing": 14,
    "total_in_universe": 19,
@@ -3038,6 +3032,12 @@
    "stocks_passing": 14,
    "total_in_universe": 27,
    "hit_rate_%": 51.9
+  },
+  {
+   "industry": "Sugar",
+   "stocks_passing": 13,
+   "total_in_universe": 17,
+   "hit_rate_%": 76.5
   },
   {
    "industry": "Hotels",
