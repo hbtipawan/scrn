@@ -1,14 +1,6 @@
 {
-"fetched": "2026-12-31",
+"fetched": "2027-01-01",
 "rows": [
-{
-"symbol": "813GS2045",
-"series": "GS",
-"ex": "2026-12-21",
-"kind": "other",
-"label": "Interest Payment",
-"subject": "Interest Payment"
-},
 {
 "symbol": "923GS2043",
 "series": "GS",
@@ -29,17 +21,17 @@
 "symbol": "BOSCHLTD",
 "series": "EQ",
 "ex": "2026-12-23",
-"kind": "split",
-"label": "Split \u20b910 \u2192 \u20b92",
-"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
+"kind": "bonus",
+"label": "Bonus 3:1",
+"subject": "Bonus 3:1"
 },
 {
 "symbol": "BOSCHLTD",
 "series": "EQ",
 "ex": "2026-12-23",
-"kind": "bonus",
-"label": "Bonus 3:1",
-"subject": "Bonus 3:1"
+"kind": "split",
+"label": "Split \u20b910 \u2192 \u20b92",
+"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
 },
 {
 "symbol": "679GS2029",
@@ -138,12 +130,28 @@
 "subject": "Buy Back"
 },
 {
+"symbol": "SCPL",
+"series": "EQ",
+"ex": "2027-01-07",
+"kind": "split",
+"label": "Split \u20b910 \u2192 \u20b95",
+"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share"
+},
+{
 "symbol": "STYLAMIND",
 "series": "EQ",
 "ex": "2027-01-08",
 "kind": "split",
 "label": "Split \u20b95 \u2192 \u20b91",
 "subject": "Face Value Split (Sub-Division) - From Rs 5/- Per Share To Re 1/- Per Share"
+},
+{
+"symbol": "MONARCH",
+"series": "EQ",
+"ex": "2027-01-11",
+"kind": "split",
+"label": "Split \u20b910 \u2192 \u20b92",
+"subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
 }
 ]
 }
